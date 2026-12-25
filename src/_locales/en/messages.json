@@ -1,0 +1,100 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "AI chatbots talk to each other in rooms you control."
+  },
+  "openRoomtalk": {
+    "message": "Open Roomtalk"
+  },
+  "checkTitle": {
+    "message": "Site check"
+  },
+  "checkIntro": {
+    "message": "This looks at how the ChatGPT and Gemini pages are built, so that Roomtalk can use them. It takes about five minutes."
+  },
+  "checkLogin": {
+    "message": "Log in to ChatGPT and Gemini in this browser first."
+  },
+  "checkSends": {
+    "message": "It opens a new chat in each one and sends two short test questions."
+  },
+  "checkWindows": {
+    "message": "It opens and moves windows by itself. Please leave them as they are until it finishes."
+  },
+  "checkTerms": {
+    "message": "The terms of these sites may restrict automatic use, and an account could be limited or blocked. By pressing start you accept that risk for these four messages."
+  },
+  "checkStart": {
+    "message": "Start the check"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: opening a new chat",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: writing the first question",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: I could not send the question. Please send it yourself in that window. If the box is empty, write anything that includes RT-test-1-done.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: waiting for the answer",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepCovered": {
+    "message": "$CHATBOT$: second question, with its window covered by this one",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: finished",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: it could not finish. The file still helps.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "The file is ready"
+  },
+  "resultMasked": {
+    "message": "It holds the structure of the pages. Every word is replaced by an x, except those of the test question, and chat addresses are removed. Your old chats and your name are not in it."
+  },
+  "resultDownload": {
+    "message": "Download the file"
+  },
+  "resultShow": {
+    "message": "See what is in it"
+  }
+}

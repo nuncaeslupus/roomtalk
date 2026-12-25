@@ -49,7 +49,7 @@ merge-policy = "never"
 # not named here is enforced by nobody. `"none"` records that this repo has no
 # gate; empty means nobody has decided yet, and `/init` says so until someone does.
 #   host-gate = "make lint test evidence"
-host-gate = ""
+host-gate = "pnpm check"
 
 # The fast, change-scoped slice of the gate above: lint/typecheck the changed
 # files, run the tests the change selects. `open_task_pr.sh <task> --preflight`
@@ -68,7 +68,7 @@ preflight-gate = ""
 # what an install produces, so without this the first gate a worker runs fails
 # on a missing tool and every worker works that out for itself.
 #   host-setup = "npm ci && uv sync"
-host-setup = ""
+host-setup = "pnpm install --frozen-lockfile"
 
 # How hard the pre-PR adversarial review binds when a TASK PR is opened — a
 # reviewer with no history of the change reads it first

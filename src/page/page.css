@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light dark;
+  --accent: light-dark(#2f5d50, #8fd0bb);
+  --on-accent: light-dark(#fff, #10201b);
+  --soft: light-dark(#f1f5f3, #1d2623);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+body { margin: 0; }
+main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem; }
+h1 { color: var(--accent); margin: 0; }
+h2 { margin-top: 1.5rem; font-size: 1.2rem; }
+.notice { background: var(--soft); border-left: 4px solid var(--accent); padding: 0.75rem 1rem; }
+button, .button {
+  display: inline-block; border: 0; border-radius: 0.5rem; padding: 0.7rem 1.2rem;
+  background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: default; }
+#progress { padding-left: 1.25rem; }
+#progress .byHand { font-weight: 700; }
+pre { max-height: 20rem; overflow: auto; background: var(--soft); padding: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
