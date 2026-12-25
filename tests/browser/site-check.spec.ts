@@ -1,7 +1,6 @@
-import { chromium, expect, test, type BrowserContext } from '@playwright/test';
-import { mkdtempSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { launch } from './extension.ts';
 
 /** A pretend chatbot: a box, a send button and an answer that grows for a few seconds. */
 const chatPage = (canSend: boolean): string => `<!doctype html><title>Secret title</title>
@@ -25,23 +24,8 @@ window.byHand = send;
 document.querySelector('button')?.addEventListener('click', send);
 </script>`;
 
-async function launch(canSend = true): Promise<{ context: BrowserContext; home: string }> {
-  const extension = resolve('dist');
-  const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'roomtalk-')), {
-    channel: 'chromium',
-    args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
-  });
-  await context.route(/^https:\/\/(chatgpt|gemini\.google)\.com\//, (route) =>
-    route.fulfill({ contentType: 'text/html', body: chatPage(canSend) }),
-  );
-  const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
-  return { context, home: `chrome-extension://${new URL(worker.url()).host}/page.html` };
-}
-
 test('test_site_check_records_both_sites_without_private_text', async () => {
-  const { context, home } = await launch();
-  const page = await context.newPage();
-  await page.goto(home);
+  const { context, home: page } = await launch('dist', chatPage(true));
   await page.locator('#start').click();
   await expect(page.locator('#result')).toBeVisible({ timeout: 80_000 });
 
@@ -62,9 +46,7 @@ test('test_site_check_records_both_sites_without_private_text', async () => {
 });
 
 test('test_site_check_without_send_button_asks_the_user', async () => {
-  const { context, home } = await launch(false);
-  const page = await context.newPage();
-  await page.goto(home);
+  const { context, home: page } = await launch('dist', chatPage(false));
   await page.locator('#start').click();
   await expect(page.locator('#progress .byHand')).toBeVisible({ timeout: 30_000 });
   const chat = context.pages().find((item) => item.url().startsWith('https://chatgpt.com'))!;

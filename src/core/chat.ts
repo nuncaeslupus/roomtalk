@@ -1,0 +1,131 @@
+/** Runs inside a chat page: sends one message at most once, and says when its answer is complete. */
+import type { ChatbotPlugin, Message, PageState } from '../plugins/types.ts';
+import type { ChatEvent, ChatOrder, Settled } from '../shared/messages.ts';
+import { takeCode } from './code.ts';
+
+const POLL_MS = 500;
+const ALIVE_MS = 20_000;
+/** How long the page must look the same before we believe it. */
+const QUIET_MS = 2_500;
+/** Pages pass through strange states while they load. */
+const PROBLEM_MS = 5_000;
+const UNKNOWN_MS = 20_000;
+const ANSWER_MS = 10 * 60_000;
+
+type Emit = (event: ChatEvent) => Promise<unknown>;
+type Delivery = Extract<ChatOrder, { chat: 'deliver' }>;
+
+const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+export class ChatPage {
+  private current = '';
+
+  constructor(
+    private readonly doc: Document,
+    private readonly plugin: ChatbotPlugin,
+    private readonly emit: Emit,
+  ) {}
+
+  handle(order: ChatOrder): void {
+    if (order.chat === 'deliver') void this.deliver(order);
+    else {
+      this.current = '';
+      if (this.plugin.state(this.doc) === 'writing') this.plugin.stop(this.doc);
+    }
+  }
+
+  /** Repeating the order for the same message only watches it again. */
+  private async deliver(order: Delivery): Promise<void> {
+    const key = `RT-${order.room}-${order.turn}-`;
+    if (this.current === key) return;
+    this.current = key;
+    const active = (): boolean => this.current === key;
+    const about = { room: order.room, turn: order.turn };
+    const chatId = (): string | null => this.plugin.chatIdFrom(this.doc.location.href);
+
+    const alive = setInterval(() => void this.emit({ ...about, event: 'alive' }).catch(() => {}), ALIVE_MS);
+    try {
+      let result = await this.sendOnce(order, key, active);
+      if (!active()) return;
+      if (!result) {
+        await this.emit({ ...about, event: 'sent', chatId: chatId() }).catch(() => {});
+        result = await this.watch(order, active);
+      }
+      // The background may be restarting: insist until it takes the result.
+      while (active()) {
+        const taken = await this.emit({ ...about, event: 'settled', chatId: chatId(), result }).catch(() => false);
+        if (taken) break;
+        await sleep(POLL_MS);
+      }
+    } finally {
+      clearInterval(alive);
+      if (active()) this.current = '';
+    }
+  }
+
+  /** Returns null once the message is in the chat, or the problem that prevented it. */
+  private async sendOnce(order: Delivery, key: string, active: () => boolean): Promise<Settled | null> {
+    // Our second message of the turn, if any, is the one that asks for the code again.
+    const wanted = order.askCode ? 2 : 1;
+    const count = (): number =>
+      this.plugin.read(this.doc).filter((item) => item.role === 'user' && item.markdown.replaceAll('\\', '').includes(key)).length;
+    const isThere = (): boolean => count() >= wanted;
+
+    // An old chat that shows no messages has not loaded: sending now could repeat a message.
+    const loaded = (): boolean => !order.hasHistory || this.plugin.read(this.doc).length > 0;
+    const problem = await this.settle(active, (state) => isThere() || (state === 'ready' && loaded()));
+    if (problem || !active() || isThere()) return problem;
+
+    await this.plugin.send(this.doc, order.askCode ?? order.text);
+    for (let waited = 0; waited < UNKNOWN_MS && active(); waited += POLL_MS) {
+      if (isThere()) return null;
+      await sleep(POLL_MS);
+    }
+    return { outcome: 'unknown' };
+  }
+
+  private async watch(order: Delivery, active: () => boolean): Promise<Settled> {
+    let answers: Message[] = [];
+    const problem = await this.settle(active, (state) => {
+      const messages = this.plugin.read(this.doc);
+      answers = messages.slice(messages.findLastIndex((item) => item.role === 'user') + 1);
+      return state === 'ready' && answers.length > 0;
+    });
+    if (problem) return problem;
+
+    const newest = answers.map((item) => item.markdown).join('\n\n');
+    const taken = takeCode(newest, order.room, order.turn);
+    if (!taken) return { outcome: 'no-code' };
+    if (taken.text) return { outcome: 'answered', code: taken.status, text: taken.text };
+
+    // Only the code: it was asked for again, so the answer is the one before that request.
+    const all = this.plugin.read(this.doc).filter((item) => item.role === 'assistant');
+    const text = all.at(-1 - answers.length)?.markdown ?? '';
+    return text || taken.status === 'blocked' ? { outcome: 'answered', code: taken.status, text } : { outcome: 'no-code' };
+  }
+
+  /** Waits until `good` holds and nothing changes for a moment. Returns the problem that lasted, if any. */
+  private async settle(active: () => boolean, good: (state: PageState) => boolean): Promise<Settled | null> {
+    const start = Date.now();
+    let since = start;
+    let last = '';
+    while (active()) {
+      const state = this.plugin.state(this.doc);
+      const isGood = good(state);
+      const seen = `${state} ${isGood} ${JSON.stringify(this.plugin.read(this.doc).at(-1))}`;
+      const now = Date.now();
+      if (seen !== last) {
+        last = seen;
+        since = now;
+      }
+      const quiet = now - since;
+      if (isGood && quiet >= QUIET_MS) return null;
+      if (!isGood && state !== 'writing' && state !== 'ready' && quiet >= (state === 'unknown' ? UNKNOWN_MS : PROBLEM_MS)) {
+        return { outcome: state };
+      }
+      if (now - start > ANSWER_MS) return { outcome: 'timeout' };
+      await sleep(POLL_MS);
+    }
+    return null;
+  }
+}

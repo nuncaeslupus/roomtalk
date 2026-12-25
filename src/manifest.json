@@ -7,6 +7,7 @@
   "minimum_chrome_version": "120",
   "action": { "default_title": "__MSG_openRoomtalk__" },
   "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "alarms"],
   "host_permissions": ["https://chatgpt.com/*", "https://gemini.google.com/*"],
   "content_scripts": [
     {
