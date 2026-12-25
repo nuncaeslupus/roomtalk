@@ -282,9 +282,12 @@ Kept in the browser's extension storage and written before and after every step.
   "question": "Which is better for ...?",
   "status": "running",
   "pauseReason": null,
+  "pauses": [],
+  "chatbots": ["chatgpt", "gemini"],
+  "tabs": { "chatgpt": 12, "gemini": 15 },
   "limits": { "messages": 4, "minutes": 30 },
   "steps": [
-    { "turn": 1, "chatbot": "chatgpt", "chatId": "abc", "phase": "answered",
+    { "turn": 1, "chatbot": "chatgpt", "chatId": "abc", "phase": "answered", "codeAskedAgain": false,
       "sent": "...", "answer": "...", "code": "done",
       "startedAt": "2026-12-25T21:00:00Z", "endedAt": "2026-12-25T21:00:40Z" }
   ]

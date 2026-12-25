@@ -94,6 +94,165 @@
   "resultDownload": {
     "message": "Descargar el archivo"
   },
+  "tabRoom": {
+    "message": "Sala"
+  },
+  "tabCheck": {
+    "message": "Comprobación"
+  },
+  "roomTitle": {
+    "message": "Nueva sala"
+  },
+  "roomIntro": {
+    "message": "Dos chatbots responden a tu pregunta, se leen entre sí y vuelven a responder."
+  },
+  "roomQuestion": {
+    "message": "Tu pregunta"
+  },
+  "roomFirst": {
+    "message": "Quién responde primero"
+  },
+  "roomLanguage": {
+    "message": "Idioma de los mensajes"
+  },
+  "roomCount": {
+    "message": "Cuántas veces"
+  },
+  "roomTerms": {
+    "message": "Entiendo que las condiciones de estos sitios pueden restringir el uso automático, y que una cuenta podría quedar limitada o bloqueada."
+  },
+  "roomStart": {
+    "message": "Empezar"
+  },
+  "roomStop": {
+    "message": "Parar"
+  },
+  "roomContinue": {
+    "message": "Continuar"
+  },
+  "roomSkip": {
+    "message": "Saltar esta sala"
+  },
+  "roomVisible": {
+    "message": "Deja visibles las dos ventanas de chat mientras funciona."
+  },
+  "roomRunning": {
+    "message": "Trabajando"
+  },
+  "roomDone": {
+    "message": "Terminado"
+  },
+  "roomStopped": {
+    "message": "Parado"
+  },
+  "roomNumber": {
+    "message": "Sala $NUMBER$ de $TOTAL$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepWaiting": {
+    "message": "$CHATBOT$ está respondiendo",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswered": {
+    "message": "$CHATBOT$ ha respondido",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLogin": {
+    "message": "En pausa: inicia sesión en $CHATBOT$ y continúa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "En pausa: has llegado al límite de uso de $CHATBOT$. Continúa cuando se restablezca.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "En pausa: $CHATBOT$ quiere comprobar que eres una persona. Respóndele en su ventana y continúa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "En pausa: $CHATBOT$ muestra un aviso. Léelo en su ventana antes de decidir si continúas.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "En pausa: Roomtalk no reconoce la página de $CHATBOT$. Mira su ventana y continúa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "En pausa: ha tardado demasiado. El último era $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "En pausa: la respuesta de $CHATBOT$ puede estar incompleta, así que no se ha pasado.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "En pausa: $CHATBOT$ dice que no puede responder.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "En pausa: se cerró la ventana de $CHATBOT$. Empieza una sala nueva.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomDownload": {
+    "message": "Descargar la conversación"
+  },
+  "roomDownloadData": {
+    "message": "Descargar sus datos"
+  },
+  "roomSummary": {
+    "message": "Descargar el resumen de todas las salas"
+  },
   "resultShow": {
     "message": "Ver lo que contiene"
   }

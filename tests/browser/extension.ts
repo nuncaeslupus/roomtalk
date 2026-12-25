@@ -49,7 +49,7 @@ export const order = (home: Page, message: object): Promise<unknown> =>
   home.evaluate((sent) => chrome.runtime.sendMessage(sent), message);
 
 export const start = (home: Page, request = REQUEST): Promise<unknown> =>
-  order(home, { order: 'start', request, area: { left: 0, top: 0, width: 800, height: 600 } });
+  order(home, { order: 'start', request, area: { left: 0, top: 0, width: 800, height: 600 }, rooms: 1 });
 
 export const readRoom = (home: Page): Promise<Room> =>
   home.evaluate(async () => (await chrome.storage.local.get('room')).room as Room);

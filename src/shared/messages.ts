@@ -19,8 +19,10 @@ export type ChatEvent = { room: string; turn: number } & (
 
 /** From the extension page to the background. */
 export type RoomOrder =
-  | { order: 'start'; request: RoomRequest; area: ScreenArea }
+  | { order: 'start'; request: RoomRequest; area: ScreenArea; rooms: number }
   | { order: 'stop' }
+  /** Gives up this room and goes on with the next one of the test. */
+  | { order: 'skip' }
   | { order: 'continue' };
 
 export interface ScreenArea {
