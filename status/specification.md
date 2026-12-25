@@ -1,0 +1,318 @@
+# Specification: Roomtalk, a browser extension that runs conversations between chatbots
+
+**Date**: 2026-12-25
+**Ticket / PR**: PR 26 of the previous repository, multi-agent-researcher
+**Author**: Claude
+**Revision**: 3
+**Status**: approved (2026-12-25, revision 3) — without annotations
+**Revision log**:
+- r1 — first draft
+- r2 — applied `multi-agent-researcher-spec-v1-2026-12-25-2206-notes.md`
+- r3 — applied `multi-agent-researcher-spec-v2-2026-12-25-2221-notes.md`
+
+---
+
+## 1. Problem statement
+
+Working with several AI chatbots means copying and pasting between tabs. research-buddy shows the cost: every research topic needs a file uploaded to one chatbot, a brief carried to several others, their answers carried back, and a new file saved by hand. There should be one browser extension that does the carrying. The user logs in to each chatbot as usual, picks a tool such as compare, debate or research, presses start, and gets the result where they choose to keep it. The extension must be easy to install and use, with no local program, and its basic actions must be general enough to build other tools on.
+
+**Ideas covered**: I-1 to I-9, I-11 to I-18, I-20 to I-51. Of I-19, only the extension page is in the first version.
+
+### Words used here
+
+- **Room**: one saved piece of work with one or more chatbots, such as a comparison, a debate or a research. It is what the user sees in the list, and what is stored, searched and archived.
+- **Tool**: a kind of room (Compare, Research, Debate).
+- **Lead**: the chatbot that manages a room, chosen by the user.
+- **Guest**: any other chatbot in the room.
+
+### What the user does
+
+1. Installs the extension and, if they want, connects one or more places to store their work.
+2. Opens the extension page and creates a room: tool, lead, guests, and for each one the model and effort where the site offers them.
+3. Presses start, then watches or does something else. Pause, edit the next message, and stop are always available.
+4. Can step in at the stops they asked for: read a summary, add questions or topics, or change direction.
+5. Finds the results in the chosen storage, or downloads them with a button or automatically.
+6. Manages rooms from a list: search, open, continue, archive, delete.
+
+### Required behaviour
+
+**Basic actions.** Every tool uses only these:
+
+| Action | What it does |
+|---|---|
+| `list chatbots` | Says which are available, logged in, their plan, and what each supports |
+| `open chat` | Creates a new chat, or opens an old one by its ID |
+| `list chats` | Lists the user's old chats in a chatbot, and searches them where the site allows it |
+| `send` | Writes a message, with files, model and effort if supported, and sends it |
+| `wait` | Finishes when the answer is complete, or reports why it is not |
+| `read` | Returns the messages, as original text where the site offers it |
+| `get file` | Returns a file that the chatbot produced |
+| `stop` | Stops the current answer or the whole room |
+
+**Identifying chats.** A chat is identified by its chatbot, a label for the account, and the chat ID in its web address. A new chat has no ID until its first message, so the extension records it as soon as it appears.
+
+**Continuing after a break.** A room is saved after each step. If Chrome was closed while a chatbot was still answering, the room opens that chat again, reads the finished answer and continues. A message is never sent twice: if it is unclear whether one was sent, the extension reads the chat first, and asks the user when that does not settle it.
+
+**Knowing that an answer is complete.** Two signals must agree: the page shows that the chatbot has stopped writing, and the answer ends with a short visible code that the message asked for.
+
+- The code carries the room, the turn and a status: `done`, `more`, `repeating` or `blocked`.
+- It is plain text, because chat pages do not show hidden comments. It is never translated.
+- If the code is missing, the extension asks for it once. If it is still missing, the room pauses.
+
+**Reports instead of guesses.** `wait` and `read` can end in: answered, login needed, usage limit reached, human check (CAPTCHA) shown, site warning shown, page not recognised, or timed out. The extension never passes on an answer that it could not read completely.
+
+**Stopping.** Every room has a maximum number of turns and a maximum time. Within those, the chatbots themselves judge progress; the extension has no AI of its own. Each tool sets who judges: every chatbot through its status code, or one chosen evaluator that reads the discussion. A judgement can end a room early but never extend its limits.
+
+**Stops for the user.** The user can ask a room to stop after each topic, after a number of turns, or only at the end. At a stop they get a summary written by the lead, and can add questions or topics, change direction, continue or finish.
+
+**Plans and usage.** For each chatbot and account the extension knows whether the plan is free or paid, set by the user when the site does not show it. It counts the messages it sends and learns from the site's own limit notices. Near a known limit it waits until the limit resets, and shows when it will continue. Vendors do not always publish limits, so this is an estimate.
+
+**Chatbot plugins.** Each chatbot is one plugin with the same actions, a list of what it supports per plan, and its own saved test pages. A plugin works through the website or through the vendor's official API; tools do not need to know which.
+
+**Storage plugins.** Storage is a plugin too. Google Drive is the first, and others can follow. The user can use one, several or none.
+
+- Each room is a folder with one readable Markdown file per chat, the same content as JSON in ai-chat-exporter's format, the files exchanged and a small room record.
+- The browser holds only a temporary copy, until every chosen storage confirms the save.
+- With no storage, the page says clearly that the work exists only in this browser until it is downloaded.
+- The Drive plugin asks for access only to files it creates or the user opens with it.
+- The user chooses the Drive folder where rooms are saved, when connecting and later in the settings. If they do not choose, the extension creates its own folder. With the narrow permission, it sees only its own files inside the chosen folder.
+- Deleting a room moves its folder to the storage's trash after confirmation. It does not delete the chats on the chatbots' sites.
+
+**Adding tools and plugins.** Other people add tools and plugins through a pull request to this repository, because Chrome's store bars code loaded from outside. A later version may let users import a tool made only of texts and settings, if the store's rules allow it.
+
+**Repository security.** Contributed code runs inside people's logged-in chats, so accepting it needs protection from the first public day:
+
+- Nothing reaches the main branch without the owner's review and passing checks.
+- A plugin can reach only its own site. An automatic check fails when a change adds a site, a browser permission or code loaded from outside, and only the owner can accept that change.
+- Checks on contributed code run without access to store or Google keys.
+- New dependencies are pinned, scanned and reviewed. Secret scanning is on.
+- Only the owner can publish a release, from the main branch, with keys kept apart from the checks.
+- A security page says how to report a problem privately.
+
+**Languages.** Every visible text lives in translation files from the first line of code, starting with English and Spanish. A room has its own language for the messages it sends. Plugins must recognise a site whatever language the site is shown in.
+
+**Browsers.** One codebase for Chrome, Edge and Firefox. Chrome is tested first. Firefox needs a different Google sign-in, so sign-in stays inside the Drive plugin.
+
+**Compare tool.** Sends one question to several chatbots and shows the answers side by side. The user can also choose an evaluator, which receives the answers without the chatbots' names and writes where they agree, where they differ and which is best supported.
+
+**Research tool.** It carries the research-buddy method:
+
+1. Starts from an idea or an existing research-buddy file.
+2. Gives the lead what it needs for the topic and takes the brief from its answer.
+3. Sends the brief to the guests in new chats, and labels each answer with its source.
+4. Returns the answers in the lead's same chat and takes the changes for the new version.
+5. Checks the code, the version number and that nothing append-only was deleted. If a check fails, the room pauses and keeps the previous version.
+6. Saves the new version, stops if the user asked for it, and opens a fresh chat for the next topic.
+
+**How research is stored.** research-buddy keeps everything in one long file. Here a research is split into small files: goal and rules, an index with one line per finding, the queue, and one file per topic.
+
+- The lead always receives the goal, the rules, the index and the queue in full.
+- It asks for any other file by name with a line in its answer, and the extension sends it. This works on every chatbot, because it needs only text.
+- Guests receive only the brief.
+- The extension can join the parts into one research-buddy file, so work moves both ways and the existing validator still applies.
+
+### Limits it must respect
+
+- It does not solve human checks, get around usage limits, or hide that it is automated. In those cases the room pauses and tells the user.
+- **Several accounts**: the user can keep different rooms on different accounts, each in its own browser profile, with no logging in and out. A room stays on the account it started with. The extension never moves work to another account because a limit was reached, since that gets around the limit. Some sites, such as Mistral, forbid having several accounts at all, so the first notice says so.
+- Before the first automatic send to a chatbot, it tells the user that the site's terms may restrict this and that the account could be blocked.
+- If a site shows a warning about automated use, all rooms stop sending to that chatbot until the user turns it on again.
+- An answer from one chatbot is only text to pass on. It can never change a room's limits, chatbots or permissions.
+- Conversations go only to the chatbots in the room and the storage the user chose. There is no server. Usage counts stay in the user's browser and storage.
+
+**Success criteria (measurable)**:
+
+- [ ] `first_run_minutes <= 5` for a new user, from installing to the first finished Compare room, with chatbots already logged in
+- [ ] `clicks_after_start == 0` for a Compare room and for one Research topic when no site interrupts and no stops were asked for
+- [ ] `completed_rooms / 20 >= 0.9` for a two-turn exchange between ChatGPT and Gemini
+- [ ] `duplicate_messages == 0` across 20 rooms where Chrome is closed at a random step, including while an answer is being written, and reopened
+- [ ] `incomplete_answers_passed_on == 0` in the same 40 rooms
+- [ ] `lost_finished_answers == 0` when the extension is removed after the chosen storage confirmed the save
+- [ ] `basic_actions_added == 0` when Debate is built on top
+- [ ] Adding a chatbot changes only its own plugin folder, the plugin list and the extension's site permissions, judged by the diff
+- [ ] The joined files from five Research topics pass `research-buddy validate --prior`
+- [ ] `lead_message_growth <= 0.2` between topics 5 and 20 of one research, measured as the size of the first message to the lead
+- [ ] `unreviewed_permission_changes == 0`: a test pull request that adds a site or permission fails its checks
+- [ ] `sends_after_site_warning == 0` in a test page that shows one
+- [ ] `untranslated_visible_texts == 0` in English and Spanish, checked automatically
+
+## 2. Systems & Impact
+
+| System | Type | Role | Needs changes? | Impact | Severity |
+|--------|------|------|----------------|--------|----------|
+| This repository | Primary | The new extension: actions, rooms, plugins, tools and page | Yes | Built from nothing | High |
+| ai-chat-exporter | Dependent | Source of the reading code for ChatGPT, Claude, Gemini, DeepSeek and Grok | Not at first | Its code is copied for the first milestones; a shared package later would change it | Medium |
+| research-buddy | Dependent | Source of the research method and of the full validator | No | Stays available until the Research tool can replace it | Medium |
+| Chatbot websites | Shared resource | Where conversations happen | No | Page changes break plugins; accounts can be limited or blocked | High |
+| Google Drive | Shared resource | First storage plugin | No | Needs a Google sign-in and a registered Google app; Google's review is lighter for the narrow file permission | Medium |
+| Browser stores (Chrome, Edge, Firefox) | Infrastructure | How users install it | No | Review can reject it; permissions must be justified. claude-arsenal has a release skill for the Chrome and Firefox stores, and ai-chat-exporter already has the steps for Edge | Medium |
+
+**Risk if nothing changes**: research stays a copy-and-paste job, and each new idea across chatbots needs its own tool.
+
+## 3. Options
+
+### Option A: a relay for one pair of chatbots (Conservative)
+
+- **Description**: extend ai-chat-exporter with a button that puts an answer into another chatbot.
+- **Scope**: ai-chat-exporter only.
+- **Effort**: Small
+- **Tradeoffs**: quickest to try, but it adds sending to a published extension and puts its store approval and its users at risk. It has no rooms or tools.
+- **Compatibility**: changes the permissions and purpose that current users accepted.
+
+### Option B: a new extension with general actions and tools on top (Recommended)
+
+- **Description**: the extension described in section 1, built in milestones.
+- **Scope**: this repository; copies reading code from ai-chat-exporter and the method from research-buddy.
+- **Effort**: Large
+- **Tradeoffs**: one easy install and a base for many tools. Chrome must stay open, plugins need regular repairs, and outside programs can only read the stored results.
+- **Compatibility**: new product, so nothing existing breaks.
+
+### Option C: an extension plus a local program
+
+- **Description**: the same extension, controlled by a program that other apps can call, as chat-export-server does.
+- **Scope**: this repository, plus an installer for each operating system.
+- **Effort**: Large
+- **Tradeoffs**: any app could use it, but a second install makes it hard for most people.
+- **Compatibility**: can be added to option B later without changing the basic actions.
+
+### Comparison
+
+| | Option A | Option B | Option C |
+|---|---|---|---|
+| Effort | Small | Large | Large, plus installers |
+| Risk | High for the published exporter | Medium: accounts and store review | Medium: the same, plus a local service |
+| Completeness | One use | Compare, Research, Debate and more | The same, plus outside apps |
+| Compatibility | Changes an existing product | New | New |
+| Maintenance | Low | Plugins need regular repairs | Plugins, plus a program per system |
+
+## 4. Recommendation
+
+**Recommended option**: Option B. It matches the decisions already taken, needs one install, and leaves option C open.
+
+**Milestones**, each usable before the next starts:
+
+1. **Proof**: ChatGPT and Gemini exchange two turns with completion codes, installed by hand in Chrome, with results as downloads. The owner runs it with their own accounts. This decides whether sending is reliable enough to continue.
+2. **Compare**: rooms that survive a restart, the room list, stop rules, the Compare tool with its optional evaluator, and Google Drive.
+3. **Research**: the Claude plugin, split research files, stops for the user, and importing and joining research-buddy files.
+4. **More**: DeepSeek and Grok plugins, Debate, usage waiting, Edge and Firefox, and the shared reading package.
+5. **Publishing**: store pages and privacy text. Automatic sending is reviewed again before this step, because publishing extends the account risk to other people.
+
+**Immediate next action**: after this spec is approved, create the `roomtalk` repository with its protections, move this spec there, and write the plan for milestone 1 with the `design` skill. The old repository is archived, not deleted.
+
+**Open questions**:
+- [ ] Can the extension save into a Drive folder the user picked, with only the narrow permission? To prove at the start of milestone 2.
+- [ ] Can users add their own tools, made only of texts and settings, to their own copy of the extension? To decide before milestone 4.
+
+**Decisions log**:
+
+| ID | Decision | Status | Date |
+|----|----------|--------|------|
+| D-1 | Start over; the previous web app is dropped | agreed | 2026-12-25 |
+| D-2 | research-buddy is one way to use the tool, not its purpose | agreed | 2026-12-25 |
+| D-3 | Browser extension using the user's logged-in chats | agreed | 2026-12-25 |
+| D-4 | The extension sends by itself; pausing for the user is an option, and flows stop when they do not advance | agreed | 2026-12-25 |
+| D-5 | How to share reading code with ai-chat-exporter: copy for the test, then a shared package | open | 2026-12-25 |
+| D-6 | What each site's terms allow: checked for six chatbots; Grok's usage policy and Google's robots rules remain | open (research) | 2026-12-25 |
+| D-7 | Conversations are saved to the user's Google Drive as normal files; browser storage only holds work in progress | superseded by D-18 | 2026-12-25 |
+| D-8 | The core is a general API; tools are built on top and research-buddy is the first | agreed | 2026-12-25 |
+| D-9 | Chatbots are plugins, as in ai-chat-exporter | agreed | 2026-12-25 |
+| D-10 | Extension alone, with no local program | agreed | 2026-12-25 |
+| D-11 | research-buddy as an outside program that uses the API | superseded by D-13 | 2026-12-25 |
+| D-12 | Build our own; borrow API ideas from svergio/chat-export-server, which lacks Gemini and flows between chatbots | open | 2026-12-25 |
+| D-13 | research-buddy becomes one tool inside the extension, which is a general chat tool | agreed | 2026-12-25 |
+| D-14 | Others add tools and plugins by pull request; importing tools made of texts and settings may come later | open (research) | 2026-12-25 |
+| D-15 | The extension is called Roomtalk | agreed | 2026-12-25 |
+| D-16 | The extension sends by itself on every chatbot, chosen knowing that several sites' terms restrict it | agreed | 2026-12-25 |
+| D-17 | What happens to the research-buddy command line and its Markdown file once it is part of the extension | open | 2026-12-25 |
+| D-18 | Storage is a plugin: Google Drive first, others later; the user uses one, several or none, and can download | agreed | 2026-12-25 |
+| D-19 | The user chooses the lead chatbot; Claude is only the suggestion | agreed | 2026-12-25 |
+| D-20 | Chrome first, with Edge and Firefox from the same code; several languages from the start | agreed | 2026-12-25 |
+| D-21 | No AI of its own: the chatbots judge progress and results | agreed | 2026-12-25 |
+| D-22 | Several accounts through browser profiles; a room never changes account to get past a limit | open | 2026-12-25 |
+| D-23 | Research split into small files, with a joined research-buddy file on request | open | 2026-12-25 |
+| D-24 | The owner runs the milestone 1 test with their own accounts | agreed | 2026-12-25 |
+| D-25 | A saved session is called a "room" | agreed | 2026-12-25 |
+| D-26 | The project moves to a new repository with the new name | agreed | 2026-12-25 |
+| D-27 | The user chooses the Drive folder | agreed | 2026-12-25 |
+| D-28 | The repository is protected before outside contributions are accepted | agreed | 2026-12-25 |
+
+---
+
+## 5. Contracts
+
+These cover milestone 1. Later milestones extend them without changing what is here.
+
+### Chatbot plugin
+
+Every chatbot implements the same interface, and the rest of the extension uses nothing else. `list chats`, `get file`, model and effort come in later milestones.
+
+```ts
+interface ChatbotPlugin {
+  id: 'chatgpt' | 'gemini';
+  origin: string;                       // the only site this plugin may touch
+  newChatUrl: string;
+  chatIdFrom(url: string): string | null;
+  state(doc: Document): PageState;      // never guesses: 'unknown' when unsure
+  send(doc: Document, text: string): Promise<void>;
+  read(doc: Document): Message[];       // answers as Markdown
+  stop(doc: Document): void;
+}
+type PageState = 'ready' | 'writing' | 'login' | 'limit' | 'human-check' | 'warning' | 'unknown';
+type Message = { role: 'user' | 'assistant'; markdown: string };
+type Outcome = 'answered' | 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout';
+```
+
+### Completion code
+
+Each message asks for a last line with only this code: `RT-<room>-<turn>-<status>`, for example `RT-7k2m-1-done`.
+
+- `<room>` is four characters from `a-z2-9`; `<turn>` counts the messages sent in the room, from 1; `<status>` is `done`, `more`, `repeating` or `blocked`.
+- It counts only as the last non-empty line of the newest answer, with the expected room and turn. It is removed before the text is passed on.
+- In milestone 1, `blocked` pauses the room and the other statuses are only recorded.
+
+### Room record
+
+Kept in the browser's extension storage and written before and after every step.
+
+```json
+{
+  "version": 1,
+  "id": "7k2m",
+  "language": "en",
+  "question": "Which is better for ...?",
+  "status": "running",
+  "pauseReason": null,
+  "limits": { "messages": 4, "minutes": 30 },
+  "steps": [
+    { "turn": 1, "chatbot": "chatgpt", "chatId": "abc", "phase": "answered",
+      "sent": "...", "answer": "...", "code": "done",
+      "startedAt": "2026-12-25T21:00:00Z", "endedAt": "2026-12-25T21:00:40Z" }
+  ]
+}
+```
+
+`phase` goes `planned`, `sending`, `sent`, `answered`. A room found in `sending` reads the chat before doing anything else, so a message is not sent twice.
+
+### Extension permissions
+
+| Permission | Why |
+|---|---|
+| `storage` | Keeps the room record |
+| `alarms` | Ends a step that takes too long |
+| `https://chatgpt.com/*`, `https://gemini.google.com/*` | Reads and writes in those two sites only |
+
+Downloads use a normal page link, so they need no permission.
+
+## 6. Risks & Validation
+
+| Risk | Likelihood | Impact | Mitigation | Validation |
+|------|-----------|--------|------------|------------|
+| A site blocks or limits the account | Medium | High | Notice before the first send, one message at a time, stop on any warning; no attempt to hide or retry around it. The undo is to turn that chatbot off | Manual, by the owner |
+| Chrome slows down a chat whose window is fully covered or minimised, so answers never finish | High | High | Each chat gets its own window, side by side, and the page asks the user to leave them visible; the site check measures what happens when covered | Manual, in the site check |
+| The page structure for writing and sending is not what we expect | High | Medium | The site check records the real structure before the plugins are written; if writing fails it asks the user to send by hand and still records | Manual, then saved test pages |
+| A chatbot forgets the completion code or places it wrongly | Medium | Medium | Ask for it once more, then pause | Unit, and the 20 rooms |
+| Chrome stops the background code after 30 seconds without activity, in the middle of an answer | High | Medium | The chat page sends a signal every 20 seconds, and every step is saved first | Browser test that stops it on purpose |
+| Usage limits interrupt the 20 test rooms | High | Low | The batch pauses and continues later; it is 40 messages per site | Manual |
+| The site check saves private text | Low | High | It keeps only structure: all text and addresses are masked, and the user sees the file before sharing it | Unit |
+| Text from one chatbot changes how the room works | Low | High | Answers are only text; codes are accepted only in the expected position, room and turn | Unit |
+| Branch rules are not available, because GitHub offers them on private repositories only in paid plans | Medium | Medium | Check it when the repository exists; otherwise rely on pull requests and checks until the repository is public | Manual |
