@@ -11,6 +11,7 @@
       <h1>Roomtalk</h1>
       <nav id="tabs" hidden>
         <button id="show-room" data-i18n="tabRoom"></button>
+        <button id="show-drive" data-i18n="tabDrive"></button>
         <button id="show-check" data-i18n="tabCheck"></button>
       </nav>
 
@@ -44,6 +45,17 @@
             <a id="file-summary" data-i18n="roomSummary"></a>
           </p>
         </section>
+      </section>
+
+      <section id="drive" hidden>
+        <h2 data-i18n="driveTitle"></h2>
+        <p data-i18n="driveIntro"></p>
+        <ul id="drive-checks" class="plain" aria-live="polite"></ul>
+        <p id="drive-close" class="notice" data-i18n="driveClose"></p>
+        <p id="drive-cancelled" class="notice" data-i18n="driveCancelled" hidden></p>
+        <button id="drive-first" data-i18n="driveFirst"></button>
+        <button id="drive-second" data-i18n="driveSecond"></button>
+        <a id="drive-file" class="button" data-i18n="driveFile"></a>
       </section>
 
       <section id="check">

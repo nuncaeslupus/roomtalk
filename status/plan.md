@@ -158,6 +158,7 @@ The extension asks only for `drive.file`, which gives access to files that it cr
 
 | T# | Gate | Measured | Command | SHA | Env | Date |
 |----|------|----------|---------|-----|-----|------|
+| T1 | `drive_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/drive.test.ts` | this PR | local | 2026-12-26 |
 
 ---
 
