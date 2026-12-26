@@ -9,10 +9,10 @@
     "message": "Abrir Roomtalk"
   },
   "checkTitle": {
-    "message": "Comprobación de los sitios"
+    "message": "Comprobar las páginas de los chatbots"
   },
   "checkIntro": {
-    "message": "Mira cómo están hechas las páginas de ChatGPT y Gemini para que Roomtalk pueda usarlas. Tarda unos cinco minutos."
+    "message": "Úsalo cuando Roomtalk no reconozca una página de ChatGPT o Gemini. Tarda unos cinco minutos y crea un archivo que ayuda a arreglarlo."
   },
   "checkLogin": {
     "message": "Antes, inicia sesión en ChatGPT y Gemini en este navegador."
@@ -93,9 +93,6 @@
   },
   "resultDownload": {
     "message": "Descargar el archivo"
-  },
-  "tabCheck": {
-    "message": "Comprobación"
   },
   "roomTitle": {
     "message": "Nueva sala"
@@ -215,49 +212,22 @@
     "message": "Descargar sus datos"
   },
   "roomSummary": {
-    "message": "Descargar el resumen de todas las salas"
+    "message": "Descargar un informe de las salas"
   },
   "resultShow": {
     "message": "Ver lo que contiene"
   },
-  "tabDrive": {
-    "message": "Google Drive"
-  },
   "driveTitle": {
-    "message": "Prueba de Google Drive"
+    "message": "Guardar las salas en Google Drive"
   },
   "driveIntro": {
-    "message": "Roomtalk crea una carpeta llamada Roomtalk en tu Drive y guarda allí las salas. Puedes moverla o cambiarle el nombre. Solo ve sus propios archivos, y una carpeta tuya si la eliges."
-  },
-  "driveFirst": {
-    "message": "Empezar la prueba"
-  },
-  "driveClose": {
-    "message": "Ahora cierra Chrome del todo, ábrelo otra vez, vuelve aquí y pulsa el botón."
-  },
-  "driveSecond": {
-    "message": "Terminar la prueba"
+    "message": "Roomtalk crea su propia carpeta en tu Drive, y puedes moverla o cambiarle el nombre. No puede ver tus otros archivos."
   },
   "driveCancelled": {
     "message": "Google no ha dado acceso. Puedes intentarlo otra vez."
   },
   "driveChoose": {
-    "message": "Usar una carpeta que ya tengo"
-  },
-  "driveCreate": {
-    "message": "Crear un archivo"
-  },
-  "driveChange": {
-    "message": "Cambiar el archivo"
-  },
-  "driveRead": {
-    "message": "Leerlo de nuevo"
-  },
-  "driveTrash": {
-    "message": "Moverlo a la papelera"
-  },
-  "driveFile": {
-    "message": "Descargar el resultado"
+    "message": "Usar otra carpeta mía"
   },
   "tabRooms": {
     "message": "Salas"
@@ -370,13 +340,13 @@
     "message": "Desconectar"
   },
   "driveOff": {
-    "message": "Sin conectar. Las salas solo están en este navegador hasta que las descargues."
+    "message": "Sin conectar: las salas solo están en este navegador."
   },
   "driveOnChosen": {
-    "message": "Conectado. Cada sala se guarda en la carpeta que elegiste."
+    "message": "Conectado. Las salas se guardan en la carpeta que elegiste."
   },
   "driveOnOwn": {
-    "message": "Conectado. Cada sala se guarda en la carpeta Roomtalk de tu Drive."
+    "message": "Conectado. Las salas se guardan en la carpeta Roomtalk."
   },
   "driveSignIn": {
     "message": "Google pide que conectes otra vez. Hasta entonces, las salas siguen en este navegador."
@@ -391,21 +361,30 @@
     "message": "Guardada en Drive"
   },
   "savingInDrive": {
-    "message": "Aún no está todo guardado en Drive"
+    "message": "Guardando en Drive"
   },
   "savedNowhere": {
-    "message": "Esta sala solo está en este navegador hasta que la descargues"
+    "message": "Solo en este navegador. Conecta Google Drive en Ajustes para guardarla."
   },
   "roomFetching": {
     "message": "Leyéndola de Drive"
   },
   "roomNotFetched": {
-    "message": "No se ha podido leer de Drive. Mira la pestaña de Google Drive."
+    "message": "No se ha podido leer de Drive. Mira en Ajustes."
   },
   "driveGone": {
     "message": "No se encuentra la carpeta de Drive, así que algunas salas solo están en este navegador. Conecta otra vez."
   },
   "driveClosed": {
     "message": "Google no deja que Roomtalk guarde en esa carpeta. En su lugar, puedes mover la carpeta Roomtalk dentro de ella."
+  },
+  "tabSettings": {
+    "message": "Ajustes"
+  },
+  "helpTitle": {
+    "message": "Si algo falla"
+  },
+  "roomSummaryHint": {
+    "message": "Dice qué pasó en cada paso y cuánto tardó. No incluye tus preguntas ni las respuestas."
   }
 }

@@ -34,7 +34,7 @@ test('test_text_is_removed_only_after_drive_confirms', async () => {
   await start(home);
   const { steps } = await waitForStatus(home, 'done');
   await openRoom(home);
-  await expect(home.locator('#room-saved')).toHaveText('Not all is saved in Drive yet');
+  await expect(home.locator('#room-saved')).toHaveText('Saving in Drive');
   await context.close();
 
   // The failed save keeps the text in the browser.
@@ -60,8 +60,5 @@ test('test_text_is_removed_only_after_drive_confirms', async () => {
   await openRoom(home);
   await expect(home.locator('#steps .answer')).toHaveCount(steps.length);
   await expect(home.locator('#steps')).toContainText('Apple number 1 is best.');
-  await home.screenshot({ path: '/tmp/drive-room.png', fullPage: true });
-  await home.locator('[data-i18n="tabDrive"]').first().click();
-  await home.screenshot({ path: '/tmp/drive-tab.png', fullPage: true });
   await context.close();
 });

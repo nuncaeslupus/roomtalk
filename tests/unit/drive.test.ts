@@ -1,7 +1,6 @@
 import { beforeEach, expect, test, vi } from 'vitest';
 import { drive, driveSettings, useChosenFolder, useFolder } from '../../src/storage/drive/index.ts';
 import { chooseFolder } from '../../src/storage/drive/sign-in.ts';
-import { firstPart, report, secondPart } from '../../src/storage/drive/test.ts';
 
 interface PretendFile {
   name: string;
@@ -115,14 +114,6 @@ test('test_drive_saving_twice_keeps_one_file_with_the_last_text', async () => {
 test('test_drive_answer_for_another_request_is_refused', async () => {
   answerFlow = () => `${BACK}#picked_file_ids=stolen&state=other&expires_in=3600`;
   await expect(chooseFolder()).rejects.toMatchObject({ reason: 'refused' });
-});
-
-test('test_drive_report_has_no_names', async () => {
-  const done = await secondPart(await firstPart());
-  const text = report(done);
-  expect(JSON.parse(text)).toMatchObject({ drive_checks_passed: 5 });
-  expect(text).not.toMatch(/secret|token-/);
-  expect([...files.values()].filter((file) => !file.trashed).map((file) => file.name)).toEqual(['Roomtalk']);
 });
 
 test('test_drive_finds_its_own_folder_again', async () => {
