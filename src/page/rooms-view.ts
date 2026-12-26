@@ -45,7 +45,7 @@ async function refresh(): Promise<void> {
   const current = rooms.find((room) => room.id === openId());
   byId('all-rooms').hidden = Boolean(current);
   byId('current').hidden = !current;
-  if (current) drawRoom(current);
+  if (current) await drawRoom(current);
 
   drawWarnings(await loadWarned());
   const search = byId<HTMLInputElement>('search').value;

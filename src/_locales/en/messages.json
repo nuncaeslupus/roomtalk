@@ -227,10 +227,10 @@
     "message": "Google Drive test"
   },
   "driveIntro": {
-    "message": "Roomtalk asks only for the files that it creates and the folder that you choose. It cannot see anything else in your Drive."
+    "message": "Roomtalk makes a folder called Roomtalk in your Drive and saves the rooms there. You can move it or change its name. It sees only its own files, and a folder of yours if you choose one."
   },
   "driveFirst": {
-    "message": "Choose a folder and start"
+    "message": "Start the test"
   },
   "driveClose": {
     "message": "Now close Chrome completely, open it again, come back here and press the button."
@@ -242,10 +242,10 @@
     "message": "Google did not give access. You can try again."
   },
   "driveChoose": {
-    "message": "Choose a folder"
+    "message": "Use a folder that I already have"
   },
   "driveCreate": {
-    "message": "Create a file in it"
+    "message": "Create a file"
   },
   "driveChange": {
     "message": "Change the file"
@@ -328,7 +328,7 @@
     "message": "Delete this room?"
   },
   "deleteText": {
-    "message": "It is removed from Roomtalk. The chats stay in the chatbots’ own sites."
+    "message": "It is removed from Roomtalk, and its folder goes to the trash of your Drive if it was saved there. The chats stay in the chatbots’ own sites."
   },
   "deleteYes": {
     "message": "Delete"
@@ -362,5 +362,50 @@
         "content": "$1"
       }
     }
+  },
+  "driveConnect": {
+    "message": "Connect to Google Drive"
+  },
+  "driveDisconnect": {
+    "message": "Disconnect"
+  },
+  "driveOff": {
+    "message": "Not connected. Rooms exist only in this browser until you download them."
+  },
+  "driveOnChosen": {
+    "message": "Connected. Every room is saved in the folder that you chose."
+  },
+  "driveOnOwn": {
+    "message": "Connected. Every room is saved in the Roomtalk folder of your Drive."
+  },
+  "driveSignIn": {
+    "message": "Google asks you to connect again. Until then, the rooms stay in this browser."
+  },
+  "driveFull": {
+    "message": "Your Drive is full, so some rooms are only in this browser."
+  },
+  "driveProblem": {
+    "message": "Some rooms could not be saved. Roomtalk tries again by itself."
+  },
+  "savedInDrive": {
+    "message": "Saved in Drive"
+  },
+  "savingInDrive": {
+    "message": "Not all is saved in Drive yet"
+  },
+  "savedNowhere": {
+    "message": "This room exists only in this browser until you download it"
+  },
+  "roomFetching": {
+    "message": "Reading it from Drive"
+  },
+  "roomNotFetched": {
+    "message": "It could not be read from Drive. Look at the Google Drive tab."
+  },
+  "driveGone": {
+    "message": "The folder in Drive can’t be found, so some rooms are only in this browser. Connect again."
+  },
+  "driveClosed": {
+    "message": "Google does not let Roomtalk save in that folder. You can move the Roomtalk folder into it instead."
   }
 }

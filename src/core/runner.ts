@@ -6,6 +6,7 @@ import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, ChatOrder, RoomOrder } from '../shared/messages.ts';
 import { withCodeRequest } from './code.ts';
 import { PROMPTS } from './prompts.ts';
+import { putAwayTexts, trashSaved } from './saver.ts';
 import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type Step } from './room.ts';
 import { isOverTime, usedMs } from './stop.ts';
 import { loadRoom, loadRooms, loadWarned, moveOldRoom, removeRoom, saveRoom, saveWarned } from './store.ts';
@@ -34,6 +35,7 @@ const stopRequested = new Set<string>();
 async function newSession(): Promise<void> {
   if (SESSION_KEY in (await chrome.storage.session.get(SESSION_KEY))) return;
   await moveOldRoom();
+  await putAwayTexts();
   for (const room of await loadRooms()) {
     if (Object.keys(room.tabs).length === 0 && room.runningSince === null) continue;
     await saveRoom({ ...room, tabs: {}, runningSince: room.status === 'running' ? Date.now() : null });
@@ -179,7 +181,10 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
         for (const tab of Object.values(room.tabs)) await tell(tab, { chat: 'stop' }).catch(() => {});
         await setStatus(room, 'stopped');
       }
-      if (order.order === 'delete') await removeRoom(room.id);
+      if (order.order === 'delete') {
+        await trashSaved(room.id);
+        await removeRoom(room.id);
+      }
       await startWaiting();
     }
     return room.id;

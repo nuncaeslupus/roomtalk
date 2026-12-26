@@ -75,7 +75,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 - The browser holds only a temporary copy, until every chosen storage confirms the save.
 - With no storage, the page says clearly that the work exists only in this browser until it is downloaded.
 - The Drive plugin asks for access only to files it creates or the user opens with it.
-- The user chooses the Drive folder where rooms are saved, when connecting and later in the settings. If they do not choose, the extension creates its own folder. With the narrow permission, it sees only its own files inside the chosen folder.
+- The extension creates its own folder in Drive, which the user can move or rename. As an option, the user picks a folder that they already have. With the narrow permission, it sees only its own files inside the chosen folder.
 - Deleting a room moves its folder to the storage's trash after confirmation. It does not delete the chats on the chatbots' sites.
 
 **Adding tools and plugins.** Other people add tools and plugins through a pull request to this repository, because Chrome's store bars code loaded from outside. A later version may let users import a tool made only of texts and settings, if the store's rules allow it.
@@ -233,8 +233,9 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-24 | The owner runs the milestone 1 test with their own accounts | agreed | 2026-12-25 |
 | D-25 | A saved session is called a "room" | agreed | 2026-12-25 |
 | D-26 | The project moves to a new repository with the new name | agreed | 2026-12-25 |
-| D-27 | The user chooses the Drive folder | agreed | 2026-12-25 |
+| D-27 | The user chooses the Drive folder | superseded by D-29 | 2026-12-25 |
 | D-28 | The repository is protected before outside contributions are accepted | agreed | 2026-12-25 |
+| D-29 | Roomtalk makes its own Drive folder, which the user can move. Using a folder they already have is an option | agreed | 2026-12-26 |
 
 ---
 

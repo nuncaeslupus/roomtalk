@@ -53,11 +53,11 @@ export async function access(account: string | null, interactive = false): Promi
 
 export const forgetAccess = (): Promise<void> => chrome.storage.session.remove(TOKEN_KEY);
 
-/** Returns the ID of the folder, or null when the user gave access without choosing one. */
-export async function chooseFolder(way: 'code' | 'token'): Promise<string | null> {
+/** Google's window lists the folders of the user, and returns the ID of the chosen one. */
+export async function chooseFolder(): Promise<string> {
   const answer = await ask(
     {
-      response_type: way,
+      response_type: 'code',
       prompt: 'consent',
       trigger_onepick: 'true',
       allow_folder_selection: 'true',
@@ -65,6 +65,7 @@ export async function chooseFolder(way: 'code' | 'token'): Promise<string | null
     },
     true,
   );
-  if (answer.has('access_token')) await keep(answer);
-  return answer.get('picked_file_ids')?.split(',')[0] || null;
+  const folder = answer.get('picked_file_ids')?.split(',')[0];
+  if (!folder) throw new StorageError('cancelled');
+  return folder;
 }

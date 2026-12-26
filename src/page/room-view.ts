@@ -1,6 +1,7 @@
 import { authorsOf, nameOf, roomToMarkdown } from '../core/export.ts';
 import { isActive, type Room, type Step } from '../core/room.ts';
-import { t } from '../shared/i18n.ts';
+import { isSafe, storageState, wholeRoom } from '../core/saver.ts';
+import { t, type MessageKey } from '../shared/i18n.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { byId, element, offerFile } from './dom.ts';
 import { explain } from './status.ts';
@@ -14,9 +15,35 @@ function drawStep(room: Room, step: Step): HTMLElement {
   return card;
 }
 
-export function drawRoom(room: Room): void {
+/** Rooms read from the storage, while this page is open. */
+const fetched = new Map<string, Room>();
+
+async function saveText(room: Room): Promise<MessageKey | null> {
+  if (room.steps.length === 0) return null;
+  if (await isSafe(room.id)) return 'savedInDrive';
+  return (await storageState()).connected ? 'savingInDrive' : 'savedNowhere';
+}
+
+/** Only the last drawing counts: another may have started while this one was reading. */
+let drawing = 0;
+
+export async function drawRoom(entry: Room): Promise<void> {
+  const mine = ++drawing;
+  let room = entry;
+  let failed = false;
+  if (entry.textAway) {
+    byId('room-status').textContent = t('roomFetching');
+    const whole = fetched.get(entry.id) ?? (await wholeRoom(entry).catch(() => null));
+    if (whole) fetched.set(entry.id, whole);
+    failed = !whole;
+    room = whole ? { ...whole, archived: entry.archived } : { ...entry, steps: [] };
+  }
+  const saved = await saveText(entry);
+  if (mine !== drawing) return;
+  byId('room-saved').hidden = !saved;
+  if (saved) byId('room-saved').textContent = t(saved);
   byId('room-question').textContent = room.question;
-  byId('room-status').textContent = explain(room);
+  byId('room-status').textContent = failed ? t('roomNotFetched') : explain(room);
   byId('room-hint').hidden = room.status !== 'running';
   const steps = byId('steps');
   steps.className = room.tool;
