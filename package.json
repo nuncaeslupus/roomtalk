@@ -29,11 +29,16 @@
     "@types/chrome": "0.3.10",
     "@types/jsdom": "30.0.0",
     "@types/node": "26.6.12",
+    "@types/turndown": "5.0.6",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "jsdom": "31.3.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "turndown": "7.2.5",
+    "turndown-plugin-gfm": "1.0.2"
   }
 }

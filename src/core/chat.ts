@@ -7,6 +7,8 @@ const POLL_MS = 500;
 const ALIVE_MS = 20_000;
 /** How long the page must look the same before we believe it. */
 const QUIET_MS = 2_500;
+/** Without its code an answer may only have paused, so we wait longer before asking for the code. */
+const NO_CODE_QUIET_MS = 8_000;
 /** Pages pass through strange states while they load. */
 const PROBLEM_MS = 5_000;
 const UNKNOWN_MS = 20_000;
@@ -16,6 +18,8 @@ type Emit = (event: ChatEvent) => Promise<unknown>;
 type Delivery = Extract<ChatOrder, { chat: 'deliver' }>;
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+const join = (messages: Message[]): string => messages.map((item) => item.markdown).join('\n\n');
 
 export class ChatPage {
   private current = '';
@@ -90,11 +94,10 @@ export class ChatPage {
       const messages = this.plugin.read(this.doc);
       answers = messages.slice(messages.findLastIndex((item) => item.role === 'user') + 1);
       return state === 'ready' && answers.length > 0;
-    });
+    }, () => (takeCode(join(answers), order.room, order.turn) ? QUIET_MS : NO_CODE_QUIET_MS));
     if (problem) return problem;
 
-    const newest = answers.map((item) => item.markdown).join('\n\n');
-    const taken = takeCode(newest, order.room, order.turn);
+    const taken = takeCode(join(answers), order.room, order.turn);
     if (!taken) return { outcome: 'no-code' };
     if (taken.text) return { outcome: 'answered', code: taken.status, text: taken.text };
 
@@ -105,7 +108,7 @@ export class ChatPage {
   }
 
   /** Waits until `good` holds and nothing changes for a moment. Returns the problem that lasted, if any. */
-  private async settle(active: () => boolean, good: (state: PageState) => boolean): Promise<Settled | null> {
+  private async settle(active: () => boolean, good: (state: PageState) => boolean, quietNeeded = () => QUIET_MS): Promise<Settled | null> {
     const start = Date.now();
     let since = start;
     let last = '';
@@ -119,7 +122,7 @@ export class ChatPage {
         since = now;
       }
       const quiet = now - since;
-      if (isGood && quiet >= QUIET_MS) return null;
+      if (isGood && quiet >= quietNeeded()) return null;
       if (!isGood && state !== 'writing' && state !== 'ready' && quiet >= (state === 'unknown' ? UNKNOWN_MS : PROBLEM_MS)) {
         return { outcome: state };
       }

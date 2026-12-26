@@ -26,6 +26,7 @@ document.querySelector('button')?.addEventListener('click', send);
 
 test('test_site_check_records_both_sites_without_private_text', async () => {
   const { context, home: page } = await launch('dist', chatPage(true));
+  await page.locator('#show-check').click();
   await page.locator('#start').click();
   await expect(page.locator('#result')).toBeVisible({ timeout: 80_000 });
 
@@ -47,6 +48,7 @@ test('test_site_check_records_both_sites_without_private_text', async () => {
 
 test('test_site_check_without_send_button_asks_the_user', async () => {
   const { context, home: page } = await launch('dist', chatPage(false));
+  await page.locator('#show-check').click();
   await page.locator('#start').click();
   await expect(page.locator('#progress .byHand')).toBeVisible({ timeout: 30_000 });
   const chat = context.pages().find((item) => item.url().startsWith('https://chatgpt.com'))!;
