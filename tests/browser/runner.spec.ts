@@ -88,6 +88,8 @@ test('test_runner_stop_and_closed_window_send_nothing_more', async () => {
   const { context, home } = await open();
   await start(home);
   await order(home, { order: 'stop' });
+  // An alarm that was already on its way must not start anything either.
+  await home.evaluate(() => chrome.alarms.create('wake', { when: Date.now() + 500 }));
   await home.waitForTimeout(5_000);
   expect((await readRoom(home)).status).toBe('stopped');
   expect((await sentMessages(context)).length).toBeLessThanOrEqual(1);

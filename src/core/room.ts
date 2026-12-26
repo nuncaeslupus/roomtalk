@@ -28,6 +28,8 @@ export interface Room {
   chatbots: ChatbotId[];
   status: 'running' | 'paused' | 'done' | 'stopped';
   pauseReason: PauseReason | null;
+  /** Every pause so far, also those already solved. */
+  pauses: PauseReason[];
   limits: { messages: number; minutes: number };
   /** Where each chat is open now. */
   tabs: Partial<Record<ChatbotId, number>>;
@@ -49,6 +51,7 @@ export function createRoom({ question, language, chatbots }: RoomRequest): Room 
     chatbots,
     status: 'running',
     pauseReason: null,
+    pauses: [],
     limits: { messages: 4, minutes: 30 },
     tabs: {},
     steps: [],
