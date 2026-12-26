@@ -33,3 +33,6 @@ textarea, select, input[type='number'] { box-sizing: border-box; width: 100%; fo
 .check > span { font-weight: 400; margin: 0; }
 #files { display: flex; flex-direction: column; gap: 0.5rem; }
 #files a { color: var(--accent); }
+.plain { list-style: none; padding: 0; }
+.good::before { content: '✓ '; color: var(--accent); }
+.bad::before { content: '✗ '; color: light-dark(#a33, #f99); }

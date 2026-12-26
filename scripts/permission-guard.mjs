@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const KNOWN_KEYS = new Set([
-  'manifest_version', 'name', 'description', 'version', 'default_locale', 'minimum_chrome_version',
+  'manifest_version', 'key', 'name', 'description', 'version', 'default_locale', 'minimum_chrome_version',
   'action', 'icons', 'background', 'permissions', 'optional_permissions', 'host_permissions',
   'optional_host_permissions', 'content_scripts',
 ]);

@@ -255,5 +255,44 @@
   },
   "resultShow": {
     "message": "See what is in it"
+  },
+  "tabDrive": {
+    "message": "Google Drive"
+  },
+  "driveTitle": {
+    "message": "Google Drive test"
+  },
+  "driveIntro": {
+    "message": "Roomtalk asks only for the files that it creates and the folder that you choose. It cannot see anything else in your Drive."
+  },
+  "driveFirst": {
+    "message": "Choose a folder and start"
+  },
+  "driveClose": {
+    "message": "Now close Chrome completely, open it again, come back here and press the button."
+  },
+  "driveSecond": {
+    "message": "Finish the test"
+  },
+  "driveCancelled": {
+    "message": "Google did not give access. You can try again."
+  },
+  "driveChoose": {
+    "message": "Choose a folder"
+  },
+  "driveCreate": {
+    "message": "Create a file in it"
+  },
+  "driveChange": {
+    "message": "Change the file"
+  },
+  "driveRead": {
+    "message": "Read it again"
+  },
+  "driveTrash": {
+    "message": "Move it to the trash"
+  },
+  "driveFile": {
+    "message": "Download the result"
   }
 }

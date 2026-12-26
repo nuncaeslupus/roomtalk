@@ -255,5 +255,44 @@
   },
   "resultShow": {
     "message": "Ver lo que contiene"
+  },
+  "tabDrive": {
+    "message": "Google Drive"
+  },
+  "driveTitle": {
+    "message": "Prueba de Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk pide acceso solo a los archivos que crea y a la carpeta que elijas. No puede ver nada más de tu Drive."
+  },
+  "driveFirst": {
+    "message": "Elegir una carpeta y empezar"
+  },
+  "driveClose": {
+    "message": "Ahora cierra Chrome del todo, ábrelo otra vez, vuelve aquí y pulsa el botón."
+  },
+  "driveSecond": {
+    "message": "Terminar la prueba"
+  },
+  "driveCancelled": {
+    "message": "Google no ha dado acceso. Puedes intentarlo otra vez."
+  },
+  "driveChoose": {
+    "message": "Elegir una carpeta"
+  },
+  "driveCreate": {
+    "message": "Crear un archivo dentro"
+  },
+  "driveChange": {
+    "message": "Cambiar el archivo"
+  },
+  "driveRead": {
+    "message": "Leerlo de nuevo"
+  },
+  "driveTrash": {
+    "message": "Moverlo a la papelera"
+  },
+  "driveFile": {
+    "message": "Descargar el resultado"
   }
 }

@@ -1,0 +1,116 @@
+/** Google Drive, through its web interface. */
+import { StorageError, type StoragePlugin, type StoredFile } from '../types.ts';
+import { access, chooseFolder, forgetAccess } from './sign-in.ts';
+
+const FILES = 'https://www.googleapis.com/drive/v3/files';
+const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
+const FOLDER_TYPE = 'application/vnd.google-apps.folder';
+const SETTINGS_KEY = 'drive';
+
+export interface DriveSettings {
+  folder: string;
+  /** Chosen by the user, or made by Roomtalk. */
+  chosen: boolean;
+  /** Which Google account to ask without bothering the user. It never leaves the browser. */
+  account: string | null;
+}
+
+export async function driveSettings(): Promise<DriveSettings | null> {
+  return ((await chrome.storage.local.get(SETTINGS_KEY))[SETTINGS_KEY] as DriveSettings | undefined) ?? null;
+}
+
+export async function call(url: string, init: RequestInit = {}, interactive = false): Promise<Response> {
+  const account = (await driveSettings())?.account ?? null;
+  for (let attempt = 1; ; attempt++) {
+    const headers = { ...(init.headers as Record<string, string>), Authorization: `Bearer ${await access(account, interactive)}` };
+    const answer = await fetch(url, { ...init, headers }).catch(() => {
+      throw new StorageError('network');
+    });
+    if (answer.ok) return answer;
+    // Access can end before its time, for example when the user changes the password.
+    if (answer.status === 401 && attempt === 1) {
+      await forgetAccess();
+      continue;
+    }
+    throw await problem(answer);
+  }
+}
+
+async function problem(answer: Response): Promise<StorageError> {
+  const body = (await answer.json().catch(() => null)) as { error?: { errors?: { reason?: string }[] } } | null;
+  const reason = body?.error?.errors?.[0]?.reason ?? '';
+  const detail = `${answer.status} ${reason}`.trim();
+  if (answer.status === 401) return new StorageError('sign-in', detail);
+  if (answer.status === 404) return new StorageError('gone', detail);
+  if (reason === 'storageQuotaExceeded') return new StorageError('full', detail);
+  if (answer.status === 429 || answer.status >= 500 || /rateLimit/i.test(reason)) return new StorageError('network', detail);
+  return new StorageError('refused', detail);
+}
+
+function withText(data: object, name: string, text: string): RequestInit {
+  const mark = `roomtalk-${crypto.randomUUID()}`;
+  const type = name.endsWith('.md') ? 'text/markdown' : 'application/json';
+  return {
+    headers: { 'Content-Type': `multipart/related; boundary=${mark}` },
+    body: [
+      `--${mark}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(data)}\r\n`,
+      `--${mark}\r\nContent-Type: ${type}; charset=UTF-8\r\n\r\n${text}\r\n--${mark}--`,
+    ].join(''),
+  };
+}
+
+const asJson = (data: object): RequestInit => ({ headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+
+export async function newIds(count: number): Promise<string[]> {
+  const answer = await call(`${FILES}/generateIds?count=${count}&space=drive&fields=ids`);
+  return ((await answer.json()) as { ids: string[] }).ids;
+}
+
+export async function save({ id, name, folder, text }: StoredFile): Promise<void> {
+  const parent = folder ?? (await driveSettings())?.folder;
+  if (!parent) throw new StorageError('sign-in');
+  const data = { id, name, parents: [parent], ...(text === undefined && { mimeType: FOLDER_TYPE }) };
+  try {
+    await (text === undefined
+      ? call(`${FILES}?fields=id`, { method: 'POST', ...asJson(data) })
+      : call(`${UPLOAD}?uploadType=multipart&fields=id`, { method: 'POST', ...withText(data, name, text) }));
+  } catch (error) {
+    // It is already there: a first save, or one whose answer got lost.
+    if (!(error instanceof StorageError) || !error.detail.startsWith('409')) throw error;
+    if (text !== undefined) {
+      await call(`${UPLOAD}/${id}?uploadType=multipart&fields=id`, { method: 'PATCH', ...withText({ name }, name, text) });
+    }
+  }
+}
+
+export async function useFolder(folder: string, chosen: boolean): Promise<void> {
+  const answer = await call('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)');
+  const account = ((await answer.json()) as { user?: { emailAddress?: string } }).user?.emailAddress ?? null;
+  await chrome.storage.local.set({ [SETTINGS_KEY]: { folder, chosen, account } satisfies DriveSettings });
+}
+
+export async function makeOwnFolder(): Promise<void> {
+  const [id] = await newIds(1);
+  await call(`${FILES}?fields=id`, { method: 'POST', ...asJson({ id, name: 'Roomtalk', mimeType: FOLDER_TYPE }) });
+  await useFolder(id!, false);
+}
+
+export const drive: StoragePlugin = {
+  id: 'drive',
+  async connect() {
+    const folder = await chooseFolder('code');
+    await access(null, true);
+    await (folder ? useFolder(folder, true) : makeOwnFolder());
+  },
+  async disconnect() {
+    await forgetAccess();
+    await chrome.storage.local.remove(SETTINGS_KEY);
+  },
+  isConnected: async () => (await driveSettings()) !== null,
+  newIds,
+  save,
+  read: async (id) => (await call(`${FILES}/${id}?alt=media`)).text(),
+  trash: async (id) => {
+    await call(`${FILES}/${id}?fields=id`, { method: 'PATCH', ...asJson({ trashed: true }) });
+  },
+};
