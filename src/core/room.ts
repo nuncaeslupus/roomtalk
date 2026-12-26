@@ -1,20 +1,33 @@
 import type { ChatbotId } from '../shared/chatbots.ts';
-import { newRoomId, withCodeRequest, type CodeStatus, type RoomLanguage } from './code.ts';
-import { PROMPTS } from './prompts.ts';
+import type { ScreenArea } from '../shared/messages.ts';
+import { newRoomId, type CodeStatus, type RoomLanguage } from './code.ts';
+
+export type ToolId = 'conversation' | 'compare';
 
 export type PauseReason =
   | 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout'
-  | 'no-code' | 'blocked' | 'closed' | 'user';
+  | 'no-code' | 'blocked' | 'closed'
+  /** Chrome closed before we knew which chat the message went to, if it went at all. */
+  | 'unsure';
 
 export interface Step {
+  /** Counts the messages of the room; it is part of the completion code. */
   turn: number;
+  round: number;
+  /** Which of the room's chats: the name of the chatbot, or `evaluator`. */
+  chat: string;
   chatbot: ChatbotId;
   chatId: string | null;
   phase: 'planned' | 'sending' | 'sent' | 'answered';
+  problem: PauseReason | null;
   /** The code was already asked for a second time. */
   codeAskedAgain: boolean;
   /** The user saw the answer without its code and chose to go on with it. */
   acceptAsIs: boolean;
+  /** How many times the message is in the chat. More than one is a mistake of ours. */
+  copies: number;
+  /** For an evaluator: who wrote answer A, answer B and so on. */
+  authors: ChatbotId[] | null;
   sent: string;
   answer: string | null;
   code: CodeStatus | null;
@@ -23,67 +36,56 @@ export interface Step {
 }
 
 export interface Room {
-  version: 1;
+  version: 2;
   id: string;
+  tool: ToolId;
   language: RoomLanguage;
   question: string;
   chatbots: ChatbotId[];
-  status: 'running' | 'paused' | 'done' | 'stopped';
+  evaluator: ChatbotId | null;
+  /** `waiting`: its turn has not come, because one room sends at a time. */
+  status: 'waiting' | 'running' | 'paused' | 'done' | 'stopped';
   pauseReason: PauseReason | null;
   /** Every pause so far, also those already solved. */
   pauses: PauseReason[];
-  limits: { messages: number; minutes: number };
+  /** The page at each pause, with all its text masked, to find out later what happened. */
+  shapes: string[];
+  limits: { rounds: number; minutes: number };
+  /** Time already used before `runningSince`. */
+  usedMs: number;
+  runningSince: number | null;
+  createdAt: string;
+  updatedAt: string;
+  archived: boolean;
+  area: ScreenArea;
   /** Where each chat is open now. */
-  tabs: Partial<Record<ChatbotId, number>>;
+  tabs: Record<string, number>;
   steps: Step[];
 }
 
 export interface RoomRequest {
+  tool: ToolId;
   question: string;
   language: RoomLanguage;
   chatbots: ChatbotId[];
+  evaluator: ChatbotId | null;
+  rounds: number;
 }
 
-export function createRoom({ question, language, chatbots }: RoomRequest): Room {
-  return addStep({
-    version: 1,
-    id: newRoomId(),
-    language,
-    question,
-    chatbots,
-    status: 'running',
-    pauseReason: null,
-    pauses: [],
-    limits: { messages: 4, minutes: 30 },
-    tabs: {},
-    steps: [],
-  });
-}
-
-/** Plans the next message, or ends the room when it has sent all that it may. */
-export function addStep(room: Room): Room {
-  const turn = room.steps.length + 1;
-  if (turn > room.limits.messages) return { ...room, status: 'done' };
-
-  const chatbot = room.chatbots[(turn - 1) % room.chatbots.length]!;
-  const before = room.steps.at(-1)?.answer ?? '';
-  const prompts = PROMPTS[room.language];
-  const text =
-    turn === 1 ? room.question
-    : turn <= room.chatbots.length ? prompts.first(room.question, before)
-    : prompts.reply(before);
-  const step: Step = {
-    turn,
-    chatbot,
-    chatId: room.steps.findLast((item) => item.chatbot === chatbot)?.chatId ?? null,
-    phase: 'planned',
-    codeAskedAgain: false,
-    acceptAsIs: false,
-    sent: withCodeRequest(text, room.id, turn, room.language),
-    answer: null,
-    code: null,
-    startedAt: new Date().toISOString(),
-    endedAt: null,
+export function createRoom(request: RoomRequest, area: ScreenArea): Room {
+  const { rounds, ...rest } = request;
+  const now = new Date().toISOString();
+  return {
+    version: 2, id: newRoomId(), ...rest,
+    status: 'waiting', pauseReason: null, pauses: [], shapes: [],
+    limits: { rounds, minutes: 30 }, usedMs: 0, runningSince: null,
+    createdAt: now, updatedAt: now, archived: false, area, tabs: {}, steps: [],
   };
-  return { ...room, steps: [...room.steps, step] };
+}
+
+export const isActive = (room: Room): boolean => room.status === 'running' || room.status === 'paused' || room.status === 'waiting';
+export const isAnswered = (step: Step): boolean => step.phase === 'answered';
+
+export function changeStep(room: Room, turn: number, change: Partial<Step>): Room {
+  return { ...room, steps: room.steps.map((step) => (step.turn === turn ? { ...step, ...change } : step)) };
 }

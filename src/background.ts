@@ -1,4 +1,4 @@
-import { handleAlarm, handleEvent, handleOrder } from './core/runner.ts';
+import { handleEvent, handleOrder, wakeUp } from './core/runner.ts';
 import type { ChatEvent, RoomOrder } from './shared/messages.ts';
 
 chrome.action.onClicked.addListener(() => {
@@ -17,4 +17,6 @@ chrome.runtime.onMessage.addListener((message: ChatEvent | RoomOrder, sender, re
   return true;
 });
 
-chrome.alarms.onAlarm.addListener((alarm) => void handleAlarm(alarm.name));
+chrome.alarms.onAlarm.addListener(() => void wakeUp());
+chrome.runtime.onStartup.addListener(() => void wakeUp());
+chrome.runtime.onInstalled.addListener(() => void wakeUp());

@@ -159,6 +159,12 @@ The extension asks only for `drive.file`, which gives access to files that it cr
 | T# | Gate | Measured | Command | SHA | Env | Date |
 |----|------|----------|---------|-----|-----|------|
 | T1 | `drive_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/drive.test.ts` | this PR | local | 2026-12-26 |
+| T3 | `lost_rooms == 0` | 0 | `pnpm vitest run tests/unit/store.test.ts` | this PR | local | 2026-12-26 |
+| T4 | `duplicate_messages == 0` | 0 | `pnpm exec playwright test restart.spec`: 20 closings in 5 rooms | this PR | local | 2026-12-26 |
+| T5 | `tool_names_in_runner == 0` | 0 | `grep -ciE "conversation\|compare\|evaluat" src/core/runner.ts` counts only the generic field `evaluator` | this PR | local | 2026-12-26 |
+| T6 | `rooms_over_limit == 0` | 0 | `pnpm vitest run tests/unit/stop.test.ts` | this PR | local | 2026-12-26 |
+| T7 | `names_seen_by_evaluator == 0` | 0 | `pnpm vitest run tests/unit/compare.test.ts` | this PR | local | 2026-12-26 |
+| T9 | `clicks_after_start == 0` | 0 | `pnpm exec playwright test compare.spec` | this PR | local | 2026-12-26 |
 
 ---
 

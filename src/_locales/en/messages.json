@@ -94,17 +94,11 @@
   "resultDownload": {
     "message": "Download the file"
   },
-  "tabRoom": {
-    "message": "Room"
-  },
   "tabCheck": {
     "message": "Site check"
   },
   "roomTitle": {
     "message": "New room"
-  },
-  "roomIntro": {
-    "message": "Two chatbots answer your question, read each other and answer again."
   },
   "roomQuestion": {
     "message": "Your question"
@@ -114,9 +108,6 @@
   },
   "roomLanguage": {
     "message": "Language of the messages"
-  },
-  "roomCount": {
-    "message": "How many times"
   },
   "roomTerms": {
     "message": "I understand that the terms of these sites may restrict automatic use, and that an account could be limited or blocked."
@@ -130,9 +121,6 @@
   "roomContinue": {
     "message": "Continue"
   },
-  "roomSkip": {
-    "message": "Skip this room"
-  },
   "roomVisible": {
     "message": "Leave both chat windows visible while it works."
   },
@@ -145,32 +133,8 @@
   "roomStopped": {
     "message": "Stopped"
   },
-  "roomNumber": {
-    "message": "Room $NUMBER$ of $TOTAL$",
-    "placeholders": {
-      "number": {
-        "content": "$1"
-      },
-      "total": {
-        "content": "$2"
-      }
-    }
-  },
   "stepWaiting": {
-    "message": "$CHATBOT$ is answering",
-    "placeholders": {
-      "chatbot": {
-        "content": "$1"
-      }
-    }
-  },
-  "stepAnswered": {
-    "message": "$CHATBOT$ answered",
-    "placeholders": {
-      "chatbot": {
-        "content": "$1"
-      }
-    }
+    "message": "Answering"
   },
   "pauseLogin": {
     "message": "Paused: please log in to $CHATBOT$, then continue.",
@@ -229,7 +193,7 @@
     }
   },
   "pauseBlocked": {
-    "message": "Paused: $CHATBOT$ says that it cannot answer.",
+    "message": "Paused: $CHATBOT$ says that it cannot answer. Continue goes on without it.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -237,7 +201,7 @@
     }
   },
   "pauseClosed": {
-    "message": "Paused: the window of $CHATBOT$ was closed. Start a new room.",
+    "message": "Paused: the window of $CHATBOT$ was closed. Continue opens the chat again.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -294,5 +258,109 @@
   },
   "driveFile": {
     "message": "Download the result"
+  },
+  "tabRooms": {
+    "message": "Rooms"
+  },
+  "toolTitle": {
+    "message": "What to do"
+  },
+  "toolCompare": {
+    "message": "Compare"
+  },
+  "toolCompareHint": {
+    "message": "The same question to every chatbot at once, with the answers side by side."
+  },
+  "toolConversation": {
+    "message": "Conversation"
+  },
+  "toolConversationHint": {
+    "message": "The chatbots read each other and improve their answers in turns."
+  },
+  "roomEvaluator": {
+    "message": "Who judges the answers"
+  },
+  "roomNoEvaluator": {
+    "message": "Nobody"
+  },
+  "roomRounds": {
+    "message": "Rounds at most"
+  },
+  "evaluatorTitle": {
+    "message": "Judged by $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listTitle": {
+    "message": "Your rooms"
+  },
+  "listSearch": {
+    "message": "Search"
+  },
+  "listArchived": {
+    "message": "Archived"
+  },
+  "listEmpty": {
+    "message": "There are no rooms here."
+  },
+  "roomBack": {
+    "message": "All rooms"
+  },
+  "roomWaiting": {
+    "message": "Waiting for its turn"
+  },
+  "roomPaused": {
+    "message": "Paused"
+  },
+  "roomArchive": {
+    "message": "Archive"
+  },
+  "roomRestore": {
+    "message": "Take out of the archive"
+  },
+  "roomDelete": {
+    "message": "Delete"
+  },
+  "deleteTitle": {
+    "message": "Delete this room?"
+  },
+  "deleteText": {
+    "message": "It is removed from Roomtalk. The chats stay in the chatbots’ own sites."
+  },
+  "deleteYes": {
+    "message": "Delete"
+  },
+  "deleteNo": {
+    "message": "Keep it"
+  },
+  "stepNoAnswer": {
+    "message": "No answer yet"
+  },
+  "pauseUnsure": {
+    "message": "Paused: Chrome closed while the message was going to $CHATBOT$. If you do not see it in your chats there, Continue sends it in a new chat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ showed a warning, so no room is sending to it. Read the warning in its site first.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "Use $CHATBOT$ again",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
   }
 }

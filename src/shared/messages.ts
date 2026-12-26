@@ -1,14 +1,28 @@
 import type { CodeStatus } from '../core/code.ts';
 import type { PauseReason, RoomRequest } from '../core/room.ts';
+import type { ChatbotId } from './chatbots.ts';
 
 /** From the background to a chat page. All of them can be repeated safely. */
 export type ChatOrder =
-  | { chat: 'deliver'; room: string; turn: number; text: string; hasHistory: boolean; askCode: string | null; acceptAsIs: boolean }
+  | {
+      chat: 'deliver';
+      room: string;
+      turn: number;
+      text: string;
+      /** The chat already has messages, so an empty one has not loaded yet. */
+      hasHistory: boolean;
+      askCode: string | null;
+      acceptAsIs: boolean;
+    }
   | { chat: 'stop' };
 
 export type Settled =
-  | { outcome: 'answered'; code: CodeStatus | null; text: string }
-  | { outcome: Extract<PauseReason, 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout' | 'no-code'> };
+  | { outcome: 'answered'; code: CodeStatus | null; text: string; copies: number }
+  | {
+      outcome: Extract<PauseReason, 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout' | 'no-code'>;
+      /** The page with its text masked. */
+      shape?: string;
+    };
 
 /** From a chat page to the background. `alive` also keeps the background from being shut down. */
 export type ChatEvent = { room: string; turn: number } & (
@@ -19,11 +33,10 @@ export type ChatEvent = { room: string; turn: number } & (
 
 /** From the extension page to the background. */
 export type RoomOrder =
-  | { order: 'start'; request: RoomRequest; area: ScreenArea; rooms: number }
-  | { order: 'stop' }
-  /** Gives up this room and goes on with the next one of the test. */
-  | { order: 'skip' }
-  | { order: 'continue' };
+  | { order: 'start'; request: RoomRequest; area: ScreenArea }
+  /** The user read the warning of a site and wants to use it again. */
+  | { order: 'allow'; chatbot: ChatbotId }
+  | { order: 'stop' | 'continue' | 'archive' | 'restore' | 'delete'; id: string };
 
 export interface ScreenArea {
   left: number;

@@ -7,3 +7,12 @@ export function offerFile(id: string, name: string, text: string): void {
   link.href = URL.createObjectURL(new Blob([text], { type: name.endsWith('.md') ? 'text/markdown' : 'application/json' }));
   link.download = name;
 }
+
+export function element<K extends keyof HTMLElementTagNameMap>(
+  tag: K, className = '', ...children: (Node | string)[]
+): HTMLElementTagNameMap[K] {
+  const made = document.createElement(tag);
+  if (className) made.className = className;
+  made.append(...children);
+  return made;
+}
