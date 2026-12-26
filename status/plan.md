@@ -84,21 +84,21 @@ The extension asks only for `drive.file`, which gives access to files that it cr
 
 | T# | Description | Service | Size | Depends | Touches | Gate | Tests |
 |----|-------------|---------|------|---------|---------|------|-------|
-| T1 | Drive connection and test button | drive | M | — | `src/manifest.json`, `approved-permissions.json` | `drive_contract_failures == 0` | `test_drive_expired_access_is_renewed_once` in `tests/unit/drive.test.ts` — an expired access is renewed and the save repeated once |
-| T2 | The owner registers the Google app and runs the test | drive | S | T1 | `src/manifest.json` | `drive_checks_passed == 5` | `test_drive_report_has_no_names` in `tests/unit/drive.test.ts` — the result file has no folder name or address |
+| T1 | Drive connection | drive | M | — | `src/manifest.json`, `approved-permissions.json` | `drive_contract_failures == 0` | `test_drive_expired_access_is_renewed_once` in `tests/unit/drive.test.ts` — an expired access is renewed and the save repeated once |
+| T2 | Owner's Drive test | drive | S | T1 | `src/manifest.json` | `drive_checks_passed == 5` | `test_drive_report_has_no_names` in `tests/unit/drive.test.ts` — the result file has no folder name or address |
 | T3 | Room store | core | M | — | `src/core/runner.ts` | `lost_rooms == 0` | `test_store_old_single_room_is_kept` in `tests/unit/store.test.ts` — the room of milestone 1 appears in the list after the update |
-| T4 | Continue after Chrome closes | core | L | T5 | `src/core/runner.ts` | `duplicate_messages == 0` | `test_restart_during_answer_continues_without_repeating` in `tests/browser/restart.spec.ts` — 20 closings at different moments never repeat a message |
-| T5 | Tools and the Conversation tool | core | M | T3 | `src/core/runner.ts` | `tool_names_in_runner == 0` | `test_runner_two_messages_at_once_waits_for_both` in `tests/browser/tools.spec.ts` — the next step starts only when both answers are complete |
+| T4 | Restart | core | L | T5 | `src/core/runner.ts` | `duplicate_messages == 0` | `test_restart_during_answer_continues_without_repeating` in `tests/browser/restart.spec.ts` — 20 closings at different moments never repeat a message |
+| T5 | Tools | core | M | T3 | `src/core/runner.ts` | `tool_names_in_runner == 0` | `test_runner_two_messages_at_once_waits_for_both` in `tests/browser/tools.spec.ts` — the next step starts only when both answers are complete |
 | T6 | Stop rules | core | S | T5 | — | `rooms_over_limit == 0` | `test_judgement_never_extends_limits` in `tests/unit/stop.test.ts` — a chatbot that always asks for more still ends at the limit |
-| T7 | Compare and its evaluator | compare | M | T5 | — | `names_seen_by_evaluator == 0` | `test_compare_evaluator_message_has_no_names` in `tests/unit/compare.test.ts` — the message has neither the chatbots' names nor a fixed order |
-| T8 | Save rooms in Drive | drive | M | T2, T3 | — | `lost_finished_answers == 0` | `test_text_is_removed_only_after_drive_confirms` in `tests/browser/drive.spec.ts` — a failed save keeps the text in the browser |
-| T9 | Room list, search, archive and delete | page | L | T4, T6, T7 | `src/page/page.html` | `clicks_after_start == 0` | `test_compare_runs_from_start_to_result_without_clicks` in `tests/browser/compare.spec.ts` — a Compare room ends with its answers side by side |
+| T7 | Compare | compare | M | T5 | — | `names_seen_by_evaluator == 0` | `test_compare_evaluator_message_has_no_names` in `tests/unit/compare.test.ts` — the message has neither the chatbots' names nor a fixed order |
+| T8 | Rooms in Drive | drive | M | T2, T3 | — | `lost_finished_answers == 0` | `test_text_is_removed_only_after_drive_confirms` in `tests/browser/drive.spec.ts` — a failed save keeps the text in the browser |
+| T9 | Room list | page | L | T4, T6, T7 | `src/page/page.html` | `clicks_after_start == 0` | `test_compare_runs_from_start_to_result_without_clicks` in `tests/browser/compare.spec.ts` — a Compare room ends with its answers side by side |
 | T10 | The owner's trial | trial | S | T8, T9 | — | `completed_rooms >= 9` | `test_summary_counts_repeated_messages` in `tests/unit/summary.test.ts` — a message found twice in a chat is reported |
 
 ### What each task delivers
 
 - **T1**: sign-in, folder choice, and saving, reading and trashing a file, tested against a pretend Drive.
-- **T2**: the five checks on the real Drive: choose a folder, create a file inside, change it, read it after Chrome restarts, and move it to the trash.
+- **T2**: the owner registers the Google app and runs five checks on the real Drive: choose a folder, create a file inside, change it, read it after Chrome restarts, and move it to the trash.
 - **T3**: many rooms in the browser, one sending at a time.
 - **T4**: an unfinished room goes on by itself when Chrome opens again.
 - **T5**: the line between the runner and the tools, so Compare, Research and Debate need no change in the runner.
@@ -127,15 +127,15 @@ The extension asks only for `drive.file`, which gives access to files that it cr
 ```drawspec
 {"version": 1, "kind": "flow", "title": "Task dependencies",
  "nodes": [
-  {"id": "T1", "text": "T1\nDrive connection and test button"},
-  {"id": "T2", "text": "T2\nThe owner registers the Google app…"},
+  {"id": "T1", "text": "T1\nDrive connection"},
+  {"id": "T2", "text": "T2\nOwner's Drive test"},
   {"id": "T3", "text": "T3\nRoom store"},
-  {"id": "T4", "text": "T4\nContinue after Chrome closes"},
-  {"id": "T5", "text": "T5\nTools and the Conversation tool"},
+  {"id": "T4", "text": "T4\nRestart"},
+  {"id": "T5", "text": "T5\nTools"},
   {"id": "T6", "text": "T6\nStop rules"},
-  {"id": "T7", "text": "T7\nCompare and its evaluator"},
-  {"id": "T8", "text": "T8\nSave rooms in Drive"},
-  {"id": "T9", "text": "T9\nRoom list, search, archive and dele…"},
+  {"id": "T7", "text": "T7\nCompare"},
+  {"id": "T8", "text": "T8\nRooms in Drive"},
+  {"id": "T9", "text": "T9\nRoom list"},
   {"id": "T10", "text": "T10\nThe owner's trial"}
  ],
  "edges": [
