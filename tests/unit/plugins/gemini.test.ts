@@ -37,10 +37,8 @@ test('test_gemini_read_returns_question_and_markdown_answer', () => {
 
 Among them, **plums** are easiest.
 
-1.  **Plum:** Fruits fastest.
-    
-2.  **Pear:** Fewer pests.
-    
+1. **Plum:** Fruits fastest.
+2. **Pear:** Fewer pests.
 
 | Fruit | Years |
 | --- | --- |
@@ -50,6 +48,16 @@ Among them, **plums** are easiest.
 if plum:
     print("Plum")
 \`\`\``,
+  });
+});
+
+test('test_gemini_line_breaks_inside_a_paragraph_are_kept', () => {
+  const lines = '<p><b>My answer</b>\nUna para Juan,\notra para Pedro.\nRT-7k2m-1-done</p>';
+  const page = `<model-response><message-content><div class="markdown">${lines}</div></message-content></model-response>`;
+  document.body.innerHTML = page;
+  expect(takeCode(gemini.read(document)[0]!.markdown, '7k2m', 1)).toEqual({
+    status: 'done',
+    text: '**My answer**  \nUna para Juan,  \notra para Pedro.',
   });
 });
 

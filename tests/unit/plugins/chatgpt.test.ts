@@ -42,10 +42,8 @@ test('test_chatgpt_read_returns_question_and_markdown_answer', () => {
     status: 'done',
     text: `# **Format Test**
 
--   apple
-    
--   pear
-    
+- apple
+- pear
 
 | Fruit | Colour |
 | --- | --- |

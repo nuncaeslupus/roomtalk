@@ -13,9 +13,38 @@ export function toMarkdown(content: Element, prepare: (copy: HTMLElement) => voi
   // A paragraph inside a cell would break the row of the table.
   for (const cell of copy.querySelectorAll('th, td')) cell.textContent = cell.textContent!.trim().replace(/\s+/g, ' ');
 
+  keepLineBreaks(copy);
+
   const service = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-', hr: '---' });
+  service.addRule('compactItem', {
+    filter: 'li',
+    replacement: (content, item) => {
+      const list = item.parentElement!;
+      const first = Number(list.getAttribute('start') ?? 1);
+      const mark = list.localName === 'ol' ? `${first + [...list.children].indexOf(item as Element)}. ` : '- ';
+      const text = content.trim().replace(/\n(?=[^\n])/g, `\n${' '.repeat(mark.length)}`);
+      return `${mark}${text}${item.nextElementSibling ? '\n' : ''}`;
+    },
+  });
   service.use([tables, strikethrough]);
   return service.turndown(copy).trim();
+}
+
+/** Sites can show a plain new line of the page as a line break, and HTML would turn it into a space. */
+function keepLineBreaks(copy: HTMLElement): void {
+  const document = copy.ownerDocument;
+  for (const block of copy.querySelectorAll('p')) {
+    const walker = document.createTreeWalker(block, 4 /* text */);
+    const texts: Text[] = [];
+    while (walker.nextNode()) texts.push(walker.currentNode as Text);
+    for (const text of texts) {
+      if (!text.data.includes('\n') || text.parentElement!.closest('code')) continue;
+      const lines = text.data.split('\n');
+      if (text === block.firstChild) while (lines.length > 1 && !lines[0]!.trim()) lines.shift();
+      if (text === block.lastChild) while (lines.length > 1 && !lines.at(-1)!.trim()) lines.pop();
+      text.replaceWith(...lines.flatMap((line, index) => (index ? [document.createElement('br'), line] : [line])));
+    }
+  }
 }
 
 /** Replaces a site's own code box with plain `pre` and `code`, which Markdown understands. */
