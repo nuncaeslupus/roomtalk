@@ -42,14 +42,14 @@ config-acknowledged = "5.73.0"
 # branch. Pick one of the others once you know what your CI and reviewers
 # actually check. (Upgrades never rewrite this file; a repo that already has a
 # value keeps it, and a file with no key at all still reads as `after-ci`.)
-merge-policy = "never"
+merge-policy = "after-ci"
 
 # Shell command run before any task PR is opened; a non-zero exit means no PR.
 # Point it at everything your repo actually checks, not just lint — whatever is
 # not named here is enforced by nobody. `"none"` records that this repo has no
 # gate; empty means nobody has decided yet, and `/init` says so until someone does.
 #   host-gate = "make lint test evidence"
-host-gate = ""
+host-gate = "pnpm check"
 
 # The fast, change-scoped slice of the gate above: lint/typecheck the changed
 # files, run the tests the change selects. `open_task_pr.sh <task> --preflight`
@@ -68,7 +68,7 @@ preflight-gate = ""
 # what an install produces, so without this the first gate a worker runs fails
 # on a missing tool and every worker works that out for itself.
 #   host-setup = "npm ci && uv sync"
-host-setup = ""
+host-setup = "pnpm install --frozen-lockfile"
 
 # How hard the pre-PR adversarial review binds when a TASK PR is opened — a
 # reviewer with no history of the change reads it first

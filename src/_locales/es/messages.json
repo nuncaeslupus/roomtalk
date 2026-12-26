@@ -1,0 +1,100 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "Los chatbots de IA hablan entre sí en salas que tú controlas."
+  },
+  "openRoomtalk": {
+    "message": "Abrir Roomtalk"
+  },
+  "checkTitle": {
+    "message": "Comprobación de los sitios"
+  },
+  "checkIntro": {
+    "message": "Mira cómo están hechas las páginas de ChatGPT y Gemini para que Roomtalk pueda usarlas. Tarda unos cinco minutos."
+  },
+  "checkLogin": {
+    "message": "Antes, inicia sesión en ChatGPT y Gemini en este navegador."
+  },
+  "checkSends": {
+    "message": "Abre un chat nuevo en cada uno y envía dos preguntas cortas de prueba."
+  },
+  "checkWindows": {
+    "message": "Abre y mueve ventanas por sí sola. Déjalas como están hasta que termine."
+  },
+  "checkTerms": {
+    "message": "Las condiciones de estos sitios pueden restringir el uso automático, y una cuenta podría quedar limitada o bloqueada. Al pulsar el botón aceptas ese riesgo para estos cuatro mensajes."
+  },
+  "checkStart": {
+    "message": "Empezar la comprobación"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: abriendo un chat nuevo",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: escribiendo la primera pregunta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: no he podido enviar la pregunta. Envíala tú en esa ventana. Si el cuadro está vacío, escribe algo que incluya RT-test-1-done.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: esperando la respuesta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepCovered": {
+    "message": "$CHATBOT$: segunda pregunta, con su ventana tapada por esta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: terminado",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: no ha podido terminar. El archivo sirve igualmente.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "El archivo está listo"
+  },
+  "resultMasked": {
+    "message": "Contiene la estructura de las páginas. Cada palabra se sustituye por una x, salvo las de la pregunta de prueba, y se quitan las direcciones de los chats. No incluye tus chats antiguos ni tu nombre."
+  },
+  "resultDownload": {
+    "message": "Descargar el archivo"
+  },
+  "resultShow": {
+    "message": "Ver lo que contiene"
+  }
+}

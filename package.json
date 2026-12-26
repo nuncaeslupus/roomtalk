@@ -1,0 +1,33 @@
+{
+  "name": "roomtalk",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A browser extension where AI chatbots talk to each other in rooms you control",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:browser": "pnpm build && playwright test",
+    "package": "pnpm build && cd dist && zip -qr ../roomtalk.zip .",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/chrome": "0.3.10",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "jsdom": "31.3.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

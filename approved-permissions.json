@@ -1,0 +1,4 @@
+{
+  "permissions": ["storage", "alarms"],
+  "sites": ["https://chatgpt.com/*", "https://gemini.google.com/*"]
+}
