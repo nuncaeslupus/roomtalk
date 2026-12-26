@@ -1,0 +1,39 @@
+# Dependencies and builds
+node_modules/
+dist/
+build/
+
+# Local secrets and env
+.env
+
+# Browser captures: they can carry live session cookies
+*.har
+fixtures/har/
+
+# Claude Code per-user settings
+.claude/settings.local.json
+
+# Scratch
+tmp/
+arsenal/session/surface_profile.json
+
+arsenal/session/rate_limits.json
+
+arsenal/session/budget_iterations.json
+
+arsenal/session/worktree_isolation
+
+arsenal/session/worktree_isolation.why
+
+arsenal/session/host_branch
+
+arsenal/session/rescue_refs
+
+/.claude/worktrees/
+
+.claude/skills/*/findings.md
+
+tmp/*-notes.md
+
+tmp/.arsenal-sessions/
+__pycache__/
