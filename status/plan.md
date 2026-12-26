@@ -144,6 +144,7 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 | T2 | `unreviewed_permission_changes == 0` | 0 | `pnpm vitest run tests/unit/permission-guard.test.ts` | 0614d54 | local | 2026-12-25 |
 | T3 | `wrong_codes_accepted == 0` | 0 | `pnpm vitest run tests/unit/code.test.ts` | 0614d54 | local | 2026-12-25 |
 | T4 | `private_texts_in_report == 0` | 0 | `pnpm vitest run tests/unit/site-check.test.ts` | 0614d54 | local | 2026-12-25 |
+| T6 | `duplicate_messages == 0` | 0 | `pnpm test:browser` | 44f4260 | local | 2026-12-25 |
 
 ---
 

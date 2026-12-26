@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 const visibleText = 'Visible text belongs in src/_locales: use t().';
 
 export default tseslint.config(
-  { ignores: ['dist', 'claude-arsenal', '.claude', 'status', 'test-results'] },
+  { ignores: ['dist', 'dist-pretend', 'claude-arsenal', '.claude', 'status', 'test-results'] },
   ...tseslint.configs.recommended,
   {
     files: ['src/**/*.ts'],

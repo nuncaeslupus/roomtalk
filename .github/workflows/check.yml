@@ -38,4 +38,4 @@ jobs:
           git show "$BASE:approved-permissions.json" > /tmp/approved.json || cp approved-permissions.json /tmp/approved.json
           node scripts/permission-guard.mjs /tmp/approved.json
       - run: pnpm exec playwright install --with-deps --no-shell chromium
-      - run: pnpm exec playwright test
+      - run: pnpm test:browser

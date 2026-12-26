@@ -9,12 +9,18 @@
   "engines": {
     "node": ">=22"
   },
+  "imports": {
+    "#plugins": {
+      "pretend": "./tests/browser/pretend-plugin.ts",
+      "default": "./src/plugins/index.ts"
+    }
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:browser": "pnpm build && playwright test",
+    "test:browser": "pnpm build && pnpm build --pretend && playwright test",
     "package": "pnpm build && cd dist && zip -qr ../roomtalk.zip .",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
   },
