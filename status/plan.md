@@ -4,7 +4,7 @@
 **Specification**: `status/specification.md`
 **Author**: Claude
 **Revision**: 1
-**Status**: draft
+**Status**: approved (2026-12-26, revision 1) — without annotations
 **Revision log**:
 - r1 — first draft
 
@@ -163,4 +163,4 @@ The extension asks only for `drive.file`, which gives access to files that it cr
 
 ## Sign-off
 
-- [ ] Plan approved by the owner
+- [x] Plan approved by the owner
