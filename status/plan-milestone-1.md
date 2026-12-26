@@ -1,12 +1,4 @@
-# roomtalk — Plan (annotated edition)
-
-> Generated 2026-12-25. This is the document with a **note slot** after every section that has text of its own. Read it in any Markdown app. To annotate, replace the `_(your notes…)_` placeholder under any section. When done, send the file back — notes are acted on.
-
----
-
-# Plan
-
-## Preamble & scope
+# Plan: Roomtalk milestone 1, the proof
 
 **Date**: 2026-12-25
 **Specification**: `status/specification.md`
@@ -16,19 +8,11 @@
 **Revision log**:
 - r1 — first draft
 
-<!-- -->
-
-> **✎ Notes** · `PLAN · intro`
-> _(your notes here — replace this line)_
+---
 
 ## Technical solution
 
 The goal is to learn whether ChatGPT and Gemini can talk to each other reliably from the owner's own browser. One room is two turns: ChatGPT answers a question, Gemini replies to that answer, and both do it once more. That is four messages, two on each site.
-
-<!-- -->
-
-> **✎ Notes** · `PLAN › Technical solution`
-> _(your notes here — replace this line)_
 
 ### What the owner does
 
@@ -36,11 +20,6 @@ The goal is to learn whether ChatGPT and Gemini can talk to each other reliably 
 2. **The proof (T10).** Install the finished version and press start on a run of 20 rooms. It sends 40 messages to each site, so a usage limit may split it over several days. It pauses by itself, and the owner presses continue. The result is a summary file.
 
 Everything else needs nothing from the owner. T1 to T4, T6 and T9 can be built before the site check comes back.
-
-<!-- -->
-
-> **✎ Notes** · `PLAN › What the owner does`
-> _(your notes here — replace this line)_
 
 ### Architecture overview
 
@@ -51,11 +30,6 @@ Everything else needs nothing from the owner. T1 to T4, T6 and T9 can be built b
 
 Each chat opens in its own window, side by side, because Chrome slows down pages that are fully covered.
 
-<!-- -->
-
-> **✎ Notes** · `PLAN › Architecture overview`
-> _(your notes here — replace this line)_
-
 ### Data flow
 
 1. The page creates the room and the runner saves it.
@@ -65,22 +39,12 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 5. The runner saves it, removes the code, and passes the text to the other chatbot.
 6. After four answers the page offers one Markdown file and one JSON file.
 
-<!-- -->
-
-> **✎ Notes** · `PLAN › Data flow`
-> _(your notes here — replace this line)_
-
 ### State changes
 
 | Service | Database | Change | Description |
 |---------|----------|--------|-------------|
 | Extension | Browser extension storage | CREATE/UPDATE | One record per room, as in section 5 of the spec |
 | ChatGPT and Gemini | The user's account | CREATE | One new chat per room on each site; they stay there |
-
-<!-- -->
-
-> **✎ Notes** · `PLAN › State changes`
-> _(your notes here — replace this line)_
 
 ### Technology choices
 
@@ -92,11 +56,6 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 | Playwright | Runs the real extension in Chrome against a pretend chatbot |
 | No interface framework | One page with a form and a list does not need it |
 
-<!-- -->
-
-> **✎ Notes** · `PLAN › Technology choices`
-> _(your notes here — replace this line)_
-
 ### Out of scope
 
 - Google Drive, the room list, and closing and reopening Chrome in the middle of a room (milestone 2).
@@ -104,10 +63,7 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 - Edge, Firefox and the stores.
 - A polished design. The page is plain but clear.
 
-<!-- -->
-
-> **✎ Notes** · `PLAN › Out of scope`
-> _(your notes here — replace this line)_
+---
 
 ## Implementation tasks
 
@@ -123,11 +79,6 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 | T8 | Gemini plugin | gemini | M | T7 | `src/plugins/index.ts` | `gemini_contract_failures == 0` | `test_gemini_state_while_writing_returns_writing` in `tests/unit/plugins/gemini.test.ts` — the recorded page during an answer is reported as writing |
 | T9 | Extension page | page | M | T6 | `src/manifest.json` | `clicks_after_start == 0` | `test_page_start_runs_to_download_without_clicks` in `tests/browser/page.spec.ts` — a room with pretend chatbots ends with its download ready |
 | T10 | The owner runs 20 rooms | proof | M | T8, T9 | — | `completed_rooms >= 18` | `test_summary_counts_paused_rooms_as_not_completed` in `tests/unit/summary.test.ts` — only rooms with four complete answers count |
-
-<!-- -->
-
-> **✎ Notes** · `PLAN › Implementation tasks`
-> _(your notes here — replace this line)_
 
 ### What each task delivers
 
@@ -147,21 +98,11 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 **Merge order**: T1, T2, T3, T4, T6, T9; T5 as soon as the owner's file arrives; then T7, T8, T10
 **Branch pattern**: `T<N>-description` from the default branch
 
-<!-- -->
-
-> **✎ Notes** · `PLAN › What each task delivers`
-> _(your notes here — replace this line)_
-
 ### What the proof decides
 
 - **18 or more of 20 rooms complete, and no incomplete answer passed on**: milestone 2 starts.
 - **Fewer, with causes we can repair**: repair them and repeat the run once.
 - **A site warns or blocks the account**: stop, and decide together whether that site is used by hand, through its official API, or not at all.
-
-<!-- -->
-
-> **✎ Notes** · `PLAN › What the proof decides`
-> _(your notes here — replace this line)_
 
 ### Dependency graph
 
@@ -195,28 +136,24 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
  ]}
 ```
 
-<!-- -->
-
-> **✎ Notes** · `PLAN › Dependency graph`
-> _(your notes here — replace this line)_
-
 ## Evidence log
 
 | T# | Gate | Measured | Command | SHA | Env | Date |
 |----|------|----------|---------|-----|-----|------|
+| T1 | `untranslated_visible_texts == 0` | 0 | `pnpm vitest run tests/unit/locales.test.ts` | 0614d54 | local | 2026-12-25 |
+| T2 | `unreviewed_permission_changes == 0` | 0 | `pnpm vitest run tests/unit/permission-guard.test.ts` | 0614d54 | local | 2026-12-25 |
+| T3 | `wrong_codes_accepted == 0` | 0 | `pnpm vitest run tests/unit/code.test.ts` | 0614d54 | local | 2026-12-25 |
+| T4 | `private_texts_in_report == 0` | 0 | `pnpm vitest run tests/unit/site-check.test.ts` | 0614d54 | local | 2026-12-25 |
+| T6 | `duplicate_messages == 0` | 0 | `pnpm test:browser` | 44f4260 | local | 2026-12-25 |
+| T9 | `clicks_after_start == 0` | 0 | `pnpm test:browser` | 52aa460 | local | 2026-12-25 |
+| T5 | `sites_recorded == 2` | 2 | Read in the owner's Chrome instead of with the site check; kept in `tests/pages/` | 7f1d8f0 | real sites | 2026-12-26 |
+| T7 | `chatgpt_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/plugins/chatgpt.test.ts` | 7f1d8f0 | local | 2026-12-26 |
+| T8 | `gemini_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/plugins/gemini.test.ts` | 7f1d8f0 | local | 2026-12-26 |
+| T10 | `completed_rooms >= 18` | 19 | The owner's 20 rooms, summary file of the extension | c917361 | real sites | 2026-12-26 |
 
-<!-- -->
-
-> **✎ Notes** · `PLAN › Evidence log`
-> _(your notes here — replace this line)_
+---
 
 ## Sign-off
 
 - [x] Plan approved by the owner
-- [ ] `roomtalk` repository created and this plan moved there
-
-<!-- -->
-
-> **✎ Notes** · `PLAN › Sign-off`
-> _(your notes here — replace this line)_
-
+- [x] `roomtalk` repository created and this plan moved there
