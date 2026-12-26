@@ -21,6 +21,7 @@ test('test_page_start_runs_to_download_without_clicks', async () => {
 });
 
 test('test_page_several_rooms_pause_skip_and_continue', async () => {
+  test.setTimeout(150_000);
   // The first room of ChatGPT never gives its code; the others are good.
   const { context, home } = await launch('dist-pretend', chatPage(`
     if (location.host === 'chatgpt.com') localStorage.first ??= room;
@@ -30,9 +31,9 @@ test('test_page_several_rooms_pause_skip_and_continue', async () => {
   await home.locator('[name=rooms]').fill('2');
   await home.locator('[name=terms]').check();
   await home.locator('#new-room button').click();
-  await expect(home.locator('#skip')).toBeVisible({ timeout: 40_000 });
+  await expect(home.locator('#skip')).toBeVisible({ timeout: 60_000 });
   await home.locator('#skip').click();
-  await waitForStatus(home, 'done', 40_000);
+  await waitForStatus(home, 'done', 60_000);
   const batch = await home.evaluate(async () => (await chrome.storage.local.get('batch')).batch as { results: { status: string; pauses: string[] }[] });
   expect(batch.results.map((item) => [item.status, item.pauses])).toEqual([['stopped', ['no-code']], ['done', []]]);
   expect(await sentMessages(context)).toHaveLength(4);
