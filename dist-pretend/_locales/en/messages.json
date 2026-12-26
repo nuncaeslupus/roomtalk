@@ -1,0 +1,259 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "AI chatbots talk to each other in rooms you control."
+  },
+  "openRoomtalk": {
+    "message": "Open Roomtalk"
+  },
+  "checkTitle": {
+    "message": "Site check"
+  },
+  "checkIntro": {
+    "message": "This looks at how the ChatGPT and Gemini pages are built, so that Roomtalk can use them. It takes about five minutes."
+  },
+  "checkLogin": {
+    "message": "Log in to ChatGPT and Gemini in this browser first."
+  },
+  "checkSends": {
+    "message": "It opens a new chat in each one and sends two short test questions."
+  },
+  "checkWindows": {
+    "message": "It opens and moves windows by itself. Please leave them as they are until it finishes."
+  },
+  "checkTerms": {
+    "message": "The terms of these sites may restrict automatic use, and an account could be limited or blocked. By pressing start you accept that risk for these four messages."
+  },
+  "checkStart": {
+    "message": "Start the check"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: opening a new chat",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: writing the first question",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: I could not send the question. Please send it yourself in that window. If the box is empty, write anything that includes RT-test-1-done.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: waiting for the answer",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepCovered": {
+    "message": "$CHATBOT$: second question, with its window covered by this one",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: finished",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: it could not finish. The file still helps.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "The file is ready"
+  },
+  "resultMasked": {
+    "message": "It holds the structure of the pages. Every word is replaced by an x, except those of the test question, and chat addresses are removed. Your old chats and your name are not in it."
+  },
+  "resultDownload": {
+    "message": "Download the file"
+  },
+  "tabRoom": {
+    "message": "Room"
+  },
+  "tabCheck": {
+    "message": "Site check"
+  },
+  "roomTitle": {
+    "message": "New room"
+  },
+  "roomIntro": {
+    "message": "Two chatbots answer your question, read each other and answer again."
+  },
+  "roomQuestion": {
+    "message": "Your question"
+  },
+  "roomFirst": {
+    "message": "Who answers first"
+  },
+  "roomLanguage": {
+    "message": "Language of the messages"
+  },
+  "roomCount": {
+    "message": "How many times"
+  },
+  "roomTerms": {
+    "message": "I understand that the terms of these sites may restrict automatic use, and that an account could be limited or blocked."
+  },
+  "roomStart": {
+    "message": "Start"
+  },
+  "roomStop": {
+    "message": "Stop"
+  },
+  "roomContinue": {
+    "message": "Continue"
+  },
+  "roomSkip": {
+    "message": "Skip this room"
+  },
+  "roomVisible": {
+    "message": "Leave both chat windows visible while it works."
+  },
+  "roomRunning": {
+    "message": "Working"
+  },
+  "roomDone": {
+    "message": "Finished"
+  },
+  "roomStopped": {
+    "message": "Stopped"
+  },
+  "roomNumber": {
+    "message": "Room $NUMBER$ of $TOTAL$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepWaiting": {
+    "message": "$CHATBOT$ is answering",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswered": {
+    "message": "$CHATBOT$ answered",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLogin": {
+    "message": "Paused: please log in to $CHATBOT$, then continue.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "Paused: you reached the usage limit of $CHATBOT$. Continue when it resets.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "Paused: $CHATBOT$ wants to check that you are human. Answer it in its window, then continue.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "Paused: $CHATBOT$ shows a warning. Read it in its window before you decide to continue.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Paused: Roomtalk does not recognise the page of $CHATBOT$. Look at its window, then continue.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "Paused: it took too long. The last one was $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "Paused: the answer from $CHATBOT$ may be incomplete, so it was not passed on.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "Paused: $CHATBOT$ says that it cannot answer.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "Paused: the window of $CHATBOT$ was closed. Start a new room.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomDownload": {
+    "message": "Download the conversation"
+  },
+  "roomDownloadData": {
+    "message": "Download its data"
+  },
+  "roomSummary": {
+    "message": "Download the summary of all rooms"
+  },
+  "resultShow": {
+    "message": "See what is in it"
+  }
+}

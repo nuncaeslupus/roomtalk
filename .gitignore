@@ -37,11 +37,8 @@ tmp/*-notes.md
 
 tmp/.arsenal-sessions/
 __pycache__/
-<<<<<<< HEAD
 
 # Tests and packages
 test-results/
 playwright-report/
 *.zip
-=======
->>>>>>> origin/main
