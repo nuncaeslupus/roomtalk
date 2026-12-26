@@ -9,10 +9,10 @@
     "message": "Open Roomtalk"
   },
   "checkTitle": {
-    "message": "Site check"
+    "message": "Check the pages of the chatbots"
   },
   "checkIntro": {
-    "message": "This looks at how the ChatGPT and Gemini pages are built, so that Roomtalk can use them. It takes about five minutes."
+    "message": "Use it when Roomtalk does not recognise a page of ChatGPT or Gemini. It takes about five minutes and makes a file that helps to fix it."
   },
   "checkLogin": {
     "message": "Log in to ChatGPT and Gemini in this browser first."
@@ -93,9 +93,6 @@
   },
   "resultDownload": {
     "message": "Download the file"
-  },
-  "tabCheck": {
-    "message": "Site check"
   },
   "roomTitle": {
     "message": "New room"
@@ -215,49 +212,22 @@
     "message": "Download its data"
   },
   "roomSummary": {
-    "message": "Download the summary of all rooms"
+    "message": "Download a report of the rooms"
   },
   "resultShow": {
     "message": "See what is in it"
   },
-  "tabDrive": {
-    "message": "Google Drive"
-  },
   "driveTitle": {
-    "message": "Google Drive test"
+    "message": "Save the rooms in Google Drive"
   },
   "driveIntro": {
-    "message": "Roomtalk makes a folder called Roomtalk in your Drive and saves the rooms there. You can move it or change its name. It sees only its own files, and a folder of yours if you choose one."
-  },
-  "driveFirst": {
-    "message": "Start the test"
-  },
-  "driveClose": {
-    "message": "Now close Chrome completely, open it again, come back here and press the button."
-  },
-  "driveSecond": {
-    "message": "Finish the test"
+    "message": "Roomtalk makes its own folder in your Drive, and you can move it or change its name. It cannot see your other files."
   },
   "driveCancelled": {
     "message": "Google did not give access. You can try again."
   },
   "driveChoose": {
-    "message": "Use a folder that I already have"
-  },
-  "driveCreate": {
-    "message": "Create a file"
-  },
-  "driveChange": {
-    "message": "Change the file"
-  },
-  "driveRead": {
-    "message": "Read it again"
-  },
-  "driveTrash": {
-    "message": "Move it to the trash"
-  },
-  "driveFile": {
-    "message": "Download the result"
+    "message": "Use another folder of mine"
   },
   "tabRooms": {
     "message": "Rooms"
@@ -370,13 +340,13 @@
     "message": "Disconnect"
   },
   "driveOff": {
-    "message": "Not connected. Rooms exist only in this browser until you download them."
+    "message": "Not connected: the rooms are only in this browser."
   },
   "driveOnChosen": {
-    "message": "Connected. Every room is saved in the folder that you chose."
+    "message": "Connected. The rooms are saved in the folder that you chose."
   },
   "driveOnOwn": {
-    "message": "Connected. Every room is saved in the Roomtalk folder of your Drive."
+    "message": "Connected. The rooms are saved in the Roomtalk folder."
   },
   "driveSignIn": {
     "message": "Google asks you to connect again. Until then, the rooms stay in this browser."
@@ -391,21 +361,30 @@
     "message": "Saved in Drive"
   },
   "savingInDrive": {
-    "message": "Not all is saved in Drive yet"
+    "message": "Saving in Drive"
   },
   "savedNowhere": {
-    "message": "This room exists only in this browser until you download it"
+    "message": "Only in this browser. Connect Google Drive in Settings to save it."
   },
   "roomFetching": {
     "message": "Reading it from Drive"
   },
   "roomNotFetched": {
-    "message": "It could not be read from Drive. Look at the Google Drive tab."
+    "message": "It could not be read from Drive. Look at Settings."
   },
   "driveGone": {
     "message": "The folder in Drive can’t be found, so some rooms are only in this browser. Connect again."
   },
   "driveClosed": {
     "message": "Google does not let Roomtalk save in that folder. You can move the Roomtalk folder into it instead."
+  },
+  "tabSettings": {
+    "message": "Settings"
+  },
+  "helpTitle": {
+    "message": "If something fails"
+  },
+  "roomSummaryHint": {
+    "message": "It says what happened at each step and how long it took. It has none of your questions or answers."
   }
 }

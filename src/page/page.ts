@@ -4,7 +4,7 @@ import { byId } from './dom.ts';
 import { setUpDrive } from './drive-view.ts';
 import { setUpRooms } from './rooms-view.ts';
 
-const SECTIONS = ['rooms', 'drive', 'check'] as const;
+const SECTIONS = ['rooms', 'settings'] as const;
 
 function show(section: (typeof SECTIONS)[number]): void {
   for (const name of SECTIONS) {
@@ -16,6 +16,6 @@ function show(section: (typeof SECTIONS)[number]): void {
 translatePage(document);
 setUpRooms();
 setUpCheck();
-void setUpDrive();
+setUpDrive();
 for (const name of SECTIONS) byId(`show-${name}`).addEventListener('click', () => show(name));
 show('rooms');
