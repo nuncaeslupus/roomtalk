@@ -94,17 +94,11 @@
   "resultDownload": {
     "message": "Descargar el archivo"
   },
-  "tabRoom": {
-    "message": "Sala"
-  },
   "tabCheck": {
     "message": "Comprobación"
   },
   "roomTitle": {
     "message": "Nueva sala"
-  },
-  "roomIntro": {
-    "message": "Dos chatbots responden a tu pregunta, se leen entre sí y vuelven a responder."
   },
   "roomQuestion": {
     "message": "Tu pregunta"
@@ -114,9 +108,6 @@
   },
   "roomLanguage": {
     "message": "Idioma de los mensajes"
-  },
-  "roomCount": {
-    "message": "Cuántas veces"
   },
   "roomTerms": {
     "message": "Entiendo que las condiciones de estos sitios pueden restringir el uso automático, y que una cuenta podría quedar limitada o bloqueada."
@@ -130,9 +121,6 @@
   "roomContinue": {
     "message": "Continuar"
   },
-  "roomSkip": {
-    "message": "Saltar esta sala"
-  },
   "roomVisible": {
     "message": "Deja visibles las dos ventanas de chat mientras funciona."
   },
@@ -145,32 +133,8 @@
   "roomStopped": {
     "message": "Parado"
   },
-  "roomNumber": {
-    "message": "Sala $NUMBER$ de $TOTAL$",
-    "placeholders": {
-      "number": {
-        "content": "$1"
-      },
-      "total": {
-        "content": "$2"
-      }
-    }
-  },
   "stepWaiting": {
-    "message": "$CHATBOT$ está respondiendo",
-    "placeholders": {
-      "chatbot": {
-        "content": "$1"
-      }
-    }
-  },
-  "stepAnswered": {
-    "message": "$CHATBOT$ ha respondido",
-    "placeholders": {
-      "chatbot": {
-        "content": "$1"
-      }
-    }
+    "message": "Respondiendo"
   },
   "pauseLogin": {
     "message": "En pausa: inicia sesión en $CHATBOT$ y continúa.",
@@ -229,7 +193,7 @@
     }
   },
   "pauseBlocked": {
-    "message": "En pausa: $CHATBOT$ dice que no puede responder.",
+    "message": "En pausa: $CHATBOT$ dice que no puede responder. Continuar sigue sin ello.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -237,7 +201,7 @@
     }
   },
   "pauseClosed": {
-    "message": "En pausa: se cerró la ventana de $CHATBOT$. Empieza una sala nueva.",
+    "message": "En pausa: se cerró la ventana de $CHATBOT$. Continuar abre el chat otra vez.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -294,5 +258,109 @@
   },
   "driveFile": {
     "message": "Descargar el resultado"
+  },
+  "tabRooms": {
+    "message": "Salas"
+  },
+  "toolTitle": {
+    "message": "Qué hacer"
+  },
+  "toolCompare": {
+    "message": "Comparar"
+  },
+  "toolCompareHint": {
+    "message": "La misma pregunta a todos los chatbots a la vez, con las respuestas una al lado de la otra."
+  },
+  "toolConversation": {
+    "message": "Conversación"
+  },
+  "toolConversationHint": {
+    "message": "Los chatbots se leen entre sí y mejoran sus respuestas por turnos."
+  },
+  "roomEvaluator": {
+    "message": "Quién valora las respuestas"
+  },
+  "roomNoEvaluator": {
+    "message": "Nadie"
+  },
+  "roomRounds": {
+    "message": "Rondas como máximo"
+  },
+  "evaluatorTitle": {
+    "message": "Valoración de $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listTitle": {
+    "message": "Tus salas"
+  },
+  "listSearch": {
+    "message": "Buscar"
+  },
+  "listArchived": {
+    "message": "Archivadas"
+  },
+  "listEmpty": {
+    "message": "No hay salas aquí."
+  },
+  "roomBack": {
+    "message": "Todas las salas"
+  },
+  "roomWaiting": {
+    "message": "Esperando su turno"
+  },
+  "roomPaused": {
+    "message": "En pausa"
+  },
+  "roomArchive": {
+    "message": "Archivar"
+  },
+  "roomRestore": {
+    "message": "Sacar del archivo"
+  },
+  "roomDelete": {
+    "message": "Eliminar"
+  },
+  "deleteTitle": {
+    "message": "¿Eliminar esta sala?"
+  },
+  "deleteText": {
+    "message": "Se quita de Roomtalk. Los chats siguen en las páginas de los chatbots."
+  },
+  "deleteYes": {
+    "message": "Eliminar"
+  },
+  "deleteNo": {
+    "message": "Conservarla"
+  },
+  "stepNoAnswer": {
+    "message": "Aún sin respuesta"
+  },
+  "pauseUnsure": {
+    "message": "En pausa: Chrome se cerró mientras el mensaje iba a $CHATBOT$. Si no lo ves en tus chats de allí, Continuar lo envía en un chat nuevo.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ mostró un aviso, así que ninguna sala le envía mensajes. Lee antes el aviso en su página.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "Volver a usar $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
   }
 }

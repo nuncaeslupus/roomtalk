@@ -5,8 +5,9 @@
   --soft: light-dark(#f1f5f3, #1d2623);
   font: 16px/1.5 system-ui, sans-serif;
 }
-body { margin: 0; }
-main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem; }
+/* Chrome shrinks the text of extension pages unless told otherwise. */
+body { margin: 0; font-size: 1rem; }
+main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem; }
 h1 { color: var(--accent); margin: 0; }
 h2 { margin-top: 1.5rem; font-size: 1.2rem; }
 .notice { background: var(--soft); border-left: 4px solid var(--accent); padding: 0.75rem 1rem; }
@@ -31,8 +32,31 @@ textarea, select, input[type='number'] { box-sizing: border-box; width: 100%; fo
 .row button { margin-right: 0.5rem; }
 .check { display: flex; gap: 0.75rem; align-items: start; }
 .check > span { font-weight: 400; margin: 0; }
-#files { display: flex; flex-direction: column; gap: 0.5rem; }
-#files a { color: var(--accent); }
+.files { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.files a { color: var(--accent); }
 .plain { list-style: none; padding: 0; }
 .good::before { content: '✓ '; color: var(--accent); }
 .bad::before { content: '✗ '; color: light-dark(#a33, #f99); }
+.hint { opacity: 0.75; font-size: 0.9rem; }
+.quiet { background: var(--soft); color: inherit; font-weight: 400; }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 600; }
+fieldset .check { margin: 0.5rem 0; }
+#new-room { max-width: 38rem; }
+#new-room button:not(.quiet) { margin-top: 0.5rem; }
+input[type='search'] { box-sizing: border-box; width: 100%; font: inherit; padding: 0.5rem; }
+#list-tools { align-items: end; }
+#list-tools .check { flex: 0 0 auto; padding-bottom: 0.6rem; }
+#room-list li { padding: 0.75rem 0; border-bottom: 1px solid var(--soft); }
+#room-list a { display: block; color: var(--accent); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#room-question { white-space: pre-wrap; overflow-wrap: anywhere; }
+.buttons { margin: 1rem 0; }
+#steps { display: grid; gap: 1rem; }
+#steps.compare { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.answer { background: var(--soft); border-radius: 0.5rem; padding: 0 1rem 1rem; min-width: 0; }
+.answer.wide { grid-column: 1 / -1; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+dialog { border: 0; border-radius: 0.75rem; max-width: 26rem; background: light-dark(#fff, #161d1a); color: inherit; }
+dialog::backdrop { background: #0008; }
+#back { margin-top: 1.5rem; }

@@ -1,5 +1,6 @@
 /** Runs inside a chat page: sends one message at most once, and says when its answer is complete. */
 import type { ChatbotPlugin, Message, PageState } from '../plugins/types.ts';
+import { maskElement } from '../site-check/mask.ts';
 import type { ChatEvent, ChatOrder, Settled } from '../shared/messages.ts';
 import { takeCode } from './code.ts';
 
@@ -13,6 +14,7 @@ const NO_CODE_QUIET_MS = 8_000;
 const PROBLEM_MS = 5_000;
 const UNKNOWN_MS = 20_000;
 const ANSWER_MS = 10 * 60_000;
+const MAX_SHAPE = 40_000;
 
 type Emit = (event: ChatEvent) => Promise<unknown>;
 type Delivery = Extract<ChatOrder, { chat: 'deliver' }>;
@@ -52,9 +54,18 @@ export class ChatPage {
       let result = await this.sendOnce(order, key, active);
       if (!active()) return;
       if (!result) {
-        await this.emit({ ...about, event: 'sent', chatId: chatId() }).catch(() => {});
-        result = await this.watch(order, active);
+        // The address of a new chat can take a moment. Without it the chat is lost if Chrome closes.
+        let told: string | null | undefined;
+        const tellId = (): void => {
+          if (told === chatId()) return;
+          told = chatId();
+          void this.emit({ ...about, event: 'sent', chatId: told }).catch(() => (told = undefined));
+        };
+        tellId();
+        const timer = setInterval(tellId, POLL_MS);
+        result = await this.watch(order, active).finally(() => clearInterval(timer));
       }
+      if (result.outcome !== 'answered' && result.outcome !== 'timeout') result = { ...result, shape: this.shape() };
       // The background may be restarting: insist until it takes the result.
       while (active()) {
         const taken = await this.emit({ ...about, event: 'settled', chatId: chatId(), result }).catch(() => false);
@@ -100,14 +111,26 @@ export class ChatPage {
     const taken = takeCode(join(answers), order.room, order.turn);
     if (!taken) {
       const text = order.acceptAsIs ? this.firstAnswer(`RT-${order.room}-${order.turn}-`) : '';
-      return text ? { outcome: 'answered', code: null, text } : { outcome: 'no-code' };
+      return text ? { outcome: 'answered', code: null, text, copies: this.copies(order) } : { outcome: 'no-code' };
     }
-    if (taken.text) return { outcome: 'answered', code: taken.status, text: taken.text };
+    const copies = this.copies(order);
+    if (taken.text) return { outcome: 'answered', code: taken.status, text: taken.text, copies };
 
     // Only the code: it was asked for again, so the answer is the one before that request.
     const all = this.plugin.read(this.doc).filter((item) => item.role === 'assistant');
     const text = all.at(-1 - answers.length)?.markdown ?? '';
-    return text || taken.status === 'blocked' ? { outcome: 'answered', code: taken.status, text } : { outcome: 'no-code' };
+    return text || taken.status === 'blocked' ? { outcome: 'answered', code: taken.status, text, copies } : { outcome: 'no-code' };
+  }
+
+  /** Only the message itself offers the code for "blocked"; the request for the code does not. */
+  private copies({ room, turn }: Delivery): number {
+    const mark = `RT-${room}-${turn}-blocked`;
+    return this.plugin.read(this.doc).filter((item) => item.role === 'user' && item.markdown.replaceAll('\\', '').includes(mark)).length;
+  }
+
+  /** What the page looks like, without a word of what it says. */
+  private shape(): string {
+    return maskElement(this.doc.querySelector('main') ?? this.doc.body, new Set()).slice(0, MAX_SHAPE);
   }
 
   /** The answer to the message itself, not to the request for the code. */

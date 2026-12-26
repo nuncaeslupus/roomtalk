@@ -9,41 +9,77 @@
   <body>
     <main>
       <h1>Roomtalk</h1>
-      <nav id="tabs" hidden>
-        <button id="show-room" data-i18n="tabRoom"></button>
+      <nav id="tabs">
+        <button id="show-rooms" data-i18n="tabRooms"></button>
         <button id="show-drive" data-i18n="tabDrive"></button>
         <button id="show-check" data-i18n="tabCheck"></button>
       </nav>
 
-      <section id="room" hidden>
-        <form id="new-room">
-          <h2 data-i18n="roomTitle"></h2>
-          <p data-i18n="roomIntro"></p>
-          <label><span data-i18n="roomQuestion"></span><textarea name="question" rows="4" required></textarea></label>
-          <div class="row">
-            <label><span data-i18n="roomFirst"></span><select name="first"></select></label>
-            <label><span data-i18n="roomLanguage"></span>
-              <select name="language"><option value="en" lang="en"></option><option value="es" lang="es"></option></select>
-            </label>
-            <label><span data-i18n="roomCount"></span><input name="rooms" type="number" min="1" max="20" value="1" required /></label>
+      <section id="rooms">
+        <div id="warnings" aria-live="polite"></div>
+
+        <section id="all-rooms">
+          <form id="new-room">
+            <h2 data-i18n="roomTitle"></h2>
+            <fieldset>
+              <legend data-i18n="toolTitle"></legend>
+              <label class="check"><input name="tool" type="radio" value="compare" checked />
+                <span><strong data-i18n="toolCompare"></strong><br /><span data-i18n="toolCompareHint"></span></span></label>
+              <label class="check"><input name="tool" type="radio" value="conversation" />
+                <span><strong data-i18n="toolConversation"></strong><br /><span data-i18n="toolConversationHint"></span></span></label>
+            </fieldset>
+            <label><span data-i18n="roomQuestion"></span><textarea name="question" rows="4" required></textarea></label>
+            <div class="row">
+              <label data-tool="compare"><span data-i18n="roomEvaluator"></span>
+                <select name="evaluator"><option value="" data-i18n="roomNoEvaluator"></option></select></label>
+              <label data-tool="conversation"><span data-i18n="roomFirst"></span><select name="first"></select></label>
+              <label data-tool="conversation"><span data-i18n="roomRounds"></span>
+                <input name="rounds" type="number" min="1" max="10" value="3" required /></label>
+              <label><span data-i18n="roomLanguage"></span>
+                <select name="language"><option value="en" lang="en"></option><option value="es" lang="es"></option></select>
+              </label>
+            </div>
+            <label class="check notice"><input name="terms" type="checkbox" required /><span data-i18n="roomTerms"></span></label>
+            <button data-i18n="roomStart"></button>
+          </form>
+
+          <h2 data-i18n="listTitle"></h2>
+          <div id="list-tools" class="row">
+            <label><span data-i18n="listSearch"></span><input id="search" type="search" /></label>
+            <label class="check"><input id="show-archived" type="checkbox" /><span data-i18n="listArchived"></span></label>
           </div>
-          <label class="check notice"><input name="terms" type="checkbox" required /><span data-i18n="roomTerms"></span></label>
-          <button data-i18n="roomStart"></button>
-        </form>
-        <section id="current" hidden aria-live="polite">
-          <h2 id="room-status"></h2>
-          <p id="room-hint"></p>
-          <ol id="steps"></ol>
-          <div class="row">
+          <ul id="room-list" class="plain"></ul>
+          <p id="no-rooms" class="hint" data-i18n="listEmpty"></p>
+          <p class="files"><a id="file-summary" data-i18n="roomSummary"></a></p>
+        </section>
+
+        <section id="current" hidden>
+          <button id="back" class="quiet" data-i18n="roomBack"></button>
+          <h2 id="room-question"></h2>
+          <p id="room-status" class="notice" role="status"></p>
+          <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
+          <div class="row buttons">
             <button id="continue" data-i18n="roomContinue"></button>
-            <button id="skip" data-i18n="roomSkip"></button>
             <button id="stop" data-i18n="roomStop"></button>
           </div>
-          <p id="files">
+          <div id="steps"></div>
+          <p id="files" class="files">
             <a id="file-text" data-i18n="roomDownload"></a>
             <a id="file-data" data-i18n="roomDownloadData"></a>
-            <a id="file-summary" data-i18n="roomSummary"></a>
           </p>
+          <div class="row buttons">
+            <button id="archive" class="quiet" data-i18n="roomArchive"></button>
+            <button id="restore" class="quiet" data-i18n="roomRestore"></button>
+            <button id="delete" class="quiet" data-i18n="roomDelete"></button>
+          </div>
+          <dialog id="delete-dialog">
+            <form method="dialog">
+              <h2 data-i18n="deleteTitle"></h2>
+              <p data-i18n="deleteText"></p>
+              <button value="delete" data-i18n="deleteYes"></button>
+              <button value="" class="quiet" data-i18n="deleteNo" autofocus></button>
+            </form>
+          </dialog>
         </section>
       </section>
 
@@ -58,7 +94,7 @@
         <a id="drive-file" class="button" data-i18n="driveFile"></a>
       </section>
 
-      <section id="check">
+      <section id="check" hidden>
       <h2 data-i18n="checkTitle"></h2>
       <p data-i18n="checkIntro"></p>
       <ul>
