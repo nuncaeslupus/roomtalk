@@ -3,14 +3,13 @@
  * Its result has no names, addresses or IDs.
  */
 import { StorageError } from '../types.ts';
-import { drive, makeOwnFolder, useFolder } from './index.ts';
-import { access, chooseFolder } from './sign-in.ts';
+import { drive } from './index.ts';
 
 export const TEST_KEY = 'driveTest';
 const SESSION_KEY = 'driveTestOpen';
 
 export interface Check {
-  name: 'choose' | 'create' | 'change' | 'read' | 'trash';
+  name: 'connect' | 'create' | 'change' | 'read' | 'trash';
   ok: boolean;
   /** How it worked, or why it did not. */
   detail: string;
@@ -31,44 +30,26 @@ async function check(checks: Check[], name: Check['name'], work: () => Promise<s
   return result.ok;
 }
 
-/** Google does not say whether files can be created in a chosen folder, so both ways of asking are tried. */
-async function chooseAndCreate(checks: Check[], file: { id: string }): Promise<boolean> {
-  const failures: string[] = [];
-  for (const way of ['code', 'token'] as const) {
-    try {
-      const folder = await chooseFolder(way);
-      if (!folder) throw new StorageError('refused', 'no folder came back');
-      await access(null, true);
-      await useFolder(folder, true);
-      file.id = (await drive.newIds(1))[0]!;
-      await drive.save({ id: file.id, name: 'roomtalk-test.md', text: 'first' });
-      checks.push({ name: 'choose', ok: true, detail: way }, { name: 'create', ok: true, detail: 'in the chosen folder' });
-      return true;
-    } catch (error) {
-      if (error instanceof StorageError && error.reason === 'cancelled') throw error;
-      failures.push(`${way}: ${error instanceof StorageError ? error.message : 'unexpected'}`);
-    }
-  }
-  checks.push({ name: 'choose', ok: false, detail: failures.join('; ') });
-  return check(checks, 'create', async () => {
-    await access(null, true);
-    await makeOwnFolder();
-    file.id = (await drive.newIds(1))[0]!;
-    await drive.save({ id: file.id, name: 'roomtalk-test.md', text: 'first' });
-    return 'in its own folder';
-  });
-}
-
 export async function firstPart(): Promise<DriveTest> {
   const checks: Check[] = [];
-  const file = { id: '' };
-  if (await chooseAndCreate(checks, file)) {
+  let file: string | null = null;
+  const connected = await check(checks, 'connect', async () => {
+    if (!(await drive.isConnected())) await drive.connect();
+    return '';
+  });
+  const created = connected && (await check(checks, 'create', async () => {
+    const id = (await drive.newIds(1))[0]!;
+    await drive.save({ id, name: 'roomtalk-test.md', text: 'first' });
+    file = id;
+    return '';
+  }));
+  if (created) {
     await check(checks, 'change', async () => {
-      await drive.save({ id: file.id, name: 'roomtalk-test.md', text: 'second' });
+      await drive.save({ id: file!, name: 'roomtalk-test.md', text: 'second' });
       return '';
     });
   }
-  const test: DriveTest = { version: 1, file: file.id || null, checks };
+  const test: DriveTest = { version: 1, file, checks };
   await chrome.storage.session.set({ [SESSION_KEY]: true });
   await chrome.storage.local.set({ [TEST_KEY]: test });
   return test;

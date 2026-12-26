@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { drive, useFolder } from '../../src/storage/drive/index.ts';
+import { drive, driveSettings, useChosenFolder, useFolder } from '../../src/storage/drive/index.ts';
 import { chooseFolder } from '../../src/storage/drive/sign-in.ts';
 import { firstPart, report, secondPart } from '../../src/storage/drive/test.ts';
 
@@ -8,6 +8,8 @@ interface PretendFile {
   parent: string | undefined;
   text: string;
   trashed: boolean;
+  /** Marked as the folder that Roomtalk made. */
+  own: boolean;
 }
 
 const BACK = 'https://extension.example/';
@@ -37,13 +39,15 @@ async function pretendDrive(address: string, init: RequestInit = {}): Promise<Re
   if (url.pathname.endsWith('/about')) return json({ user: { emailAddress: 'secret@example.com' } });
   if (url.pathname.endsWith('/generateIds')) return json({ ids: Array.from({ length: Number(url.searchParams.get('count')) }, () => crypto.randomUUID()) });
 
+  if (url.searchParams.has('q')) return json({ files: [...files].filter(([, file]) => file.own && !file.trashed).map(([id]) => ({ id })) });
+
   const body = String(init.body ?? '');
   const parts = body.startsWith('--') ? body.split('\r\n') : [];
-  const data = JSON.parse(parts[3] ?? (body || '{}')) as { id?: string; name?: string; parents?: string[]; trashed?: boolean };
+  const data = JSON.parse(parts[3] ?? (body || '{}')) as { id?: string; name?: string; parents?: string[]; trashed?: boolean; appProperties?: object };
   if (init.method === 'POST') {
     if (files.has(data.id!)) return refuse(409, 'fileIdInUse');
     if (closedFolder && data.parents?.[0] === 'chosen-secret') return refuse(404, 'notFound');
-    files.set(data.id!, { name: data.name!, parent: data.parents?.[0], text: parts[7] ?? '', trashed: false });
+    files.set(data.id!, { name: data.name!, parent: data.parents?.[0], text: parts[7] ?? '', trashed: false, own: 'appProperties' in data });
     return json({ id: data.id });
   }
   const file = files.get(url.pathname.split('/').at(-1)!);
@@ -82,6 +86,7 @@ beforeEach(() => {
 
 test('test_drive_asks_only_for_its_own_files', async () => {
   await drive.connect();
+  await useChosenFolder();
   expect(new Set(flows.map((query) => query.get('scope')))).toEqual(new Set(['https://www.googleapis.com/auth/drive.file']));
 });
 
@@ -108,8 +113,8 @@ test('test_drive_saving_twice_keeps_one_file_with_the_last_text', async () => {
 });
 
 test('test_drive_answer_for_another_request_is_refused', async () => {
-  answerFlow = () => `${BACK}#access_token=stolen&state=other&expires_in=3600`;
-  await expect(chooseFolder('token')).rejects.toMatchObject({ reason: 'refused' });
+  answerFlow = () => `${BACK}#picked_file_ids=stolen&state=other&expires_in=3600`;
+  await expect(chooseFolder()).rejects.toMatchObject({ reason: 'refused' });
 });
 
 test('test_drive_report_has_no_names', async () => {
@@ -117,12 +122,25 @@ test('test_drive_report_has_no_names', async () => {
   const text = report(done);
   expect(JSON.parse(text)).toMatchObject({ drive_checks_passed: 5 });
   expect(text).not.toMatch(/secret|token-/);
-  expect([...files.values()].every((file) => file.trashed)).toBe(true);
+  expect([...files.values()].filter((file) => !file.trashed).map((file) => file.name)).toEqual(['Roomtalk']);
 });
 
-test('test_drive_test_uses_its_own_folder_when_the_chosen_one_is_closed', async () => {
+test('test_drive_finds_its_own_folder_again', async () => {
+  await drive.connect();
+  const { folder } = (await driveSettings())!;
+  await drive.disconnect();
+  await drive.connect();
+  expect(await driveSettings()).toMatchObject({ folder, chosen: false });
+  expect(files.size).toBe(1);
+});
+
+test('test_drive_keeps_the_old_folder_when_the_chosen_one_is_closed', async () => {
+  await drive.connect();
+  const before = await driveSettings();
   closedFolder = true;
-  const { checks } = await firstPart();
-  expect(checks.map((check) => [check.name, check.ok])).toEqual([['choose', false], ['create', true], ['change', true]]);
-  expect(checks[1]!.detail).toBe('in its own folder');
+  await expect(useChosenFolder()).rejects.toMatchObject({ reason: 'gone' });
+  expect(await driveSettings()).toEqual(before);
+  closedFolder = false;
+  await useChosenFolder();
+  expect(await driveSettings()).toMatchObject({ folder: 'chosen-secret', chosen: true });
 });

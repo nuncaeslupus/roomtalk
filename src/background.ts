@@ -1,4 +1,5 @@
 import { handleEvent, handleOrder, wakeUp } from './core/runner.ts';
+import { SAVE_ALARM, saveAll } from './core/saver.ts';
 import type { ChatEvent, RoomOrder } from './shared/messages.ts';
 
 chrome.action.onClicked.addListener(() => {
@@ -17,6 +18,11 @@ chrome.runtime.onMessage.addListener((message: ChatEvent | RoomOrder, sender, re
   return true;
 });
 
-chrome.alarms.onAlarm.addListener(() => void wakeUp());
+chrome.alarms.onAlarm.addListener(({ name }) => void (name === SAVE_ALARM ? saveAll() : wakeUp()));
+
+// Every change of a room, and new access to a storage, is a reason to look for something to save.
+chrome.storage.onChanged.addListener((changes) => {
+  if (Object.keys(changes).some((key) => key.startsWith('room:') || key.startsWith('drive'))) void saveAll();
+});
 chrome.runtime.onStartup.addListener(() => void wakeUp());
 chrome.runtime.onInstalled.addListener(() => void wakeUp());

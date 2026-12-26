@@ -57,6 +57,7 @@
           <button id="back" class="quiet" data-i18n="roomBack"></button>
           <h2 id="room-question"></h2>
           <p id="room-status" class="notice" role="status"></p>
+          <p id="room-saved" class="hint"></p>
           <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
           <div class="row buttons">
             <button id="continue" data-i18n="roomContinue"></button>
@@ -84,11 +85,18 @@
       </section>
 
       <section id="drive" hidden>
-        <h2 data-i18n="driveTitle"></h2>
+        <h2 data-i18n="tabDrive"></h2>
         <p data-i18n="driveIntro"></p>
+        <p id="drive-state" class="notice" role="status"></p>
+        <div class="row buttons">
+          <button id="drive-connect" data-i18n="driveConnect"></button>
+          <button id="drive-choose" class="quiet" data-i18n="driveChoose"></button>
+          <button id="drive-disconnect" class="quiet" data-i18n="driveDisconnect"></button>
+        </div>
+        <p id="drive-cancelled" class="notice" role="alert" hidden></p>
+        <h2 data-i18n="driveTitle"></h2>
         <ul id="drive-checks" class="plain" aria-live="polite"></ul>
         <p id="drive-close" class="notice" data-i18n="driveClose"></p>
-        <p id="drive-cancelled" class="notice" data-i18n="driveCancelled" hidden></p>
         <button id="drive-first" data-i18n="driveFirst"></button>
         <button id="drive-second" data-i18n="driveSecond"></button>
         <a id="drive-file" class="button" data-i18n="driveFile"></a>

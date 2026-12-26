@@ -89,18 +89,41 @@ export async function useFolder(folder: string, chosen: boolean): Promise<void> 
   await chrome.storage.local.set({ [SETTINGS_KEY]: { folder, chosen, account } satisfies DriveSettings });
 }
 
-export async function makeOwnFolder(): Promise<void> {
+/** Marks the folder that Roomtalk made, so that it is found again whatever its name and place. */
+const OWN = { roomtalk: 'folder' };
+
+async function useOwnFolder(): Promise<void> {
+  const query = "appProperties has { key='roomtalk' and value='folder' } and trashed = false";
+  const answer = await call(`${FILES}?${new URLSearchParams({ q: query, orderBy: 'createdTime', fields: 'files(id)' })}`);
+  let id = ((await answer.json()) as { files: { id: string }[] }).files[0]?.id;
+  if (!id) {
+    id = (await newIds(1))[0]!;
+    await call(`${FILES}?fields=id`, { method: 'POST', ...asJson({ id, name: 'Roomtalk', mimeType: FOLDER_TYPE, appProperties: OWN }) });
+  }
+  await useFolder(id, false);
+}
+
+async function isThere(folder: string): Promise<boolean> {
+  const answer = await call(`${FILES}/${folder}?fields=trashed`).catch(() => null);
+  return answer !== null && !((await answer.json()) as { trashed?: boolean }).trashed;
+}
+
+/** Uses a folder that the user already has. Google may not let us write in it, so that is tried first. */
+export async function useChosenFolder(): Promise<void> {
+  const folder = await chooseFolder();
+  await access(null, true);
   const [id] = await newIds(1);
-  await call(`${FILES}?fields=id`, { method: 'POST', ...asJson({ id, name: 'Roomtalk', mimeType: FOLDER_TYPE }) });
-  await useFolder(id!, false);
+  await save({ id: id!, name: 'roomtalk-test.md', folder, text: '' });
+  await drive.trash(id!);
+  await useFolder(folder, true);
 }
 
 export const drive: StoragePlugin = {
   id: 'drive',
   async connect() {
-    const folder = await chooseFolder('code');
-    await access(null, true);
-    await (folder ? useFolder(folder, true) : makeOwnFolder());
+    const before = await driveSettings();
+    await access(before?.account ?? null, true);
+    await (before?.chosen && (await isThere(before.folder)) ? useFolder(before.folder, true) : useOwnFolder());
   },
   async disconnect() {
     await forgetAccess();

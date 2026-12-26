@@ -227,10 +227,10 @@
     "message": "Prueba de Google Drive"
   },
   "driveIntro": {
-    "message": "Roomtalk pide acceso solo a los archivos que crea y a la carpeta que elijas. No puede ver nada más de tu Drive."
+    "message": "Roomtalk crea una carpeta llamada Roomtalk en tu Drive y guarda allí las salas. Puedes moverla o cambiarle el nombre. Solo ve sus propios archivos, y una carpeta tuya si la eliges."
   },
   "driveFirst": {
-    "message": "Elegir una carpeta y empezar"
+    "message": "Empezar la prueba"
   },
   "driveClose": {
     "message": "Ahora cierra Chrome del todo, ábrelo otra vez, vuelve aquí y pulsa el botón."
@@ -242,10 +242,10 @@
     "message": "Google no ha dado acceso. Puedes intentarlo otra vez."
   },
   "driveChoose": {
-    "message": "Elegir una carpeta"
+    "message": "Usar una carpeta que ya tengo"
   },
   "driveCreate": {
-    "message": "Crear un archivo dentro"
+    "message": "Crear un archivo"
   },
   "driveChange": {
     "message": "Cambiar el archivo"
@@ -328,7 +328,7 @@
     "message": "¿Eliminar esta sala?"
   },
   "deleteText": {
-    "message": "Se quita de Roomtalk. Los chats siguen en las páginas de los chatbots."
+    "message": "Se quita de Roomtalk, y su carpeta va a la papelera de tu Drive si estaba guardada allí. Los chats siguen en las páginas de los chatbots."
   },
   "deleteYes": {
     "message": "Eliminar"
@@ -362,5 +362,50 @@
         "content": "$1"
       }
     }
+  },
+  "driveConnect": {
+    "message": "Conectar con Google Drive"
+  },
+  "driveDisconnect": {
+    "message": "Desconectar"
+  },
+  "driveOff": {
+    "message": "Sin conectar. Las salas solo están en este navegador hasta que las descargues."
+  },
+  "driveOnChosen": {
+    "message": "Conectado. Cada sala se guarda en la carpeta que elegiste."
+  },
+  "driveOnOwn": {
+    "message": "Conectado. Cada sala se guarda en la carpeta Roomtalk de tu Drive."
+  },
+  "driveSignIn": {
+    "message": "Google pide que conectes otra vez. Hasta entonces, las salas siguen en este navegador."
+  },
+  "driveFull": {
+    "message": "Tu Drive está lleno, así que algunas salas solo están en este navegador."
+  },
+  "driveProblem": {
+    "message": "Algunas salas no se han podido guardar. Roomtalk lo vuelve a intentar solo."
+  },
+  "savedInDrive": {
+    "message": "Guardada en Drive"
+  },
+  "savingInDrive": {
+    "message": "Aún no está todo guardado en Drive"
+  },
+  "savedNowhere": {
+    "message": "Esta sala solo está en este navegador hasta que la descargues"
+  },
+  "roomFetching": {
+    "message": "Leyéndola de Drive"
+  },
+  "roomNotFetched": {
+    "message": "No se ha podido leer de Drive. Mira la pestaña de Google Drive."
+  },
+  "driveGone": {
+    "message": "No se encuentra la carpeta de Drive, así que algunas salas solo están en este navegador. Conecta otra vez."
+  },
+  "driveClosed": {
+    "message": "Google no deja que Roomtalk guarde en esa carpeta. En su lugar, puedes mover la carpeta Roomtalk dentro de ella."
   }
 }

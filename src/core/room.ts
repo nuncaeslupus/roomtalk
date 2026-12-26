@@ -57,6 +57,8 @@ export interface Room {
   createdAt: string;
   updatedAt: string;
   archived: boolean;
+  /** Its messages are only in the storage; here it is just an entry in the list. */
+  textAway: boolean;
   area: ScreenArea;
   /** Where each chat is open now. */
   tabs: Record<string, number>;
@@ -79,7 +81,7 @@ export function createRoom(request: RoomRequest, area: ScreenArea): Room {
     version: 2, id: newRoomId(), ...rest,
     status: 'waiting', pauseReason: null, pauses: [], shapes: [],
     limits: { rounds, minutes: 30 }, usedMs: 0, runningSince: null,
-    createdAt: now, updatedAt: now, archived: false, area, tabs: {}, steps: [],
+    createdAt: now, updatedAt: now, archived: false, textAway: false, area, tabs: {}, steps: [],
   };
 }
 

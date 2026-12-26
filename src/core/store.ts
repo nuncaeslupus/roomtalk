@@ -46,7 +46,7 @@ export function fromVersion1(old: OldRoom): Room {
     chatbots: old.chatbots, evaluator: null,
     status: old.status === 'done' ? 'done' : 'stopped', pauseReason: null, pauses: old.pauses, shapes: [],
     limits: { rounds: 2, minutes: 30 }, usedMs: 0, runningSince: null,
-    createdAt, updatedAt: old.steps.at(-1)!.endedAt ?? createdAt, archived: false,
+    createdAt, updatedAt: old.steps.at(-1)!.endedAt ?? createdAt, archived: false, textAway: false,
     area: { left: 0, top: 0, width: 1200, height: 800 }, tabs: {},
     steps: old.steps.map((step, index) => ({
       ...step, round: Math.floor(index / old.chatbots.length) + 1, chat: step.chatbot, problem: null, copies: 1, authors: null,

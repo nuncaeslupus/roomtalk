@@ -17,7 +17,7 @@ Milestone 1 showed that ChatGPT and Gemini can talk to each other from the owner
 ### What the owner does
 
 1. **Google app, about 15 minutes (T2).** Google only lets an extension use Drive if someone registers it. The owner creates that registration in their Google account with a step by step guide, and gives the public client ID. It is not a secret, and no key goes in the repository.
-2. **Drive test, about 5 minutes (T2).** Press one button, choose a folder, and send back the result.
+2. **Drive test, about 5 minutes (T2).** Press one button, close and open Chrome, and send back the result.
 3. **The trial (T10).** Ten Compare rooms, three of them with Chrome closed in the middle.
 
 T1, T3 to T7 and T9 can be built without waiting for the owner.
@@ -98,7 +98,7 @@ The extension asks only for `drive.file`, which gives access to files that it cr
 ### What each task delivers
 
 - **T1**: sign-in, folder choice, and saving, reading and trashing a file, tested against a pretend Drive.
-- **T2**: the owner registers the Google app and runs five checks on the real Drive: choose a folder, create a file inside, change it, read it after Chrome restarts, and move it to the trash.
+- **T2**: the owner registers the Google app and runs five checks on the real Drive: connect, create a file in the folder that Roomtalk makes, change it, read it after Chrome restarts, and move it to the trash.
 - **T3**: many rooms in the browser, one sending at a time.
 - **T4**: an unfinished room goes on by itself when Chrome opens again.
 - **T5**: the line between the runner and the tools, so Compare, Research and Debate need no change in the runner.
@@ -165,6 +165,7 @@ The extension asks only for `drive.file`, which gives access to files that it cr
 | T6 | `rooms_over_limit == 0` | 0 | `pnpm vitest run tests/unit/stop.test.ts` | this PR | local | 2026-12-26 |
 | T7 | `names_seen_by_evaluator == 0` | 0 | `pnpm vitest run tests/unit/compare.test.ts` | this PR | local | 2026-12-26 |
 | T9 | `clicks_after_start == 0` | 0 | `pnpm exec playwright test compare.spec` | this PR | local | 2026-12-26 |
+| T8 | `lost_finished_answers == 0` | 0 | `pnpm vitest run tests/unit/saver.test.ts` fails the save at every step; `pnpm exec playwright test drive.spec` restarts Chrome after a failed save | this PR | local | 2026-12-26 |
 
 ---
 
