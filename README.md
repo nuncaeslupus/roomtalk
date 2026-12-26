@@ -8,6 +8,7 @@ two turns by themselves. Nothing is ready for general use.
 
 - [What it will do](status/specification.md)
 - [Plan of the current milestone](status/plan.md)
+- [Plan of milestone 1, the proof](status/plan-milestone-1.md)
 - [Ideas and decisions](status/ideas.md)
 
 ## Try it by hand

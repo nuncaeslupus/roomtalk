@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="arsenal-source-sha256" content="03d0172f01455aee2aecbeb3eaaeb8f5ce6c21fc213ba6aa73586a8ea4504f31">
-<title>roomtalk — Plan: Roomtalk milestone 1, the proof (annotatable)</title>
+<meta name="arsenal-source-sha256" content="9538e00af4072492bc125d167434929e9ab8d2076c561e1cd43652006fc0981f">
+<title>Roomtalk — Plan: Roomtalk milestone 2, Compare (annotatable)</title>
 <style>:root{
   --bg:#fbfaf7;--fg:#1d1c1a;--muted:#5f5c56;--line:#e3ded4;
   --card:#ffffff;--accent:#0f766e;--accent2:#9a4a0b;--chip:#e8efed;
@@ -225,18 +225,18 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
 <body>
 <div class="topbar">
   <div class="wrap">
-    <div class="brand">roomtalk — Plan: Roomtalk milestone 1, the proof<small>annotatable reader · 2026-12-25</small></div>
+    <div class="brand">Roomtalk — Plan: Roomtalk milestone 2, Compare<small>annotatable reader · 2026-12-26</small></div>
     <span class="savestate ok" id="savestate">✓ Auto-saving</span>
     <button class="btn" id="btn-import">Import</button>
     <button class="btn primary" id="btn-export">Save / Export</button>
   </div>
 </div>
-<div class="statusbar"><div class="wrap"><span class="count" id="count">0 / 14 notes</span><span class="hint"> · notes save automatically; <strong>Save / Export</strong> keeps a file you can send back</span></div></div>
+<div class="statusbar"><div class="wrap"><span class="count" id="count">0 / 16 notes</span><span class="hint"> · notes save automatically; <strong>Save / Export</strong> keeps a file you can send back</span></div></div>
 <div id="warnbar"><div class="wrap"><strong>Heads up —</strong> this browser isn't storing your notes automatically (private/incognito mode or restricted file view). Tap <strong>Save / Export</strong> regularly.</div></div>
 
 <div class="wrap">
   <div class="hero">
-    <h1>roomtalk — Plan: Roomtalk milestone 1, the proof</h1>
+    <h1>Roomtalk — Plan: Roomtalk milestone 2, Compare</h1>
     <p>Read at your own pace and leave a note on any point you want to discuss.</p>
   </div>
   <details class="help">
@@ -256,13 +256,15 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
 <li><a href="#s-plan-technical-solution">Technical solution</a></li>
 <li class="sub"><a href="#s-plan-what-the-owner-does">What the owner does</a></li>
 <li class="sub"><a href="#s-plan-architecture-overview">Architecture overview</a></li>
+<li class="sub"><a href="#s-plan-google-drive-with-the-narrow-per">Google Drive with the narrow permission</a></li>
 <li class="sub"><a href="#s-plan-data-flow">Data flow</a></li>
 <li class="sub"><a href="#s-plan-state-changes">State changes</a></li>
 <li class="sub"><a href="#s-plan-technology-choices">Technology choices</a></li>
+<li class="sub"><a href="#s-plan-decisions-to-confirm">Decisions to confirm</a></li>
 <li class="sub"><a href="#s-plan-out-of-scope">Out of scope</a></li>
 <li><a href="#s-plan-implementation-tasks">Implementation tasks</a></li>
 <li class="sub"><a href="#s-plan-what-each-task-delivers">What each task delivers</a></li>
-<li class="sub"><a href="#s-plan-what-the-proof-decides">What the proof decides</a></li>
+<li class="sub"><a href="#s-plan-risks">Risks</a></li>
 <li class="sub"><a href="#s-plan-dependency-graph">Dependency graph</a></li>
 <li><a href="#s-plan-evidence-log">Evidence log</a></li>
 <li><a href="#s-plan-sign-off">Sign-off</a></li>
@@ -271,49 +273,62 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
   <section class="part">
 <article class="sec l2" id="s-plan-intro" data-ref="PLAN · intro" data-label="Preamble &amp; scope" data-part="Plan">
 <h3 class="sec-h"><span class="chip">overview</span><span class="sec-title">Preamble &amp; scope</span></h3>
-<div class="sec-body"><p><strong>Date</strong>: 2026-12-25<br />
+<div class="sec-body"><p><strong>Date</strong>: 2026-12-26<br />
 <strong>Specification</strong>: <code>status/specification.md</code><br />
 <strong>Author</strong>: Claude<br />
 <strong>Revision</strong>: 1<br />
-<strong>Status</strong>: approved (2026-12-25, revision 1) — without annotations<br />
+<strong>Status</strong>: draft<br />
 <strong>Revision log</strong>:
 - r1 — first draft</p></div>
 <div class="note" data-for="s-plan-intro"><label class="note-head" for="n-s-plan-intro"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN · intro</span></label><textarea class="note-ta" data-key="s-plan-intro" id="n-s-plan-intro" data-label="Preamble &amp; scope" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
 <article class="sec l2" id="s-plan-technical-solution" data-ref="PLAN › Technical solution" data-label="Technical solution" data-part="Plan">
 <h3 class="sec-h"><span class="chip">▸</span><span class="sec-title">Technical solution</span></h3>
-<div class="sec-body"><p>The goal is to learn whether ChatGPT and Gemini can talk to each other reliably from the owner's own browser. One room is two turns: ChatGPT answers a question, Gemini replies to that answer, and both do it once more. That is four messages, two on each site.</p></div>
+<div class="sec-body"><p>Milestone 1 showed that ChatGPT and Gemini can talk to each other from the owner's browser: 19 of 20 rooms finished. Milestone 2 turns that proof into something useful every day: many rooms, kept in Google Drive, that continue after Chrome is closed, and a first real tool, Compare.</p></div>
 <div class="note" data-for="s-plan-technical-solution"><label class="note-head" for="n-s-plan-technical-solution"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Technical solution</span></label><textarea class="note-ta" data-key="s-plan-technical-solution" id="n-s-plan-technical-solution" data-label="Technical solution" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
 <article class="sec l3" id="s-plan-what-the-owner-does" data-ref="PLAN › What the owner does" data-label="What the owner does" data-part="Plan">
 <h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">What the owner does</span></h4>
 <div class="sec-body"><ol>
-<li><strong>Site check, about 5 minutes (T5).</strong> Install a first version by hand, press one button, and send back the file it downloads. It contains the shape of the pages, with all text masked.</li>
-<li><strong>The proof (T10).</strong> Install the finished version and press start on a run of 20 rooms. It sends 40 messages to each site, so a usage limit may split it over several days. It pauses by itself, and the owner presses continue. The result is a summary file.</li>
+<li><strong>Google app, about 15 minutes (T2).</strong> Google only lets an extension use Drive if someone registers it. The owner creates that registration in their Google account with a step by step guide, and gives the public client ID. It is not a secret, and no key goes in the repository.</li>
+<li><strong>Drive test, about 5 minutes (T2).</strong> Press one button, choose a folder, and send back the result.</li>
+<li><strong>The trial (T10).</strong> Ten Compare rooms, three of them with Chrome closed in the middle.</li>
 </ol>
-<p>Everything else needs nothing from the owner. T1 to T4, T6 and T9 can be built before the site check comes back.</p></div>
+<p>T1, T3 to T7 and T9 can be built without waiting for the owner.</p></div>
 <div class="note" data-for="s-plan-what-the-owner-does"><label class="note-head" for="n-s-plan-what-the-owner-does"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › What the owner does</span></label><textarea class="note-ta" data-key="s-plan-what-the-owner-does" id="n-s-plan-what-the-owner-does" data-label="What the owner does" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
 <article class="sec l3" id="s-plan-architecture-overview" data-ref="PLAN › Architecture overview" data-label="Architecture overview" data-part="Plan">
 <h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">Architecture overview</span></h4>
 <div class="sec-body"><ul>
-<li><strong>Extension page</strong>: where the user starts, watches, stops and downloads. It only shows the room and sends orders.</li>
-<li><strong>Room runner</strong>: background code that decides the next step. It saves the room before and after each one.</li>
-<li><strong>Chatbot plugins</strong>: one folder each. They run inside the chatbot's page and are the only code that knows how that site looks.</li>
-<li><strong>Site check</strong>: a small separate tool in the same extension. It stays afterwards, to repair a plugin when a site changes.</li>
-</ul>
-<p>Each chat opens in its own window, side by side, because Chrome slows down pages that are fully covered.</p></div>
+<li><strong>Room store</strong>: one record per room, instead of the single room of milestone 1.</li>
+<li><strong>Tools</strong>: a tool says which messages come next and when the room ends. The runner sends, waits, saves and recovers, and does not know which tool it runs.</li>
+<li><strong>Conversation</strong>: the exchange of milestone 1, now with a number of rounds that the user chooses.</li>
+<li><strong>Compare</strong>: the same question to every chatbot at once, and an optional evaluator.</li>
+<li><strong>Storage plugins</strong>: Google Drive is the first. The rest of the extension only knows <code>connect</code>, <code>save</code>, <code>read</code> and <code>trash</code>.</li>
+<li><strong>Extension page</strong>: the room list, the room, a new room and the settings.</li>
+</ul></div>
 <div class="note" data-for="s-plan-architecture-overview"><label class="note-head" for="n-s-plan-architecture-overview"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Architecture overview</span></label><textarea class="note-ta" data-key="s-plan-architecture-overview" id="n-s-plan-architecture-overview" data-label="Architecture overview" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
+</article>
+<article class="sec l3" id="s-plan-google-drive-with-the-narrow-per" data-ref="PLAN › Google Drive with the narrow permission" data-label="Google Drive with the narrow permission" data-part="Plan">
+<h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">Google Drive with the narrow permission</span></h4>
+<div class="sec-body"><p>The extension asks only for <code>drive.file</code>, which gives access to files that it created or that the user chose with it.</p>
+<ul>
+<li><strong>Choosing the folder</strong>: Google's own sign-in page can show a file and folder chooser when it is opened with the right options. It is a page of Google, so the extension loads no code from outside, as Chrome's store requires.</li>
+<li><strong>What is not certain</strong>: Google's guide says that folders can be chosen this way, but not that the extension can then create files inside. The only report found says that creating works and that reading the folder's own details fails. T2 decides it.</li>
+<li><strong>If it fails</strong>: the extension creates its own folder, called Roomtalk, and the user can move it inside Drive wherever they want. The extension keeps finding it, because Drive identifies a folder by its ID, not by its place.</li>
+<li><strong>New browser permission</strong>: <code>identity</code>, to open Google's sign-in. The permission guard will stop this change until the owner accepts it.</li>
+</ul></div>
+<div class="note" data-for="s-plan-google-drive-with-the-narrow-per"><label class="note-head" for="n-s-plan-google-drive-with-the-narrow-per"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Google Drive with the narrow permission</span></label><textarea class="note-ta" data-key="s-plan-google-drive-with-the-narrow-per" id="n-s-plan-google-drive-with-the-narrow-per" data-label="Google Drive with the narrow permission" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
 <article class="sec l3" id="s-plan-data-flow" data-ref="PLAN › Data flow" data-label="Data flow" data-part="Plan">
 <h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">Data flow</span></h4>
 <div class="sec-body"><ol>
-<li>The page creates the room and the runner saves it.</li>
-<li>The runner opens the first chat and gives its plugin the message with the request for the code.</li>
-<li>The plugin sends it, watches the page, and signals every 20 seconds.</li>
-<li>When the page stops writing and the code is there, the plugin returns the answer as Markdown.</li>
-<li>The runner saves it, removes the code, and passes the text to the other chatbot.</li>
-<li>After four answers the page offers one Markdown file and one JSON file.</li>
+<li>The page creates a room with a tool, its chatbots and its limits.</li>
+<li>The runner asks the tool for the next messages. Compare returns one per chatbot, and they are sent side by side.</li>
+<li>Every step is saved in the browser before and after, as in milestone 1.</li>
+<li>When a step ends, the storage plugin saves the room's files. A failed save is repeated later and never stops the room.</li>
+<li>If Chrome was closed, the runner finds the unfinished room when it opens again, opens each chat by its ID, reads it and continues. If a chat had no ID yet, the room pauses and asks.</li>
+<li>With an evaluator, a new chat receives the answers as "Answer A" and "Answer B", without the chatbots' names.</li>
 </ol></div>
 <div class="note" data-for="s-plan-data-flow"><label class="note-head" for="n-s-plan-data-flow"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Data flow</span></label><textarea class="note-ta" data-key="s-plan-data-flow" id="n-s-plan-data-flow" data-label="Data flow" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
@@ -332,14 +347,20 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
 <tr>
 <td>Extension</td>
 <td>Browser extension storage</td>
+<td>UPDATE</td>
+<td>One record per room; the text of a finished room is removed once Drive confirms it</td>
+</tr>
+<tr>
+<td>Google Drive</td>
+<td>The user's Drive</td>
 <td>CREATE/UPDATE</td>
-<td>One record per room, as in section 5 of the spec</td>
+<td>One folder per room: a Markdown file per chat, the same as JSON, and the room record</td>
 </tr>
 <tr>
 <td>ChatGPT and Gemini</td>
 <td>The user's account</td>
 <td>CREATE</td>
-<td>One new chat per room on each site; they stay there</td>
+<td>One new chat per chatbot and room, and one more for the evaluator</td>
 </tr>
 </tbody>
 </table></div>
@@ -356,36 +377,37 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
 </thead>
 <tbody>
 <tr>
-<td>TypeScript, pnpm and Vitest</td>
-<td>The same as ai-chat-exporter, so its code can be copied</td>
+<td>Drive's web interface with <code>fetch</code></td>
+<td>Google's own library loads code from outside, which the store bars</td>
 </tr>
 <tr>
-<td>esbuild</td>
-<td>Builds the few files needed with one short script</td>
+<td>A pretend Drive in the tests</td>
+<td>Tests must not need a Google account or a key</td>
 </tr>
 <tr>
-<td>Turndown</td>
-<td>Turns an answer's page content into Markdown, so tables and code survive the trip to the other chatbot</td>
-</tr>
-<tr>
-<td>Playwright</td>
-<td>Runs the real extension in Chrome against a pretend chatbot</td>
-</tr>
-<tr>
-<td>No interface framework</td>
-<td>One page with a form and a list does not need it</td>
+<td>No interface framework yet</td>
+<td>A list, a form and a room view are still small; the choice is reviewed if the page passes about 1,000 lines</td>
 </tr>
 </tbody>
 </table></div>
 <div class="note" data-for="s-plan-technology-choices"><label class="note-head" for="n-s-plan-technology-choices"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Technology choices</span></label><textarea class="note-ta" data-key="s-plan-technology-choices" id="n-s-plan-technology-choices" data-label="Technology choices" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
+<article class="sec l3" id="s-plan-decisions-to-confirm" data-ref="PLAN › Decisions to confirm" data-label="Decisions to confirm" data-part="Plan">
+<h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">Decisions to confirm</span></h4>
+<div class="sec-body"><ul>
+<li><strong>One room sends at a time.</strong> Others wait in the list. It is easier to follow and looks less like a robot to the sites.</li>
+<li><strong>The evaluator is one of the two chatbots, in a new chat.</strong> With only ChatGPT and Gemini it judges its own answer too, even without names. A third chatbot arrives in milestone 3.</li>
+<li><strong>The room list shows only rooms saved by Roomtalk</strong>, not the user's old chats.</li>
+</ul></div>
+<div class="note" data-for="s-plan-decisions-to-confirm"><label class="note-head" for="n-s-plan-decisions-to-confirm"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Decisions to confirm</span></label><textarea class="note-ta" data-key="s-plan-decisions-to-confirm" id="n-s-plan-decisions-to-confirm" data-label="Decisions to confirm" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
+</article>
 <article class="sec l3" id="s-plan-out-of-scope" data-ref="PLAN › Out of scope" data-label="Out of scope" data-part="Plan">
 <h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">Out of scope</span></h4>
 <div class="sec-body"><ul>
-<li>Google Drive, the room list, and closing and reopening Chrome in the middle of a room (milestone 2).</li>
-<li>Claude, DeepSeek and Grok; files, model and effort; old chats.</li>
-<li>Edge, Firefox and the stores.</li>
-<li>A polished design. The page is plain but clear.</li>
+<li>Claude, DeepSeek, Grok and Debate; files, model and effort; old chats.</li>
+<li>Research and stops for the user's own questions (milestone 3).</li>
+<li>Waiting for a usage limit to reset by itself. The room pauses, as now.</li>
+<li>Edge, Firefox, the stores and other storage than Drive.</li>
 </ul></div>
 <div class="note" data-for="s-plan-out-of-scope"><label class="note-head" for="n-s-plan-out-of-scope"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Out of scope</span></label><textarea class="note-ta" data-key="s-plan-out-of-scope" id="n-s-plan-out-of-scope" data-label="Out of scope" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
@@ -407,103 +429,103 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
 <tbody>
 <tr>
 <td>T1</td>
-<td>Project base</td>
-<td>project</td>
+<td>Drive connection</td>
+<td>drive</td>
 <td>M</td>
 <td>—</td>
-<td><code>src/manifest.json</code>, <code>package.json</code></td>
-<td><code>untranslated_visible_texts == 0</code></td>
-<td><code>test_locales_missing_key_fails</code> in <code>tests/unit/locales.test.ts</code> — a text present in one language and missing in the other fails</td>
+<td><code>src/manifest.json</code>, <code>approved-permissions.json</code></td>
+<td><code>drive_contract_failures == 0</code></td>
+<td><code>test_drive_expired_access_is_renewed_once</code> in <code>tests/unit/drive.test.ts</code> — an expired access is renewed and the save repeated once</td>
 </tr>
 <tr>
 <td>T2</td>
-<td>Permission guard</td>
-<td>project</td>
+<td>Owner's Drive test</td>
+<td>drive</td>
 <td>S</td>
 <td>T1</td>
-<td><code>package.json</code></td>
-<td><code>unreviewed_permission_changes == 0</code></td>
-<td><code>test_permission_guard_new_site_fails</code> in <code>tests/unit/permission-guard.test.ts</code> — a manifest with one more site than the approved list fails</td>
+<td><code>src/manifest.json</code></td>
+<td><code>drive_checks_passed == 5</code></td>
+<td><code>test_drive_report_has_no_names</code> in <code>tests/unit/drive.test.ts</code> — the result file has no folder name or address</td>
 </tr>
 <tr>
 <td>T3</td>
-<td>Completion code</td>
+<td>Room store</td>
 <td>core</td>
-<td>S</td>
-<td>T1</td>
+<td>M</td>
 <td>—</td>
-<td><code>wrong_codes_accepted == 0</code></td>
-<td><code>test_code_quoted_mid_answer_is_ignored</code> in <code>tests/unit/code.test.ts</code> — only the last line with the expected room and turn counts</td>
+<td><code>src/core/runner.ts</code></td>
+<td><code>lost_rooms == 0</code></td>
+<td><code>test_store_old_single_room_is_kept</code> in <code>tests/unit/store.test.ts</code> — the room of milestone 1 appears in the list after the update</td>
 </tr>
 <tr>
 <td>T4</td>
-<td>Site check</td>
-<td>site check</td>
-<td>M</td>
-<td>T1</td>
-<td><code>src/manifest.json</code></td>
-<td><code>private_texts_in_report == 0</code></td>
-<td><code>test_report_page_with_names_masks_all_text</code> in <code>tests/unit/site-check.test.ts</code> — no text or address of the sample page appears in the report</td>
+<td>Restart</td>
+<td>core</td>
+<td>L</td>
+<td>T5</td>
+<td><code>src/core/runner.ts</code></td>
+<td><code>duplicate_messages == 0</code></td>
+<td><code>test_restart_during_answer_continues_without_repeating</code> in <code>tests/browser/restart.spec.ts</code> — 20 closings at different moments never repeat a message</td>
 </tr>
 <tr>
 <td>T5</td>
-<td>The owner runs the site check</td>
-<td>site check</td>
-<td>S</td>
-<td>T4</td>
-<td>—</td>
-<td><code>sites_recorded == 2</code></td>
-<td><code>test_recorded_pages_have_all_moments</code> in <code>tests/unit/recorded-pages.test.ts</code> — each site has its page before, during and after an answer</td>
+<td>Tools</td>
+<td>core</td>
+<td>M</td>
+<td>T3</td>
+<td><code>src/core/runner.ts</code></td>
+<td><code>tool_names_in_runner == 0</code></td>
+<td><code>test_runner_two_messages_at_once_waits_for_both</code> in <code>tests/browser/tools.spec.ts</code> — the next step starts only when both answers are complete</td>
 </tr>
 <tr>
 <td>T6</td>
-<td>Room runner</td>
+<td>Stop rules</td>
 <td>core</td>
-<td>L</td>
-<td>T3, T4</td>
-<td><code>src/manifest.json</code></td>
-<td><code>duplicate_messages == 0</code></td>
-<td><code>test_runner_stopped_while_sending_sends_once</code> in <code>tests/browser/runner.spec.ts</code> — stopping the background code at any step never repeats a message</td>
+<td>S</td>
+<td>T5</td>
+<td>—</td>
+<td><code>rooms_over_limit == 0</code></td>
+<td><code>test_judgement_never_extends_limits</code> in <code>tests/unit/stop.test.ts</code> — a chatbot that always asks for more still ends at the limit</td>
 </tr>
 <tr>
 <td>T7</td>
-<td>ChatGPT plugin</td>
-<td>chatgpt</td>
+<td>Compare</td>
+<td>compare</td>
 <td>M</td>
-<td>T5, T6</td>
-<td><code>src/plugins/index.ts</code></td>
-<td><code>chatgpt_contract_failures == 0</code></td>
-<td><code>test_chatgpt_state_while_writing_returns_writing</code> in <code>tests/unit/plugins/chatgpt.test.ts</code> — the recorded page during an answer is reported as writing</td>
+<td>T5</td>
+<td>—</td>
+<td><code>names_seen_by_evaluator == 0</code></td>
+<td><code>test_compare_evaluator_message_has_no_names</code> in <code>tests/unit/compare.test.ts</code> — the message has neither the chatbots' names nor a fixed order</td>
 </tr>
 <tr>
 <td>T8</td>
-<td>Gemini plugin</td>
-<td>gemini</td>
+<td>Rooms in Drive</td>
+<td>drive</td>
 <td>M</td>
-<td>T7</td>
-<td><code>src/plugins/index.ts</code></td>
-<td><code>gemini_contract_failures == 0</code></td>
-<td><code>test_gemini_state_while_writing_returns_writing</code> in <code>tests/unit/plugins/gemini.test.ts</code> — the recorded page during an answer is reported as writing</td>
+<td>T2, T3</td>
+<td>—</td>
+<td><code>lost_finished_answers == 0</code></td>
+<td><code>test_text_is_removed_only_after_drive_confirms</code> in <code>tests/browser/drive.spec.ts</code> — a failed save keeps the text in the browser</td>
 </tr>
 <tr>
 <td>T9</td>
-<td>Extension page</td>
+<td>Room list</td>
 <td>page</td>
-<td>M</td>
-<td>T6</td>
-<td><code>src/manifest.json</code></td>
+<td>L</td>
+<td>T4, T6, T7</td>
+<td><code>src/page/page.html</code></td>
 <td><code>clicks_after_start == 0</code></td>
-<td><code>test_page_start_runs_to_download_without_clicks</code> in <code>tests/browser/page.spec.ts</code> — a room with pretend chatbots ends with its download ready</td>
+<td><code>test_compare_runs_from_start_to_result_without_clicks</code> in <code>tests/browser/compare.spec.ts</code> — a Compare room ends with its answers side by side</td>
 </tr>
 <tr>
 <td>T10</td>
-<td>The owner runs 20 rooms</td>
-<td>proof</td>
-<td>M</td>
+<td>The owner's trial</td>
+<td>trial</td>
+<td>S</td>
 <td>T8, T9</td>
 <td>—</td>
-<td><code>completed_rooms &gt;= 18</code></td>
-<td><code>test_summary_counts_paused_rooms_as_not_completed</code> in <code>tests/unit/summary.test.ts</code> — only rooms with four complete answers count</td>
+<td><code>completed_rooms &gt;= 9</code></td>
+<td><code>test_summary_counts_repeated_messages</code> in <code>tests/unit/summary.test.ts</code> — a message found twice in a chat is reported</td>
 </tr>
 </tbody>
 </table></div>
@@ -512,34 +534,65 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
 <article class="sec l3" id="s-plan-what-each-task-delivers" data-ref="PLAN › What each task delivers" data-label="What each task delivers" data-part="Plan">
 <h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">What each task delivers</span></h4>
 <div class="sec-body"><ul>
-<li><strong>T1</strong>: TypeScript, build, tests, checks on every pull request, and the English and Spanish texts.</li>
-<li><strong>T2</strong>: a check that fails when a site, a permission or outside code is added without the owner.</li>
-<li><strong>T3</strong>: writes the request for the code, finds it in the answer and removes it.</li>
-<li><strong>T4</strong>: opens both chatbots, sends one test question, and records the masked structure before, during and after the answer, with the window visible and covered.</li>
-<li><strong>T5</strong>: the owner sends back the file, and its pages become the test pages for the plugins.</li>
-<li><strong>T6</strong>: steps, saving, limits, stop and recovery, tested with a pretend chatbot in real Chrome.</li>
-<li><strong>T7</strong>: the ChatGPT plugin.</li>
-<li><strong>T8</strong>: the Gemini plugin.</li>
-<li><strong>T9</strong>: question, which chatbot starts, first notice, progress, stop, download, and a run of 20 rooms that pauses and continues.</li>
-<li><strong>T10</strong>: the proof itself; the page gives a summary file with no chat text.</li>
+<li><strong>T1</strong>: sign-in, folder choice, and saving, reading and trashing a file, tested against a pretend Drive.</li>
+<li><strong>T2</strong>: the owner registers the Google app and runs five checks on the real Drive: choose a folder, create a file inside, change it, read it after Chrome restarts, and move it to the trash.</li>
+<li><strong>T3</strong>: many rooms in the browser, one sending at a time.</li>
+<li><strong>T4</strong>: an unfinished room goes on by itself when Chrome opens again.</li>
+<li><strong>T5</strong>: the line between the runner and the tools, so Compare, Research and Debate need no change in the runner.</li>
+<li><strong>T6</strong>: limits of rounds and time chosen by the user. A room ends early when every chatbot says <code>done</code> or <code>repeating</code> in the same round.</li>
+<li><strong>T7</strong>: Compare, with answers side by side and the optional evaluator.</li>
+<li><strong>T8</strong>: one folder per room in Drive, saved after each step.</li>
+<li><strong>T9</strong>: list, search by title and text of the question, open, continue, archive, and delete with confirmation.</li>
+<li><strong>T10</strong>: the trial. Its summary also says how long each step took and what the page looked like at a pause, with all text masked. Rooms 14 and 19 of the proof could not be fully explained without that.</li>
 </ul>
 <p><strong>Status legend</strong>: ☐ not started · ◐ in progress · ☑ merged</p>
-<p><strong>Merge order</strong>: T1, T2, T3, T4, T6, T9; T5 as soon as the owner's file arrives; then T7, T8, T10<br />
+<p><strong>Merge order</strong>: T1, T3, T5, T4, T6, T7, T9; T2 as soon as the owner can; then T8 and T10<br />
 <strong>Branch pattern</strong>: <code>T&lt;N&gt;-description</code> from the default branch</p></div>
 <div class="note" data-for="s-plan-what-each-task-delivers"><label class="note-head" for="n-s-plan-what-each-task-delivers"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › What each task delivers</span></label><textarea class="note-ta" data-key="s-plan-what-each-task-delivers" id="n-s-plan-what-each-task-delivers" data-label="What each task delivers" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
-<article class="sec l3" id="s-plan-what-the-proof-decides" data-ref="PLAN › What the proof decides" data-label="What the proof decides" data-part="Plan">
-<h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">What the proof decides</span></h4>
-<div class="sec-body"><ul>
-<li><strong>18 or more of 20 rooms complete, and no incomplete answer passed on</strong>: milestone 2 starts.</li>
-<li><strong>Fewer, with causes we can repair</strong>: repair them and repeat the run once.</li>
-<li><strong>A site warns or blocks the account</strong>: stop, and decide together whether that site is used by hand, through its official API, or not at all.</li>
-</ul></div>
-<div class="note" data-for="s-plan-what-the-proof-decides"><label class="note-head" for="n-s-plan-what-the-proof-decides"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › What the proof decides</span></label><textarea class="note-ta" data-key="s-plan-what-the-proof-decides" id="n-s-plan-what-the-proof-decides" data-label="What the proof decides" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
+<article class="sec l3" id="s-plan-risks" data-ref="PLAN › Risks" data-label="Risks" data-part="Plan">
+<h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">Risks</span></h4>
+<div class="sec-body"><table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The extension cannot create files in the chosen folder</td>
+<td>Medium</td>
+<td>Low</td>
+<td>Its own folder, which the user can move; T2 comes early</td>
+</tr>
+<tr>
+<td>Google asks to sign in again every week while the app is in test mode</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>T2 looks at it; publishing the app with only this narrow permission should avoid it</td>
+</tr>
+<tr>
+<td>Two chats sending at once look more like a robot</td>
+<td>Low</td>
+<td>High</td>
+<td>One message per site, one room at a time; any warning stops that site</td>
+</tr>
+<tr>
+<td>GitHub's monthly minutes are used up</td>
+<td>High</td>
+<td>Low</td>
+<td>Every check runs locally before each merge</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note" data-for="s-plan-risks"><label class="note-head" for="n-s-plan-risks"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Risks</span></label><textarea class="note-ta" data-key="s-plan-risks" id="n-s-plan-risks" data-label="Risks" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
 <article class="sec l3" id="s-plan-dependency-graph" data-ref="PLAN › Dependency graph" data-label="Dependency graph" data-part="Plan">
 <h4 class="sec-h"><span class="chip">▸</span><span class="sec-title">Dependency graph</span></h4>
-<div class="sec-body"><figure class="drawspec"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.75 -0.75 665.5 590.55" role="img" aria-labelledby="dsf36556e833-title"><title id="dsf36556e833-title">Task dependencies</title><path d="M 283.676 63.7 L 283.676 87.7 L 119.584 87.7 L 119.584 111.7" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="119.584,111.7 115.984,103.7 123.184,103.7" fill="currentColor" stroke="none"/><path d="M 308.398 63.7 L 308.398 111.7" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="308.398,111.7 304.798,103.7 311.998,103.7" fill="currentColor" stroke="none"/><path d="M 333.12 63.7 L 333.12 87.7 L 497.212 87.7 L 497.212 111.7" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="497.212,111.7 493.612,103.7 500.812,103.7" fill="currentColor" stroke="none"/><path d="M 513.694 163.4 L 513.694 187.4 L 544.416 187.4 L 544.416 211.4" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="544.416,211.4 540.816,203.4 548.016,203.4" fill="currentColor" stroke="none"/><path d="M 308.398 163.4 L 308.398 191.113 L 339.12 191.113 L 339.12 218.825" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="339.12,218.825 335.52,210.825 342.72,210.825" fill="currentColor" stroke="none"/><path d="M 480.731 163.4 L 480.731 191.113 L 372.083 191.113 L 372.083 218.825" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="372.083,218.825 368.483,210.825 375.683,210.825" fill="currentColor" stroke="none"/><path d="M 544.416 277.95 L 544.416 301.95 L 513.694 301.95 L 513.694 325.95" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="513.694,325.95 510.094,317.95 517.294,317.95" fill="currentColor" stroke="none"/><path d="M 372.083 270.525 L 372.083 301.95 L 480.731 301.95 L 480.731 325.95" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="480.731,325.95 477.131,317.95 484.331,317.95" fill="currentColor" stroke="none"/><path d="M 497.212 377.65 L 497.212 425.65" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="497.212,425.65 493.612,417.65 500.812,417.65" fill="currentColor" stroke="none"/><path d="M 339.12 270.525 L 339.12 301.95 L 308.398 301.95 L 308.398 325.95" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="308.398,325.95 304.798,317.95 311.998,317.95" fill="currentColor" stroke="none"/><path d="M 497.212 477.35 L 497.212 501.35 L 419.287 501.35 L 419.287 525.35" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="419.287,525.35 415.687,517.35 422.887,517.35" fill="currentColor" stroke="none"/><path d="M 308.398 377.65 L 308.398 501.35 L 386.324 501.35 L 386.324 525.35" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="386.324,525.35 382.724,517.35 389.924,517.35" fill="currentColor" stroke="none"/><rect x="225.991" y="12" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="308.398" y="33.233" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T1</tspan></text><text x="308.398" y="48.083" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Project base</tspan></text><rect x="320.398" y="525.35" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="402.805" y="546.583" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T10</tspan></text><text x="402.805" y="561.433" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>The owner runs 20 rooms</tspan></text><rect x="37.177" y="111.7" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="119.584" y="132.933" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T2</tspan></text><text x="119.584" y="147.783" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Permission guard</tspan></text><rect x="225.991" y="111.7" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="308.398" y="132.933" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T3</tspan></text><text x="308.398" y="147.783" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Completion code</tspan></text><rect x="414.805" y="111.7" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="497.212" y="132.933" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T4</tspan></text><text x="497.212" y="147.783" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Site check</tspan></text><rect x="462.009" y="211.4" width="164.814" height="66.55" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="544.416" y="232.633" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T5</tspan></text><text x="544.416" y="247.483" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>The owner runs the site</tspan></text><text x="544.416" y="262.333" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>check</tspan></text><rect x="273.195" y="218.825" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="355.602" y="240.058" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T6</tspan></text><text x="355.602" y="254.908" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Room runner</tspan></text><rect x="414.805" y="325.95" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="497.212" y="347.183" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T7</tspan></text><text x="497.212" y="362.033" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>ChatGPT plugin</tspan></text><rect x="414.805" y="425.65" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="497.212" y="446.883" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T8</tspan></text><text x="497.212" y="461.733" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Gemini plugin</tspan></text><rect x="225.991" y="325.95" width="164.814" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="308.398" y="347.183" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T9</tspan></text><text x="308.398" y="362.033" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Extension page</tspan></text></svg></figure></div>
+<div class="sec-body"><figure class="drawspec"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-0.75 -0.75 665.5 476" role="img" aria-labelledby="dscbebeb3f39-title"><title id="dscbebeb3f39-title">Task dependencies</title><path d="M 200.649 63.7 L 200.649 111.7" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="200.649,111.7 197.049,103.7 204.249,103.7" fill="currentColor" stroke="none"/><path d="M 331.847 163.4 L 331.847 187.4 L 256.942 187.4 L 256.942 211.4" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="256.942,211.4 253.342,203.4 260.542,203.4" fill="currentColor" stroke="none"/><path d="M 350.764 63.7 L 350.764 111.7" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="350.764,111.7 347.164,103.7 354.364,103.7" fill="currentColor" stroke="none"/><path d="M 350.764 163.4 L 350.764 193.4 L 407.058 193.4 L 407.058 211.4" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="407.058,211.4 403.458,203.4 410.658,203.4" fill="currentColor" stroke="none"/><path d="M 369.682 163.4 L 369.682 181.4 L 557.173 181.4 L 557.173 211.4" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="557.173,211.4 553.573,203.4 560.773,203.4" fill="currentColor" stroke="none"/><path d="M 200.649 163.4 L 200.649 187.4 L 94.216 187.4 L 94.216 211.4" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="94.216,211.4 90.616,203.4 97.816,203.4" fill="currentColor" stroke="none"/><path d="M 338.153 63.7 L 338.153 87.7 L 119.439 87.7 L 119.439 211.4" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="119.439,211.4 115.839,203.4 123.039,203.4" fill="currentColor" stroke="none"/><path d="M 256.942 263.1 L 256.942 287.1 L 388.14 287.1 L 388.14 311.1" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="388.14,311.1 384.54,303.1 391.74,303.1" fill="currentColor" stroke="none"/><path d="M 407.058 263.1 L 407.058 311.1" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="407.058,311.1 403.458,303.1 410.658,303.1" fill="currentColor" stroke="none"/><path d="M 557.173 263.1 L 557.173 287.1 L 425.975 287.1 L 425.975 311.1" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="425.975,311.1 422.375,303.1 429.575,303.1" fill="currentColor" stroke="none"/><path d="M 106.827 263.1 L 106.827 386.8 L 244.331 386.8 L 244.331 410.8" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="244.331,410.8 240.731,402.8 247.931,402.8" fill="currentColor" stroke="none"/><path d="M 407.058 362.8 L 407.058 386.8 L 269.554 386.8 L 269.554 410.8" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="269.554,410.8 265.954,402.8 273.154,402.8" fill="currentColor" stroke="none"/><rect x="137.592" y="12" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="200.649" y="33.233" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T1</tspan></text><text x="200.649" y="48.083" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Drive connection</tspan></text><rect x="193.885" y="410.8" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="256.942" y="432.033" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T10</tspan></text><text x="256.942" y="446.883" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>The owner's trial</tspan></text><rect x="137.592" y="111.7" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="200.649" y="132.933" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T2</tspan></text><text x="200.649" y="147.783" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Owner's Drive test</tspan></text><rect x="287.707" y="12" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="350.764" y="33.233" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T3</tspan></text><text x="350.764" y="48.083" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Room store</tspan></text><rect x="193.885" y="211.4" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="256.942" y="232.633" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T4</tspan></text><text x="256.942" y="247.483" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Restart</tspan></text><rect x="287.707" y="111.7" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="350.764" y="132.933" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T5</tspan></text><text x="350.764" y="147.783" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Tools</tspan></text><rect x="344" y="211.4" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="407.058" y="232.633" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T6</tspan></text><text x="407.058" y="247.483" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Stop rules</tspan></text><rect x="494.115" y="211.4" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="557.173" y="232.633" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T7</tspan></text><text x="557.173" y="247.483" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Compare</tspan></text><rect x="43.77" y="211.4" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="106.827" y="232.633" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T8</tspan></text><text x="106.827" y="247.483" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Rooms in Drive</tspan></text><rect x="344" y="311.1" width="126.115" height="51.7" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="407.058" y="332.333" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan font-weight="bold">T9</tspan></text><text x="407.058" y="347.183" font-family="'DejaVu Sans', sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><tspan>Room list</tspan></text></svg></figure></div>
 <div class="note" data-for="s-plan-dependency-graph"><label class="note-head" for="n-s-plan-dependency-graph"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Dependency graph</span></label><textarea class="note-ta" data-key="s-plan-dependency-graph" id="n-s-plan-dependency-graph" data-label="Dependency graph" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
 <article class="sec l2" id="s-plan-evidence-log" data-ref="PLAN › Evidence log" data-label="Evidence log" data-part="Plan">
@@ -573,8 +626,7 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
 <article class="sec l2" id="s-plan-sign-off" data-ref="PLAN › Sign-off" data-label="Sign-off" data-part="Plan">
 <h3 class="sec-h"><span class="chip">▸</span><span class="sec-title">Sign-off</span></h3>
 <div class="sec-body"><ul>
-<li>[x] Plan approved by the owner</li>
-<li>[ ] <code>roomtalk</code> repository created and this plan moved there</li>
+<li>[ ] Plan approved by the owner</li>
 </ul></div>
 <div class="note" data-for="s-plan-sign-off"><label class="note-head" for="n-s-plan-sign-off"><span class="note-ico" aria-hidden="true"><svg class="bubble" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="note-label">Your note</span><span class="note-ref">PLAN › Sign-off</span></label><textarea class="note-ta" data-key="s-plan-sign-off" id="n-s-plan-sign-off" data-label="Sign-off" data-part="Plan" rows="1" placeholder="Add a note on this section…"></textarea></div>
 </article>
@@ -1076,7 +1128,7 @@ body.baked .bn-btn,body.baked #warnbar{display:none!important}
     // Which picture files belong to which note. Its own block, so a reader or
     // seeder from before pictures reads the notes and ignores it.
     if(files.length){lines.push('<!-- SPEC-NOTES-PICTURES');lines.push(JSON.stringify(picmap));lines.push('-->');}
-    lines.push(reviewNotesBlock({v:1,page:'roomtalk-plan-v1',built:'2026-12-25T22:07Z',source:'03d0172f01455aee2aecbeb3eaaeb8f5ce6c21fc213ba6aa73586a8ea4504f31',items:items}));
+    lines.push(reviewNotesBlock({v:1,page:'roomtalk-plan-v1',built:'2026-12-26T01:52Z',source:'9538e00af4072492bc125d167434929e9ab8d2076c561e1cd43652006fc0981f',items:items}));
     lines.push('<!-- SPEC-NOTES-DATA');
     lines.push(JSON.stringify(data));
     lines.push('-->');

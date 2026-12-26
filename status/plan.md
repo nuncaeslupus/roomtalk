@@ -1,10 +1,10 @@
-# Plan: Roomtalk milestone 1, the proof
+# Plan: Roomtalk milestone 2, Compare
 
-**Date**: 2026-12-25
+**Date**: 2026-12-26
 **Specification**: `status/specification.md`
 **Author**: Claude
 **Revision**: 1
-**Status**: approved (2026-12-25, revision 1) — without annotations
+**Status**: approved (2026-12-26, revision 1) — without annotations
 **Revision log**:
 - r1 — first draft
 
@@ -12,56 +12,71 @@
 
 ## Technical solution
 
-The goal is to learn whether ChatGPT and Gemini can talk to each other reliably from the owner's own browser. One room is two turns: ChatGPT answers a question, Gemini replies to that answer, and both do it once more. That is four messages, two on each site.
+Milestone 1 showed that ChatGPT and Gemini can talk to each other from the owner's browser: 19 of 20 rooms finished. Milestone 2 turns that proof into something useful every day: many rooms, kept in Google Drive, that continue after Chrome is closed, and a first real tool, Compare.
 
 ### What the owner does
 
-1. **Site check, about 5 minutes (T5).** Install a first version by hand, press one button, and send back the file it downloads. It contains the shape of the pages, with all text masked.
-2. **The proof (T10).** Install the finished version and press start on a run of 20 rooms. It sends 40 messages to each site, so a usage limit may split it over several days. It pauses by itself, and the owner presses continue. The result is a summary file.
+1. **Google app, about 15 minutes (T2).** Google only lets an extension use Drive if someone registers it. The owner creates that registration in their Google account with a step by step guide, and gives the public client ID. It is not a secret, and no key goes in the repository.
+2. **Drive test, about 5 minutes (T2).** Press one button, choose a folder, and send back the result.
+3. **The trial (T10).** Ten Compare rooms, three of them with Chrome closed in the middle.
 
-Everything else needs nothing from the owner. T1 to T4, T6 and T9 can be built before the site check comes back.
+T1, T3 to T7 and T9 can be built without waiting for the owner.
 
 ### Architecture overview
 
-- **Extension page**: where the user starts, watches, stops and downloads. It only shows the room and sends orders.
-- **Room runner**: background code that decides the next step. It saves the room before and after each one.
-- **Chatbot plugins**: one folder each. They run inside the chatbot's page and are the only code that knows how that site looks.
-- **Site check**: a small separate tool in the same extension. It stays afterwards, to repair a plugin when a site changes.
+- **Room store**: one record per room, instead of the single room of milestone 1.
+- **Tools**: a tool says which messages come next and when the room ends. The runner sends, waits, saves and recovers, and does not know which tool it runs.
+- **Conversation**: the exchange of milestone 1, now with a number of rounds that the user chooses.
+- **Compare**: the same question to every chatbot at once, and an optional evaluator.
+- **Storage plugins**: Google Drive is the first. The rest of the extension only knows `connect`, `save`, `read` and `trash`.
+- **Extension page**: the room list, the room, a new room and the settings.
 
-Each chat opens in its own window, side by side, because Chrome slows down pages that are fully covered.
+### Google Drive with the narrow permission
+
+The extension asks only for `drive.file`, which gives access to files that it created or that the user chose with it.
+
+- **Choosing the folder**: Google's own sign-in page can show a file and folder chooser when it is opened with the right options. It is a page of Google, so the extension loads no code from outside, as Chrome's store requires.
+- **What is not certain**: Google's guide says that folders can be chosen this way, but not that the extension can then create files inside. The only report found says that creating works and that reading the folder's own details fails. T2 decides it.
+- **If it fails**: the extension creates its own folder, called Roomtalk, and the user can move it inside Drive wherever they want. The extension keeps finding it, because Drive identifies a folder by its ID, not by its place.
+- **New browser permission**: `identity`, to open Google's sign-in. The permission guard will stop this change until the owner accepts it.
 
 ### Data flow
 
-1. The page creates the room and the runner saves it.
-2. The runner opens the first chat and gives its plugin the message with the request for the code.
-3. The plugin sends it, watches the page, and signals every 20 seconds.
-4. When the page stops writing and the code is there, the plugin returns the answer as Markdown.
-5. The runner saves it, removes the code, and passes the text to the other chatbot.
-6. After four answers the page offers one Markdown file and one JSON file.
+1. The page creates a room with a tool, its chatbots and its limits.
+2. The runner asks the tool for the next messages. Compare returns one per chatbot, and they are sent side by side.
+3. Every step is saved in the browser before and after, as in milestone 1.
+4. When a step ends, the storage plugin saves the room's files. A failed save is repeated later and never stops the room.
+5. If Chrome was closed, the runner finds the unfinished room when it opens again, opens each chat by its ID, reads it and continues. If a chat had no ID yet, the room pauses and asks.
+6. With an evaluator, a new chat receives the answers as "Answer A" and "Answer B", without the chatbots' names.
 
 ### State changes
 
 | Service | Database | Change | Description |
 |---------|----------|--------|-------------|
-| Extension | Browser extension storage | CREATE/UPDATE | One record per room, as in section 5 of the spec |
-| ChatGPT and Gemini | The user's account | CREATE | One new chat per room on each site; they stay there |
+| Extension | Browser extension storage | UPDATE | One record per room; the text of a finished room is removed once Drive confirms it |
+| Google Drive | The user's Drive | CREATE/UPDATE | One folder per room: a Markdown file per chat, the same as JSON, and the room record |
+| ChatGPT and Gemini | The user's account | CREATE | One new chat per chatbot and room, and one more for the evaluator |
 
 ### Technology choices
 
 | Choice | Justification |
 |--------|--------------|
-| TypeScript, pnpm and Vitest | The same as ai-chat-exporter, so its code can be copied |
-| esbuild | Builds the few files needed with one short script |
-| Turndown | Turns an answer's page content into Markdown, so tables and code survive the trip to the other chatbot |
-| Playwright | Runs the real extension in Chrome against a pretend chatbot |
-| No interface framework | One page with a form and a list does not need it |
+| Drive's web interface with `fetch` | Google's own library loads code from outside, which the store bars |
+| A pretend Drive in the tests | Tests must not need a Google account or a key |
+| No interface framework yet | A list, a form and a room view are still small; the choice is reviewed if the page passes about 1,000 lines |
+
+### Decisions to confirm
+
+- **One room sends at a time.** Others wait in the list. It is easier to follow and looks less like a robot to the sites.
+- **The evaluator is one of the two chatbots, in a new chat.** With only ChatGPT and Gemini it judges its own answer too, even without names. A third chatbot arrives in milestone 3.
+- **The room list shows only rooms saved by Roomtalk**, not the user's old chats.
 
 ### Out of scope
 
-- Google Drive, the room list, and closing and reopening Chrome in the middle of a room (milestone 2).
-- Claude, DeepSeek and Grok; files, model and effort; old chats.
-- Edge, Firefox and the stores.
-- A polished design. The page is plain but clear.
+- Claude, DeepSeek, Grok and Debate; files, model and effort; old chats.
+- Research and stops for the user's own questions (milestone 3).
+- Waiting for a usage limit to reset by itself. The room pauses, as now.
+- Edge, Firefox, the stores and other storage than Drive.
 
 ---
 
@@ -69,68 +84,71 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 
 | T# | Description | Service | Size | Depends | Touches | Gate | Tests |
 |----|-------------|---------|------|---------|---------|------|-------|
-| T1 | Project base | project | M | — | `src/manifest.json`, `package.json` | `untranslated_visible_texts == 0` | `test_locales_missing_key_fails` in `tests/unit/locales.test.ts` — a text present in one language and missing in the other fails |
-| T2 | Permission guard | project | S | T1 | `package.json` | `unreviewed_permission_changes == 0` | `test_permission_guard_new_site_fails` in `tests/unit/permission-guard.test.ts` — a manifest with one more site than the approved list fails |
-| T3 | Completion code | core | S | T1 | — | `wrong_codes_accepted == 0` | `test_code_quoted_mid_answer_is_ignored` in `tests/unit/code.test.ts` — only the last line with the expected room and turn counts |
-| T4 | Site check | site check | M | T1 | `src/manifest.json` | `private_texts_in_report == 0` | `test_report_page_with_names_masks_all_text` in `tests/unit/site-check.test.ts` — no text or address of the sample page appears in the report |
-| T5 | The owner runs the site check | site check | S | T4 | — | `sites_recorded == 2` | `test_recorded_pages_have_all_moments` in `tests/unit/recorded-pages.test.ts` — each site has its page before, during and after an answer |
-| T6 | Room runner | core | L | T3, T4 | `src/manifest.json` | `duplicate_messages == 0` | `test_runner_stopped_while_sending_sends_once` in `tests/browser/runner.spec.ts` — stopping the background code at any step never repeats a message |
-| T7 | ChatGPT plugin | chatgpt | M | T5, T6 | `src/plugins/index.ts` | `chatgpt_contract_failures == 0` | `test_chatgpt_state_while_writing_returns_writing` in `tests/unit/plugins/chatgpt.test.ts` — the recorded page during an answer is reported as writing |
-| T8 | Gemini plugin | gemini | M | T7 | `src/plugins/index.ts` | `gemini_contract_failures == 0` | `test_gemini_state_while_writing_returns_writing` in `tests/unit/plugins/gemini.test.ts` — the recorded page during an answer is reported as writing |
-| T9 | Extension page | page | M | T6 | `src/manifest.json` | `clicks_after_start == 0` | `test_page_start_runs_to_download_without_clicks` in `tests/browser/page.spec.ts` — a room with pretend chatbots ends with its download ready |
-| T10 | The owner runs 20 rooms | proof | M | T8, T9 | — | `completed_rooms >= 18` | `test_summary_counts_paused_rooms_as_not_completed` in `tests/unit/summary.test.ts` — only rooms with four complete answers count |
+| T1 | Drive connection | drive | M | — | `src/manifest.json`, `approved-permissions.json` | `drive_contract_failures == 0` | `test_drive_expired_access_is_renewed_once` in `tests/unit/drive.test.ts` — an expired access is renewed and the save repeated once |
+| T2 | Owner's Drive test | drive | S | T1 | `src/manifest.json` | `drive_checks_passed == 5` | `test_drive_report_has_no_names` in `tests/unit/drive.test.ts` — the result file has no folder name or address |
+| T3 | Room store | core | M | — | `src/core/runner.ts` | `lost_rooms == 0` | `test_store_old_single_room_is_kept` in `tests/unit/store.test.ts` — the room of milestone 1 appears in the list after the update |
+| T4 | Restart | core | L | T5 | `src/core/runner.ts` | `duplicate_messages == 0` | `test_restart_during_answer_continues_without_repeating` in `tests/browser/restart.spec.ts` — 20 closings at different moments never repeat a message |
+| T5 | Tools | core | M | T3 | `src/core/runner.ts` | `tool_names_in_runner == 0` | `test_runner_two_messages_at_once_waits_for_both` in `tests/browser/tools.spec.ts` — the next step starts only when both answers are complete |
+| T6 | Stop rules | core | S | T5 | — | `rooms_over_limit == 0` | `test_judgement_never_extends_limits` in `tests/unit/stop.test.ts` — a chatbot that always asks for more still ends at the limit |
+| T7 | Compare | compare | M | T5 | — | `names_seen_by_evaluator == 0` | `test_compare_evaluator_message_has_no_names` in `tests/unit/compare.test.ts` — the message has neither the chatbots' names nor a fixed order |
+| T8 | Rooms in Drive | drive | M | T2, T3 | — | `lost_finished_answers == 0` | `test_text_is_removed_only_after_drive_confirms` in `tests/browser/drive.spec.ts` — a failed save keeps the text in the browser |
+| T9 | Room list | page | L | T4, T6, T7 | `src/page/page.html` | `clicks_after_start == 0` | `test_compare_runs_from_start_to_result_without_clicks` in `tests/browser/compare.spec.ts` — a Compare room ends with its answers side by side |
+| T10 | The owner's trial | trial | S | T8, T9 | — | `completed_rooms >= 9` | `test_summary_counts_repeated_messages` in `tests/unit/summary.test.ts` — a message found twice in a chat is reported |
 
 ### What each task delivers
 
-- **T1**: TypeScript, build, tests, checks on every pull request, and the English and Spanish texts.
-- **T2**: a check that fails when a site, a permission or outside code is added without the owner.
-- **T3**: writes the request for the code, finds it in the answer and removes it.
-- **T4**: opens both chatbots, sends one test question, and records the masked structure before, during and after the answer, with the window visible and covered.
-- **T5**: the owner sends back the file, and its pages become the test pages for the plugins.
-- **T6**: steps, saving, limits, stop and recovery, tested with a pretend chatbot in real Chrome.
-- **T7**: the ChatGPT plugin.
-- **T8**: the Gemini plugin.
-- **T9**: question, which chatbot starts, first notice, progress, stop, download, and a run of 20 rooms that pauses and continues.
-- **T10**: the proof itself; the page gives a summary file with no chat text.
+- **T1**: sign-in, folder choice, and saving, reading and trashing a file, tested against a pretend Drive.
+- **T2**: the owner registers the Google app and runs five checks on the real Drive: choose a folder, create a file inside, change it, read it after Chrome restarts, and move it to the trash.
+- **T3**: many rooms in the browser, one sending at a time.
+- **T4**: an unfinished room goes on by itself when Chrome opens again.
+- **T5**: the line between the runner and the tools, so Compare, Research and Debate need no change in the runner.
+- **T6**: limits of rounds and time chosen by the user. A room ends early when every chatbot says `done` or `repeating` in the same round.
+- **T7**: Compare, with answers side by side and the optional evaluator.
+- **T8**: one folder per room in Drive, saved after each step.
+- **T9**: list, search by title and text of the question, open, continue, archive, and delete with confirmation.
+- **T10**: the trial. Its summary also says how long each step took and what the page looked like at a pause, with all text masked. Rooms 14 and 19 of the proof could not be fully explained without that.
 
 **Status legend**: ☐ not started · ◐ in progress · ☑ merged
 
-**Merge order**: T1, T2, T3, T4, T6, T9; T5 as soon as the owner's file arrives; then T7, T8, T10
+**Merge order**: T1, T3, T5, T4, T6, T7, T9; T2 as soon as the owner can; then T8 and T10
 **Branch pattern**: `T<N>-description` from the default branch
 
-### What the proof decides
+### Risks
 
-- **18 or more of 20 rooms complete, and no incomplete answer passed on**: milestone 2 starts.
-- **Fewer, with causes we can repair**: repair them and repeat the run once.
-- **A site warns or blocks the account**: stop, and decide together whether that site is used by hand, through its official API, or not at all.
+| Risk | Likelihood | Impact | Mitigation |
+|------|------------|--------|------------|
+| The extension cannot create files in the chosen folder | Medium | Low | Its own folder, which the user can move; T2 comes early |
+| Google asks to sign in again every week while the app is in test mode | Medium | Medium | T2 looks at it; publishing the app with only this narrow permission should avoid it |
+| Two chats sending at once look more like a robot | Low | High | One message per site, one room at a time; any warning stops that site |
+| GitHub's monthly minutes are used up | High | Low | Every check runs locally before each merge |
 
 ### Dependency graph
 
 ```drawspec
 {"version": 1, "kind": "flow", "title": "Task dependencies",
  "nodes": [
-  {"id": "T1", "text": "T1\nProject base"},
-  {"id": "T2", "text": "T2\nPermission guard"},
-  {"id": "T3", "text": "T3\nCompletion code"},
-  {"id": "T4", "text": "T4\nSite check"},
-  {"id": "T5", "text": "T5\nThe owner runs the site check"},
-  {"id": "T6", "text": "T6\nRoom runner"},
-  {"id": "T7", "text": "T7\nChatGPT plugin"},
-  {"id": "T8", "text": "T8\nGemini plugin"},
-  {"id": "T9", "text": "T9\nExtension page"},
-  {"id": "T10", "text": "T10\nThe owner runs 20 rooms"}
+  {"id": "T1", "text": "T1\nDrive connection"},
+  {"id": "T2", "text": "T2\nOwner's Drive test"},
+  {"id": "T3", "text": "T3\nRoom store"},
+  {"id": "T4", "text": "T4\nRestart"},
+  {"id": "T5", "text": "T5\nTools"},
+  {"id": "T6", "text": "T6\nStop rules"},
+  {"id": "T7", "text": "T7\nCompare"},
+  {"id": "T8", "text": "T8\nRooms in Drive"},
+  {"id": "T9", "text": "T9\nRoom list"},
+  {"id": "T10", "text": "T10\nThe owner's trial"}
  ],
  "edges": [
   {"from": "T1", "to": "T2"},
-  {"from": "T1", "to": "T3"},
-  {"from": "T1", "to": "T4"},
-  {"from": "T4", "to": "T5"},
-  {"from": "T3", "to": "T6"},
-  {"from": "T4", "to": "T6"},
+  {"from": "T5", "to": "T4"},
+  {"from": "T3", "to": "T5"},
+  {"from": "T5", "to": "T6"},
   {"from": "T5", "to": "T7"},
-  {"from": "T6", "to": "T7"},
-  {"from": "T7", "to": "T8"},
+  {"from": "T2", "to": "T8"},
+  {"from": "T3", "to": "T8"},
+  {"from": "T4", "to": "T9"},
   {"from": "T6", "to": "T9"},
+  {"from": "T7", "to": "T9"},
   {"from": "T8", "to": "T10"},
   {"from": "T9", "to": "T10"}
  ]}
@@ -140,20 +158,9 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 
 | T# | Gate | Measured | Command | SHA | Env | Date |
 |----|------|----------|---------|-----|-----|------|
-| T1 | `untranslated_visible_texts == 0` | 0 | `pnpm vitest run tests/unit/locales.test.ts` | 0614d54 | local | 2026-12-25 |
-| T2 | `unreviewed_permission_changes == 0` | 0 | `pnpm vitest run tests/unit/permission-guard.test.ts` | 0614d54 | local | 2026-12-25 |
-| T3 | `wrong_codes_accepted == 0` | 0 | `pnpm vitest run tests/unit/code.test.ts` | 0614d54 | local | 2026-12-25 |
-| T4 | `private_texts_in_report == 0` | 0 | `pnpm vitest run tests/unit/site-check.test.ts` | 0614d54 | local | 2026-12-25 |
-| T6 | `duplicate_messages == 0` | 0 | `pnpm test:browser` | 44f4260 | local | 2026-12-25 |
-| T9 | `clicks_after_start == 0` | 0 | `pnpm test:browser` | 52aa460 | local | 2026-12-25 |
-| T5 | `sites_recorded == 2` | 2 | Read in the owner's Chrome instead of with the site check; kept in `tests/pages/` | 7f1d8f0 | real sites | 2026-12-26 |
-| T7 | `chatgpt_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/plugins/chatgpt.test.ts` | 7f1d8f0 | local | 2026-12-26 |
-| T8 | `gemini_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/plugins/gemini.test.ts` | 7f1d8f0 | local | 2026-12-26 |
-| T10 | `completed_rooms >= 18` | 19 | The owner's 20 rooms, summary file of the extension | c917361 | real sites | 2026-12-26 |
 
 ---
 
 ## Sign-off
 
 - [x] Plan approved by the owner
-- [x] `roomtalk` repository created and this plan moved there
