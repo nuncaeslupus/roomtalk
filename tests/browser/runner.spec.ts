@@ -70,6 +70,18 @@ test('test_runner_answer_without_code_is_never_passed_on', async () => {
   await context.close();
 });
 
+test('test_runner_continue_after_missing_code_uses_the_answer_as_it_is', async () => {
+  const { context, home } = await open(`if (question.includes('did not end')) return 'Sorry?'; if (turn === 1) return 'Pear'; ${GOOD}`);
+  await start(home);
+  expect((await waitForStatus(home, 'paused')).pauseReason).toBe('no-code');
+  await order(home, { order: 'continue' });
+  const room = await waitForStatus(home, 'done');
+  expect(room.steps[0]).toMatchObject({ answer: 'Pear', code: null });
+  expect(room.steps[1]!.sent).toContain('Pear');
+  expect(turnsOf(await sentMessages(context))).toEqual(['1', '1', '2', '3', '4']);
+  await context.close();
+});
+
 test('test_runner_site_warning_pauses_and_continue_does_not_repeat', async () => {
   const { context, home } = await open("setTimeout(() => { document.body.dataset.state = 'warning'; }, 1500); " + GOOD);
   await start(home);

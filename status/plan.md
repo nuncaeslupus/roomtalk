@@ -149,6 +149,7 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 | T5 | `sites_recorded == 2` | 2 | Read in the owner's Chrome instead of with the site check; kept in `tests/pages/` | 7f1d8f0 | real sites | 2026-12-26 |
 | T7 | `chatgpt_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/plugins/chatgpt.test.ts` | 7f1d8f0 | local | 2026-12-26 |
 | T8 | `gemini_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/plugins/gemini.test.ts` | 7f1d8f0 | local | 2026-12-26 |
+| T10 | `completed_rooms >= 18` | 19 | The owner's 20 rooms, summary file of the extension | c917361 | real sites | 2026-12-26 |
 
 ---
 

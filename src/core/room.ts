@@ -13,6 +13,8 @@ export interface Step {
   phase: 'planned' | 'sending' | 'sent' | 'answered';
   /** The code was already asked for a second time. */
   codeAskedAgain: boolean;
+  /** The user saw the answer without its code and chose to go on with it. */
+  acceptAsIs: boolean;
   sent: string;
   answer: string | null;
   code: CodeStatus | null;
@@ -76,6 +78,7 @@ export function addStep(room: Room): Room {
     chatId: room.steps.findLast((item) => item.chatbot === chatbot)?.chatId ?? null,
     phase: 'planned',
     codeAskedAgain: false,
+    acceptAsIs: false,
     sent: withCodeRequest(text, room.id, turn, room.language),
     answer: null,
     code: null,

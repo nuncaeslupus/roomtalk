@@ -31,7 +31,7 @@ export function resultOf(room: Room): RoomResult {
   };
 }
 
-export const isComplete = (result: RoomResult): boolean => result.status === 'done' && result.answers === 4;
+export const isComplete = (result: RoomResult): boolean => result.status === 'done' && result.answers === 4 && !result.codes.includes(null);
 
 export function summarize({ total, results, request }: Batch): object {
   return {
