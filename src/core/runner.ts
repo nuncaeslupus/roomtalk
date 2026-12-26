@@ -96,7 +96,9 @@ export function handleOrder(order: RoomOrder): Promise<Room | null> {
     }
     if (room.status !== 'paused') return room;
     if (order.order === 'skip') return finish({ ...room, status: 'stopped', pauseReason: null });
-    const running = await save(changeStep({ ...room, status: 'running', pauseReason: null }, { codeAskedAgain: false }));
+    // Looking at the same answer again would only pause again.
+    const change = room.pauseReason === 'no-code' ? { acceptAsIs: true } : { codeAskedAgain: false };
+    const running = await save(changeStep({ ...room, status: 'running', pauseReason: null }, change));
     await setAlarms(running);
     return deliver(running);
   });
@@ -163,6 +165,7 @@ async function deliver(room: Room): Promise<Room> {
     chat: 'deliver', room: room.id, turn: step.turn, text: step.sent,
     hasHistory: room.steps.some((item) => item.chatbot === step.chatbot && item.phase === 'answered') || step.phase === 'sent',
     askCode: step.codeAskedAgain ? PROMPTS[room.language].codeAgain(`RT-${room.id}-${step.turn}-done`) : null,
+    acceptAsIs: step.acceptAsIs,
   };
   for (const end = Date.now() + LOAD_MS; Date.now() < end && !stopRequested; await sleep(500)) {
     if (await tell(tab, order).then(() => true, () => false)) return ready;

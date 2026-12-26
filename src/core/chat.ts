@@ -98,13 +98,24 @@ export class ChatPage {
     if (problem) return problem;
 
     const taken = takeCode(join(answers), order.room, order.turn);
-    if (!taken) return { outcome: 'no-code' };
+    if (!taken) {
+      const text = order.acceptAsIs ? this.firstAnswer(`RT-${order.room}-${order.turn}-`) : '';
+      return text ? { outcome: 'answered', code: null, text } : { outcome: 'no-code' };
+    }
     if (taken.text) return { outcome: 'answered', code: taken.status, text: taken.text };
 
     // Only the code: it was asked for again, so the answer is the one before that request.
     const all = this.plugin.read(this.doc).filter((item) => item.role === 'assistant');
     const text = all.at(-1 - answers.length)?.markdown ?? '';
     return text || taken.status === 'blocked' ? { outcome: 'answered', code: taken.status, text } : { outcome: 'no-code' };
+  }
+
+  /** The answer to the message itself, not to the request for the code. */
+  private firstAnswer(key: string): string {
+    const all = this.plugin.read(this.doc);
+    const after = all.slice(all.findIndex((item) => item.role === 'user' && item.markdown.replaceAll('\\', '').includes(key)) + 1);
+    const end = after.findIndex((item) => item.role === 'user');
+    return join(end < 0 ? after : after.slice(0, end)).trim();
   }
 
   /** Waits until `good` holds and nothing changes for a moment. Returns the problem that lasted, if any. */

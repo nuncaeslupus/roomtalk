@@ -221,7 +221,7 @@
     }
   },
   "pauseNoCode": {
-    "message": "En pausa: la respuesta de $CHATBOT$ puede estar incompleta, así que no se ha pasado.",
+    "message": "En pausa: la respuesta de $CHATBOT$ puede estar incompleta, así que no se ha pasado. Mírala en su ventana: Continuar la usa tal como está.",
     "placeholders": {
       "chatbot": {
         "content": "$1"

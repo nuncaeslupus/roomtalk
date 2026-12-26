@@ -221,7 +221,7 @@
     }
   },
   "pauseNoCode": {
-    "message": "Paused: the answer from $CHATBOT$ may be incomplete, so it was not passed on.",
+    "message": "Paused: the answer from $CHATBOT$ may be incomplete, so it was not passed on. Look at it in its window: Continue uses it as it is.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
