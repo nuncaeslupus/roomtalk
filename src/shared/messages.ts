@@ -27,6 +27,8 @@ export type Settled =
 /** From a chat page to the background. `alive` also keeps the background from being shut down. */
 export type ChatEvent = { room: string; turn: number } & (
   | { event: 'alive' }
+  /** Asks for leave right before sending. Until then, everyone knows that nothing was sent. */
+  | { event: 'sending' }
   | { event: 'sent'; chatId: string | null }
   | { event: 'settled'; chatId: string | null; result: Settled }
 );

@@ -36,3 +36,17 @@ for (const moments of CLOSINGS) {
     await opened.context.close();
   });
 }
+
+test('test_restart_before_anything_was_sent_needs_no_help', async () => {
+  const page = chatPage(GOOD);
+  const { context, home, chats, profile } = await launch('dist-pretend', page);
+  const id = await start(home, { tool: 'compare', rounds: 1 });
+  await expect.poll(async () => Object.keys((await readRoom(home, id)).tabs)).toHaveLength(2);
+  // The chats wait for a quiet page before they write, so this is still too early for them.
+  await context.close();
+  expect(sentMessages(chats)).toEqual([]);
+  const again = await launch('dist-pretend', page, { chats, profile });
+  expect(await waitForStatus(again.home, 'done', { id })).toMatchObject({ pauses: [] });
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2']);
+  await again.context.close();
+});

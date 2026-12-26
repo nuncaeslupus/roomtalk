@@ -91,12 +91,24 @@ export class ChatPage {
     const problem = await this.settle(active, (state) => isThere() || (state === 'ready' && loaded()));
     if (problem || !active() || isThere()) return problem;
 
+    if (!(await this.maySend(order, active))) return null;
     await this.plugin.send(this.doc, order.askCode ?? order.text);
     for (let waited = 0; waited < UNKNOWN_MS && active(); waited += POLL_MS) {
       if (isThere()) return null;
       await sleep(POLL_MS);
     }
     return { outcome: 'unknown' };
+  }
+
+  /** The background writes down that the message is on its way. If it says no, this page forgets the order. */
+  private async maySend({ room, turn }: Delivery, active: () => boolean): Promise<boolean> {
+    while (active()) {
+      const leave = await this.emit({ room, turn, event: 'sending' }).catch(() => undefined);
+      if (leave === true) return active();
+      if (leave === false) this.current = '';
+      else await sleep(POLL_MS);
+    }
+    return false;
   }
 
   private async watch(order: Delivery, active: () => boolean): Promise<Settled> {
