@@ -146,6 +146,9 @@ Each chat opens in its own window, side by side, because Chrome slows down pages
 | T4 | `private_texts_in_report == 0` | 0 | `pnpm vitest run tests/unit/site-check.test.ts` | 0614d54 | local | 2026-12-25 |
 | T6 | `duplicate_messages == 0` | 0 | `pnpm test:browser` | 44f4260 | local | 2026-12-25 |
 | T9 | `clicks_after_start == 0` | 0 | `pnpm test:browser` | 52aa460 | local | 2026-12-25 |
+| T5 | `sites_recorded == 2` | 2 | Read in the owner's Chrome instead of with the site check; kept in `tests/pages/` | 7f1d8f0 | real sites | 2026-12-26 |
+| T7 | `chatgpt_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/plugins/chatgpt.test.ts` | 7f1d8f0 | local | 2026-12-26 |
+| T8 | `gemini_contract_failures == 0` | 0 | `pnpm vitest run tests/unit/plugins/gemini.test.ts` | 7f1d8f0 | local | 2026-12-26 |
 
 ---
 
