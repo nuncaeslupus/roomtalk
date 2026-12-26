@@ -1,0 +1,259 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "Los chatbots de IA hablan entre sí en salas que tú controlas."
+  },
+  "openRoomtalk": {
+    "message": "Abrir Roomtalk"
+  },
+  "checkTitle": {
+    "message": "Comprobación de los sitios"
+  },
+  "checkIntro": {
+    "message": "Mira cómo están hechas las páginas de ChatGPT y Gemini para que Roomtalk pueda usarlas. Tarda unos cinco minutos."
+  },
+  "checkLogin": {
+    "message": "Antes, inicia sesión en ChatGPT y Gemini en este navegador."
+  },
+  "checkSends": {
+    "message": "Abre un chat nuevo en cada uno y envía dos preguntas cortas de prueba."
+  },
+  "checkWindows": {
+    "message": "Abre y mueve ventanas por sí sola. Déjalas como están hasta que termine."
+  },
+  "checkTerms": {
+    "message": "Las condiciones de estos sitios pueden restringir el uso automático, y una cuenta podría quedar limitada o bloqueada. Al pulsar el botón aceptas ese riesgo para estos cuatro mensajes."
+  },
+  "checkStart": {
+    "message": "Empezar la comprobación"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: abriendo un chat nuevo",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: escribiendo la primera pregunta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: no he podido enviar la pregunta. Envíala tú en esa ventana. Si el cuadro está vacío, escribe algo que incluya RT-test-1-done.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: esperando la respuesta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepCovered": {
+    "message": "$CHATBOT$: segunda pregunta, con su ventana tapada por esta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: terminado",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: no ha podido terminar. El archivo sirve igualmente.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "El archivo está listo"
+  },
+  "resultMasked": {
+    "message": "Contiene la estructura de las páginas. Cada palabra se sustituye por una x, salvo las de la pregunta de prueba, y se quitan las direcciones de los chats. No incluye tus chats antiguos ni tu nombre."
+  },
+  "resultDownload": {
+    "message": "Descargar el archivo"
+  },
+  "tabRoom": {
+    "message": "Sala"
+  },
+  "tabCheck": {
+    "message": "Comprobación"
+  },
+  "roomTitle": {
+    "message": "Nueva sala"
+  },
+  "roomIntro": {
+    "message": "Dos chatbots responden a tu pregunta, se leen entre sí y vuelven a responder."
+  },
+  "roomQuestion": {
+    "message": "Tu pregunta"
+  },
+  "roomFirst": {
+    "message": "Quién responde primero"
+  },
+  "roomLanguage": {
+    "message": "Idioma de los mensajes"
+  },
+  "roomCount": {
+    "message": "Cuántas veces"
+  },
+  "roomTerms": {
+    "message": "Entiendo que las condiciones de estos sitios pueden restringir el uso automático, y que una cuenta podría quedar limitada o bloqueada."
+  },
+  "roomStart": {
+    "message": "Empezar"
+  },
+  "roomStop": {
+    "message": "Parar"
+  },
+  "roomContinue": {
+    "message": "Continuar"
+  },
+  "roomSkip": {
+    "message": "Saltar esta sala"
+  },
+  "roomVisible": {
+    "message": "Deja visibles las dos ventanas de chat mientras funciona."
+  },
+  "roomRunning": {
+    "message": "Trabajando"
+  },
+  "roomDone": {
+    "message": "Terminado"
+  },
+  "roomStopped": {
+    "message": "Parado"
+  },
+  "roomNumber": {
+    "message": "Sala $NUMBER$ de $TOTAL$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepWaiting": {
+    "message": "$CHATBOT$ está respondiendo",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswered": {
+    "message": "$CHATBOT$ ha respondido",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLogin": {
+    "message": "En pausa: inicia sesión en $CHATBOT$ y continúa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "En pausa: has llegado al límite de uso de $CHATBOT$. Continúa cuando se restablezca.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "En pausa: $CHATBOT$ quiere comprobar que eres una persona. Respóndele en su ventana y continúa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "En pausa: $CHATBOT$ muestra un aviso. Léelo en su ventana antes de decidir si continúas.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "En pausa: Roomtalk no reconoce la página de $CHATBOT$. Mira su ventana y continúa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "En pausa: ha tardado demasiado. El último era $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "En pausa: la respuesta de $CHATBOT$ puede estar incompleta, así que no se ha pasado.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "En pausa: $CHATBOT$ dice que no puede responder.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "En pausa: se cerró la ventana de $CHATBOT$. Empieza una sala nueva.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomDownload": {
+    "message": "Descargar la conversación"
+  },
+  "roomDownloadData": {
+    "message": "Descargar sus datos"
+  },
+  "roomSummary": {
+    "message": "Descargar el resumen de todas las salas"
+  },
+  "resultShow": {
+    "message": "Ver lo que contiene"
+  }
+}
