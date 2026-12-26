@@ -9,7 +9,6 @@ two turns by themselves. Nothing is ready for general use.
 - [What it will do](status/specification.md)
 - [Plan of the current milestone](status/plan.md)
 - [Ideas and decisions](status/ideas.md)
-<<<<<<< HEAD
 
 ## Try it by hand
 
@@ -22,5 +21,3 @@ two turns by themselves. Nothing is ready for general use.
 
 `pnpm check` runs the types, the style rules, the tests and the build.
 `pnpm test:browser` runs the extension in Chrome against pretend chatbots.
-=======
->>>>>>> origin/main
