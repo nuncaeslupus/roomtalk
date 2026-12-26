@@ -130,7 +130,6 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
   }
   const tab = current.tabs[step.chat];
   if (tab === undefined) return 'closed';
-  if (step.phase === 'planned') current = await saveRoom(changeStep(current, turn, { phase: 'sending' }));
 
   const order: ChatOrder = {
     chat: 'deliver', room: room.id, turn, text: step.sent,
@@ -219,6 +218,7 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
   return inOrder(async () => {
     const room = await loadRoom(event.room);
     const step = room?.steps.find((item) => item.turn === event.turn);
+    if (event.event === 'sending') return maySend(room, step, tabId);
     if (!room || !step || room.tabs[step.chat] !== tabId || isAnswered(step)) return true;
     // An answer that arrives during a pause is kept; the room goes on when the user says so.
     if (room.status !== 'running' && room.status !== 'paused') return true;
@@ -250,6 +250,12 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
     }
     return true;
   });
+}
+
+async function maySend(room: Room | null, step: Step | undefined, tabId: number | undefined): Promise<boolean> {
+  if (!room || !step || room.tabs[step.chat] !== tabId || room.status !== 'running' || isAnswered(step) || stopRequested.has(room.id)) return false;
+  if (step.phase === 'planned') await saveRoom(changeStep(room, step.turn, { phase: 'sending' }));
+  return true;
 }
 
 const proceedWhenReady = async (room: Room): Promise<void> => {
