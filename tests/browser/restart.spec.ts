@@ -50,3 +50,25 @@ test('test_restart_before_anything_was_sent_needs_no_help', async () => {
   expect(turnsOf(sentMessages(chats))).toEqual(['1', '2']);
   await again.context.close();
 });
+
+const LONG = GOOD.replace("'Apple number '", "'Apple '.repeat(60) + 'number '");
+
+test('test_restart_after_the_site_lost_the_chat_asks_again_by_itself', async () => {
+  const page = chatPage(LONG, { savesLate: true });
+  const { context, home, chats, profile } = await launch('dist-pretend', page);
+  const request = { tool: 'compare', rounds: 1 } as const;
+  const id = await start(home, request);
+  const second = await start(home, request);
+  await expect.poll(async () => (await readRoom(home, id)).steps.map((step) => step.chatId !== null), { timeout: 15_000 }).toEqual([true, true]);
+  const before = await readRoom(home, id);
+  await context.close();
+  expect(sentMessages(chats)).toEqual([]);
+
+  const again = await launch('dist-pretend', page, { chats, profile });
+  const room = await waitForStatus(again.home, 'done', { id });
+  expect(room.pauses).toEqual([]);
+  expect(room.steps[0]!.chatId).not.toBe(before.steps[0]!.chatId);
+  await waitForStatus(again.home, 'done', { id: second });
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '1', '2', '2']);
+  await again.context.close();
+});
