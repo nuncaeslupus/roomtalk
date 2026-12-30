@@ -5,6 +5,7 @@
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, ChatOrder, RoomOrder } from '../shared/messages.ts';
 import { withCodeRequest } from './code.ts';
+import { heldBy, heldChatbots } from './held.ts';
 import { PROMPTS } from './prompts.ts';
 import { putAwayTexts, trashSaved } from './saver.ts';
 import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type Step } from './room.ts';
@@ -61,21 +62,12 @@ const pause = async (room: Room, reason: PauseReason): Promise<void> => {
   await startWaiting();
 };
 
-const chatbotsOf = (room: Room): ChatbotId[] => [...room.chatbots, ...(room.evaluator ? [room.evaluator] : [])];
-
-/** Chatbots that need the user first: any other room would only stop at the same place. */
-async function heldChatbots(rooms: Room[]): Promise<Set<ChatbotId>> {
-  const reasons: (PauseReason | null)[] = ['login', 'limit', 'human-check', 'warning'];
-  const steps = rooms.filter((room) => room.status === 'paused').flatMap((room) => room.steps);
-  return new Set([...(await loadWarned()), ...steps.filter((step) => reasons.includes(step.problem)).map((step) => step.chatbot)]);
-}
-
 /** Starts the oldest waiting room when no other is sending. */
 async function startWaiting(): Promise<void> {
   const rooms = await loadRooms();
   if (rooms.some((room) => room.status === 'running')) return;
-  const held = await heldChatbots(rooms);
-  const ready = rooms.filter((room) => room.status === 'waiting' && !chatbotsOf(room).some((id) => held.has(id)));
+  const held = heldChatbots(rooms, await loadWarned());
+  const ready = rooms.filter((room) => room.status === 'waiting' && !heldBy(room, held));
   const next = ready.sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
   if (!next) return void (await chrome.alarms.clear(WAKE_ALARM));
 
@@ -119,6 +111,8 @@ async function proceed(room: Room): Promise<void> {
   }
 }
 
+const isFirstOfChat = (room: Room, step: Step): boolean => room.steps.find((item) => item.chat === step.chat) === step;
+
 /** The chat page never sends the same message twice, so this can be repeated. */
 async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
   if (stopRequested.has(room.id)) return room;
@@ -134,6 +128,7 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
   const order: ChatOrder = {
     chat: 'deliver', room: room.id, turn, text: step.sent,
     hasHistory: step.chatId !== null || step.phase === 'sent',
+    startedChat: isFirstOfChat(room, step) ? step.chatId : null,
     askCode: step.codeAskedAgain ? PROMPTS[room.language].codeAgain(`RT-${room.id}-${turn}-done`) : null,
     acceptAsIs: step.acceptAsIs,
   };
@@ -195,13 +190,18 @@ async function goOn(room: Room): Promise<void> {
   stopRequested.delete(room.id);
   const tabs = { ...room.tabs };
   for (const [chat, tab] of Object.entries(tabs)) if (!(await chrome.tabs.get(tab).catch(() => null))) delete tabs[chat];
+  const isAgain = (step: Step): boolean => !isAnswered(step) && (step.problem === 'unsure' || step.problem === 'no-answer') && isFirstOfChat(room, step);
+  for (const { chat } of room.steps.filter(isAgain)) {
+    if (tabs[chat] !== undefined) await chrome.tabs.remove(tabs[chat]).catch(() => {});
+    delete tabs[chat];
+  }
   const steps = room.steps.map((step): Step => {
     if (step.problem === null || isAnswered(step)) return step;
+    // The user looked, and accepts that the message is sent again, in a new chat.
+    if (isAgain(step)) return { ...step, phase: 'planned', chatId: null, codeAskedAgain: false, problem: null };
     const change: Partial<Step> =
       // Looking at the same answer again would only pause again.
       step.problem === 'no-code' ? { acceptAsIs: true }
-      // The user looked, and accepts that the message may be sent again.
-      : step.problem === 'unsure' ? { phase: 'planned' }
       : { codeAskedAgain: false };
     return { ...step, ...change, problem: null };
   });
@@ -254,7 +254,10 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
 
 async function maySend(room: Room | null, step: Step | undefined, tabId: number | undefined): Promise<boolean> {
   if (!room || !step || room.tabs[step.chat] !== tabId || room.status !== 'running' || isAnswered(step) || stopRequested.has(room.id)) return false;
-  if (step.phase === 'planned') await saveRoom(changeStep(room, step.turn, { phase: 'sending' }));
+  // A first message goes to a new chat, also when the site lost the chat that it had.
+  if (step.phase === 'planned' || (isFirstOfChat(room, step) && !step.codeAskedAgain)) {
+    await saveRoom(changeStep(room, step.turn, { phase: 'sending', chatId: isFirstOfChat(room, step) ? null : step.chatId }));
+  }
   return true;
 }
 

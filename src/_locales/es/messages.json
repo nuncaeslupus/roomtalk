@@ -386,5 +386,21 @@
   },
   "roomSummaryHint": {
     "message": "Dice qué pasó en cada paso y cuánto tardó. No incluye tus preguntas ni las respuestas."
+  },
+  "pauseNoAnswer": {
+    "message": "En pausa: $CHATBOT$ tiene la pregunta pero no responde. Continuar la envía otra vez en un chat nuevo.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "Esperando: $CHATBOT$ te necesita antes. Mira la sala en pausa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
   }
 }

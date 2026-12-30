@@ -1,0 +1,62 @@
+import { JSDOM } from 'jsdom';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { ChatPage } from '../../src/core/chat.ts';
+import { heldBy, heldChatbots } from '../../src/core/held.ts';
+import type { ChatEvent, ChatOrder } from '../../src/shared/messages.ts';
+import type { ChatbotPlugin } from '../../src/plugins/types.ts';
+import { roomOf } from './rooms.ts';
+
+const TEXT = 'RT-abcd-1-done';
+const ORDER: ChatOrder = {
+  chat: 'deliver', room: 'abcd', turn: 1, text: TEXT, hasHistory: true, startedChat: 'old', askCode: null, acceptAsIs: false,
+};
+
+/** Delivers in a page that is ready and never changes, and returns what it told the background. */
+async function deliver(address: string, messages: string[]): Promise<{ events: ChatEvent[]; sent: string[] }> {
+  const { document, Element, Node } = new JSDOM('<main></main>', { url: `https://chat.example/${address}` }).window;
+  vi.stubGlobal('Element', Element);
+  vi.stubGlobal('Node', Node);
+  const events: ChatEvent[] = [];
+  const sent: string[] = [];
+  const plugin: ChatbotPlugin = {
+    id: 'gemini', origin: '', newChatUrl: '', state: () => 'ready', stop: () => {},
+    chatIdFrom: (url) => /\/c\/(\w+)/.exec(url)?.[1] ?? null,
+    read: () => [...messages, ...sent].map((markdown) => ({ role: 'user', markdown })),
+    send: async (_, text) => void sent.push(text),
+  };
+  new ChatPage(document, plugin, async (event) => {
+    events.push(event);
+    return true;
+  }).handle(ORDER);
+  await vi.advanceTimersByTimeAsync(100_000);
+  return { events, sent };
+}
+
+const outcomes = (events: ChatEvent[]): string[] => events.flatMap((event) => (event.event === 'settled' ? [event.result.outcome] : []));
+
+beforeEach(() => void vi.useFakeTimers());
+afterEach(() => void vi.useRealTimers());
+
+test('test_chat_that_the_site_lost_gets_the_message_again', async () => {
+  const { events, sent } = await deliver('', []);
+  expect(sent).toEqual([TEXT]);
+  expect(events[0]!.event).toBe('sending');
+});
+
+test('test_chat_that_stays_empty_asks_the_user_and_sends_nothing', async () => {
+  const { events, sent } = await deliver('c/old', []);
+  expect(sent).toEqual([]);
+  expect(outcomes(events)).toEqual(['unsure']);
+});
+
+test('test_chat_without_an_answer_asks_the_user', async () => {
+  const { events, sent } = await deliver('c/old', [TEXT]);
+  expect(sent).toEqual([]);
+  expect(outcomes(events)).toEqual(['no-answer']);
+});
+
+test('test_waiting_room_says_which_chatbot_keeps_it', () => {
+  const waiting = roomOf();
+  expect(heldBy(waiting, heldChatbots([waiting], []))).toBeUndefined();
+  expect(heldBy(waiting, heldChatbots([waiting], ['gemini']))).toBe('gemini');
+});

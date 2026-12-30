@@ -386,5 +386,21 @@
   },
   "roomSummaryHint": {
     "message": "It says what happened at each step and how long it took. It has none of your questions or answers."
+  },
+  "pauseNoAnswer": {
+    "message": "Paused: $CHATBOT$ has the question but does not answer. Continue asks it again in a new chat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "Waiting: $CHATBOT$ needs you first. Look at the paused room.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
   }
 }

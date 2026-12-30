@@ -11,6 +11,8 @@ export type ChatOrder =
       text: string;
       /** The chat already has messages, so an empty one has not loaded yet. */
       hasHistory: boolean;
+      /** The chat that this message is the first of. If the site lost that chat, the message goes again. */
+      startedChat: string | null;
       askCode: string | null;
       acceptAsIs: boolean;
     }
@@ -19,7 +21,7 @@ export type ChatOrder =
 export type Settled =
   | { outcome: 'answered'; code: CodeStatus | null; text: string; copies: number }
   | {
-      outcome: Extract<PauseReason, 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout' | 'no-code'>;
+      outcome: Extract<PauseReason, 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout' | 'no-code' | 'no-answer' | 'unsure'>;
       /** The page with its text masked. */
       shape?: string;
     };

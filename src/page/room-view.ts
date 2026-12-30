@@ -2,6 +2,7 @@ import { authorsOf, nameOf, roomToMarkdown } from '../core/export.ts';
 import { isActive, type Room, type Step } from '../core/room.ts';
 import { isSafe, storageState, wholeRoom } from '../core/saver.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
+import type { ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { byId, element, offerFile } from './dom.ts';
 import { explain } from './status.ts';
@@ -27,7 +28,7 @@ async function saveText(room: Room): Promise<MessageKey | null> {
 /** Only the last drawing counts: another may have started while this one was reading. */
 let drawing = 0;
 
-export async function drawRoom(entry: Room): Promise<void> {
+export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void> {
   const mine = ++drawing;
   let room = entry;
   let failed = false;
@@ -43,7 +44,7 @@ export async function drawRoom(entry: Room): Promise<void> {
   byId('room-saved').hidden = !saved;
   if (saved) byId('room-saved').textContent = t(saved);
   byId('room-question').textContent = room.question;
-  byId('room-status').textContent = failed ? t('roomNotFetched') : explain(room);
+  byId('room-status').textContent = failed ? t('roomNotFetched') : explain(room, held);
   byId('room-hint').hidden = room.status !== 'running';
   const steps = byId('steps');
   steps.className = room.tool;

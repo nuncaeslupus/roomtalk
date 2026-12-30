@@ -8,7 +8,9 @@ export type PauseReason =
   | 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout'
   | 'no-code' | 'blocked' | 'closed'
   /** Chrome closed before we knew which chat the message went to, if it went at all. */
-  | 'unsure';
+  | 'unsure'
+  /** The message is in the chat, and nothing answers it. */
+  | 'no-answer';
 
 export interface Step {
   /** Counts the messages of the room; it is part of the completion code. */

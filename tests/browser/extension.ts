@@ -23,6 +23,8 @@ export async function launch(
       chats.set(host + path, [...(chats.get(host + path) ?? []), ...messages]);
       return route.fulfill({ body: '' });
     }
+    // Like the real sites: a chat that they do not know becomes a new one.
+    if (pathname.startsWith('/c/') && !chats.has(host + pathname)) return route.fulfill({ status: 302, headers: { Location: '/' } });
     const log = JSON.stringify(chats.get(host + pathname) ?? []).replaceAll('<', '\\u003c');
     return route.fulfill({ contentType: 'text/html', body: chatPage.replace('/*log*/[]', () => log) });
   });
@@ -32,8 +34,9 @@ export async function launch(
   return { context, home, chats, profile };
 }
 
-/** A pretend chat. `answer` is the body of a function of the question; its result is written little by little. */
-export const chatPage = (answer: string): string => `<!doctype html><title>Pretend chat</title>
+/** A pretend chat. `answer` is the body of a function of the question; its result is written little by little.
+ * With `savesLate` the site keeps a chat only once it is answered, as Gemini does. */
+export const chatPage = (answer: string, { savesLate = false } = {}): string => `<!doctype html><title>Pretend chat</title>
 <body data-state="ready"><div id="log"></div><textarea></textarea><button>Send</button>
 <script>
 const log = document.getElementById('log'), box = document.querySelector('textarea');
@@ -45,14 +48,15 @@ document.querySelector('button').onclick = () => {
   const [, room, turn] = question.match(/RT-(\\w{4})-(\\d+)-/);
   if (location.pathname.indexOf('/c/') < 0) history.pushState(null, '', '/c/' + Math.random().toString(36).slice(2));
   const answer = answerTo(question, Number(turn), room);
-  fetch('/log', { method: 'POST', keepalive: true, body: JSON.stringify({ path: location.pathname, messages: [['user', question], ['assistant', answer]] }) });
+  const save = () => fetch('/log', { method: 'POST', keepalive: true, body: JSON.stringify({ path: location.pathname, messages: [['user', question], ['assistant', answer]] }) });
+  if (!${savesLate}) save();
   add('user', question);
   const parts = answer.split(/(?<=\\s)/);
   const p = add('assistant', '');
   document.body.dataset.state = 'writing';
   const timer = setInterval(() => {
     p.textContent += parts.shift() ?? '';
-    if (!parts.length) { clearInterval(timer); document.body.dataset.state = 'ready'; }
+    if (!parts.length) { clearInterval(timer); document.body.dataset.state = 'ready'; if (${savesLate}) save(); }
   }, 100);
 };
 </script>`;

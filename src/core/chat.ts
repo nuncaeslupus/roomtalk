@@ -13,11 +13,20 @@ const NO_CODE_QUIET_MS = 8_000;
 /** Pages pass through strange states while they load. */
 const PROBLEM_MS = 5_000;
 const UNKNOWN_MS = 20_000;
+/** Waiting for the user is better than waiting for an answer that does not come. */
+const NO_ANSWER_MS = 60_000;
 const ANSWER_MS = 10 * 60_000;
 const MAX_SHAPE = 40_000;
 
 type Emit = (event: ChatEvent) => Promise<unknown>;
 type Delivery = Extract<ChatOrder, { chat: 'deliver' }>;
+
+/** What to say, and when, about a page that is ready but does not show what we wait for. */
+interface Patience {
+  empty: 'unsure' | 'no-answer';
+  emptyMs: number;
+  quietNeeded?: () => number;
+}
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -87,8 +96,11 @@ export class ChatPage {
     const isThere = (): boolean => count() >= wanted;
 
     // An old chat that shows no messages has not loaded: sending now could repeat a message.
-    const loaded = (): boolean => !order.hasHistory || this.plugin.read(this.doc).length > 0;
-    const problem = await this.settle(active, (state) => isThere() || (state === 'ready' && loaded()));
+    const loaded = (): boolean => !order.hasHistory || this.plugin.read(this.doc).length > 0 || isLost();
+    // Gemini forgets a chat that was closed during its first answer, and shows a new one in its place.
+    const isLost = (): boolean =>
+      order.startedChat !== null && !order.askCode && this.plugin.chatIdFrom(this.doc.location.href) !== order.startedChat;
+    const problem = await this.settle(active, (state) => isThere() || (state === 'ready' && loaded()), { empty: 'unsure', emptyMs: UNKNOWN_MS });
     if (problem || !active() || isThere()) return problem;
 
     if (!(await this.maySend(order, active))) return null;
@@ -117,7 +129,11 @@ export class ChatPage {
       const messages = this.plugin.read(this.doc);
       answers = messages.slice(messages.findLastIndex((item) => item.role === 'user') + 1);
       return state === 'ready' && answers.length > 0;
-    }, () => (takeCode(join(answers), order.room, order.turn) ? QUIET_MS : NO_CODE_QUIET_MS));
+    }, {
+      empty: 'no-answer',
+      emptyMs: NO_ANSWER_MS,
+      quietNeeded: () => (takeCode(join(answers), order.room, order.turn) ? QUIET_MS : NO_CODE_QUIET_MS),
+    });
     if (problem) return problem;
 
     const taken = takeCode(join(answers), order.room, order.turn);
@@ -154,7 +170,7 @@ export class ChatPage {
   }
 
   /** Waits until `good` holds and nothing changes for a moment. Returns the problem that lasted, if any. */
-  private async settle(active: () => boolean, good: (state: PageState) => boolean, quietNeeded = () => QUIET_MS): Promise<Settled | null> {
+  private async settle(active: () => boolean, good: (state: PageState) => boolean, options: Patience): Promise<Settled | null> {
     const start = Date.now();
     let since = start;
     let last = '';
@@ -168,7 +184,8 @@ export class ChatPage {
         since = now;
       }
       const quiet = now - since;
-      if (isGood && quiet >= quietNeeded()) return null;
+      if (isGood && quiet >= (options.quietNeeded?.() ?? QUIET_MS)) return null;
+      if (!isGood && state === 'ready' && quiet >= options.emptyMs) return { outcome: options.empty };
       if (!isGood && state !== 'writing' && state !== 'ready' && quiet >= (state === 'unknown' ? UNKNOWN_MS : PROBLEM_MS)) {
         return { outcome: state };
       }
