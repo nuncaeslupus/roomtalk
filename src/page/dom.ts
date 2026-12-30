@@ -1,4 +1,27 @@
+import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
+
 export const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+
+/** The balloon of a chatbot, in its color. */
+export function bubble(id: ChatbotId): SVGSVGElement {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'bubble');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.color = CHATBOTS.find((item) => item.id === id)!.color;
+  svg.append(document.createElementNS('http://www.w3.org/2000/svg', 'use'));
+  svg.firstElementChild!.setAttribute('href', '#bubble');
+  return svg;
+}
+
+const drawn = new WeakMap<HTMLElement, string>();
+
+/** Draws again only what changed, so the reader keeps the place, the selection and the focus. */
+export function redraw(box: HTMLElement, content: unknown, draw: () => Node[]): void {
+  const key = JSON.stringify(content);
+  if (drawn.get(box) === key) return;
+  drawn.set(box, key);
+  box.replaceChildren(...draw());
+}
 
 /** Points a link to a file made here. A plain link needs no permission to download. */
 export function offerFile(id: string, name: string, text: string): void {

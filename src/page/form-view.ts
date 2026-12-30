@@ -1,56 +1,76 @@
 import { PLUGINS } from '#plugins';
-import type { RoomLanguage } from '../core/code.ts';
 import { nameOf } from '../core/export.ts';
 import type { RoomRequest, ToolId } from '../core/room.ts';
 import type { ChatbotId } from '../shared/chatbots.ts';
+import { t } from '../shared/i18n.ts';
 import type { RoomOrder } from '../shared/messages.ts';
-import { byId } from './dom.ts';
+import { bubble, byId, element } from './dom.ts';
+import { roomLanguage } from './language.ts';
 
-function readRequest(form: HTMLFormElement): RoomRequest {
+const MAX_ROUNDS = 5;
+
+async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
   const data = new FormData(form);
   const tool = data.get('tool') as ToolId;
+  const chatbots = data.getAll('chatbot') as ChatbotId[];
   const first = data.get('first') as ChatbotId;
-  const all = PLUGINS.map((plugin) => plugin.id);
+  const isCompare = tool === 'compare';
   return {
     tool,
     question: String(data.get('question')).trim(),
-    language: data.get('language') as RoomLanguage,
-    chatbots: tool === 'compare' ? all : [first, ...all.filter((id) => id !== first)],
-    evaluator: tool === 'compare' ? ((data.get('evaluator') || null) as ChatbotId | null) : null,
-    rounds: tool === 'compare' ? 1 : Number(data.get('rounds')),
+    language: await roomLanguage(),
+    chatbots: isCompare ? chatbots : [first, ...chatbots.filter((id) => id !== first)],
+    evaluator: isCompare && data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
+    rounds: isCompare ? 1 : Number(data.get('rounds')),
   };
 }
 
 export function setUpForm(opened: (id: string) => void): void {
   const form = byId<HTMLFormElement>('new-room');
   const field = <T extends HTMLElement = HTMLSelectElement>(name: string): T => form.elements.namedItem(name) as unknown as T;
+  const question = field<HTMLTextAreaElement>('question');
+  const terms = field<HTMLInputElement>('terms');
   for (const { id } of PLUGINS) {
-    field('first').add(new Option(nameOf(id), id));
+    const box = element('input');
+    Object.assign(box, { type: 'checkbox', name: 'chatbot', value: id, checked: true });
+    byId('chatbots').append(element('label', 'check', box, bubble(id), nameOf(id)));
     field('evaluator').add(new Option(nameOf(id), id));
   }
-  const page = chrome.i18n.getUILanguage();
-  const names = new Intl.DisplayNames(page, { type: 'language' });
-  for (const option of field('language').options) option.textContent = names.of(option.value) ?? option.value;
-  field('language').value = page.startsWith('es') ? 'es' : 'en';
+  for (let count = 1; count <= MAX_ROUNDS; count++) field('rounds').add(new Option(String(count), String(count), count === 3, count === 3));
 
   const showOptions = (): void => {
-    const tool = String(new FormData(form).get('tool'));
-    for (const part of form.querySelectorAll<HTMLElement>('[data-tool]')) part.hidden = part.dataset.tool !== tool;
-    // A hidden field must not stop the form.
-    field<HTMLInputElement>('rounds').disabled = tool !== 'conversation';
+    const data = new FormData(form);
+    for (const part of form.querySelectorAll<HTMLElement>('[data-tool]')) part.hidden = part.dataset.tool !== data.get('tool');
+    field('evaluator').disabled = !data.has('judging');
+    const chosen = data.getAll('chatbot') as ChatbotId[];
+    const first = field('first');
+    const before = first.value;
+    first.replaceChildren(...chosen.map((id) => new Option(nameOf(id), id, false, id === before)));
+    byId('form-problem').textContent = chosen.length < 2 ? t('roomMinimum') : '';
   };
   form.addEventListener('change', showOptions);
   showOptions();
 
+  // Asked once: the answer stays.
   void chrome.storage.local.get('termsAccepted').then(({ termsAccepted }) => {
-    field<HTMLInputElement>('terms').checked = Boolean(termsAccepted);
+    terms.checked = Boolean(termsAccepted);
+    byId('terms').hidden = terms.checked;
+  });
+
+  question.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+    event.preventDefault();
+    form.requestSubmit();
   });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const order: RoomOrder = { order: 'start', request: readRequest(form) };
-    field<HTMLTextAreaElement>('question').value = '';
-    void chrome.storage.local.set({ termsAccepted: true });
-    void chrome.runtime.sendMessage(order).then((id) => opened(String(id)));
+    if (!question.value.trim() || new FormData(form).getAll('chatbot').length < 2) return;
+    void readRequest(form).then(async (request) => {
+      question.value = '';
+      byId('terms').hidden = true;
+      await chrome.storage.local.set({ termsAccepted: true });
+      opened(String(await chrome.runtime.sendMessage({ order: 'start', request } satisfies RoomOrder)));
+    });
   });
 }

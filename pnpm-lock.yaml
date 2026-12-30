@@ -18,6 +18,12 @@ importers:
         specifier: 1.0.2
         version: 1.0.2
     devDependencies:
+      '@fontsource-variable/bricolage-grotesque':
+        specifier: 6.0.3
+        version: 6.0.3
+      '@fontsource-variable/figtree':
+        specifier: 6.0.1
+        version: 6.0.1
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
@@ -257,6 +263,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/bricolage-grotesque@6.0.3':
+    resolution: {integrity: sha512-vaPBb1TRsju5c9G6yrDN/ALR3qn3TTZYCl7SqBS0Z8kxi4Fok8N8UQWs6kPwExitAiYR+T6Mjz7RzxmQ2nUntg==}
+
+  '@fontsource-variable/figtree@6.0.1':
+    resolution: {integrity: sha512-F85BdAajd8zdEcFGm+98Po8N64bls9ME7SfFD+YJzi983zN0Kzps5r8oiQTqpq5hmOHMVIet4wKMUwpPVtzUiw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1308,6 +1320,10 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource-variable/bricolage-grotesque@6.0.3': {}
+
+  '@fontsource-variable/figtree@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

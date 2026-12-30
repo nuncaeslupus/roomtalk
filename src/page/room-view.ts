@@ -2,15 +2,22 @@ import { authorsOf, nameOf, roomToMarkdown } from '../core/export.ts';
 import { isActive, type Room, type Step } from '../core/room.ts';
 import { isSafe, storageState, wholeRoom } from '../core/saver.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
-import type { ChatbotId } from '../shared/chatbots.ts';
+import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
-import { byId, element, offerFile } from './dom.ts';
+import { bubble, byId, element, offerFile, redraw } from './dom.ts';
 import { drawMarkdown } from './markdown.ts';
-import { explain } from './status.ts';
+import { explainPause, problemStep, shortStatus, toolName } from './status.ts';
 
 function drawStep(room: Room, step: Step): HTMLElement {
-  const title = step.authors ? t('evaluatorTitle', nameOf(step.chatbot)) : nameOf(step.chatbot);
-  const card = element('article', step.authors ? 'answer wide' : 'answer', element('h3', '', title));
+  const title = element('h2', '', bubble(step.chatbot), step.authors ? t('evaluatorTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
+  if (room.tool === 'conversation') title.append(element('span', 'hint', t('roomRound', String(step.round))));
+  if (step.chatId && step.answer !== null) {
+    const link = element('a', '', t('openChat'));
+    link.href = CHATBOTS.find((item) => item.id === step.chatbot)!.chatUrl(step.chatId);
+    link.target = '_blank';
+    title.append(link);
+  }
+  const card = element('article', step.authors ? 'card answer yellow' : 'card answer', title);
   if (step.authors) card.append(element('p', 'hint', authorsOf(step)));
   const waiting = room.status === 'running' ? t('stepWaiting') : t('stepNoAnswer');
   card.append(step.answer === null ? element('p', 'hint', waiting) : drawMarkdown(step.answer));
@@ -25,6 +32,9 @@ async function saveText(room: Room): Promise<MessageKey | null> {
   if (await isSafe(room.id)) return 'savedInDrive';
   return (await storageState()).connected ? 'savingInDrive' : 'savedNowhere';
 }
+
+/** The tab where the user can solve the pause. */
+let tabToOpen: number | undefined;
 
 /** Only the last drawing counts: another may have started while this one was reading. */
 let drawing = 0;
@@ -45,18 +55,26 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('room-saved').hidden = !saved;
   if (saved) byId('room-saved').textContent = t(saved);
   byId('room-question').textContent = room.question;
-  byId('room-status').textContent = failed ? t('roomNotFetched') : explain(room, held);
+  byId('room-question').classList.toggle('long', room.question.length > 160);
+  byId('room-status').textContent = failed ? t('roomNotFetched') : `${toolName(room)} · ${shortStatus(room, held)}`;
   byId('room-hint').hidden = room.status !== 'running';
   const steps = byId('steps');
   steps.className = room.tool;
-  steps.replaceChildren(...room.steps.map((step) => drawStep(room, step)));
+  redraw(steps, [room.id, room.status, room.steps.map((step) => [step.turn, step.answer, step.chatId])], () => room.steps.map((step) => drawStep(room, step)));
 
-  byId('continue').hidden = room.status !== 'paused';
+  byId('pause').hidden = room.status !== 'paused';
+  byId('pause-text').textContent = explainPause(room);
+  const step = problemStep(room);
+  byId('open-tab').hidden = !step || room.tabs[step.chat] === undefined || room.pauseReason === 'closed';
+  if (step) byId('open-tab').textContent = t('openTab', nameOf(step.chatbot));
+  tabToOpen = step && room.tabs[step.chat];
+
   byId('stop').hidden = !isActive(room);
   byId('archive').hidden = isActive(room) || room.archived;
   byId('restore').hidden = !room.archived;
   const hasAnswers = room.steps.some((step) => step.answer !== null);
-  byId('files').hidden = !hasAnswers;
+  byId('file-text').hidden = byId('file-data').hidden = !hasAnswers;
+  byId('more').hidden = isActive(room) && !hasAnswers;
   if (hasAnswers) {
     offerFile('file-text', `roomtalk-${room.id}.md`, roomToMarkdown(room));
     offerFile('file-data', `roomtalk-${room.id}.json`, JSON.stringify(room, null, 2));
@@ -79,5 +97,12 @@ export function setUpRoom(openId: () => string | null, close: () => void): void 
     }
     dialog.returnValue = '';
   });
-  byId('back').addEventListener('click', close);
+  byId('open-tab').addEventListener('click', () => {
+    if (tabToOpen !== undefined) void chrome.tabs.update(tabToOpen, { active: true });
+  });
+  // A menu closes after its use, and when the user goes on with something else.
+  document.addEventListener('click', ({ target }) => {
+    const menu = byId<HTMLDetailsElement>('more');
+    if (!menu.querySelector('summary')!.contains(target as Node)) menu.open = false;
+  });
 }
