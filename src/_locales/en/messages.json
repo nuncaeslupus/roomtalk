@@ -101,7 +101,7 @@
     "message": "Your question"
   },
   "roomFirst": {
-    "message": "Who answers first"
+    "message": "Starts"
   },
   "roomLanguage": {
     "message": "Language of the messages"
@@ -119,7 +119,7 @@
     "message": "Continue"
   },
   "roomVisible": {
-    "message": "The chats are in the tabs next to this one. You can do other things, but do not close them."
+    "message": "The chats are in the tabs next to this one. They close when the room finishes."
   },
   "roomRunning": {
     "message": "Working"
@@ -134,7 +134,7 @@
     "message": "Answering"
   },
   "pauseLogin": {
-    "message": "Paused: please log in to $CHATBOT$, then continue.",
+    "message": "Please log in to $CHATBOT$, then continue.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -142,7 +142,7 @@
     }
   },
   "pauseLimit": {
-    "message": "Paused: you reached the usage limit of $CHATBOT$. Continue when it resets.",
+    "message": "You reached the usage limit of $CHATBOT$. Continue when it resets.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -150,7 +150,7 @@
     }
   },
   "pauseHuman": {
-    "message": "Paused: $CHATBOT$ wants to check that you are human. Answer it in its tab, then continue.",
+    "message": "$CHATBOT$ wants to check that you are human. Answer it in its tab, then continue.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -158,7 +158,7 @@
     }
   },
   "pauseWarning": {
-    "message": "Paused: $CHATBOT$ shows a warning. Read it in its tab before you decide to continue.",
+    "message": "$CHATBOT$ shows a warning. Read it in its tab before you decide to continue.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -166,7 +166,7 @@
     }
   },
   "pauseUnknown": {
-    "message": "Paused: Roomtalk does not recognise the page of $CHATBOT$. Look at its tab, then continue.",
+    "message": "Roomtalk does not recognise the page of $CHATBOT$. Look at its tab, then continue.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -174,7 +174,7 @@
     }
   },
   "pauseTimeout": {
-    "message": "Paused: it took too long. The last one was $CHATBOT$.",
+    "message": "It took too long. The last one was $CHATBOT$.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -182,7 +182,7 @@
     }
   },
   "pauseNoCode": {
-    "message": "Paused: the answer from $CHATBOT$ may be incomplete, so it was not passed on. Look at it in its tab: Continue uses it as it is.",
+    "message": "The answer from $CHATBOT$ may be incomplete, so it was not passed on. Look at it in its tab: Continue uses it as it is.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -190,7 +190,7 @@
     }
   },
   "pauseBlocked": {
-    "message": "Paused: $CHATBOT$ says that it cannot answer. Continue goes on without it.",
+    "message": "$CHATBOT$ says that it cannot answer. Continue goes on without it.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -198,7 +198,7 @@
     }
   },
   "pauseClosed": {
-    "message": "Paused: the tab of $CHATBOT$ was closed. Continue opens the chat again.",
+    "message": "The tab of $CHATBOT$ was closed. Continue opens the chat again.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -206,7 +206,7 @@
     }
   },
   "roomDownload": {
-    "message": "Download the conversation"
+    "message": "Download"
   },
   "roomDownloadData": {
     "message": "Download its data"
@@ -218,7 +218,7 @@
     "message": "See what is in it"
   },
   "driveTitle": {
-    "message": "Save the rooms in Google Drive"
+    "message": "Google Drive"
   },
   "driveIntro": {
     "message": "Roomtalk makes its own folder in your Drive, and you can move it or change its name. It cannot see your other files."
@@ -229,9 +229,6 @@
   "driveChoose": {
     "message": "Use another folder of mine"
   },
-  "tabRooms": {
-    "message": "Rooms"
-  },
   "toolTitle": {
     "message": "What to do"
   },
@@ -239,19 +236,16 @@
     "message": "Compare"
   },
   "toolCompareHint": {
-    "message": "The same question to every chatbot at once, with the answers side by side."
+    "message": "Answers side by side"
   },
   "toolConversation": {
-    "message": "Conversation"
+    "message": "Discuss"
   },
   "toolConversationHint": {
-    "message": "The chatbots read each other and improve their answers in turns."
+    "message": "They reply to each other"
   },
   "roomEvaluator": {
-    "message": "Who judges the answers"
-  },
-  "roomNoEvaluator": {
-    "message": "Nobody"
+    "message": "Judge the best answer with"
   },
   "roomRounds": {
     "message": "Rounds at most"
@@ -264,20 +258,14 @@
       }
     }
   },
-  "listTitle": {
-    "message": "Your rooms"
-  },
   "listSearch": {
-    "message": "Search"
+    "message": "Search your rooms"
   },
   "listArchived": {
-    "message": "Archived"
+    "message": "Show the archived ones"
   },
   "listEmpty": {
     "message": "There are no rooms here."
-  },
-  "roomBack": {
-    "message": "All rooms"
   },
   "roomWaiting": {
     "message": "Waiting for its turn"
@@ -310,7 +298,7 @@
     "message": "No answer yet"
   },
   "pauseUnsure": {
-    "message": "Paused: Chrome closed while the message was going to $CHATBOT$. If you do not see it in your chats there, Continue sends it in a new chat.",
+    "message": "Chrome closed while the message was going to $CHATBOT$. If you do not see it in your chats there, Continue sends it in a new chat.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -364,7 +352,7 @@
     "message": "Saving in Drive"
   },
   "savedNowhere": {
-    "message": "Only in this browser. Connect Google Drive in Settings to save it."
+    "message": "Only in this browser"
   },
   "roomFetching": {
     "message": "Reading it from Drive"
@@ -385,10 +373,10 @@
     "message": "If something fails"
   },
   "roomSummaryHint": {
-    "message": "It says what happened at each step and how long it took. It has none of your questions or answers."
+    "message": "The report says what happened at each step and how long it took. It has none of your questions or answers."
   },
   "pauseNoAnswer": {
-    "message": "Paused: $CHATBOT$ has the question but does not answer. Continue asks it again in a new chat.",
+    "message": "$CHATBOT$ has the question but does not answer. Continue asks it again in a new chat.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -402,5 +390,63 @@
         "content": "$1"
       }
     }
+  },
+  "askTitle": {
+    "message": "What do you want to ask?"
+  },
+  "chatbotsTitle": {
+    "message": "Chatbots"
+  },
+  "optionsTitle": {
+    "message": "Options"
+  },
+  "toolResearch": {
+    "message": "Research"
+  },
+  "toolResearchHint": {
+    "message": "Coming later"
+  },
+  "roomMinimum": {
+    "message": "Choose at least two chatbots."
+  },
+  "roomLanguageHint": {
+    "message": "The language of what Roomtalk adds to your questions."
+  },
+  "roomMore": {
+    "message": "More"
+  },
+  "roomRound": {
+    "message": "Round $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "Open the chat"
+  },
+  "openTab": {
+    "message": "Open the tab of $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "Needs you"
+  },
+  "groupActive": {
+    "message": "Working"
+  },
+  "groupOlder": {
+    "message": "Earlier"
+  },
+  "driveSaveThere": {
+    "message": "Save them in Drive"
+  },
+  "driveOffShort": {
+    "message": "The rooms are only in this browser."
   }
 }

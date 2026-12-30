@@ -237,6 +237,8 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-28 | The repository is protected before outside contributions are accepted | agreed | 2026-12-25 |
 | D-29 | Roomtalk makes its own Drive folder, which the user can move. Using a folder they already have is an option | agreed | 2026-12-26 |
 | D-30 | The chats open as tabs next to Roomtalk, not as windows | agreed | 2026-12-30 |
+| D-31 | The tabs stay in the background and close when the room finishes. Each answer links to its chat | agreed | 2026-12-31 |
+| D-32 | One screen: the rooms at the side, and beside them a new room, a room or the settings. The user picks the chatbots of a room; the judge is optional and only for Compare | agreed | 2026-12-31 |
 
 ---
 

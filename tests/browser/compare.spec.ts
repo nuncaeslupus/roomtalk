@@ -9,11 +9,16 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   await home.locator('[name=terms]').check();
   await home.locator('#new-room button').click();
   await waitForStatus(home, 'done');
+  // Its answers are in the room, so its tabs are closed.
+  await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
+  await expect(home.locator('#room-list .done')).toHaveCount(1);
+  await expect(home.locator('#current article a').first()).toHaveAttribute('href', /^https:\/\/chatgpt\.com\/c\/\w+$/);
 
   await expect(home.locator('#steps article')).toHaveCount(3);
   const boxes = await Promise.all([0, 1, 2].map((index) => home.locator('#steps article').nth(index).boundingBox()));
   expect(boxes[0]!.y).toBe(boxes[1]!.y);
-  expect(boxes[2]!.y).toBeGreaterThan(boxes[1]!.y);
+  // The judge comes first.
+  expect(boxes[2]!.y).toBeLessThan(boxes[1]!.y);
   await expect(home.locator('#steps article').nth(2)).toContainText(/A = (ChatGPT, B = Gemini|Gemini, B = ChatGPT)/);
 
   const download = home.waitForEvent('download');
@@ -28,26 +33,65 @@ test('test_list_searches_archives_and_deletes', async () => {
     const id = await start(home, { tool: 'compare', question, rounds: 1 });
     await waitForStatus(home, 'done', { id });
   }
-  const rows = home.locator('#room-list li');
+  const rows = home.locator('#room-list a');
   await expect(rows).toHaveCount(2);
   await home.locator('#search').fill('mejor limon');
   await expect(rows).toHaveCount(1);
 
-  await rows.locator('a').click();
+  await rows.click();
+  await home.locator('#more summary').click();
   await home.locator('#archive').click();
+  await home.locator('#more summary').click();
   await expect(home.locator('#restore')).toBeVisible();
-  await home.locator('#back').click();
+  await home.locator('#new').click();
   await expect(rows).toHaveCount(0);
   await home.locator('#show-archived').check();
   await expect(rows).toHaveCount(1);
 
-  await rows.locator('a').click();
+  await rows.click();
+  await home.locator('#more summary').click();
   await home.locator('#delete').click();
   await home.locator('#delete-dialog button.quiet').click();
   expect(await readRooms(home)).toHaveLength(2);
+  await home.locator('#more summary').click();
   await home.locator('#delete').click();
   await home.locator('#delete-dialog button[value=delete]').click();
   await expect.poll(async () => (await readRooms(home)).length).toBe(1);
-  await expect(home.locator('#all-rooms')).toBeVisible();
+  await expect(home.locator('#new-room')).toBeVisible();
+  await context.close();
+});
+
+test('test_new_room_needs_two_chatbots_and_the_judge_is_optional', async () => {
+  const { context, home } = await launch('dist-pretend', chatPage(GOOD));
+  const question = home.locator('[name=question]');
+  await expect(question).toBeFocused();
+  await question.fill('Which fruit is best?');
+  await home.locator('[name=terms]').check();
+  await home.locator('[name=chatbot][value=gemini]').uncheck();
+  await question.press('Enter');
+  await expect(home.locator('#form-problem')).not.toBeEmpty();
+  expect(await readRooms(home)).toHaveLength(0);
+
+  await home.locator('[name=chatbot][value=gemini]').check();
+  await home.locator('[name=judging]').uncheck();
+  await expect(home.locator('[name=evaluator]')).toBeDisabled();
+  await question.press('Enter');
+  await expect.poll(async () => (await readRooms(home)).map((room) => room.evaluator)).toEqual([null]);
+  await home.locator('#new').click();
+  await expect(home.locator('[name=terms]')).toBeHidden();
+  await context.close();
+});
+
+test('test_paused_room_shows_what_to_do_and_opens_the_tab', async () => {
+  const { context, home } = await launch('dist-pretend', chatPage("return 'No code here.'"));
+  const id = await start(home, { tool: 'compare', rounds: 1 });
+  await waitForStatus(home, 'paused', { id });
+  await expect(home.locator('#room-list section').first().locator('a.paused')).toHaveCount(1);
+  await home.locator('#room-list a').click();
+  await expect(home.locator('#pause')).toBeVisible();
+  await home.locator('#open-tab').click();
+  await expect
+    .poll(() => home.evaluate(async () => (await chrome.tabs.query({ active: true, currentWindow: true })).map((tab) => new URL(tab.url!).host)))
+    .toEqual([expect.stringMatching(/chatgpt|gemini/)]);
   await context.close();
 });

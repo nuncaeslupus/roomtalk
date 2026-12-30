@@ -72,16 +72,13 @@ async function startWaiting(): Promise<void> {
   if (!next) return void (await chrome.alarms.clear(WAKE_ALARM));
 
   await chrome.alarms.create(WAKE_ALARM, { periodInMinutes: 0.5 });
-  const started = await setStatus(next, 'running');
-  // The chats of the last room stayed open for the user to look at.
-  for (const room of rooms) if (!isActive(room)) await closeChats(room);
-  await proceed(started);
+  await proceed(await setStatus(next, 'running'));
 }
 
-async function closeChats(room: Room): Promise<void> {
-  if (Object.keys(room.tabs).length === 0) return;
+/** The answers are in the room now, and each one links to its chat. */
+async function finish(room: Room, status: 'done' | 'stopped'): Promise<void> {
+  await setStatus({ ...room, tabs: {} }, status);
   for (const tab of Object.values(room.tabs)) await chrome.tabs.remove(tab).catch(() => {});
-  await saveRoom({ ...room, tabs: {} });
 }
 
 /** Plans what comes next if everything is answered, and gives every open message to its chat. */
@@ -90,7 +87,7 @@ async function proceed(room: Room): Promise<void> {
   if (current.steps.every(isAnswered)) {
     const next = TOOLS[current.tool].next(current);
     if (next.length === 0) {
-      await setStatus(current, 'done');
+      await finish(current, 'done');
       return startWaiting();
     }
     const first = current.steps.length + 1;
@@ -184,7 +181,7 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     else {
       if (isActive(room)) {
         for (const tab of Object.values(room.tabs)) await tell(tab, { chat: 'stop' }).catch(() => {});
-        await setStatus(room, 'stopped');
+        await finish(room, 'stopped');
       }
       if (order.order === 'delete') {
         await trashSaved(room.id);

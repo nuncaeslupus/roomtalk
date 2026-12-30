@@ -4,119 +4,154 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>Roomtalk</title>
+    <link rel="icon" href="icons/32.png" />
     <link rel="stylesheet" href="page.css" />
   </head>
   <body>
+    <svg id="shapes" aria-hidden="true">
+      <symbol id="bubble" viewBox="0 0 100 100">
+        <path d="M50 4a44 44 0 0 1 0 88c-9 0-17-2-24-7L8 92l6-19A44 44 0 0 1 50 4Z" fill="currentColor" />
+        <circle cx="37" cy="44" r="6" fill="#16241f" /><circle cx="63" cy="44" r="6" fill="#16241f" />
+        <path d="M36 60q14 12 28 0" fill="none" stroke="#16241f" stroke-width="5" stroke-linecap="round" />
+      </symbol>
+    </svg>
+
+    <nav id="side">
+      <a id="brand" href="#"><img src="icons/logo.svg" alt="" width="50" height="32" /><span>Roomtalk</span></a>
+      <a id="new" class="button start" href="#"><span aria-hidden="true" class="plus"></span><span data-i18n="roomTitle"></span></a>
+      <input id="search" type="search" data-i18n-label="listSearch" />
+      <p id="no-rooms" class="hint" data-i18n="listEmpty"></p>
+      <div id="room-list"></div>
+      <label id="archived-tool" class="check hint"><input id="show-archived" type="checkbox" /><span data-i18n="listArchived"></span></label>
+      <div id="drive-notice" hidden>
+        <p id="drive-notice-text" role="status"></p>
+        <button id="drive-notice-connect" class="link" data-i18n="driveSaveThere"></button>
+        <p class="drive-error" role="alert" hidden></p>
+      </div>
+      <a id="show-settings" href="#settings"><span data-i18n="tabSettings"></span><span id="drive-short" class="hint"></span></a>
+    </nav>
+
     <main>
-      <h1>Roomtalk</h1>
-      <nav id="tabs">
-        <button id="show-rooms" data-i18n="tabRooms"></button>
-        <button id="show-settings" data-i18n="tabSettings"></button>
-      </nav>
+      <div id="warnings" aria-live="polite"></div>
 
-      <section id="rooms">
-        <div id="warnings" aria-live="polite"></div>
-
-        <section id="all-rooms">
-          <form id="new-room">
-            <h2 data-i18n="roomTitle"></h2>
+      <form id="new-room">
+        <h1 data-i18n="askTitle"></h1>
+        <div class="card">
+          <textarea name="question" rows="4" required data-i18n-label="roomQuestion"></textarea>
+          <fieldset class="tools">
+            <legend class="unseen" data-i18n="toolTitle"></legend>
+            <label><input class="unseen" name="tool" type="radio" value="compare" checked />
+              <strong data-i18n="toolCompare"></strong><span data-i18n="toolCompareHint"></span></label>
+            <label><input class="unseen" name="tool" type="radio" value="conversation" />
+              <strong data-i18n="toolConversation"></strong><span data-i18n="toolConversationHint"></span></label>
+            <label class="later"><input class="unseen" name="tool" type="radio" value="research" disabled />
+              <strong data-i18n="toolResearch"></strong><span data-i18n="toolResearchHint"></span></label>
+          </fieldset>
+          <div class="halves">
             <fieldset>
-              <legend data-i18n="toolTitle"></legend>
-              <label class="check"><input name="tool" type="radio" value="compare" checked />
-                <span><strong data-i18n="toolCompare"></strong><br /><span data-i18n="toolCompareHint"></span></span></label>
-              <label class="check"><input name="tool" type="radio" value="conversation" />
-                <span><strong data-i18n="toolConversation"></strong><br /><span data-i18n="toolConversationHint"></span></span></label>
+              <legend data-i18n="chatbotsTitle"></legend>
+              <div id="chatbots"></div>
             </fieldset>
-            <label><span data-i18n="roomQuestion"></span><textarea name="question" rows="4" required></textarea></label>
-            <div class="row">
-              <label data-tool="compare"><span data-i18n="roomEvaluator"></span>
-                <select name="evaluator"><option value="" data-i18n="roomNoEvaluator"></option></select></label>
-              <label data-tool="conversation"><span data-i18n="roomFirst"></span><select name="first"></select></label>
-              <label data-tool="conversation"><span data-i18n="roomRounds"></span>
-                <input name="rounds" type="number" min="1" max="10" value="3" required /></label>
-              <label><span data-i18n="roomLanguage"></span>
-                <select name="language"><option value="en" lang="en"></option><option value="es" lang="es"></option></select>
-              </label>
-            </div>
-            <label class="check notice"><input name="terms" type="checkbox" required /><span data-i18n="roomTerms"></span></label>
-            <button data-i18n="roomStart"></button>
-          </form>
+            <fieldset>
+              <legend data-i18n="optionsTitle"></legend>
+              <div data-tool="compare" class="option">
+                <label class="check"><input name="judging" type="checkbox" checked /><span data-i18n="roomEvaluator"></span></label>
+                <select name="evaluator" data-i18n-label="roomEvaluator"></select>
+              </div>
+              <label data-tool="conversation" class="option"><span data-i18n="roomFirst"></span><select name="first"></select></label>
+              <label data-tool="conversation" class="option"><span data-i18n="roomRounds"></span><select name="rounds"></select></label>
+            </fieldset>
+          </div>
+          <label id="terms" class="check"><input name="terms" type="checkbox" required /><span data-i18n="roomTerms"></span></label>
+          <div class="end"><p id="form-problem" role="alert"></p><button data-i18n="roomStart"></button></div>
+        </div>
+      </form>
 
-          <h2 data-i18n="listTitle"></h2>
-          <div id="list-tools" class="row">
-            <label><span data-i18n="listSearch"></span><input id="search" type="search" /></label>
-            <label class="check"><input id="show-archived" type="checkbox" /><span data-i18n="listArchived"></span></label>
+      <section id="current" hidden>
+        <header>
+          <div>
+            <h1 id="room-question"></h1>
+            <p><span id="room-status" role="status"></span><span id="room-saved"></span></p>
           </div>
-          <ul id="room-list" class="plain"></ul>
-          <p id="no-rooms" class="hint" data-i18n="listEmpty"></p>
-        </section>
-
-        <section id="current" hidden>
-          <button id="back" class="quiet" data-i18n="roomBack"></button>
-          <h2 id="room-question"></h2>
-          <p id="room-status" class="notice" role="status"></p>
-          <p id="room-saved" class="hint"></p>
-          <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
-          <div class="row buttons">
-            <button id="continue" data-i18n="roomContinue"></button>
-            <button id="stop" data-i18n="roomStop"></button>
+          <div class="buttons">
+            <button id="stop" class="ghost" data-i18n="roomStop"></button>
+            <a id="file-text" class="button ghost" data-i18n="roomDownload"></a>
+            <details id="more" class="menu">
+              <summary class="button ghost" data-i18n="roomMore"></summary>
+              <div>
+                <a id="file-data" data-i18n="roomDownloadData"></a>
+                <button id="archive" data-i18n="roomArchive"></button>
+                <button id="restore" data-i18n="roomRestore"></button>
+                <button id="delete" data-i18n="roomDelete"></button>
+              </div>
+            </details>
           </div>
-          <div id="steps"></div>
-          <p id="files" class="files">
-            <a id="file-text" data-i18n="roomDownload"></a>
-            <a id="file-data" data-i18n="roomDownloadData"></a>
-          </p>
-          <div class="row buttons">
-            <button id="archive" class="quiet" data-i18n="roomArchive"></button>
-            <button id="restore" class="quiet" data-i18n="roomRestore"></button>
-            <button id="delete" class="quiet" data-i18n="roomDelete"></button>
+        </header>
+        <div id="pause" class="card yellow" role="alert" hidden>
+          <p id="pause-text"></p>
+          <div class="buttons">
+            <button id="open-tab" class="dark"></button>
+            <button id="continue" class="dark" data-i18n="roomContinue"></button>
           </div>
-          <dialog id="delete-dialog">
-            <form method="dialog">
-              <h2 data-i18n="deleteTitle"></h2>
-              <p data-i18n="deleteText"></p>
+        </div>
+        <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
+        <div id="steps"></div>
+        <dialog id="delete-dialog">
+          <form method="dialog">
+            <h2 data-i18n="deleteTitle"></h2>
+            <p data-i18n="deleteText"></p>
+            <div class="buttons">
               <button value="delete" data-i18n="deleteYes"></button>
               <button value="" class="quiet" data-i18n="deleteNo" autofocus></button>
-            </form>
-          </dialog>
-        </section>
+            </div>
+          </form>
+        </dialog>
       </section>
 
       <section id="settings" hidden>
-        <h2 data-i18n="driveTitle"></h2>
-        <p id="drive-intro" data-i18n="driveIntro"></p>
-        <p id="drive-state" class="notice" role="status"></p>
-        <div class="row buttons">
-          <button id="drive-connect" data-i18n="driveConnect"></button>
-          <button id="drive-choose" class="quiet" data-i18n="driveChoose"></button>
-          <button id="drive-disconnect" class="quiet" data-i18n="driveDisconnect"></button>
-        </div>
-        <p id="drive-cancelled" class="notice" role="alert" hidden></p>
-
-        <h2 data-i18n="helpTitle"></h2>
-        <p class="files"><a id="file-summary" data-i18n="roomSummary"></a></p>
-        <p class="hint" data-i18n="roomSummaryHint"></p>
-        <details id="check">
-          <summary data-i18n="checkTitle"></summary>
-          <p data-i18n="checkIntro"></p>
-          <ul>
-            <li data-i18n="checkLogin"></li>
-            <li data-i18n="checkSends"></li>
-            <li data-i18n="checkWindows"></li>
-          </ul>
-          <p class="notice" data-i18n="checkTerms"></p>
-          <button id="start" data-i18n="checkStart"></button>
-          <ol id="progress" aria-live="polite"></ol>
-          <section id="result" hidden>
-            <h2 data-i18n="resultTitle"></h2>
-            <p data-i18n="resultMasked"></p>
-            <a id="download" class="button" data-i18n="resultDownload"></a>
-            <details>
-              <summary data-i18n="resultShow"></summary>
-              <pre id="preview"></pre>
-            </details>
-          </section>
-        </details>
+        <h1 data-i18n="tabSettings"></h1>
+        <section class="card">
+          <h2 data-i18n="driveTitle"></h2>
+          <p id="drive-state" role="status"></p>
+          <p id="drive-intro" data-i18n="driveIntro"></p>
+          <div class="buttons">
+            <button id="drive-connect" data-i18n="driveConnect"></button>
+            <button id="drive-choose" class="quiet" data-i18n="driveChoose"></button>
+            <button id="drive-disconnect" class="quiet" data-i18n="driveDisconnect"></button>
+          </div>
+          <p class="drive-error" role="alert" hidden></p>
+        </section>
+        <section class="card">
+          <h2 data-i18n="roomLanguage"></h2>
+          <p data-i18n="roomLanguageHint"></p>
+          <select id="language" data-i18n-label="roomLanguage"><option value="en" lang="en"></option><option value="es" lang="es"></option></select>
+        </section>
+        <section class="card">
+          <h2 data-i18n="helpTitle"></h2>
+          <p data-i18n="roomSummaryHint"></p>
+          <a id="file-summary" class="button quiet" data-i18n="roomSummary"></a>
+          <details id="check">
+            <summary data-i18n="checkTitle"></summary>
+            <p data-i18n="checkIntro"></p>
+            <ul>
+              <li data-i18n="checkLogin"></li>
+              <li data-i18n="checkSends"></li>
+              <li data-i18n="checkWindows"></li>
+            </ul>
+            <p data-i18n="checkTerms"></p>
+            <button id="start" data-i18n="checkStart"></button>
+            <ol id="progress" aria-live="polite"></ol>
+            <section id="result" hidden>
+              <h2 data-i18n="resultTitle"></h2>
+              <p data-i18n="resultMasked"></p>
+              <a id="download" class="button" data-i18n="resultDownload"></a>
+              <details>
+                <summary data-i18n="resultShow"></summary>
+                <pre id="preview"></pre>
+              </details>
+            </section>
+          </details>
+        </section>
       </section>
     </main>
     <script src="page.js"></script>

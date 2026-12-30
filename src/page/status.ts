@@ -1,5 +1,5 @@
 import { heldBy } from '../core/held.ts';
-import type { PauseReason, Room } from '../core/room.ts';
+import type { PauseReason, Room, Step } from '../core/room.ts';
 import { nameOf } from '../core/export.ts';
 import type { ChatbotId } from '../shared/chatbots.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
@@ -26,15 +26,19 @@ const STATUS_TEXT: Record<Room['status'], MessageKey> = {
   stopped: 'roomStopped',
 };
 
+export const toolName = (room: Room): string => t(room.tool === 'compare' ? 'toolCompare' : 'toolConversation');
+
+/** The step that explains a pause. */
+export const problemStep = (room: Room): Step | undefined => room.steps.find((item) => item.problem !== null) ?? room.steps.at(-1);
+
 /** The short text of the list, which also says who keeps a room waiting. */
 export function shortStatus(room: Room, held: Set<ChatbotId>): string {
   const chatbot = heldBy(room, held);
   return chatbot ? t('roomHeld', nameOf(chatbot)) : t(STATUS_TEXT[room.status]);
 }
 
-/** The whole explanation, for the room itself. The list shows only the short one. */
-export function explain(room: Room, held: Set<ChatbotId>): string {
-  if (room.status !== 'paused' || !room.pauseReason) return shortStatus(room, held);
-  const step = room.steps.find((item) => item.problem !== null) ?? room.steps.at(-1);
-  return t(PAUSE_TEXT[room.pauseReason], step ? nameOf(step.chatbot) : '');
+/** What happened, and what the user can do about it. */
+export function explainPause(room: Room): string {
+  const step = problemStep(room);
+  return room.pauseReason ? t(PAUSE_TEXT[room.pauseReason], step ? nameOf(step.chatbot) : '') : '';
 }
