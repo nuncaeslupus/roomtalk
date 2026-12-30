@@ -6,9 +6,11 @@ export interface Chatbot {
   name: string;
   newChatUrl: string;
   chatUrl(id: string): string;
+  /** Closing a chat before its first answer is complete deletes it, so its message can go again. */
+  forgetsUnanswered: boolean;
 }
 
 export const CHATBOTS: readonly Chatbot[] = [
-  { id: 'chatgpt', name: 'ChatGPT', newChatUrl: 'https://chatgpt.com/', chatUrl: (id) => `https://chatgpt.com/c/${id}` },
-  { id: 'gemini', name: 'Gemini', newChatUrl: 'https://gemini.google.com/app', chatUrl: (id) => `https://gemini.google.com/app/${id}` },
+  { id: 'chatgpt', name: 'ChatGPT', newChatUrl: 'https://chatgpt.com/', chatUrl: (id) => `https://chatgpt.com/c/${id}`, forgetsUnanswered: false },
+  { id: 'gemini', name: 'Gemini', newChatUrl: 'https://gemini.google.com/app', chatUrl: (id) => `https://gemini.google.com/app/${id}`, forgetsUnanswered: true },
 ];

@@ -32,7 +32,7 @@ function inOrder<T>(work: () => Promise<T>): Promise<T> {
 /** Raised at once by a stop, so that work already in the queue sends nothing more. */
 const stopRequested = new Set<string>();
 
-/** After Chrome was closed, the windows are gone: running rooms open their chats again. */
+/** After Chrome was closed, the tabs are gone: running rooms open their chats again. */
 async function newSession(): Promise<void> {
   if (SESSION_KEY in (await chrome.storage.session.get(SESSION_KEY))) return;
   await moveOldRoom();
@@ -73,7 +73,7 @@ async function startWaiting(): Promise<void> {
 
   await chrome.alarms.create(WAKE_ALARM, { periodInMinutes: 0.5 });
   const started = await setStatus(next, 'running');
-  // The windows of the last room stayed open for the user to look at.
+  // The chats of the last room stayed open for the user to look at.
   for (const room of rooms) if (!isActive(room)) await closeChats(room);
   await proceed(started);
 }
@@ -119,7 +119,10 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
   const step = room.steps.find((item) => item.turn === turn)!;
   let current = room;
   if (current.tabs[step.chat] === undefined) {
-    if (step.phase !== 'planned' && !step.chatId) return 'unsure';
+    if (step.phase !== 'planned' && !step.chatId) {
+      if (!CHATBOTS.find((item) => item.id === step.chatbot)!.forgetsUnanswered) return 'unsure';
+      return deliver(await saveRoom(changeStep(room, turn, { phase: 'planned', codeAskedAgain: false })), turn);
+    }
     current = await openChat(current, step);
   }
   const tab = current.tabs[step.chat];
@@ -141,23 +144,31 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
 
 const tell = (tab: number, order: ChatOrder): Promise<unknown> => chrome.tabs.sendMessage(tab, order);
 
-/** One window per chat, side by side: Chrome slows down pages that nobody can see. */
+/** A tab next to our page. Both chatbots also write and answer in a tab that nobody sees. */
 async function openChat(room: Room, step: Step): Promise<Room> {
   const { newChatUrl, chatUrl } = CHATBOTS.find((item) => item.id === step.chatbot)!;
   const url = step.chatId ? chatUrl(step.chatId) : newChatUrl;
-  const { left, top, width: whole, height } = room.area;
-  const width = Math.floor(whole / room.chatbots.length);
-  const place = { width, height, top, left: left + Math.max(0, room.chatbots.indexOf(step.chatbot)) * width };
-  const opened = await chrome.windows.create({ url, ...place }).catch(() => chrome.windows.create({ url }));
-  const tab = opened?.tabs?.[0]?.id;
-  return tab === undefined ? room : saveRoom({ ...room, tabs: { ...room.tabs, [step.chat]: tab } });
+  const id = await openTab(url, Object.keys(room.tabs).length);
+  if (id === undefined) return room;
+  // Chrome may unload hidden tabs to save memory, and the answer would be lost.
+  await chrome.tabs.update(id, { autoDiscardable: false }).catch(() => {});
+  return saveRoom({ ...room, tabs: { ...room.tabs, [step.chat]: id } });
+}
+
+async function openTab(url: string, position: number): Promise<number | undefined> {
+  const [page] = await chrome.runtime.getContexts({ contextTypes: ['TAB'] });
+  const home = page && (await chrome.tabs.get(page.tabId).catch(() => null));
+  const place = home ? { windowId: home.windowId, index: home.index + 1 + position } : {};
+  const tab = await chrome.tabs.create({ url, active: false, ...place }).catch(() => null);
+  // Chrome can be running without any window.
+  return tab?.id ?? (await chrome.windows.create({ url }))?.tabs?.[0]?.id;
 }
 
 export function handleOrder(order: RoomOrder): Promise<string | null> {
   if (order.order === 'stop' || order.order === 'delete') stopRequested.add(order.id);
   return inOrder(async () => {
     if (order.order === 'start') {
-      const room = await saveRoom(createRoom(order.request, order.area));
+      const room = await saveRoom(createRoom(order.request));
       await startWaiting();
       return room.id;
     }

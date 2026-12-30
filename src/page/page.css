@@ -56,7 +56,13 @@ input[type='search'] { box-sizing: border-box; width: 100%; font: inherit; paddi
 #steps.compare { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .answer { background: var(--soft); border-radius: 0.5rem; padding: 0 1rem 1rem; min-width: 0; }
 .answer.wide { grid-column: 1 / -1; }
-.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.text { overflow-wrap: anywhere; }
+.text h1, .text h2, .text h3, .text h4 { color: inherit; margin: 1rem 0 0.5rem; font-size: 1.05rem; }
+.text ul, .text ol { padding-left: 1.5rem; }
+.text a { color: var(--accent); }
+.text table { display: block; overflow-x: auto; border-collapse: collapse; }
+.text th, .text td { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); padding: 0.3rem 0.6rem; text-align: start; }
+.text pre { max-height: none; background: light-dark(#fff, #111715); }
 dialog { border: 0; border-radius: 0.75rem; max-width: 26rem; background: light-dark(#fff, #161d1a); color: inherit; }
 dialog::backdrop { background: #0008; }
 #back { margin-top: 1.5rem; }

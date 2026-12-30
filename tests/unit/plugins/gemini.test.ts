@@ -15,7 +15,10 @@ function show(use: string, footer: string, page = PAGE): Document {
 
 test('test_gemini_state_while_writing_returns_writing', () => {
   expect(gemini.state(show('stop', 'response-footer animated'))).toBe('writing');
-  expect(gemini.state(show('', 'response-footer animated'))).toBe('writing');
+});
+
+test('test_gemini_in_a_hidden_tab_is_ready_without_its_mark', () => {
+  expect(gemini.state(show('', 'response-footer animated'))).toBe('ready');
 });
 
 test('test_gemini_state_when_finished_returns_ready', () => {

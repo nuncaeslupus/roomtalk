@@ -5,6 +5,7 @@ import { t, type MessageKey } from '../shared/i18n.ts';
 import type { ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { byId, element, offerFile } from './dom.ts';
+import { drawMarkdown } from './markdown.ts';
 import { explain } from './status.ts';
 
 function drawStep(room: Room, step: Step): HTMLElement {
@@ -12,7 +13,7 @@ function drawStep(room: Room, step: Step): HTMLElement {
   const card = element('article', step.authors ? 'answer wide' : 'answer', element('h3', '', title));
   if (step.authors) card.append(element('p', 'hint', authorsOf(step)));
   const waiting = room.status === 'running' ? t('stepWaiting') : t('stepNoAnswer');
-  card.append(step.answer === null ? element('p', 'hint', waiting) : element('div', 'text', step.answer));
+  card.append(step.answer === null ? element('p', 'hint', waiting) : drawMarkdown(step.answer));
   return card;
 }
 
