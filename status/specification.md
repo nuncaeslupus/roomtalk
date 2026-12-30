@@ -236,6 +236,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-27 | The user chooses the Drive folder | superseded by D-29 | 2026-12-25 |
 | D-28 | The repository is protected before outside contributions are accepted | agreed | 2026-12-25 |
 | D-29 | Roomtalk makes its own Drive folder, which the user can move. Using a folder they already have is an option | agreed | 2026-12-26 |
+| D-30 | The chats open as tabs next to Roomtalk, not as windows | agreed | 2026-12-30 |
 
 ---
 
@@ -312,7 +313,7 @@ Downloads use a normal page link, so they need no permission.
 | Risk | Likelihood | Impact | Mitigation | Validation |
 |------|-----------|--------|------------|------------|
 | A site blocks or limits the account | Medium | High | Notice before the first send, one message at a time, stop on any warning; no attempt to hide or retry around it. The undo is to turn that chatbot off | Manual, by the owner |
-| Chrome slows down a chat whose window is fully covered or minimised, so answers never finish | High | High | Each chat gets its own window, side by side, and the page asks the user to leave them visible; the site check measures what happens when covered | Manual, in the site check |
+| Chrome slows down a chat whose window is fully covered or minimised, so answers never finish | High | High | Tried on the real sites on 2026-12-30: ChatGPT and Gemini write and answer in hidden tabs, so each chat is a tab. Only Gemini's own mark of a finished answer is missing there, so it is not used | Manual, on the real sites |
 | The page structure for writing and sending is not what we expect | High | Medium | The site check records the real structure before the plugins are written; if writing fails it asks the user to send by hand and still records | Manual, then saved test pages |
 | A chatbot forgets the completion code or places it wrongly | Medium | Medium | Ask for it once more, then pause | Unit, and the 20 rooms |
 | Chrome stops the background code after 30 seconds without activity, in the middle of an answer | High | Medium | The chat page sends a signal every 20 seconds, and every step is saved first | Browser test that stops it on purpose |

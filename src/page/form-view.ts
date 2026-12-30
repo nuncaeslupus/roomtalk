@@ -48,12 +48,7 @@ export function setUpForm(opened: (id: string) => void): void {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const { availLeft, availTop, availWidth, availHeight } = screen as Screen & { availLeft: number; availTop: number };
-    const order: RoomOrder = {
-      order: 'start',
-      request: readRequest(form),
-      area: { left: availLeft, top: availTop, width: availWidth, height: availHeight },
-    };
+    const order: RoomOrder = { order: 'start', request: readRequest(form) };
     field<HTMLTextAreaElement>('question').value = '';
     void chrome.storage.local.set({ termsAccepted: true });
     void chrome.runtime.sendMessage(order).then((id) => opened(String(id)));

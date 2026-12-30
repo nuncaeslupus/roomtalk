@@ -1,5 +1,4 @@
 import type { ChatbotId } from '../shared/chatbots.ts';
-import type { ScreenArea } from '../shared/messages.ts';
 import { newRoomId, type CodeStatus, type RoomLanguage } from './code.ts';
 
 export type ToolId = 'conversation' | 'compare';
@@ -61,7 +60,6 @@ export interface Room {
   archived: boolean;
   /** Its messages are only in the storage; here it is just an entry in the list. */
   textAway: boolean;
-  area: ScreenArea;
   /** Where each chat is open now. */
   tabs: Record<string, number>;
   steps: Step[];
@@ -76,14 +74,14 @@ export interface RoomRequest {
   rounds: number;
 }
 
-export function createRoom(request: RoomRequest, area: ScreenArea): Room {
+export function createRoom(request: RoomRequest): Room {
   const { rounds, ...rest } = request;
   const now = new Date().toISOString();
   return {
     version: 2, id: newRoomId(), ...rest,
     status: 'waiting', pauseReason: null, pauses: [], shapes: [],
     limits: { rounds, minutes: 30 }, usedMs: 0, runningSince: null,
-    createdAt: now, updatedAt: now, archived: false, textAway: false, area, tabs: {}, steps: [],
+    createdAt: now, updatedAt: now, archived: false, textAway: false, tabs: {}, steps: [],
   };
 }
 

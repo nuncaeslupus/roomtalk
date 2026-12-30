@@ -72,3 +72,23 @@ test('test_restart_after_the_site_lost_the_chat_asks_again_by_itself', async () 
   expect(turnsOf(sentMessages(chats))).toEqual(['1', '1', '2', '2']);
   await again.context.close();
 });
+
+test('test_restart_before_gemini_gives_an_address_needs_no_help', async () => {
+  // The address comes five seconds after the message, as in the real site.
+  const page = chatPage(LONG, { savesLate: true }).replace("history.pushState(", "setTimeout((...to) => history.pushState(...to), 5_000, ");
+  const { context, home, chats, profile } = await launch('dist-pretend', page);
+  const id = await start(home, { tool: 'compare', rounds: 1 });
+  const gemini = async () => (await readRoom(home, id)).steps.find((step) => step.chatbot === 'gemini');
+  await expect.poll(async () => (await gemini())?.phase, { timeout: 15_000 }).toBe('sent');
+  expect((await gemini())!.chatId).toBeNull();
+  await context.close();
+
+  const again = await launch('dist-pretend', page, { chats, profile });
+  // ChatGPT keeps such chats, so for that one the user decides.
+  await expect.poll(async () => (await readRoom(again.home, id)).pauseReason, { timeout: 15_000 }).toBe('unsure');
+  await order(again.home, { order: 'continue', id });
+  const room = await waitForStatus(again.home, 'done', { id });
+  expect(room.pauses).toEqual(['unsure']);
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2']);
+  await again.context.close();
+});

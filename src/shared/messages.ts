@@ -37,14 +37,7 @@ export type ChatEvent = { room: string; turn: number } & (
 
 /** From the extension page to the background. */
 export type RoomOrder =
-  | { order: 'start'; request: RoomRequest; area: ScreenArea }
+  | { order: 'start'; request: RoomRequest }
   /** The user read the warning of a site and wants to use it again. */
   | { order: 'allow'; chatbot: ChatbotId }
   | { order: 'stop' | 'continue' | 'archive' | 'restore' | 'delete'; id: string };
-
-export interface ScreenArea {
-  left: number;
-  top: number;
-  width: number;
-  height: number;
-}

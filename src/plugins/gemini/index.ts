@@ -10,15 +10,14 @@ const STOP = '.send-button.stop button';
 const MESSAGE = 'user-query, model-response';
 const USER_LINE = '.query-text-line';
 const ANSWER_TEXT = 'message-content .markdown';
-const FINISHED = '.response-footer.complete';
 
 function state(doc: Document): PageState {
   if (doc.querySelector('iframe[src*="/recaptcha/"][title*="challenge"]')) return 'human-check';
   if (!doc.querySelector(COMPOSER)) return doc.querySelector('a[href*="accounts.google.com/ServiceLogin"]') ? 'login' : 'unknown';
   if (doc.querySelector(STOP)) return 'writing';
-  const newest = [...doc.querySelectorAll(MESSAGE)].at(-1);
-  if (!newest) return 'ready';
-  return newest.localName === 'model-response' && newest.querySelector(FINISHED) ? 'ready' : 'writing';
+  // Gemini marks an answer as finished only in a tab that is seen, so its mark cannot be used:
+  // the completion code, or an answer that no longer changes, says when it is over.
+  return 'ready';
 }
 
 function readAnswer(message: Element): string {

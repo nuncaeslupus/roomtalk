@@ -28,6 +28,11 @@ export async function launch(
     const log = JSON.stringify(chats.get(host + pathname) ?? []).replaceAll('<', '\\u003c');
     return route.fulfill({ contentType: 'text/html', body: chatPage.replace('/*log*/[]', () => log) });
   });
+  // A tab opened hidden asks for its page before Playwright can answer for the site, and fails: load it again.
+  const again = setInterval(() => {
+    for (const tab of context.pages()) if (tab.url().startsWith('chrome-error:')) void tab.reload().catch(() => {});
+  }, 500);
+  context.on('close', () => clearInterval(again));
   const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'));
   const home = await context.newPage();
   await home.goto(`chrome-extension://${new URL(worker.url()).host}/page.html`);
@@ -71,7 +76,7 @@ export const order = (home: Page, message: object): Promise<unknown> =>
   home.evaluate((sent) => chrome.runtime.sendMessage(sent), message);
 
 export const start = (home: Page, request: Partial<RoomRequest> = {}): Promise<string> =>
-  order(home, { order: 'start', request: { ...REQUEST, ...request }, area: { left: 0, top: 0, width: 800, height: 600 } }) as Promise<string>;
+  order(home, { order: 'start', request: { ...REQUEST, ...request } }) as Promise<string>;
 
 export const readRooms = (home: Page): Promise<Room[]> =>
   home.evaluate(async () => {

@@ -166,6 +166,7 @@ The extension asks only for `drive.file`, which gives access to files that it cr
 | T6 | `rooms_over_limit == 0` | 0 | `pnpm vitest run tests/unit/stop.test.ts` | this PR | local | 2026-12-26 |
 | T7 | `names_seen_by_evaluator == 0` | 0 | `pnpm vitest run tests/unit/compare.test.ts` | this PR | local | 2026-12-26 |
 | T9 | `clicks_after_start == 0` | 0 | `pnpm exec playwright test compare.spec` | this PR | local | 2026-12-26 |
+| T10 | `completed_rooms >= 9` | 9 of 10 | The owner's two reports, 5 and 4 finished rooms, no repeated messages. Chrome was closed at least three times. The missing room waited for a chat that Gemini had forgotten (fixed in PR 15) | PR 15 | the owner's Chrome | 2026-12-30 |
 | T8 | `lost_finished_answers == 0` | 0 | `pnpm vitest run tests/unit/saver.test.ts` fails the save at every step; `pnpm exec playwright test drive.spec` restarts Chrome after a failed save | this PR | local | 2026-12-26 |
 
 ---

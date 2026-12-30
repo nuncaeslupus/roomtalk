@@ -1,0 +1,26 @@
+import { JSDOM } from 'jsdom';
+import { beforeAll, expect, test, vi } from 'vitest';
+import { drawMarkdown } from '../../src/page/markdown.ts';
+
+beforeAll(() => {
+  const { document, DOMParser } = new JSDOM('').window;
+  vi.stubGlobal('document', document);
+  vi.stubGlobal('DOMParser', DOMParser);
+});
+
+test('test_answer_is_drawn_with_its_format', () => {
+  const box = drawMarkdown('1\\. **Better air:** less\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |');
+  expect(box.querySelector('p')!.textContent).toBe('1. Better air: less');
+  expect(box.querySelector('strong')!.textContent).toBe('Better air:');
+  expect(box.querySelectorAll('li')).toHaveLength(2);
+  expect(box.querySelectorAll('td')).toHaveLength(2);
+});
+
+test('test_answer_cannot_bring_code_or_load_anything', () => {
+  const box = drawMarkdown(
+    '<img src="https://bad.example/a.png" onerror="x()"><script>x()</script>\n\n![a](https://bad.example/b.png)\n\n[c](javascript:x())\n\n[d](https://good.example)\n\n<iframe src="https://bad.example"></iframe>',
+  );
+  expect(box.querySelectorAll('img, script, iframe, [onerror]')).toHaveLength(0);
+  const links = [...box.querySelectorAll('a')];
+  expect(links.every((link) => /^https:/.test(link.href) && link.rel === 'noopener noreferrer')).toBe(true);
+});

@@ -2,10 +2,8 @@ import type { CodeStatus } from '../../src/core/code.ts';
 import { createRoom, type Room, type RoomRequest, type Step } from '../../src/core/room.ts';
 import { TOOLS } from '../../src/core/tools/index.ts';
 
-export const AREA = { left: 0, top: 0, width: 1, height: 1 };
-
 export const roomOf = (request: Partial<RoomRequest> = {}): Room =>
-  createRoom({ tool: 'conversation', question: 'Secret question', language: 'en', chatbots: ['chatgpt', 'gemini'], evaluator: null, rounds: 2, ...request }, AREA);
+  createRoom({ tool: 'conversation', question: 'Secret question', language: 'en', chatbots: ['chatgpt', 'gemini'], evaluator: null, rounds: 2, ...request });
 
 /** Plays a room without any browser until its tool ends it, or after `most` answers. */
 export function play(room: Room, answerOf: (turn: number) => string, codeOf: (turn: number) => CodeStatus = () => 'done', most = 100): Room {
