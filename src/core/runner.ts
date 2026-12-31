@@ -512,21 +512,33 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
     }
 
     const { result } = event;
-    if (result.outcome === 'answered') {
+    // A second opinion that could not be given gets another chance, in a new chat, and then the research goes on without it.
+    const isOpinion = step.part === 'opinion';
+    const canRestart = !step.isSecondChat && isFirstOfChat(room, step) && room.status === 'running';
+    if (canRestart && result.outcome === 'answered' && result.code === 'blocked' && isOpinion) {
+      await startAgain(room, step);
+    } else if (result.outcome === 'answered') {
       const answered = changeStep(room, step.turn, {
         phase: 'answered', chatId, problem: null, answer: result.text, code: result.code, copies: result.copies,
         endedAt: new Date().toISOString(), sent: TOOLS[room.tool].record?.(step.sent) ?? step.sent,
       });
       if (room.status === 'paused') await saveRoom(answered);
-      else if (result.code === 'blocked') await pause(answered, 'blocked');
+      else if (result.code === 'blocked' && !isOpinion) await pause(answered, 'blocked');
       else {
-        await rest(await saveRoom(answered));
+        // Nobody writes again in the chat of an opinion, and its tab takes memory.
+        const { [step.chat]: over, ...tabs } = room.tabs;
+        const isOver = isOpinion && over !== undefined;
+        await rest(await saveRoom(isOver ? { ...answered, tabs } : answered));
+        if (isOver) await chrome.tabs.remove(over).catch(() => {});
         await startWaiting();
       }
     } else if (room.status === 'paused') {
       // Already waiting for the user, who will find this problem too when going on.
       if (result.outcome === 'warning') await warn(step.chatbot);
-    } else if (canRefresh(room, { ...step, chatId }, result.outcome)) {
+    } else if (result.isShort && step.refreshed && canRestart && !step.codeAskedAgain) {
+      // Its page was loaded again and says the same: it refused, which another chat often does not.
+      await startAgain(room, step);
+    } else if (!(result.isShort && step.isSecondChat && step.refreshed) && canRefresh(room, { ...step, chatId }, result.outcome)) {
       const next = await saveRoom(changeStep(room, step.turn, {
         chatId, refreshed: (step.refreshed ?? 0) + 1,
         // Gemini can go back to an empty page and lose the message.
@@ -543,6 +555,14 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
     }
     return true;
   });
+}
+
+/** The same message, in a new chat. */
+async function startAgain(room: Room, step: Step): Promise<void> {
+  const { [step.chat]: old, ...tabs } = room.tabs;
+  const next = await saveRoom({ ...changeStep(room, step.turn, { phase: 'planned', chatId: null, refreshed: 0, codeAskedAgain: false, isSecondChat: true }), tabs });
+  await chrome.tabs.remove(old!).catch(() => {});
+  await give(next, step.turn);
 }
 
 async function maySend(room: Room | null, step: Step | undefined, tabId: number | undefined): Promise<boolean | null> {

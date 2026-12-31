@@ -121,12 +121,14 @@
           </div>
         </header>
         <div id="pause" class="card yellow" role="alert" hidden>
-          <p id="pause-text"></p>
+          <p id="pause-line"><strong id="pause-state"></strong> <span id="pause-text"></span></p>
+          <label id="more-topics" class="check" hidden><span data-i18n="researchMoreTopics"></span><select id="more-count"></select></label>
           <div class="buttons">
             <button id="look" class="dark" data-i18n="lookAgain" data-i18n-label="lookAgainAbout"></button>
             <button id="open-tab" class="dark"></button>
             <a id="see-limits" class="button dark" href="#settings" data-i18n="carefulSee"></a>
             <button id="continue" class="dark" data-i18n="roomContinue"></button>
+            <button id="talk-go" type="button" class="dark" hidden></button>
           </div>
         </div>
         <div id="whole-question">
@@ -167,10 +169,6 @@
             <h2 id="talk-title"></h2>
             <p id="talk-hint" class="hint"></p>
             <div id="talk-log" aria-live="polite"></div>
-            <div class="talk-end">
-              <label id="more-topics" class="check"><span data-i18n="researchMoreTopics"></span><select id="more-count"></select></label>
-              <button id="talk-go" type="button"></button>
-            </div>
           </div>
           <div id="talk-wait" hidden>
             <p><strong id="talk-wait-when" role="status"></strong> <span id="talk-wait-text"></span></p>

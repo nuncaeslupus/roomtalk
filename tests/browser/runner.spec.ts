@@ -115,6 +115,16 @@ test('test_runner_closed_window_is_opened_again_in_the_same_chat', async () => {
   await context.close();
 });
 
+test('test_runner_loads_again_a_gemini_page_that_lost_its_connection_in_the_middle', async () => {
+  const { context, home, chats } = await launch('dist-pretend', chatPage(GOOD).replace("p.textContent += parts.splice(0, step).join('');", `p.textContent += parts.splice(0, step).join('');
+    if (location.host === 'gemini.google.com') { clearInterval(timer); return; }`));
+  await start(home);
+  const room = await waitForStatus(home, 'done');
+  expect(room.steps.filter((step) => step.chatbot === 'gemini').every((step) => step.refreshed === 1)).toBe(true);
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2', '3', '4']);
+  await context.close();
+});
+
 test('test_runner_after_an_update_the_open_tabs_are_closed_and_the_room_ends', async () => {
   const { context, home, chats } = await open();
   const id = await start(home);

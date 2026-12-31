@@ -6,3 +6,7 @@ export const DAY_MAX = 80;
 /** How long a page can take to load, and to answer us. */
 export const LOAD_MS = 45_000;
 export const SILENT_MS = 10_000;
+/** How long an answer can stop in the middle, on a site whose page loses its connection. */
+export const STALLED_MS = 120_000;
+/** A page that was loaded again can show half of an answer that is still being written. */
+export const STUCK_QUIET_MS = 60_000;

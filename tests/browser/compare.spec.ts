@@ -15,7 +15,8 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   await expect(home.locator('#current article a').first()).toHaveAttribute('href', /^https:\/\/(chatgpt|gemini\.google)\.com\/(c|app)\/\w+$/);
 
   await expect(home.locator('#steps article')).toHaveCount(3);
-  const boxes = await Promise.all([0, 1, 2].map((index) => home.locator('#steps article').nth(index).boundingBox()));
+  // All at once: the page can draw them again between two questions.
+  const boxes = await home.locator('#steps article').evaluateAll((all) => all.map((card) => card.getBoundingClientRect().toJSON() as DOMRect));
   expect(boxes[0]!.y).toBe(boxes[1]!.y);
   // The judge comes first.
   expect(boxes[2]!.y).toBeLessThan(boxes[1]!.y);

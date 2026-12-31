@@ -10,6 +10,7 @@ import { CHATBOTS, nameOf } from '../shared/chatbots.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { awayIcon, bubble, byId, element, offerFile, redraw } from './dom.ts';
+import { makeFoldable, stateLine } from './fold.ts';
 import { drawMarkdown, drawSafe } from './markdown.ts';
 import { drawProgress, setUpMap, stageName, STATE_TEXT, taskName } from './progress-view.ts';
 import { isForUser } from './status.ts';
@@ -132,9 +133,11 @@ interface Place {
 }
 
 /** What a chatbot will do, in the place where its answer will be. */
-function drawPending(phase: Phase, task: Task, part: ResearchPart): HTMLElement {
-  const card = element('article', 'card pending', element('h2', '', bubble(task.chatbot), `${nameOf(task.chatbot)} · ${t(PART_TEXT[part])}`, element('span', 'hint', t('notYet'))));
+function drawPending(place: string, phase: Phase, task: Task, part: ResearchPart): HTMLElement {
+  const title = element('h2', '', bubble(task.chatbot), `${nameOf(task.chatbot)} · ${t(PART_TEXT[part])}`, stateLine('left', t('notYet')));
+  const card = element('article', 'card pending', title, element('p', 'hint', t('pendingAbout')));
   card.dataset.task = taskName(phase, task);
+  makeFoldable(card, title, `${place} ${card.dataset.task}`, true);
   return card;
 }
 
@@ -169,7 +172,7 @@ function placesOf(room: Room, steps: Step[], stage: Stage | undefined, drawStep:
   for (const { phase, task } of tasks) {
     if (task.step) continue;
     const part = partOf(phase, task, leadOf(room));
-    places.push({ part, draw: () => drawPending(phase, task, part) });
+    places.push({ part, draw: () => drawPending(`${room.id} ${stage!.id}`, phase, task, part) });
   }
   return places;
 }
@@ -234,8 +237,8 @@ function whenHeard(room: Room): string {
 export function drawResearch(room: Room, drawStep: (step: Step) => HTMLElement): void {
   const all = make(room);
   const isYours = isForUser(room);
-  // When it starts to wait for the user, the talk opens, whatever was open.
-  if (isYours && !waited.has(room.id)) for (const choices of [openTab, openTalk]) choices.delete(room.id);
+  // When it starts to wait for the user, it shows what is new, whatever was open. An answer in the talk is not work.
+  if (isYours && !waited.has(room.id) && room.steps.at(-1)?.part !== 'chat') for (const choices of [openTab, openTalk]) choices.delete(room.id);
   if (isYours) waited.add(room.id);
   else waited.delete(room.id);
   const tab = openTab.get(room.id) ?? (room.status === 'done' || (isYours && room.pauseReason === 'review' && all.known.findings.length) ? 'report' : 'progress');
@@ -309,7 +312,7 @@ export function drawTalk(room: Room, growing: (step: Step) => string | undefined
   // A new message is at the end.
   if (byId('talk-log').childElementCount > wasAsked && wasAsked) byId('talk-log').scrollTop = byId('talk-log').scrollHeight;
 
-  const isOpen = openTalk.get(room.id) ?? (isForUser(room) || room.status === 'stopped');
+  const isOpen = openTalk.get(room.id) ?? asks;
   byId('talk-more').hidden = !isOpen;
   byId('talk').classList.toggle('folded', !isOpen);
   const arrow = byId('talk-open');
@@ -325,9 +328,6 @@ export function drawTalk(room: Room, growing: (step: Step) => string | undefined
   byId('talk-wait').hidden = !room.asks;
   byId('talk-wait-when').textContent = when;
   byId('talk-wait-text').textContent = room.asks ?? '';
-  byId('talk-go').hidden = !isFree;
-  byId('talk-go').textContent = t(asks ? 'researchBegin' : 'researchGoOn');
-  byId('more-topics').hidden = room.status !== 'done';
   // A message without an answer is asked again, so its topic did not start.
   const started = startedTopics({ ...room, steps: room.steps.filter(isAnswered) }).length;
   redraw(byId('more-count'), [room.id, started], () => topicChoices(USUAL_MORE, 0));

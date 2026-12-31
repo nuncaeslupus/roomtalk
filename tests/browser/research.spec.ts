@@ -34,7 +34,7 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   // The lead asks before it starts.
   await waitForStatus(home, 'paused');
   await expect(home.locator('#talk-log')).toContainText('Fresh or dried?');
-  await expect(home.locator('#pause')).toBeHidden();
+  await expect(home.locator('#pause')).toContainText('Gemini has questions');
   await home.locator('#talk-text').fill('Fresh.');
   await home.locator('#goes-on').uncheck();
   await home.locator('#talk-go').click();
@@ -56,7 +56,14 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
 
   // Each topic can be read, and the report too.
   await home.locator('#contents button', { hasText: 'Progress' }).click();
-  await home.locator('#map .stage-title', { hasText: 'Apples' }).click();
+  // The title of a stage opens and closes it there; the link goes to its answers.
+  const apples = home.locator('#map .stage', { hasText: 'Apples' });
+  await expect(apples.locator('.branch')).toHaveCount(0);
+  await apples.locator('.stage-title').click();
+  await expect(apples.locator('.branch')).toHaveCount(1);
+  await apples.locator('.stage-title').click();
+  await expect(apples.locator('.branch')).toHaveCount(0);
+  await apples.locator('.stage-line .link').click();
   await expect(home.locator('#steps .answer.folded')).toHaveCount(4);
   await home.locator('#steps .answer h2').first().click();
   await expect(home.locator('#steps .answer.folded')).toHaveCount(3);
@@ -88,6 +95,7 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect(home.locator('#talk-log')).toContainText('Figs are sweeter.', { timeout: 30_000 });
   await expect(home.locator('#talk-log')).toContainText('Remember dates');
   await waitForStatus(home, 'paused');
+  await home.locator('#talk-open').click();
   await home.locator('#goes-on').check();
   await home.locator('#talk-go').click();
   const room = await waitForStatus(home, 'done');
@@ -197,6 +205,35 @@ test('test_research_reads_again_a_page_that_showed_half_of_an_answer', async () 
   const opinion = room.steps.find((step) => step.part === 'opinion')!;
   expect(opinion).toMatchObject({ answer: 'An opinion.', refreshed: 1, codeAskedAgain: false });
   expect(sentMessages(chats).filter((text) => text.includes(`-${opinion.turn}-done`))).toHaveLength(1);
+  await context.close();
+});
+
+test('test_research_asks_again_in_a_new_chat_when_a_chatbot_refuses_and_closes_its_tab', async () => {
+  test.setTimeout(170_000);
+  // Seen in Gemini on 2026-12-31: a line without our code, for a long message.
+  const page = chatPage(`if (location.host === 'chatgpt.com' && !/second/.test(document.cookie)) { document.cookie = 'second=1;path=/'; return 'I do not have access to that content.'; } ${research()}`)
+    .replace('Brief about fruit.', `Brief about fruit. ${'It has to be fresh. '.repeat(90)}`);
+  const { context, home, chats } = await launch('dist-pretend', page);
+  await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt'] });
+  await expect.poll(async () => (await readRoom(home)).steps.find((step) => step.part === 'opinion')?.answer, { timeout: 150_000 }).toBe('An opinion.');
+  const room = await readRoom(home);
+  expect(room.steps.find((step) => step.part === 'opinion')).toMatchObject({ isSecondChat: true, codeAskedAgain: false });
+  expect(sentMessages(chats).filter((text) => text.includes(`-${room.steps.find((step) => step.part === 'opinion')!.turn}-done`))).toHaveLength(2);
+  await expect.poll(() => context.pages().filter((tab) => tab.url().startsWith('https://chatgpt.com')).length).toBe(0);
+  await context.close();
+});
+
+test('test_research_goes_on_without_an_opinion_that_is_blocked_twice', async () => {
+  test.setTimeout(150_000);
+  const page = chatPage(`if (location.host === 'chatgpt.com') return 'I can not open the sources.\\nRT-' + room + '-' + turn + '-blocked'; ${research()}`);
+  const { context, home, chats } = await launch('dist-pretend', page);
+  await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt'] });
+  const room = await waitForStatus(home, 'done', { timeout: 130_000 });
+  expect(room.steps.find((step) => step.part === 'opinion')).toMatchObject({ code: 'blocked', isSecondChat: true });
+  expect([...chats.keys()].filter((address) => address.startsWith('chatgpt.com'))).toHaveLength(2);
+  // It says so at the end.
+  await home.locator('#room-list a').click();
+  await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
   await context.close();
 });
 

@@ -1,6 +1,7 @@
 import { heldBy } from '../core/held.ts';
 import type { PauseReason, Room, Step, ToolId } from '../core/room.ts';
 import { nameOf } from '../core/export.ts';
+import { leadOf, startedTopics, topicOfStep } from '../core/research/research.ts';
 import type { ChatbotId } from '../shared/chatbots.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 
@@ -49,6 +50,24 @@ export function shortStatus(room: Room, held: Set<ChatbotId>): string {
   if (problem) return t('roomPausedBy', nameOf(problem.chatbot));
   if (room.status === 'stopped' && room.steps.some((step) => step.phase === 'answered')) return t('roomHalf');
   return chatbot ? t('roomHeld', nameOf(chatbot)) : t(STATUS_TEXT[room.status]);
+}
+
+/** Who could not answer, in each topic or only in one: the research went on without them. */
+function missedTexts(room: Room, topic?: number): string[] {
+  const missed = startedTopics(room).map(({ id }, index) => ({
+    number: index + 1, names: room.steps.filter((step) => step.part === 'opinion' && step.code === 'blocked' && topicOfStep(step) === id).map(({ chatbot }) => nameOf(chatbot)),
+  }));
+  return missed.filter(({ number, names }) => names.length && (!topic || number === topic))
+    .map(({ number, names }) => t('missedOpinion', new Intl.ListFormat(chrome.i18n.getUILanguage()).format(names), String(number)));
+}
+
+/** Why a research with nothing wrong does not go on by itself. */
+export function freeText(room: Room): string {
+  const lead = nameOf(leadOf(room));
+  if (room.status !== 'paused') return [...missedTexts(room), t(room.status === 'done' ? 'freeDone' : 'freeStopped')].join(' ');
+  if (room.pauseReason === 'questions') return t('freeQuestions', lead);
+  const topics = startedTopics(room).length;
+  return topics ? [...missedTexts(room, topics), t('freeTopic', String(topics), lead)].join(' ') : t('freePlan', lead);
 }
 
 /** What happened, and what the user can do about it. */

@@ -278,6 +278,13 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-69 | The kinds of room are all marked in the list, and unmarking one hides it | agreed | 2026-12-31 |
 | D-70 | The steps of a topic are joined by straight arrows drawn over the live boxes, each with its own way, and balls move along those that lead to who works now. Without them when the system asks for less motion | agreed | 2026-12-31 |
 | D-71 | The tabs of a research also close when it stops for the user after a topic, and those left open by an update of the extension close when it starts again. A chat that is needed again opens by its address | agreed | 2026-12-31 |
+| D-72 | A bar over the tabs says that a research is paused, stopped or finished, why, and has the button to go on. The talk with the lead only takes messages, and opens by itself only when the lead asks questions | agreed | 2026-12-31 |
+| D-73 | The title of a stage in the map opens and closes it; "See detail" and the boxes inside go to the answers. Every step among the answers opens and closes, with its state in its title, in every kind of room | agreed | 2026-12-31 |
+| D-74 | Tables with wrong columns are mended and simple formulas become plain text, in the page and in the report. The downloaded source keeps what the chatbot wrote | agreed | 2026-12-31 |
+| D-75 | No notices to the phone for now, neither by email nor by calendar: no new permissions | agreed | 2026-12-31 |
+| D-76 | Gemini's page can lose its connection in a hidden tab and stay in the middle of an answer, while its chat goes on. After two minutes without a new word its page is loaded again, without sending anything | agreed | 2026-12-31 |
+| D-77 | The tab of a second opinion closes as soon as its answer is there. That of the lead stays until the topic ends, because it writes there again | agreed | 2026-12-31 |
+| D-78 | A line or two without our code, for a long message, is a refusal: after its page is loaded again once, the message goes once more, to a new chat. The same for a second opinion that says it is blocked. If that one is blocked too, the research goes on without it, and says so at the end of the topic and of the research | agreed | 2026-12-31 |
 | D-72 | DeepSeek, Mistral and Grok join the other chatbots, so Roomtalk may also work in chat.deepseek.com, chat.mistral.ai and grok.com. Approved by the owner, who was told that Grok's policy forbids bots and scripts, DeepSeek's terms copying with robots, and Mistral's taking content out and having several accounts | agreed | 2026-12-31 |
 
 ---

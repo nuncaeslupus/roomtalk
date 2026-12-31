@@ -25,6 +25,8 @@ export interface ChatbotPlugin {
     advance(doc: Document): 'none' | 'working' | 'report';
   };
   read(doc: Document): Message[];
+  /** In a tab that nobody sees its page can lose the connection and stay in the middle of an answer, while its chat goes on. */
+  stalls?: boolean;
   /** What the site itself says that it is doing, such as how many pages it reads. */
   activity?(doc: Document): string | null;
   stop(doc: Document): void;
