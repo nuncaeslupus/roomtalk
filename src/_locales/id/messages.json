@@ -304,7 +304,7 @@
     "message": "Belum ada jawaban"
   },
   "pauseUnsure": {
-    "message": "Chrome tertutup saat pesan sedang dikirim ke $CHATBOT$. Jika Anda tidak melihatnya di chat Anda di sana, Lanjutkan akan mengirimnya di chat baru.",
+    "message": "Browser tertutup saat pesan sedang dikirim ke $CHATBOT$. Jika Anda tidak melihatnya di chat Anda di sana, Lanjutkan akan mengirimnya di chat baru.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "Anda mencapai batas penggunaan $CHATBOT$. Roomtalk berlanjut sendiri ($WHEN$) jika Chrome terbuka.",
+    "message": "Anda mencapai batas penggunaan $CHATBOT$. Roomtalk berlanjut sendiri ($WHEN$) jika browser terbuka.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "Jawaban untuk Anda"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk sudah mengirim jumlah maksimal satu hari ke $C$. Batas ini memang disengaja, agar akun Anda dipakai dengan hati-hati. Roomtalk berlanjut sendiri ($W$) jika Chrome terbuka.",
+    "message": "Roomtalk sudah mengirim jumlah maksimal satu hari ke $C$. Batas ini memang disengaja, agar akun Anda dipakai dengan hati-hati. Roomtalk berlanjut sendiri ($W$) jika browser terbuka.",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "Anda tidak perlu melakukan apa pun. Riset berjalan sendiri selama komputer ini dan Chrome menyala."
+    "message": "Anda tidak perlu melakukan apa pun. Riset berjalan sendiri selama komputer ini dan browser menyala."
   },
   "thinks": {
     "message": "Berpikir"

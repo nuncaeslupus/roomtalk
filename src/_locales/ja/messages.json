@@ -304,7 +304,7 @@
     "message": "まだ回答がありません"
   },
   "pauseUnsure": {
-    "message": "$CHATBOT$ へメッセージを送っている途中で Chrome が閉じました。そこのチャットに見当たらない場合は、「続ける」を押すと新しいチャットで送ります。",
+    "message": "$CHATBOT$ へメッセージを送っている途中でブラウザが閉じました。そこのチャットに見当たらない場合は、「続ける」を押すと新しいチャットで送ります。",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "$CHATBOT$ の利用上限に達しました。Chrome が開いていれば、Roomtalk は自動で再開します($WHEN$)。",
+    "message": "$CHATBOT$ の利用上限に達しました。ブラウザが開いていれば、Roomtalk は自動で再開します($WHEN$)。",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "あなたへの回答"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk は $C$ への 1 日の上限まで送信しました。この制限は、アカウントを慎重に使うために意図的に設けたものです。Chrome が開いていれば、自動で再開します($W$)。",
+    "message": "Roomtalk は $C$ への 1 日の上限まで送信しました。この制限は、アカウントを慎重に使うために意図的に設けたものです。ブラウザが開いていれば、自動で再開します($W$)。",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "何もする必要はありません。このパソコンと Chrome が動いている間、自動で進みます。"
+    "message": "何もする必要はありません。このパソコンとブラウザが動いている間、自動で進みます。"
   },
   "thinks": {
     "message": "考えています"

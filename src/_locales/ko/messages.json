@@ -304,7 +304,7 @@
     "message": "아직 답변 없음"
   },
   "pauseUnsure": {
-    "message": "$CHATBOT$에 메시지를 보내는 중에 Chrome이 닫혔습니다. 그곳의 채팅에 메시지가 보이지 않으면 \"계속\"을 눌러 새 채팅으로 보내세요.",
+    "message": "$CHATBOT$에 메시지를 보내는 중에 브라우저가 닫혔습니다. 그곳의 채팅에 메시지가 보이지 않으면 \"계속\"을 눌러 새 채팅으로 보내세요.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "$CHATBOT$의 사용 한도에 도달했습니다. Chrome이 열려 있으면 Roomtalk가 자동으로 계속합니다($WHEN$).",
+    "message": "$CHATBOT$의 사용 한도에 도달했습니다. 브라우저가 열려 있으면 Roomtalk가 자동으로 계속합니다($WHEN$).",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "나에게 온 답변"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk가 $C$에 하루 최대 수만큼 보냈습니다. 이 제한은 계정을 조심스럽게 사용하기 위해 일부러 둔 것입니다. Chrome이 열려 있으면 자동으로 계속합니다($W$).",
+    "message": "Roomtalk가 $C$에 하루 최대 수만큼 보냈습니다. 이 제한은 계정을 조심스럽게 사용하기 위해 일부러 둔 것입니다. 브라우저가 열려 있으면 자동으로 계속합니다($W$).",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "아무것도 하지 않아도 됩니다. 이 컴퓨터와 Chrome이 켜져 있는 동안 자동으로 진행됩니다."
+    "message": "아무것도 하지 않아도 됩니다. 이 컴퓨터와 브라우저가 켜져 있는 동안 자동으로 진행됩니다."
   },
   "thinks": {
     "message": "생각하는 중"

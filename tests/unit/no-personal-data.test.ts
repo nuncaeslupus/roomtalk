@@ -2,7 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 
-const ALLOWED = /@(example\.(com|org)|users\.noreply\.github\.com)$|^(noreply@anthropic\.com|git@github\.com)$/;
+// The one of Roomtalk is its name in Firefox, not an address.
+const ALLOWED = /^roomtalk@nuncaeslupus\.github\.io$|@(example\.(com|org)|users\.noreply\.github\.com)$|^(noreply@anthropic\.com|git@github\.com)$/;
 
 test('test_repository_files_have_no_email_addresses', () => {
   const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { encoding: 'utf8' })

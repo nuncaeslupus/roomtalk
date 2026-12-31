@@ -304,7 +304,7 @@
     "message": "No answer yet"
   },
   "pauseUnsure": {
-    "message": "Chrome closed while the message was going to $CHATBOT$. If you do not see it in your chats there, Continue sends it in a new chat.",
+    "message": "The browser closed while the message was going to $CHATBOT$. If you do not see it in your chats there, Continue sends it in a new chat.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "You reached the usage limit of $CHATBOT$. Roomtalk goes on by itself on $WHEN$, if Chrome is open.",
+    "message": "You reached the usage limit of $CHATBOT$. Roomtalk goes on by itself on $WHEN$, if the browser is open.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "Answer to you"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk has sent its maximum for one day to $C$. This limit is there on purpose, to use your account with care. It goes on by itself on $W$, if Chrome is open.",
+    "message": "Roomtalk has sent its maximum for one day to $C$. This limit is there on purpose, to use your account with care. It goes on by itself on $W$, if the browser is open.",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "You don't have to do anything. It goes on by itself while this computer and Chrome are on."
+    "message": "You don't have to do anything. It goes on by itself while this computer and the browser are on."
   },
   "thinks": {
     "message": "Thinking"

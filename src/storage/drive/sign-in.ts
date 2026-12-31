@@ -11,14 +11,24 @@ interface Token {
   expires: number;
 }
 
+/**
+ * Where Google sends its answer. Google asks who owns the address that Firefox gives to an extension, and nobody can
+ * prove it, so Firefox also takes an address of this computer. No program listens there: Firefox stops at the address.
+ */
+function answerAddress(isFirefox: boolean): string {
+  const own = chrome.identity.getRedirectURL();
+  return isFirefox ? `http://127.0.0.1/mozoauth2/${new URL(own).hostname.split('.')[0]}` : own;
+}
+
 async function ask(options: Record<string, string>, interactive: boolean): Promise<URLSearchParams> {
+  const isFirefox = chrome.runtime.getURL('').startsWith('moz-extension:');
   const state = crypto.randomUUID();
   const query = new URLSearchParams({
-    client_id: CLIENT_ID, redirect_uri: chrome.identity.getRedirectURL(), scope: SCOPE, state, ...options,
+    client_id: CLIENT_ID, redirect_uri: answerAddress(isFirefox), scope: SCOPE, state, ...options,
   });
   const url = `https://accounts.google.com/o/oauth2/v2/auth?${query}`;
-  // Google goes back to us with a script, so Chrome must not give up at the first page.
-  const patience = interactive ? {} : { abortOnLoadForNonInteractive: false, timeoutMsForNonInteractive: 10_000 };
+  // Google goes back to us with a script, so Chrome must not give up at the first page. Firefox refuses options that it does not know.
+  const patience = interactive || isFirefox ? {} : { abortOnLoadForNonInteractive: false, timeoutMsForNonInteractive: 10_000 };
   const address = await chrome.identity.launchWebAuthFlow({ url, interactive, ...patience }).catch(() => undefined);
   if (!address) throw new StorageError(interactive ? 'cancelled' : 'sign-in');
 

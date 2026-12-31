@@ -12,7 +12,8 @@ export async function launch(
 ): Promise<{ context: BrowserContext; home: Page; chats: Chats; profile: string }> {
   const extension = resolve(folder);
   const context = await chromium.launchPersistentContext(profile, {
-    channel: 'chromium',
+    // Edge takes the same extension: `BROWSER_BIN=/usr/bin/microsoft-edge pnpm test:browser`.
+    ...(process.env.BROWSER_BIN ? { executablePath: process.env.BROWSER_BIN } : { channel: 'chromium' }),
     // Hidden tabs ask for their first page before Playwright can answer: nothing may reach the real sites.
     args: ['--proxy-server=http://127.0.0.1:9', `--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
   });

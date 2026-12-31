@@ -304,7 +304,7 @@
     "message": "Chưa có câu trả lời"
   },
   "pauseUnsure": {
-    "message": "Chrome đã đóng khi tin nhắn đang được gửi đến $CHATBOT$. Nếu bạn không thấy nó trong các cuộc trò chuyện ở đó, Tiếp tục sẽ gửi nó trong một cuộc trò chuyện mới.",
+    "message": "Trình duyệt đã đóng khi tin nhắn đang được gửi đến $CHATBOT$. Nếu bạn không thấy nó trong các cuộc trò chuyện ở đó, Tiếp tục sẽ gửi nó trong một cuộc trò chuyện mới.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "Bạn đã đạt giới hạn sử dụng của $CHATBOT$. Roomtalk sẽ tự tiếp tục ($WHEN$) nếu Chrome đang mở.",
+    "message": "Bạn đã đạt giới hạn sử dụng của $CHATBOT$. Roomtalk sẽ tự tiếp tục ($WHEN$) nếu trình duyệt đang mở.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "Câu trả lời cho bạn"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk đã gửi đến $C$ mức tối đa của một ngày. Giới hạn này được đặt có chủ ý, để dùng tài khoản của bạn một cách cẩn thận. Nó sẽ tự tiếp tục ($W$) nếu Chrome đang mở.",
+    "message": "Roomtalk đã gửi đến $C$ mức tối đa của một ngày. Giới hạn này được đặt có chủ ý, để dùng tài khoản của bạn một cách cẩn thận. Nó sẽ tự tiếp tục ($W$) nếu trình duyệt đang mở.",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "Bạn không cần làm gì. Nghiên cứu tự tiếp tục khi máy tính này và Chrome còn bật."
+    "message": "Bạn không cần làm gì. Nghiên cứu tự tiếp tục khi máy tính này và trình duyệt còn bật."
   },
   "thinks": {
     "message": "Đang suy nghĩ"
