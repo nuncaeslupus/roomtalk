@@ -104,7 +104,8 @@ The order is not negotiable:
 1. Preflight. Scan the discarded alternatives for any approach that matches the topic, the tracker and the session notes for prior overlap, the references for sources already used, and the adopted rules that constrain the answer.
 2. Pre-register your hypotheses before you consult any source: each one with its PASS metric (for example "at least 2 independent Tier-1 sources support, no Tier-1 contradiction") and its FAIL/REJECT metric.
 3. Write the second-opinion brief before you research, from the template of the framework, with every placeholder filled. The other researchers know nothing about this project and see only the brief, so select from the document everything that they need. It must not contain any finding of this session nor what you believe about the hypotheses. If your chat searches before it lets you write, say in the first line of RT-PREFLIGHT "brief written after a forced search".
-4. Research the topic by the source tiers. Do not repeat what the document already settles: build on it, and look for sources that it does not have yet. ${CITE}
+
+Do not research yet, and do not search the web now: the brief goes out first. The next message will ask you for your own research, at the same time as the others do theirs.
 
 ${FORMAT}
 
@@ -115,7 +116,13 @@ What in the document touches this topic, by its name (Q-001, R-1, DA-1), and how
 A table with the columns Hypothesis, PASS metric and FAIL/REJECT metric.
 
 ## RT-BRIEF
-The brief, ready to send, and nothing else. In the three slots of context write one line per item, or "None relevant." and the reason.
+The brief, ready to send, and nothing else. In the three slots of context write one line per item, or "None relevant." and the reason.`;
+
+export const studyPrompt = (topic: Topic): string => `The brief went to the other researchers, who work on it now without seeing your answer. Do your own research of ${topic.id} at the same time.
+
+Research the topic by the source tiers, against the hypotheses that you registered. Do not repeat what the document already settles: build on it, and look for sources that it does not have yet. ${CITE} ${COMMON}
+
+${FORMAT}
 
 ## RT-RESEARCH
 Findings with inline citations; proposed decisions with their rationale; rejected alternatives with the reason; the synthesis matrix when it is required; and the impact on other sections of the document.`;

@@ -11,6 +11,8 @@ const ALIVE_MS = 20_000;
 const QUIET_MS = 2_500;
 /** Without its code an answer may only have paused, so we wait longer before asking for the code. */
 const NO_CODE_QUIET_MS = 8_000;
+/** A page that was loaded again can show half of an answer that is still being written. */
+const STUCK_QUIET_MS = 60_000;
 /** Pages pass through strange states while they load. */
 const PROBLEM_MS = 5_000;
 const UNKNOWN_MS = 20_000;
@@ -131,8 +133,12 @@ export class ChatPage {
     if (!(await this.maySend(order, active))) return null;
     const text = order.askCode ?? order.text;
     const isLong = text.length > LONG_TEXT;
+    const chatId = (): string | null => this.plugin.chatIdFrom(this.doc.location.href);
+    const before = chatId();
     await this.plugin.send(this.doc, text);
-    for (const end = Date.now() + (isLong ? LONG_MS : UNKNOWN_MS); Date.now() < end && active(); await sleep(POLL_MS)) if (isThere()) return null;
+    // A new chat has our message, also when the page shows nothing: Claude can do that in a tab that nobody sees.
+    const isTaken = (): boolean => isThere() || (before === null && chatId() !== null);
+    for (const end = Date.now() + (isLong ? LONG_MS : UNKNOWN_MS); Date.now() < end && active(); await sleep(POLL_MS)) if (isTaken()) return null;
     return { outcome: isLong ? 'too-long' : 'unknown' };
   }
 
@@ -177,7 +183,7 @@ export class ChatPage {
       empty: 'no-answer',
       emptyMs: NO_ANSWER_MS,
       mostMs: order.minutes * 60_000,
-      quietNeeded: () => (takeCode(join(answers), order.room, order.turn) ? QUIET_MS : NO_CODE_QUIET_MS),
+      quietNeeded: () => (takeCode(join(answers), order.room, order.turn) ? QUIET_MS : order.wasStuck ? STUCK_QUIET_MS : NO_CODE_QUIET_MS),
     });
     if (problem) return problem;
 

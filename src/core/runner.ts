@@ -17,6 +17,11 @@ import { TOOLS } from './tools/index.ts';
 
 const WAKE_ALARM = 'wake';
 const LOAD_MS = 45_000;
+/** What loading the page again can solve: sites sometimes draw nothing in a tab that nobody sees. */
+const STUCK: PauseReason[] = ['unknown', 'no-answer', 'too-long', 'unsure'];
+/** The time at which the tab is also shown for a moment. */
+const SHOWN_AT = 2;
+const mostRefreshes = (room: Room): number => (room.tool === 'research' ? 10 : 2);
 const READ_MS = 30_000;
 const RESUME_ALARM = 'resume';
 /** When a site does not say when its limit ends, and the least to wait before looking again. */
@@ -134,7 +139,7 @@ async function plan(room: Room): Promise<void> {
     turn: first + index, round, chat, chatbot, ...(part && { part }),
     chatId: current.steps.findLast((step) => step.chat === chat)?.chatId ?? null,
     phase: 'planned', queued: true, problem: null, codeAskedAgain: false, acceptAsIs: false, copies: 0, authors: authors ?? null,
-    sent: withCodeRequest(text, current.id, first + index, current.language),
+    sent: withCodeRequest(text, current.id, first + index, current.language, current.tool === 'conversation' && !authors),
     answer: null, code: null, startedAt: new Date().toISOString(), endedAt: null,
   }));
   await rest(await saveRoom({ ...current, steps: [...current.steps, ...steps] }));
@@ -248,12 +253,37 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
     askAnswer: step.unanswered ? PROMPTS[room.language].answerAgain(`RT-${room.id}-${turn}-done`) : null,
     minutes: answerMinutes(room),
     acceptAsIs: step.acceptAsIs,
+    wasStuck: Boolean(step.refreshed),
   };
-  for (const end = Date.now() + LOAD_MS; Date.now() < end && !stopRequested.has(room.id); await sleep(500)) {
-    if (await tell(tab, order).then(() => true, () => false)) return current;
-    if (!(await chrome.tabs.get(tab).catch(() => null))) return 'closed';
+  for (const isLast of [false, true]) {
+    for (const end = Date.now() + LOAD_MS; Date.now() < end && !stopRequested.has(room.id); await sleep(500)) {
+      if (await tell(tab, order).then(() => true, () => false)) return current;
+      if (!(await chrome.tabs.get(tab).catch(() => null))) return 'closed';
+    }
+    if (!isLast && !stopRequested.has(room.id)) await refresh(current, step);
   }
   return stopRequested.has(room.id) ? current : 'unknown';
+}
+
+/** Without the address of its chat, a message that was sent would be lost. */
+const canRefresh = (room: Room, step: Step, problem: PauseReason): boolean =>
+  (STUCK.includes(problem) || (problem === 'no-code' && Boolean(step.refreshed) && !step.codeAskedAgain))
+  && (step.chatId !== null || step.phase === 'planned') && (step.refreshed ?? 0) < mostRefreshes(room);
+
+async function refresh(room: Room, step: Step): Promise<void> {
+  const { newChatUrl, chatUrl } = CHATBOTS.find((item) => item.id === step.chatbot)!;
+  await chrome.tabs.update(room.tabs[step.chat]!, { url: step.chatId ? chatUrl(step.chatId) : newChatUrl }).catch(() => {});
+  // The old page must not take the next order.
+  await sleep(2_000);
+  // Loading it again was not enough: some pages start to draw only when they are seen, so it is shown for a moment.
+  if (step.refreshed !== SHOWN_AT) return;
+  const tab = await chrome.tabs.get(room.tabs[step.chat]!).catch(() => null);
+  const [before] = tab ? await chrome.tabs.query({ active: true, windowId: tab.windowId }) : [];
+  if (!tab?.id || !before?.id || before.id === tab.id) return;
+  await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
+  await sleep(4_000);
+  // The user may have gone somewhere else meanwhile.
+  if ((await chrome.tabs.get(tab.id).catch(() => null))?.active) await chrome.tabs.update(before.id, { active: true }).catch(() => {});
 }
 
 const tell = (tab: number, order: ChatOrder): Promise<unknown> => chrome.tabs.sendMessage(tab, order);
@@ -360,7 +390,7 @@ async function goOn(room: Room): Promise<void> {
   stopRequested.delete(room.id);
   const tabs = { ...room.tabs };
   for (const [chat, tab] of Object.entries(tabs)) if (!(await chrome.tabs.get(tab).catch(() => null))) delete tabs[chat];
-  const isAgain = (step: Step): boolean => !isAnswered(step) && (step.problem === 'unsure' || step.problem === 'no-answer' || step.problem === 'limit' || step.problem === 'too-long') && isFirstOfChat(room, step);
+  const isAgain = (step: Step): boolean => !isAnswered(step) && (step.problem === 'unsure' || step.problem === 'no-answer' || step.problem === 'limit' || (step.problem === 'too-long' && step.chatId === null)) && isFirstOfChat(room, step);
   for (const { chat } of room.steps.filter(isAgain)) {
     if (tabs[chat] !== undefined) await chrome.tabs.remove(tabs[chat]).catch(() => {});
     delete tabs[chat];
@@ -370,13 +400,13 @@ async function goOn(room: Room): Promise<void> {
     // It waits for its chatbot again, which may be busy with another room now.
     if (step.problem === null) return { ...step, queued: true };
     // The user looked, and accepts that the message is sent again, in a new chat.
-    if (isAgain(step)) return { ...step, queued: true, phase: 'planned', chatId: null, codeAskedAgain: false, problem: null };
+    if (isAgain(step)) return { ...step, queued: true, refreshed: 0, phase: 'planned', chatId: null, codeAskedAgain: false, problem: null };
     const change: Partial<Step> =
       // Looking at the same answer again would only pause again.
       step.problem === 'no-code' ? { acceptAsIs: true }
       : step.problem === 'limit' ? { unanswered: true }
       : { codeAskedAgain: false };
-    return { ...step, ...change, queued: true, problem: null };
+    return { ...step, ...change, queued: true, refreshed: 0, problem: null };
   });
   const allowed = room.steps.filter((step) => step.problem === 'warning').map((step) => step.chatbot);
   if (allowed.length) await saveWarned((await loadWarned()).filter((id) => !allowed.includes(id)));
@@ -419,6 +449,10 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
     } else if (room.status === 'paused') {
       // Already waiting for the user, who will find this problem too when going on.
       if (result.outcome === 'warning') await warn(step.chatbot);
+    } else if (canRefresh(room, { ...step, chatId }, result.outcome)) {
+      const next = await saveRoom(changeStep(room, step.turn, { chatId, refreshed: (step.refreshed ?? 0) + 1 }));
+      await refresh(next, next.steps.find((item) => item.turn === step.turn)!);
+      await give(next, step.turn);
     } else if (result.outcome === 'no-code' && !step.codeAskedAgain) {
       await give(await saveRoom(changeStep(room, step.turn, { chatId, codeAskedAgain: true })), step.turn);
     } else {

@@ -98,8 +98,8 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 **Research tool.** It carries the research-buddy method:
 
 1. Starts from an idea. The lead can ask the user about it before planning the topics.
-2. Gives the lead the framework and the whole document, and takes the hypotheses, the brief and its own research from its answer.
-3. Sends the brief to the guests in new chats, and labels each answer with its source.
+2. Gives the lead the framework and the whole document, and takes the hypotheses and the brief from its answer.
+3. Sends the brief to the guests in new chats, and at the same moment asks the lead for its own research. Labels each answer with its source.
 4. Returns the answers in the lead's same chat and takes the changes for the new version.
 5. Checks the parts of each answer and the document, as research-buddy's validator does. What fails goes back to the lead twice at most; then the room stops and shows it to the user.
 6. Saves the new version with its complete report, stops if the user asked for it, and opens a fresh chat for the next topic.
@@ -261,6 +261,10 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-52 | No mode in which the user presses send in each chat: Roomtalk exists to avoid that | agreed | 2026-12-31 |
 | D-53 | Rooms run side by side; a chatbot answers one room at a time, and only its messages wait | agreed | 2026-12-31 |
 | D-54 | A switch skips the pause and the daily maximum, at the user's own risk. Off at first | agreed | 2026-12-31 |
+| D-55 | In each topic the brief goes out first, and then the lead and the guests research at the same time, none seeing the others | agreed | 2026-12-31 |
+| D-56 | A page that shows nothing or stops changing is loaded again before the user is asked: up to 10 times in a research, 2 in other rooms. Once, its tab is shown for a few seconds | proposed | 2026-12-31 |
+| D-57 | Only a discussion offers the codes "more" and "repeating". Elsewhere an answer is done or blocked | agreed | 2026-12-31 |
+| D-58 | The progress of a research is drawn by the page itself, since drawspec makes still pictures and this one changes all the time | proposed | 2026-12-31 |
 
 ---
 

@@ -16,6 +16,9 @@ export function summarize(rooms: Room[]): object {
       steps: room.steps.map((step) => ({
         chatbot: step.chatbot,
         round: step.round,
+        part: step.part,
+        problem: step.problem,
+        refreshed: step.refreshed,
         phase: step.phase,
         code: step.code,
         askedAgain: step.codeAskedAgain,

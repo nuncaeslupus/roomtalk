@@ -182,7 +182,7 @@ test('test_archiving_a_room_whose_text_is_away_reaches_the_storage', async () =>
 
 test('test_research_sends_only_the_files_that_changed_and_comes_back_whole', async () => {
   const room = playResearch(researchRoom({ rounds: 1 })).room;
-  const before = { ...room, status: 'running' as const, steps: room.steps.slice(0, 5) };
+  const before = { ...room, status: 'running' as const, steps: room.steps.slice(0, 6) };
   await saveRoom(before);
   await saveAll();
   const calls = storage.calls;

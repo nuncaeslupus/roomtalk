@@ -1,7 +1,7 @@
 import { nameOf } from '../../shared/chatbots.ts';
 import { checkBrief, checkPlan, checkReview, checkSource, knownOf, opinionNames } from '../research/checks.ts';
 import {
-  briefPrompt, chatPrompt, directPrompt, fixPrompt, intakePrompt, opinionPrompt, planPrompt, reviewPrompt, synthesisPrompt, withoutBlocks,
+  briefPrompt, chatPrompt, directPrompt, fixPrompt, intakePrompt, opinionPrompt, planPrompt, reviewPrompt, studyPrompt, synthesisPrompt, withoutBlocks,
 } from '../research/prompts.ts';
 import { fixesOf, guestChat, isWork, leadChat, leadOf, PLAN, readResearch, saidAfter, sectionsOf, startedTopics, textOf, topicOfStep, wordsOf } from '../research/research.ts';
 import { documentOf, sourceOf } from '../research/source.ts';
@@ -89,7 +89,9 @@ export const research: Tool = {
     const about = readResearch(room).queue.find(({ id }) => id === topic) ?? { id: topic, topic, question: '' };
     if (waited.length) {
       const sent = opinionPrompt(text ?? `${about.topic}\n\n${about.question}`);
-      return waited.flatMap((chatbot) => message('opinion', guestChat(topic, chatbot), sent, chatbot));
+      // The lead does its own research while the others do theirs. Until 2026-12-31 it came with the brief.
+      const isDone = steps.some((step) => step.part === 'study') || sectionsOf(room, brief).has('RESEARCH');
+      return [...(isDone ? [] : message('study', brief.chat, studyPrompt(about))), ...waited.flatMap((chatbot) => message('opinion', guestChat(topic, chatbot), sent, chatbot))];
     }
     const words = wordsOf(steps.filter(isWork).flatMap((step) => saidAfter(room, step)));
     return message('review', brief.chat, reviewPrompt(about, opinions.map((step) => ({ name: `${nameOf(step.chatbot)}-1`, text: withoutPictures(step.answer || 'It could not answer.') })), words));

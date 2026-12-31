@@ -173,12 +173,44 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #fold-all { justify-self: start; }
 /* A research: its contents, and a talk with the lead. */
-#contents { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.6rem; }
-#contents button { min-height: 3.5rem; padding: 0.5rem 0.9rem; display: grid; justify-items: start; justify-content: start; align-content: center; gap: 0; text-align: start; background: transparent; border: 1px solid var(--edge); font-weight: 600; line-height: 1.3; }
-#contents button > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-#contents button small { font-weight: 400; color: var(--dim); }
-#contents button[aria-current] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-#contents button[aria-current] small { color: #56625b; }
+#contents { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; border-bottom: 1px solid var(--edge); }
+#contents button { padding: 0 0.25rem; border-radius: 0; background: none; font-size: 1.06rem; font-weight: 600; color: var(--dim); border-bottom: 3px solid transparent; }
+#contents button[aria-current] { color: var(--paper); border-color: var(--yellow); }
+#contents small { font-weight: 400; }
+/* One line for each topic, so that fifty of them can still be read. */
+#topics { padding: 0.6rem; max-height: 17rem; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+#topics button { min-height: 2.5rem; padding: 0.3rem 0.75rem; justify-content: start; gap: 0.75rem; background: none; color: var(--ink); font-weight: 500; text-align: start; }
+#topics button:hover { background: #16241f0f; }
+#topics button[aria-current] { background: var(--mint); font-weight: 700; }
+#topics span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#topics small { flex: none; color: #56625b; font-weight: 400; }
+#topics small:first-of-type { min-width: 3.2rem; }
+.mark { box-sizing: border-box; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid #8b978f; }
+.is-done > .mark { border-color: var(--ground); background: var(--ground); display: grid; place-items: center; }
+.is-done > .mark::before { content: ''; width: 0.25rem; height: 0.5rem; margin-top: -0.12rem; rotate: 45deg; border: solid var(--paper); border-width: 0 2px 2px 0; }
+.is-active > .mark { border-color: #c06a1c; background: #c06a1c; animation: beat 1.4s infinite; }
+.is-held > .mark { border-color: #8a6500; background: var(--yellow); }
+/* What happens now: each phase of a topic, and who is at it. */
+#now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+#now h2 { overflow-wrap: anywhere; }
+#now .count { color: #56625b; }
+#now progress { width: 100%; height: 0.5rem; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; background: var(--line); }
+#now progress::-webkit-progress-bar { background: var(--line); }
+#now progress::-webkit-progress-value { background: var(--ground); }
+.flow { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.6rem 2rem; }
+.flow > li { position: relative; flex: 1 1 11rem; min-width: 0; display: grid; align-content: start; gap: 0.4rem; padding: 0.7rem 0.8rem; border-radius: 0.9rem; border: 2px solid var(--line); }
+.flow > li + li::before { content: '→'; position: absolute; left: -1.7rem; top: 50%; translate: 0 -50%; font-weight: 700; color: #56625b; }
+.flow > .is-active { border-color: #c06a1c; background: #fff; }
+.flow > .is-held { border-color: #8a6500; background: #fff; }
+.flow > .is-left { color: #56625b; }
+.flow p { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+.flow .bubble { width: 1.5rem; height: 1.5rem; }
+.flow p small { margin-left: auto; white-space: nowrap; }
+.flow .is-active > .typing { flex: none; }
+.typing { display: inline-flex; gap: 0.2rem; }
+.typing i { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: #c06a1c; animation: beat 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: 0.2s; }
+.typing i:nth-child(3) { animation-delay: 0.4s; }
 #talk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 #talk h2 { display: flex; align-items: center; gap: 0.6rem; }
 #talk h2 a { margin-left: auto; color: inherit; display: grid; }
