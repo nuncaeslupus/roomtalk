@@ -115,6 +115,20 @@ test('test_runner_closed_window_is_opened_again_in_the_same_chat', async () => {
   await context.close();
 });
 
+test('test_runner_after_an_update_the_open_tabs_are_closed_and_the_room_ends', async () => {
+  const { context, home, chats } = await open();
+  const id = await start(home);
+  await expect.poll(async () => (await readRoom(home, id)).steps.length, { timeout: 30_000 }).toBeGreaterThan(1);
+  const chat = context.pages().find((page) => page.url().startsWith('https://chatgpt.com'))!;
+  // An update forgets the session, and leaves the tabs.
+  await home.evaluate(() => chrome.storage.session.clear());
+  await expect.poll(() => chat.isClosed(), { timeout: 30_000 }).toBe(true);
+  await waitForStatus(home, 'done');
+  expect(chats.size).toBe(2);
+  await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
+  await context.close();
+});
+
 test('test_runner_after_a_warning_no_room_sends_to_that_site', async () => {
   const { context, home, chats } = await open(
     `if (location.host === 'chatgpt.com') setTimeout(() => { document.body.dataset.state = 'warning'; }, 1500); ${GOOD}`,

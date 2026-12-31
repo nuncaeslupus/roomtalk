@@ -51,13 +51,24 @@ function inOrder<T>(work: () => Promise<T>): Promise<T> {
 /** Raised at once by a stop, so that work already in the queue sends nothing more. */
 const stopRequested = new Set<string>();
 
-/** After Chrome was closed, the tabs are gone: running rooms open their chats again. */
+/** After the extension was updated its tabs are still open, but their pages no longer answer to it. */
+async function closeLostTabs(room: Room): Promise<void> {
+  for (const [chat, id] of Object.entries(room.tabs)) {
+    const tab = await chrome.tabs.get(id).catch(() => null);
+    const site = CHATBOTS.find((item) => item.id === room.steps.find((step) => step.chat === chat)?.chatbot)?.newChatUrl;
+    // After Chrome was closed, the same number may be a tab of the user, which never has our mark (see `openChat`).
+    if (site && tab?.autoDiscardable === false && tab.url?.startsWith(new URL(site).origin)) await chrome.tabs.remove(id).catch(() => {});
+  }
+}
+
+/** After Chrome was closed or the extension updated, running rooms open their chats again. */
 async function newSession(): Promise<void> {
   if (SESSION_KEY in (await chrome.storage.session.get(SESSION_KEY))) return;
   await moveOldRoom();
   await putAwayTexts();
   for (const room of await loadRooms()) {
     if (Object.keys(room.tabs).length === 0 && room.runningSince === null) continue;
+    await closeLostTabs(room);
     await saveRoom({ ...room, tabs: {}, runningSince: room.status === 'running' ? Date.now() : null });
   }
   await chrome.storage.session.set({ [SESSION_KEY]: true });
@@ -121,9 +132,13 @@ async function startWaiting(): Promise<void> {
 const isTalking = (room: Room): boolean => room.steps.length > 0 && room.says?.at(-1)?.turn === room.steps.at(-1)!.turn;
 
 /** The answers are in the room now, and each one links to its chat. */
+async function closeChats(room: Room): Promise<void> {
+  for (const tab of Object.values(room.tabs)) await chrome.tabs.remove(tab).catch(() => {});
+}
+
 async function finish(room: Room, status: 'done' | 'stopped'): Promise<void> {
   await setStatus({ ...room, tabs: {} }, status);
-  for (const tab of Object.values(room.tabs)) await chrome.tabs.remove(tab).catch(() => {});
+  await closeChats(room);
 }
 
 /** Everything is answered: writes the next messages, which wait for their chatbots, or ends the room. */
@@ -135,7 +150,11 @@ async function plan(room: Room): Promise<void> {
   if (typeof next === 'string') {
     // After its conclusions, a talk leaves the research as finished as it was.
     if (current.steps.findLast((step) => step.part !== 'chat')?.part === 'synthesis') return finish(current, 'done');
-    return pause(current, next);
+    if (next === 'questions') return pause(current, next);
+    // The user may take days to look at the topic. A chat that is needed again opens by its address.
+    const closed = await saveRoom({ ...current, tabs: {} });
+    await closeChats(current);
+    return pause(closed, next);
   }
   if (next.length === 0) return finish(current, 'done');
   if (current.tool === 'research') current = await closeOldChats(current, next.map(({ chat }) => chat));

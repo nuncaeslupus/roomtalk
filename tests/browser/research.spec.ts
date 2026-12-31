@@ -77,7 +77,9 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect(home.locator('.report')).toContainText('Long answer 1');
 
   // The user writes in the chat of the lead, and then here.
-  const lead = context.pages().find((page) => page.url().includes('gemini'))!;
+  await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
+  const lead = await context.newPage();
+  await lead.goto(`https://gemini.google.com/c/${(await readRoom(home)).steps.at(-1)!.chatId}`);
   await lead.locator('textarea').fill('Remember dates');
   await lead.locator('button').click();
   await expect(lead.locator('[data-role=assistant]').last()).toHaveText('Direct reply.');
@@ -94,6 +96,7 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
     'gemini Q-001-lead chat', 'gemini Q-001-lead direct', 'gemini end-8 synthesis',
   ]);
   expect(chats.size).toBe(4);
+  await lead.close();
   await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
   await expect(home.locator('#room-question')).toHaveText('The best fruit');
 
