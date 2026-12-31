@@ -63,11 +63,13 @@ function stateOf(room: Room, step: Step): HTMLElement {
 }
 
 function drawStep(room: Room, step: Step): HTMLElement {
-  const title = element('h2', '', bubble(step.chatbot), room.tool === 'research' ? stepTitle(step) : step.authors ? t(room.tool === 'compare' ? 'evaluatorTitle' : 'conclusionTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
-  if (room.tool === 'conversation' && !step.authors) title.append(element('span', 'hint', t('roomRound', String(step.round))));
+  // Its words can take two lines, and the buttons always stay in the card.
+  const words = element('span', 'words', room.tool === 'research' ? stepTitle(step) : step.authors ? t(room.tool === 'compare' ? 'evaluatorTitle' : 'conclusionTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
+  const title = element('h2', '', bubble(step.chatbot), words);
+  if (room.tool === 'conversation' && !step.authors) words.append(element('span', 'hint', t('roomRound', String(step.round))));
   // The judge speaks of answers A and B: say here which one this is.
   const letter = letterOf(room, step);
-  if (letter) title.append(element('span', 'hint', t('answerLetter', letter)));
+  if (letter) words.append(element('span', 'hint', t('answerLetter', letter)));
   let link: HTMLAnchorElement | null = null;
   if (step.chatId && step.answer !== null) {
     link = element('a', '', awayIcon());
@@ -78,7 +80,7 @@ function drawStep(room: Room, step: Step): HTMLElement {
   }
   const key = keyOf(room.id, step.turn);
   const card = element('article', step.authors ? 'card answer yellow' : 'card answer', title);
-  title.append(stateOf(room, step));
+  words.append(stateOf(room, step));
   if (link) title.append(link);
   const draw = (text: string): HTMLElement => drawMarkdown(room.tool === 'research' ? readable(text) : text);
   const authors = step.authors ? [element('p', 'hint', authorsOf(step))] : [];

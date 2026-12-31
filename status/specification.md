@@ -292,6 +292,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-82 | The map shows the mark from 1 to 5 that the lead gives to each second opinion. After 2 or less in two topics in a row the lead proposes to go on without it, and the user decides while the research goes on. After a no, only new marks count | agreed | 2026-12-31 |
 | D-83 | In every kind of room, an answer without our code has its page loaded again and read before the chatbot is asked for the code. Grok's page stopped in the middle of an answer that was complete in its chat | agreed | 2026-12-31 |
 | D-84 | While Roomtalk waits for an answer in a tab that nobody sees, the page gets its animation frames from Roomtalk, since Chrome gives none and the sites draw their answers with them. It uses a small script in the world of the page, with no new permission. The page still knows that it is hidden | agreed | 2026-12-31 |
+| D-85 | In Compare, the random order that hides from the judge who wrote what is chosen when the room starts, so the page shows the same order and the same letters before and after the judge. From three answers on, the page is wider and no answer is narrower than 26rem while there is room: the others go on another line | agreed | 2026-12-31 |
 
 ---
 

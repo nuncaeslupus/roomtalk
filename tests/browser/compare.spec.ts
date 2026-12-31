@@ -201,7 +201,7 @@ test('test_three_chatbots_share_the_row_and_the_choice_is_remembered', async () 
   const before = await top();
   await home.locator('.tools label', { hasText: 'Discuss' }).click();
   expect(await top()).toBe(before);
-  await home.setViewportSize({ width: 1600, height: 900 });
+  await home.setViewportSize({ width: 1890, height: 900 });
   await home.locator('.tools label', { hasText: 'Compare' }).click();
   await home.locator('[name=chatbot][value=claude]').check();
   await home.locator('[name=terms]').check();
@@ -210,6 +210,17 @@ test('test_three_chatbots_share_the_row_and_the_choice_is_remembered', async () 
   await expect(home.locator('#steps article')).toHaveCount(4);
   const tops = await home.locator('#steps article:not(.yellow)').evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().top));
   expect(new Set(tops).size).toBe(1);
+  // In a narrower page they take more lines, and no title is wider than its card.
+  for (const width of [1890, 1500, 1100, 400]) {
+    await home.setViewportSize({ width, height: 900 });
+    const cards = await home.locator('#steps article').evaluateAll((all) => all.map((card) => ({
+      width: card.clientWidth, spare: card.getBoundingClientRect().right - card.querySelector('.fold')!.getBoundingClientRect().right,
+    })));
+    for (const card of cards) {
+      expect(card.spare).toBeGreaterThan(0);
+      if (width > 1000) expect(card.width).toBeGreaterThanOrEqual(400);
+    }
+  }
   await home.reload();
   await expect(home.locator('[name=chatbot][value=claude]')).toBeChecked();
   await context.close();

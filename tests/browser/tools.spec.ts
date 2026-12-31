@@ -8,12 +8,14 @@ test('test_runner_two_messages_at_once_waits_for_both', async () => {
     chatPage(`if (location.host === 'chatgpt.com' && turn < 3) return 'Pear '.repeat(70) + '\\nRT-' + room + '-' + turn + '-done'; ${GOOD}`),
   );
   const id = await start(home, { tool: 'compare', evaluator: 'gemini', rounds: 1 });
-  await expect.poll(async () => (await readRoom(home, id)).steps.map((step) => step.phase), { timeout: 30_000 }).toEqual(['sent', 'answered']);
+  await expect.poll(async () => (await readRoom(home, id)).steps.map((step) => [step.chatbot, step.phase]).sort(), { timeout: 30_000 })
+    .toEqual([['chatgpt', 'sent'], ['gemini', 'answered']]);
   expect(sentMessages(chats)).toHaveLength(2);
 
   const room = await waitForStatus(home, 'done', { id });
-  expect(room.steps.map((step) => [step.chat, step.round])).toEqual([['chatgpt', 1], ['gemini', 1], ['evaluator', 2]]);
-  const [, answer] = room.steps;
+  expect(room.steps.slice(0, 2).map((step) => [step.chat, step.round]).sort()).toEqual([['chatgpt', 1], ['gemini', 1]]);
+  expect(room.steps[2]).toMatchObject({ chat: 'evaluator', round: 2 });
+  const answer = room.steps.find((step) => step.chat === 'gemini');
   expect(room.steps[2]!.sent).toContain(answer!.answer);
   // The evaluator works in a chat of its own.
   expect(chats.size).toBe(3);
