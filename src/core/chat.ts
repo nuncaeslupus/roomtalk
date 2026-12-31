@@ -7,6 +7,7 @@ import { findLimit } from './limit.ts';
 
 const POLL_MS = 500;
 const ALIVE_MS = 20_000;
+const SAYS_MS = 3_000;
 /** How long the page must look the same before we believe it. */
 const QUIET_MS = 2_500;
 /** Without its code an answer may only have paused, so we wait longer before asking for the code. */
@@ -80,7 +81,16 @@ export class ChatPage {
     const about = { room: order.room, turn: order.turn };
     const chatId = (): string | null => this.plugin.chatIdFrom(this.doc.location.href);
 
-    const alive = setInterval(() => void this.emit({ ...about, event: 'alive' }).catch(() => {}), ALIVE_MS);
+    let said: string | null = null;
+    const tellAlive = (): void => {
+      said = this.plugin.activity?.(this.doc) ?? null;
+      void this.emit({ ...about, event: 'alive', says: said }).catch(() => {});
+    };
+    tellAlive();
+    const alive = setInterval(tellAlive, ALIVE_MS);
+    const activity = setInterval(() => {
+      if ((this.plugin.activity?.(this.doc) ?? null) !== said) tellAlive();
+    }, SAYS_MS);
     try {
       let result = await this.sendOnce(order, key, active);
       if (!active()) return;
@@ -109,6 +119,7 @@ export class ChatPage {
       }
     } finally {
       clearInterval(alive);
+      clearInterval(activity);
       if (active()) this.current = '';
     }
   }

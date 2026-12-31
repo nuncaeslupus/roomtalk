@@ -6,6 +6,7 @@
 import { drive } from '../storage/drive/index.ts';
 import { StorageError } from '../storage/types.ts';
 import { folderName, RECORD_FILE, roomFiles } from './files.ts';
+import { progressFile } from './research/progress-file.ts';
 import { isActive, isAnswered, type Room } from './room.ts';
 import { loadRoom, loadRooms, roomKey } from './store.ts';
 
@@ -22,6 +23,8 @@ interface Saved {
   marks?: Record<string, string>;
   /** Which moment of the room is safe in the storage. */
   moment: string | null;
+  /** The document that follows a research, for a phone. */
+  progress?: string;
   /** The user deleted the room: its folder goes to the trash. */
   trash: boolean;
 }
@@ -72,9 +75,22 @@ async function saveRoomFiles(room: Room): Promise<void> {
     marks[name] = mark;
     await keepMarks(room.id, marks);
   }
+  if (room.tool === 'research' && !room.textAway) saved.progress = await saveProgress(room, saved);
   // The room may have been deleted meanwhile.
   const { trash } = (await loadSaved(room.id)) ?? saved;
   await keepSaved(room.id, { ...saved, marks, moment, trash });
+}
+
+/** It is only a help: a problem with it must not stop the rest. */
+async function saveProgress(room: Room, saved: Saved): Promise<string | undefined> {
+  const id = await drive.saveDocument({ id: saved.progress ?? null, folder: saved.folder, ...progressFile(room) }).catch(() => null);
+  return id || saved.progress;
+}
+
+/** The address of the document that follows a research, once it is there. */
+export async function progressAddress(id: string): Promise<string | null> {
+  const progress = (await loadSaved(id))?.progress;
+  return progress ? `https://docs.google.com/document/d/${progress}/view` : null;
 }
 
 /** What stays in the browser of a room that is safe in the storage. */

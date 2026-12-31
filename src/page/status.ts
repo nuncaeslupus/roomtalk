@@ -32,7 +32,8 @@ const STATUS_TEXT: Record<Room['status'], MessageKey> = {
 
 const TOOL_TEXT: Record<ToolId, MessageKey> = { compare: 'toolCompare', conversation: 'toolConversation', research: 'toolResearch' };
 
-export const toolName = (room: Room): string => t(TOOL_TEXT[room.tool]);
+export const toolText = (tool: ToolId): string => t(TOOL_TEXT[tool]);
+export const toolName = (room: Room): string => toolText(room.tool);
 
 /** A research that stopped for its user, with nothing wrong. */
 export const isForUser = (room: Room): boolean => room.status === 'paused' && (room.pauseReason === 'questions' || room.pauseReason === 'review');

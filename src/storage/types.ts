@@ -8,6 +8,8 @@ export interface StoragePlugin {
   /** IDs for files that do not exist yet: saving twice with the same ID never makes two files. */
   newIds(count: number): Promise<string[]>;
   save(file: StoredFile): Promise<void>;
+  /** Writes a document that the apps of the storage can open, from HTML, and gives its ID: such documents can't have one before. */
+  saveDocument(file: { id: string | null; name: string; folder: string; html: string }): Promise<string>;
   /** Where the rooms go now: changes when the user picks another folder or account. */
   place(): Promise<string | null>;
   /** The folders of rooms that are there already, with the ID of each of their files. */

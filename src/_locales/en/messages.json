@@ -108,7 +108,7 @@
     "message": "Continue"
   },
   "roomVisible": {
-    "message": "The chats are in the tabs next to this one. They close when the room finishes."
+    "message": "Roomtalk talks with the chatbots in other tabs of this window. Leave them open: they close by themselves at the end."
   },
   "roomRunning": {
     "message": "Working"
@@ -171,7 +171,7 @@
     }
   },
   "pauseNoCode": {
-    "message": "The answer from $CHATBOT$ may be incomplete, so it was not passed on. Look at it in its tab: Continue uses it as it is.",
+    "message": "$CHATBOT$'s answer may be incomplete, so it was not passed on. \"Look again\" loads its tab again. You can also use it as it is.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -503,19 +503,16 @@
     "message": "Plan"
   },
   "researchBrief": {
-    "message": "Brief"
+    "message": "Preparation of the topic"
   },
   "researchOpinion": {
-    "message": "Answer"
+    "message": "Second opinion"
   },
   "researchReview": {
-    "message": "Review"
+    "message": "Comparison and decision"
   },
   "researchSynthesis": {
     "message": "Conclusions"
-  },
-  "researchPlanning": {
-    "message": "Planning the topics"
   },
   "researchTopic": {
     "message": "Topic $N$ of $M$: $TOPIC$",
@@ -565,17 +562,6 @@
   "researchLeadHint": {
     "message": "The lead reads the whole research at each topic. Gemini without a paid plan may forget part of a long one."
   },
-  "researchReport": {
-    "message": "Report"
-  },
-  "researchReportVersion": {
-    "message": "Version $V$",
-    "placeholders": {
-      "v": {
-        "content": "$1"
-      }
-    }
-  },
   "researchStateDone": {
     "message": "Done"
   },
@@ -586,7 +572,7 @@
     "message": "To do"
   },
   "researchIndex": {
-    "message": "Contents of the research"
+    "message": "Parts of the research"
   },
   "researchCheck": {
     "message": "Corrections"
@@ -604,9 +590,6 @@
         "content": "$1"
       }
     }
-  },
-  "researchTalkBox": {
-    "message": "Your message"
   },
   "researchTalkHint": {
     "message": "Ask about the results, correct them or propose topics. What you agree goes into the research when it continues, and so does what you write directly in its chat."
@@ -645,7 +628,7 @@
     "message": "The report starts when the plan is ready."
   },
   "researchPending": {
-    "message": "Not started yet."
+    "message": "It starts when the topics before it are finished."
   },
   "researchAnswerYou": {
     "message": "Answer to you"
@@ -715,14 +698,11 @@
   "researchStudy": {
     "message": "Own research"
   },
-  "researchEveryone": {
-    "message": "Research, all at once"
-  },
   "researchNow": {
-    "message": "What is happening now"
+    "message": "Progress of the research"
   },
   "researchTopicList": {
-    "message": "Topics"
+    "message": "Contents"
   },
   "researchStateHeld": {
     "message": "Paused"
@@ -747,22 +727,6 @@
       }
     }
   },
-  "researchIsWorking": {
-    "message": "$C$ is working.",
-    "placeholders": {
-      "c": {
-        "content": "$1"
-      }
-    }
-  },
-  "researchAreWorking": {
-    "message": "$C$ are working.",
-    "placeholders": {
-      "c": {
-        "content": "$1"
-      }
-    }
-  },
   "researchDone": {
     "message": "$N$ of $M$ topics finished",
     "placeholders": {
@@ -779,5 +743,400 @@
   },
   "researchDeepHint": {
     "message": "Better sources, but up to an hour for each topic, and it uses more of your plan."
+  },
+  "doesIntake": {
+    "message": "Asks you what it needs to know"
+  },
+  "doesPlan": {
+    "message": "Divides your question into topics"
+  },
+  "doesBrief": {
+    "message": "Prepares the topic"
+  },
+  "doesTogether": {
+    "message": "Its own research"
+  },
+  "doesOpinion": {
+    "message": "Second opinion"
+  },
+  "doesReview": {
+    "message": "Compares and decides"
+  },
+  "doesEnd": {
+    "message": "Writes the conclusions"
+  },
+  "nowIntake": {
+    "message": "$A$ looks for what it should ask you before it starts.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ divides your question into topics.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ reads again all that is known and writes the instructions for everyone.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "everyone researches the topic at the same time, without seeing the answers of the others."
+  },
+  "nowReview": {
+    "message": "$A$ compares the answers, checks the sources and decides what goes in the report.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ writes the conclusions of all the topics.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "Still to finish: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "After this, $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ is answering you.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ adds what you said to the research.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "You don't have to do anything. It goes on by itself while this computer and Chrome are on."
+  },
+  "youTalk": {
+    "message": "It is your turn: talk with $A$ below, and go on when you want.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "thinks": {
+    "message": "Thinking"
+  },
+  "thinksBrief": {
+    "message": "Reading what is known"
+  },
+  "thinksTogether": {
+    "message": "Thinking and looking for sources"
+  },
+  "thinksReview": {
+    "message": "Comparing the answers"
+  },
+  "liveWrites": {
+    "message": "Writing: $A$ words",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "No news from its tab for $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "Its tab was loaded again: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ h",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "Preparation"
+  },
+  "stageTopic": {
+    "message": "Topic $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "Topics $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "Click to see them"
+  },
+  "partPreflight": {
+    "message": "Read what is known"
+  },
+  "partHypotheses": {
+    "message": "Set the hypotheses"
+  },
+  "partBrief": {
+    "message": "Write the instructions"
+  },
+  "partFinding": {
+    "message": "Decide the result"
+  },
+  "partSources": {
+    "message": "Check the sources"
+  },
+  "partOpinions": {
+    "message": "Rate the other answers"
+  },
+  "partSections": {
+    "message": "Write its part of the report"
+  },
+  "partQueue": {
+    "message": "Review the next topics"
+  },
+  "researchFinished": {
+    "message": "The research is finished"
+  },
+  "timeLeft": {
+    "message": "about $A$ left",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "the time left is known after the first topic"
+  },
+  "mapTitle": {
+    "message": "Map of the research"
+  },
+  "mapNow": {
+    "message": "Go to the current step"
+  },
+  "mapAll": {
+    "message": "See everything"
+  },
+  "mapLess": {
+    "message": "Make the map smaller"
+  },
+  "mapMore": {
+    "message": "Make the map larger"
+  },
+  "followLink": {
+    "message": "Follow it from your phone"
+  },
+  "followHint": {
+    "message": "A document in your Drive that changes after each step."
+  },
+  "tabProgress": {
+    "message": "Progress"
+  },
+  "reportSoFar": {
+    "message": "Report so far"
+  },
+  "reportFinal": {
+    "message": "Final report"
+  },
+  "reportHas": {
+    "message": "What is known so far, with $A$ of $B$ topics researched.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "The report is still empty: it is only the plan. It grows when each of the $B$ topics finishes.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "The complete result, with $A$ topics researched.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "Written on $A$. It is updated by itself when each topic finishes. Version $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "Written on $A$. Version $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "What is known"
+  },
+  "reportHow": {
+    "message": "How it was found"
+  },
+  "reportProject": {
+    "message": "The project"
+  },
+  "aboutState": {
+    "message": "What was found and what is left. VALIDATED: well proved. PROPOSED: likely, with few sources. REJECTED: ruled out."
+  },
+  "aboutSynthesis": {
+    "message": "The answer to your question, from all the topics."
+  },
+  "aboutProject": {
+    "message": "What you asked for, and the plan that came from it."
+  },
+  "aboutQueue": {
+    "message": "Topics still to research, the most important first."
+  },
+  "aboutTracker": {
+    "message": "One line for each topic that is finished."
+  },
+  "aboutRules": {
+    "message": "Statements accepted as valid, with the sources behind them."
+  },
+  "aboutDiscarded": {
+    "message": "Ideas that were studied and rejected, and why."
+  },
+  "aboutNotes": {
+    "message": "The complete work of each topic: hypotheses, sources and evaluation."
+  },
+  "aboutJourney": {
+    "message": "How the conclusions changed from topic to topic."
+  },
+  "aboutReferences": {
+    "message": "Every source used."
+  },
+  "aboutChanges": {
+    "message": "What changed in each version of this report."
+  },
+  "topicsWhy": {
+    "message": "$A$ chose the topics from your question and can change those to come. Your maximum: $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "Over the maximum"
+  },
+  "topicExtraAbout": {
+    "message": "It is over your maximum of topics, so it will not be researched. At the end you can ask for more topics."
+  },
+  "endPending": {
+    "message": "They are written when the last topic finishes."
+  },
+  "yourQuestion": {
+    "message": "Your question"
+  },
+  "lookAgain": {
+    "message": "Look again"
+  },
+  "lookAgainAbout": {
+    "message": "Loads the tab of the chatbot again and reads its answer from the start. It loses nothing."
+  },
+  "reloadTab": {
+    "message": "Reload its tab"
+  },
+  "useAsIs": {
+    "message": "Use it as it is"
+  },
+  "listKinds": {
+    "message": "Show only one kind of room"
+  },
+  "talkAbout": {
+    "message": "Ask $A$ about the research, correct it or propose a topic",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "Answer $A$ here",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "Open the talk"
+  },
+  "talkClose": {
+    "message": "Close the talk"
   }
 }

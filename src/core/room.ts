@@ -96,6 +96,8 @@ export interface Room {
   asks?: string;
   /** The highest number that a message had, also of those that were taken back. */
   lastTurn?: number;
+  /** How long each part of a research took, without its pauses. */
+  times?: Record<string, number[]>;
   /** Time already used before `runningSince`. */
   usedMs: number;
   runningSince: number | null;

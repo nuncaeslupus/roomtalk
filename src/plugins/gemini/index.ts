@@ -41,7 +41,7 @@ function readAnswer(message: Element): string {
         }
         // A picture is inside a button, with its caption and its source around it.
         for (const box of copy.querySelectorAll('.attachment-container')) {
-          const pictures = [...box.querySelectorAll('img')].filter((picture) => picture.src.startsWith('https:'));
+          const pictures = [...box.querySelectorAll('img')].filter((picture) => picture.src.startsWith('https:') && !picture.closest('weather-card'));
           box.replaceWith(...pictures.map((picture) => {
             const line = copy.ownerDocument.createElement('p');
             line.append(picture);
@@ -109,6 +109,7 @@ export const gemini: ChatbotPlugin = {
   state,
   send: (doc, text) => writeAndSend(doc, COMPOSER, SEND, text),
   read,
+  activity: (doc) => lastAnswer(doc)?.querySelector(`${REPORT_CARD}.processing .current-step`)?.textContent.trim() || null,
   deep: { turnOn, advance },
   stop: (doc) => doc.querySelector<HTMLElement>(STOP)?.click(),
 };

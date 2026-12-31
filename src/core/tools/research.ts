@@ -9,6 +9,11 @@ import type { ResearchPart, Room, Step } from '../room.ts';
 import { withoutPictures } from './pictures.ts';
 import type { NextMessage, Tool } from './types.ts';
 
+const CHAT_TITLE = {
+  en: (title: string, topic: number, isGuest: boolean): string => `Title of this chat: ${topic ? `Topic ${topic}` : 'Conclusions'} · ${title}${isGuest ? ' (second opinion)' : ''}`,
+  es: (title: string, topic: number, isGuest: boolean): string => `Título de este chat: ${topic ? `Tema ${topic}` : 'Conclusiones'} · ${title}${isGuest ? ' (segunda opinión)' : ''}`,
+};
+
 /** How many times the lead is asked to correct one answer. */
 const MOST_FIXES = 2;
 
@@ -41,7 +46,15 @@ export const research: Tool = {
   next(room) {
     const lead = leadOf(room);
     const started = startedTopics(room);
-    const message = (part: ResearchPart, chat: string, text: string, chatbot = lead): NextMessage[] => [{ part, chat, chatbot, text, round: started.length }];
+    /** The sites name a chat after its first message, and the user looks for it there, also in a phone. */
+    const named = (part: ResearchPart, chat: string): string => {
+      const place = topicOfStep({ chat } as Step);
+      const isNew = !room.steps.some((step) => step.chat === chat) && chat !== PLAN;
+      if (!isNew) return '';
+      const number = started.findIndex(({ id }) => id === place) + 1 || started.length + 1;
+      return `${CHAT_TITLE[room.language](readResearch(room).title, place ? number : 0, part === 'opinion')}\n\n`;
+    };
+    const message = (part: ResearchPart, chat: string, text: string, chatbot = lead): NextMessage[] => [{ part, chat, chatbot, text: named(part, chat) + text, round: started.length }];
     const end = room.steps.at(-1);
     const last = lastWork(room);
     if (!end || !last) return room.asksFirst ? message('intake', PLAN, intakePrompt(room.question)) : message('plan', PLAN, planPrompt(room.question, null, room.limits.rounds));

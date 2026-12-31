@@ -7,6 +7,8 @@ import { withoutFramework } from './source.ts';
 
 export interface ReportPart {
   id: string;
+  /** As the source calls it, whatever the language. */
+  name: string;
   /** As HTML, like the rest. */
   title: string;
   body: string;
@@ -18,7 +20,7 @@ const SPANISH: Record<string, string> = {
   'Adopted Rules': 'Reglas adoptadas', 'Discarded Alternatives': 'Alternativas descartadas', 'Session Notes': 'Notas de sesión',
   'Reasoning Journey': 'Recorrido del razonamiento', References: 'Referencias', Changelog: 'Registro de cambios', 'Deliverable Synthesis': 'Síntesis',
   Domain: 'Dominio', 'Source tiers': 'Niveles de fuentes', 'Domain rules': 'Reglas del dominio',
-  'Current State': 'Estado actual', Goal: 'Objetivo', 'What was found': 'Qué se ha encontrado', 'What is left': 'Qué falta', 'Last change': 'Último cambio',
+  'Current State': 'Resumen', Goal: 'Objetivo', 'What was found': 'Qué se ha encontrado', 'What is left': 'Qué falta', 'Last change': 'Último cambio',
   'Nothing yet.': 'Nada todavía.', 'Nothing: every topic is researched.': 'Nada: todos los temas están investigados.', Topic: 'Tema', Finding: 'Resultado', Question: 'Pregunta',
   'Objective / key question.': 'Objetivo o pregunta clave.', 'Finding.': 'Resultado.', 'Prior context.': 'Contexto previo.', 'Pre-registration.': 'Registro previo de hipótesis.',
   'Hypothesis resolution.': 'Resolución de las hipótesis.', 'Results.': 'Resultados.', 'Sources consulted.': 'Fuentes consultadas.', 'Decisions adopted.': 'Decisiones adoptadas.',
@@ -96,7 +98,7 @@ export function reportParts(research: Research, source: string, language: RoomLa
       if (title !== inline.content) Object.assign(inline.children![0]!, { content: title });
       if (level === 3) contents.push({ id: `h-${headings}`, title: escapeHtml(title.replace(/[*_`]/g, '')), level });
     });
-    return { id, title: escapeHtml(say(name)), body: markdown.renderer.render(tokens, markdown.options, {}), contents };
+    return { id, name, title: escapeHtml(say(name)), body: markdown.renderer.render(tokens, markdown.options, {}), contents };
   };
 
   const parts = [draw('state', 'Current State', stateOf(research, say))];

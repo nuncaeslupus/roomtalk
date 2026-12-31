@@ -8,6 +8,7 @@ import { withCodeRequest } from './code.ts';
 import { busyChatbots, heldBy, heldChatbots } from './held.ts';
 import { PROMPTS } from './prompts.ts';
 import { setSkip, takeTurn } from './pace.ts';
+import { withTime } from './research/progress.ts';
 import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
 import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
@@ -22,6 +23,8 @@ const STUCK: PauseReason[] = ['unknown', 'no-answer', 'too-long', 'unsure'];
 /** The time at which the tab is also shown for a moment. */
 const SHOWN_AT = 2;
 const mostRefreshes = (room: Room): number => (room.tool === 'research' ? 10 : 2);
+/** The page of a long answer can stay in the past, while the chat has all of it: loading it again is cheaper than another message. */
+const LOOKS = 8;
 const READ_MS = 30_000;
 const RESUME_ALARM = 'resume';
 /** When a site does not say when its limit ends, and the least to wait before looking again. */
@@ -124,7 +127,7 @@ async function finish(room: Room, status: 'done' | 'stopped'): Promise<void> {
 
 /** Everything is answered: writes the next messages, which wait for their chatbots, or ends the room. */
 async function plan(room: Room): Promise<void> {
-  let current = await hear(room);
+  let current = withTime(await hear(room), Date.now());
   const tool = TOOLS[current.tool];
   current = { ...current, title: current.title ?? tool.title?.(current) ?? null };
   const next = tool.next(current);
@@ -272,7 +275,7 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
 
 /** Without the address of its chat, a message that was sent would be lost. */
 const canRefresh = (room: Room, step: Step, problem: PauseReason): boolean =>
-  (STUCK.includes(problem) || (problem === 'no-code' && Boolean(step.refreshed) && !step.codeAskedAgain))
+  (STUCK.includes(problem) || (problem === 'no-code' && !step.codeAskedAgain && (room.tool === 'research' ? (step.refreshed ?? 0) < LOOKS : Boolean(step.refreshed))))
   && (step.chatId !== null || step.phase === 'planned' || CHATBOTS.find((item) => item.id === step.chatbot)!.forgetsUnanswered) && (step.refreshed ?? 0) < mostRefreshes(room);
 
 async function refresh(room: Room, step: Step): Promise<void> {
@@ -341,6 +344,7 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     if (!room) return null;
     if (order.order === 'continue') await goOn(room);
     else if (order.order === 'say') await say(room, order);
+    else if (order.order === 'look') await lookAgain(room, order.turn);
     else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
     else if (order.order === 'archive' || order.order === 'restore') await saveRoom({ ...room, archived: order.order === 'archive' });
     else {
@@ -390,13 +394,26 @@ async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Pr
   await startWaiting();
 }
 
-async function goOn(room: Room): Promise<void> {
+/** The user asks to look again at a message: its page may have stopped, or show less than the chat has. */
+async function lookAgain(room: Room, turn: number): Promise<void> {
+  const step = room.steps.find((item) => item.turn === turn);
+  if (!step || isAnswered(step) || step.queued || (!step.chatId && step.phase !== 'planned')) return;
+  const next = changeStep(room, turn, { refreshed: Math.max(1, step.refreshed ?? 0), acceptAsIs: false, codeAskedAgain: false });
+  if (room.status === 'paused') return goOn({ ...next, steps: next.steps.map((item) => (item.turn === turn ? { ...item, problem: 'unknown' } : item)) }, turn);
+  if (room.status !== 'running' || room.tabs[step.chat] === undefined) return;
+  await saveRoom(next);
+  await refresh(next, { ...step, refreshed: 1 });
+  await give(next, turn);
+}
+
+/** `looks`: a message whose page must be loaded again. */
+async function goOn(room: Room, looks?: number): Promise<void> {
   if (room.status !== 'paused') return;
   stopRequested.delete(room.id);
   const tabs = { ...room.tabs };
   for (const [chat, tab] of Object.entries(tabs)) if (!(await chrome.tabs.get(tab).catch(() => null))) delete tabs[chat];
   const isAgain = (step: Step): boolean => !isAnswered(step) && (step.problem === 'unsure' || step.problem === 'no-answer' || step.problem === 'limit' || (step.problem === 'too-long' && step.chatId === null)) && isFirstOfChat(room, step);
-  for (const { chat } of room.steps.filter(isAgain)) {
+  for (const { chat } of room.steps.filter((step) => isAgain(step) || step.turn === looks)) {
     if (tabs[chat] !== undefined) await chrome.tabs.remove(tabs[chat]).catch(() => {});
     delete tabs[chat];
   }
@@ -411,7 +428,7 @@ async function goOn(room: Room): Promise<void> {
       step.problem === 'no-code' ? { acceptAsIs: true }
       : step.problem === 'limit' ? { unanswered: true }
       : { codeAskedAgain: false };
-    return { ...step, ...change, queued: true, refreshed: 0, problem: null };
+    return { ...step, ...change, queued: true, refreshed: step.turn === looks ? 1 : 0, problem: null };
   });
   const allowed = room.steps.filter((step) => step.problem === 'warning').map((step) => step.chatbot);
   if (allowed.length) await saveWarned((await loadWarned()).filter((id) => !allowed.includes(id)));
