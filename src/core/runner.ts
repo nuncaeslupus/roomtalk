@@ -7,6 +7,7 @@ import type { ChatEvent, ChatOrder, ReadReply, RoomOrder } from '../shared/messa
 import { withCodeRequest } from './code.ts';
 import { heldBy, heldChatbots } from './held.ts';
 import { PROMPTS } from './prompts.ts';
+import { takeTurn } from './pace.ts';
 import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
 import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
@@ -67,7 +68,7 @@ async function setStatus(room: Room, status: Room['status'], pauseReason: PauseR
 
 const pause = async (room: Room, reason: PauseReason, ends: number | null = null): Promise<void> => {
   const now = Date.now();
-  const resumeAt = reason === 'limit' ? Math.max(ends ?? now + LIMIT_MS, now + LIMIT_LEAST_MS) + 60_000 : null;
+  const resumeAt = reason === 'day-limit' ? ends : reason === 'limit' ? Math.max(ends ?? now + LIMIT_MS, now + LIMIT_LEAST_MS) + 60_000 : null;
   await setStatus({ ...room, resumeAt }, 'paused', reason);
   await setResumeAlarm();
   await startWaiting();
@@ -362,7 +363,7 @@ async function goOn(room: Room): Promise<void> {
 }
 
 /** Returns true when the event was taken, so the chat page can stop repeating it. */
-export function handleEvent(event: ChatEvent, tabId: number | undefined): Promise<boolean> {
+export function handleEvent(event: ChatEvent, tabId: number | undefined): Promise<boolean | null> {
   // The page draws what is growing by itself.
   if (event.event === 'alive' || event.event === 'growing') return Promise.resolve(true);
   return inOrder(async () => {
@@ -402,8 +403,15 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
   });
 }
 
-async function maySend(room: Room | null, step: Step | undefined, tabId: number | undefined): Promise<boolean> {
+async function maySend(room: Room | null, step: Step | undefined, tabId: number | undefined): Promise<boolean | null> {
   if (!room || !step || room.tabs[step.chat] !== tabId || room.status !== 'running' || isAnswered(step) || stopRequested.has(room.id)) return false;
+  const pace = await takeTurn(step.chatbot);
+  // The page asks again in a moment.
+  if (pace === 'wait') return null;
+  if (pace !== 'go') {
+    await pause(changeStep(room, step.turn, { problem: 'day-limit' }), 'day-limit', pace);
+    return false;
+  }
   // A first message goes to a new chat, also when the site lost the chat that it had.
   if (step.phase === 'planned' || (isFirstOfChat(room, step) && !step.codeAskedAgain)) {
     await saveRoom(changeStep(room, step.turn, { phase: 'sending', chatId: isFirstOfChat(room, step) ? null : step.chatId }));

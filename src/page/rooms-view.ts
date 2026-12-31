@@ -1,11 +1,13 @@
 import { summarize } from '../core/summary.ts';
 import { heldChatbots } from '../core/held.ts';
 import { isActive, type Room } from '../core/room.ts';
+import { DAY_MAX, GAP_MS } from '#pace';
+import { usedToday } from '../core/pace.ts';
 import { loadRooms, loadWarned } from '../core/store.ts';
 import { nameOf } from '../core/export.ts';
 import { roomTitle } from '../core/title.ts';
 import { t } from '../shared/i18n.ts';
-import type { ChatbotId } from '../shared/chatbots.ts';
+import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { byId, element, offerFile, redraw, toolIcon } from './dom.ts';
 import { setUpForm } from './form-view.ts';
@@ -103,6 +105,8 @@ async function refresh(): Promise<void> {
   byId('search').hidden = rooms.length === 0;
   byId('archived-tool').hidden = !archived && !rooms.some((room) => room.archived);
   offerFile('file-summary', 'roomtalk-summary.json', JSON.stringify(summarize(rooms), null, 2));
+  const used = await usedToday();
+  byId('used-today').textContent = t('carefulUsed', CHATBOTS.map(({ id, name }) => `${name} ${used[id] ?? 0}`).join(' · '));
   if (current) await drawRoom(current, held);
 }
 
@@ -120,6 +124,8 @@ function setUpRowMenu(): void {
 }
 
 export function setUpRooms(): void {
+  byId('careful-gap').textContent = t('carefulGap', String(GAP_MS / 1000));
+  byId('careful-day').textContent = t('carefulDay', String(DAY_MAX));
   const askAgain = (): void => {
     if (!location.hash) document.querySelector<HTMLElement>('#new-room textarea')!.focus();
   };

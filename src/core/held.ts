@@ -5,7 +5,7 @@ export const chatbotsOf = (room: Room): ChatbotId[] => [...room.chatbots, ...(ro
 
 /** Chatbots that need the user first: any other room would only stop at the same place. */
 export function heldChatbots(rooms: Room[], warned: ChatbotId[]): Set<ChatbotId> {
-  const reasons: (PauseReason | null)[] = ['login', 'limit', 'human-check', 'warning'];
+  const reasons: (PauseReason | null)[] = ['login', 'limit', 'day-limit', 'human-check', 'warning'];
   const steps = rooms.filter((room) => room.status === 'paused').flatMap((room) => room.steps);
   return new Set([...warned, ...steps.filter((step) => reasons.includes(step.problem)).map((step) => step.chatbot)]);
 }

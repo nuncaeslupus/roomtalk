@@ -130,3 +130,24 @@ test('test_runner_after_a_warning_no_room_sends_to_that_site', async () => {
   await expect.poll(() => sentMessages(chats).length, { timeout: 20_000 }).toBe(2);
   await context.close();
 });
+
+test('test_runner_day_limit_waits_without_sending_and_goes_on_by_itself', async () => {
+  const { context, home, chats } = await open(GOOD);
+  await home.evaluate(() => chrome.storage.local.set({ sent: { chatgpt: Array.from({ length: 80 }, () => Date.now() - 3_600_000) } }));
+  await start(home, { rounds: 1 });
+  const paused = await waitForStatus(home, 'paused');
+  expect(paused.pauseReason).toBe('day-limit');
+  expect(paused.resumeAt! - Date.now()).toBeGreaterThan(22.9 * 3_600_000);
+  expect(sentMessages(chats).filter((text) => text.includes('-1-'))).toHaveLength(0);
+  await home.locator('#room-list a').click();
+  await expect(home.locator('#pause-text')).toContainText('its maximum for one day');
+  // A day later.
+  await home.evaluate(async (room) => {
+    await chrome.storage.local.set({ sent: {}, [`room:${room.id}`]: { ...room, resumeAt: 1 } });
+    await chrome.alarms.create('resume', { when: Date.now() });
+  }, paused as never as { id: string });
+  await waitForStatus(home, 'done');
+  await home.locator('#show-settings').click();
+  await expect(home.locator('#used-today')).toContainText('ChatGPT 1');
+  await context.close();
+});
