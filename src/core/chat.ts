@@ -119,7 +119,14 @@ export class ChatPage {
     const wanted = order.askCode ? 2 : 1;
     const count = (): number =>
       this.plugin.read(this.doc).filter((item) => item.role === 'user' && item.markdown.replaceAll('\\', '').includes(key)).length;
-    const isThere = (): boolean => count() >= wanted;
+    const isThere = (): boolean => count() >= wanted || isKnown();
+    // Claude and ChatGPT take out of the page the messages that are far from what is seen, and a long answer hides its question.
+    const isKnown = (): boolean => {
+      if (order.askCode || isLost()) return false;
+      const messages = this.plugin.read(this.doc);
+      return (messages.length > 0 && (order.wasSent === true || order.startedChat !== null))
+        || messages.some((item) => item.role === 'assistant' && item.markdown.replaceAll('\\', '').includes(key));
+    };
 
     // An old chat that shows no messages has not loaded: sending now could repeat a message.
     const loaded = (): boolean => !order.hasHistory || this.plugin.read(this.doc).length > 0 || isLost();
@@ -138,7 +145,7 @@ export class ChatPage {
     if (order.deep && !order.askCode) await this.plugin.deep?.turnOn(this.doc);
     await this.plugin.send(this.doc, text);
     // A new chat has our message, also when the page shows nothing: Claude can do that in a tab that nobody sees.
-    const isTaken = (): boolean => isThere() || (before === null && chatId() !== null);
+    const isTaken = (): boolean => isThere() || this.plugin.state(this.doc) === 'writing' || (before === null && chatId() !== null);
     for (const end = Date.now() + (isLong ? LONG_MS : UNKNOWN_MS); Date.now() < end && active(); await sleep(POLL_MS)) if (isTaken()) return null;
     return { outcome: isLong ? 'too-long' : 'unknown' };
   }
@@ -175,7 +182,9 @@ export class ChatPage {
     const problem = await this.settle(active, (state) => {
       if (order.deep && state === 'ready') research = this.plugin.deep?.advance(this.doc) ?? 'none';
       const messages = this.plugin.read(this.doc);
-      answers = messages.slice(messages.findLastIndex((item) => item.role === 'user') + 1);
+      const asked = messages.findLastIndex((item) => item.role === 'user');
+      // Without its question in the page, only the last answer is surely the one we wait for.
+      answers = asked < 0 ? messages.slice(-1) : messages.slice(asked + 1);
       const text = withoutCode(join(answers));
       if (text && text !== shown && state === 'writing') {
         shown = text;

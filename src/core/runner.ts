@@ -257,6 +257,7 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
     minutes: answerMinutes(room, step),
     deep: isDeep(room, step),
     acceptAsIs: step.acceptAsIs,
+    wasSent: step.phase === 'sent',
     wasStuck: Boolean(step.refreshed),
   };
   for (const isLast of [false, true]) {

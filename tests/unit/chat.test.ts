@@ -12,7 +12,7 @@ const ORDER: ChatOrder = {
 };
 
 /** Delivers in a page that is ready and never changes, and returns what it told the background. */
-async function deliver(address: string, messages: string[]): Promise<{ events: ChatEvent[]; sent: string[] }> {
+async function deliver(address: string, messages: string[], more: { answers?: string[]; order?: object } = {}): Promise<{ events: ChatEvent[]; sent: string[] }> {
   const { document, Element, Node } = new JSDOM('<main></main>', { url: `https://chat.example/${address}` }).window;
   vi.stubGlobal('Element', Element);
   vi.stubGlobal('Node', Node);
@@ -21,13 +21,13 @@ async function deliver(address: string, messages: string[]): Promise<{ events: C
   const plugin: ChatbotPlugin = {
     id: 'gemini', origin: '', newChatUrl: '', state: () => 'ready', stop: () => {},
     chatIdFrom: (url) => /\/c\/(\w+)/.exec(url)?.[1] ?? null,
-    read: () => [...messages, ...sent].map((markdown) => ({ role: 'user', markdown })),
+    read: () => [...(more.answers ?? []).map((markdown) => ({ role: 'assistant' as const, markdown })), ...[...messages, ...sent].map((markdown) => ({ role: 'user' as const, markdown }))],
     send: async (_, text) => void sent.push(text),
   };
   new ChatPage(document, plugin, async (event) => {
     events.push(event);
     return true;
-  }).handle(ORDER);
+  }).handle({ ...ORDER, ...more.order } as ChatOrder);
   await vi.advanceTimersByTimeAsync(100_000);
   return { events, sent };
 }
@@ -47,6 +47,16 @@ test('test_chat_that_stays_empty_asks_the_user_and_sends_nothing', async () => {
   const { events, sent } = await deliver('c/old', []);
   expect(sent).toEqual([]);
   expect(outcomes(events)).toEqual(['unsure']);
+});
+
+test('test_chat_long_answer_that_hides_its_question_is_read_and_nothing_is_sent_again', async () => {
+  const answers = ['An older answer', `The answer\n${TEXT}`];
+  // First of its chat, known to be sent, and only its code tells it.
+  for (const order of [{}, { startedChat: null, wasSent: true }, { startedChat: null }]) {
+    const { events, sent } = await deliver('c/old', [], { answers, order });
+    expect(sent).toEqual([]);
+    expect(events.at(-1)).toMatchObject({ event: 'settled', result: { outcome: 'answered', text: 'The answer' } });
+  }
 });
 
 test('test_chat_without_an_answer_asks_the_user', async () => {

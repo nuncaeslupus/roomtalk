@@ -9,7 +9,7 @@ import { roomTitle } from '../core/title.ts';
 import { t } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
-import { byId, element, offerFile, redraw, toolIcon } from './dom.ts';
+import { byId, element, offerFile, redraw, toolIcon, typing } from './dom.ts';
 import { setUpForm } from './form-view.ts';
 import { askDelete, drawRoom, foldQuestion, setUpRoom } from './room-view.ts';
 import { shortStatus, toolName } from './status.ts';
@@ -50,8 +50,10 @@ const close = (): void => void (location.hash = '');
 
 function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
   const archived = room.archived ? [t('roomArchived')] : [];
-  const state = room.status === 'waiting' || room.status === 'stopped' ? [shortStatus(room, held)] : [];
-  const link = element('a', room.status, toolIcon(room.tool), element('span', '', roomTitle(room)), element('small', '', [...archived, toolName(room), ...state].join(' · ')));
+  const state = room.status === 'done' ? [] : [shortStatus(room, held)];
+  const about = element('small', '', [...archived, toolName(room), ...state].join(' · '));
+  if (room.status === 'running') about.append(typing());
+  const link = element('a', room.status, toolIcon(room.tool), element('span', '', roomTitle(room)), about);
   link.href = `#room-${room.id}`;
   link.title = roomTitle(room);
   if (room.id === openId()) link.setAttribute('aria-current', 'page');

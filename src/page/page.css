@@ -209,6 +209,10 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .flow .is-active > .typing { flex: none; }
 .typing { display: inline-flex; gap: 0.2rem; }
 .typing i { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: #c06a1c; animation: beat 1.2s infinite; }
+#room-list .typing { margin-left: 0.4rem; vertical-align: 0.1rem; }
+#room-list .typing i { background: #8fe0bf; }
+#room-list .running small { color: #8fe0bf; }
+#room-list .paused small { color: var(--yellow); }
 .typing i:nth-child(2) { animation-delay: 0.2s; }
 .typing i:nth-child(3) { animation-delay: 0.4s; }
 #talk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
