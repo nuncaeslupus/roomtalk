@@ -132,6 +132,7 @@
             <button id="talk-go" type="button" class="dark" hidden></button>
           </div>
         </div>
+        <div id="proposal" class="card yellow" role="status" hidden></div>
         <div id="whole-question">
           <p id="question-text"></p>
           <button id="question-more" class="link" aria-expanded="false" aria-controls="question-text"></button>
@@ -254,6 +255,17 @@
         <div class="buttons">
           <button value="delete" data-i18n="deleteYes"></button>
           <button value="" class="quiet" data-i18n="deleteNo" autofocus></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="remove-dialog">
+      <form method="dialog">
+        <h2 id="remove-title"></h2>
+        <p id="remove-text"></p>
+        <div class="buttons">
+          <button id="remove-topic" value="topic"></button>
+          <button value="all" data-i18n="removeAll"></button>
+          <button value="" class="quiet" data-i18n="removeNo" autofocus></button>
         </div>
       </form>
     </dialog>

@@ -1,4 +1,5 @@
 import type { CodeStatus } from '../core/code.ts';
+import type { GuestChange } from '../core/research/guests.ts';
 import type { PauseReason, RoomRequest } from '../core/room.ts';
 import type { ChatbotId } from './chatbots.ts';
 
@@ -73,6 +74,8 @@ export type RoomOrder =
   | { order: 'most-topics'; id: string; most: number }
   /** Loads again the page of a message that is not answered, and looks at it from the start. */
   | { order: 'look'; id: string; turn: number }
+  /** Removes a chatbot from a research, in one topic or in all, or brings it back. */
+  | ({ order: 'guest'; id: string } & GuestChange)
   /** If a research stops after each topic. It can change at any time. */
   | { order: 'stops-each'; id: string; on: boolean }
   | { order: 'stop' | 'continue' | 'archive' | 'restore' | 'delete'; id: string };

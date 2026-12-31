@@ -159,7 +159,7 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   steps.className = room.tool;
   shown = room;
   const isResearch = room.tool === 'research' && !failed;
-  if (!isResearch) for (const id of ['talk', 'contents', 'topics', 'topics-about', 'now', 'report-about']) byId(id).hidden = true;
+  if (!isResearch) for (const id of ['talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'proposal']) byId(id).hidden = true;
   steps.hidden = false;
   if (isResearch) {
     drawResearch(room, (step) => drawStep(room, step));

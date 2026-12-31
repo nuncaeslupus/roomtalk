@@ -99,6 +99,8 @@ export interface Room {
   /** Gemini answers the brief with its Deep Research. */
   deep?: boolean;
   says?: Said[];
+  /** What the user decided about each second opinion: off in the whole research or in some topics, and since when its marks count. */
+  guests?: Partial<Record<ChatbotId, { isOff?: boolean; skips?: string[]; since?: string }>>;
   /** Said while it works: it goes to the lead at the end of the topic. */
   asks?: string;
   /** The highest number that a message had, also of those that were taken back. */

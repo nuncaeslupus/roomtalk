@@ -1331,5 +1331,134 @@
   },
   "researchArsenalAbout": {
     "message": "Para un proyecto de software: claude-arsenal convierte la investigación en una especificación, un plan y tareas."
+  },
+  "guestRemove": {
+    "message": "Quitar a $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "Volver a contar con $C$ en este tema",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "Volver a contar con $C$ en toda la investigación",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "Volver a activar"
+  },
+  "guestOut": {
+    "message": "Lo has quitado"
+  },
+  "guestOutAbout": {
+    "message": "Lo has quitado de este tema, así que aquí no da su opinión."
+  },
+  "guestMark": {
+    "message": "Nota de $L$: $M$/5",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "¿Quitar a $C$?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "Se descarta lo que $C$ esté haciendo y $L$ sigue con las demás respuestas. Puedes volver a activarlo en el esquema.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ conserva la respuesta que $C$ ya ha dado en este tema y no le pregunta en los siguientes. Puedes volver a activarlo en el esquema.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "No queda ninguna otra segunda opinión: $L$ sigue en solitario.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "Solo en el tema $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "En toda la investigación"
+  },
+  "removeNo": {
+    "message": "Cancelar"
+  },
+  "proposalTitle": {
+    "message": "$L$ propone seguir sin $C$.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "Sus dos últimas respuestas tienen un $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "Quitar a $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "Que siga"
+  },
+  "proposalMeanwhile": {
+    "message": "La investigación sigue mientras decides."
   }
 }

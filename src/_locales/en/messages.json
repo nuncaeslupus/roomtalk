@@ -1331,5 +1331,134 @@
   },
   "researchArsenalAbout": {
     "message": "For a software project: claude-arsenal turns the research into a specification, a plan and tasks."
+  },
+  "guestRemove": {
+    "message": "Remove $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "Bring $C$ back in this topic",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "Bring $C$ back in the whole research",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "Bring back"
+  },
+  "guestOut": {
+    "message": "You removed it"
+  },
+  "guestOutAbout": {
+    "message": "You removed it from this topic, so it gives no opinion here."
+  },
+  "guestMark": {
+    "message": "$M$/5 for $L$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "Remove $C$?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "What $C$ is doing is dropped, and $L$ goes on with the other answers. You can bring it back in the map.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ keeps the answer that $C$ already gave in this topic, and does not ask it in the next ones. You can bring it back in the map.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "No other second opinion is left: $L$ goes on alone.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "Only in topic $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "In the whole research"
+  },
+  "removeNo": {
+    "message": "Cancel"
+  },
+  "proposalTitle": {
+    "message": "$L$ proposes to go on without $C$.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "Its last two answers got $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "Remove $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "Keep it"
+  },
+  "proposalMeanwhile": {
+    "message": "The research goes on while you decide."
   }
 }

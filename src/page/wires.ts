@@ -35,7 +35,7 @@ function drawWires(flow: HTMLElement): void {
   if (!around.width) return;
   // In the pixels of the screen, so that it fits at any zoom.
   const wires = shape('svg', { class: 'wires', viewBox: `0 0 ${around.width} ${around.height}`, 'aria-hidden': 'true' });
-  const phases = [...flow.querySelectorAll('.phase')].map((phase) => [...phase.children].map((task): Box => {
+  const phases = [...flow.querySelectorAll('.phase')].map((phase) => [...phase.querySelectorAll('.task:not(.is-out)')].map((task): Box => {
     const { left, right, top, bottom } = task.getBoundingClientRect();
     const state = ['done', 'active', 'held'].find((name) => task.classList.contains(`is-${name}`)) ?? 'left';
     return { left: left - around.left, right: right - around.left, top: top - around.top, bottom: bottom - around.top, state };

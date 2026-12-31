@@ -1,6 +1,7 @@
 /** A research in the page: its progress, the report so far, and the talk with the lead. */
 import { knownOf } from '../core/research/checks.ts';
 import { leadOf, startedTopics, textOf, sectionsOf, topicOfStep, type Research } from '../core/research/research.ts';
+import { proposalOf, type GuestChange } from '../core/research/guests.ts';
 import { progressOf, type Phase, type Progress, type Stage, type Task } from '../core/research/progress.ts';
 import { reportOf, reportParts, topicParts, type ReportPart } from '../core/research/report.ts';
 import { arsenalName, arsenalOf } from '../core/research/arsenal.ts';
@@ -13,7 +14,7 @@ import type { RoomOrder } from '../shared/messages.ts';
 import { awayIcon, bubble, byId, element, offerFile, redraw } from './dom.ts';
 import { makeFoldable, stateLine } from './fold.ts';
 import { drawMarkdown, drawSafe } from './markdown.ts';
-import { drawProgress, setUpMap, stageName, STATE_TEXT, taskName } from './progress-view.ts';
+import { drawProgress, sendGuest, setUpMap, stageName, STATE_TEXT, taskName } from './progress-view.ts';
 import { isForUser } from './status.ts';
 import { topicChoices } from './topic-count.ts';
 
@@ -136,8 +137,8 @@ interface Place {
 
 /** What a chatbot will do, in the place where its answer will be. */
 function drawPending(place: string, phase: Phase, task: Task, part: ResearchPart): HTMLElement {
-  const title = element('h2', '', bubble(task.chatbot), `${nameOf(task.chatbot)} · ${t(PART_TEXT[part])}`, stateLine('left', t('notYet')));
-  const card = element('article', 'card pending', title, element('p', 'hint', t('pendingAbout')));
+  const title = element('h2', '', bubble(task.chatbot), `${nameOf(task.chatbot)} · ${t(PART_TEXT[part])}`, stateLine('left', t(task.isOut ? 'guestOut' : 'notYet')));
+  const card = element('article', 'card pending', title, element('p', 'hint', t(task.isOut ? 'guestOutAbout' : 'pendingAbout')));
   card.dataset.task = taskName(phase, task);
   makeFoldable(card, title, `${place} ${card.dataset.task}`, true);
   return card;
@@ -201,7 +202,7 @@ function drawAnswers(room: Room, known: Research, { stages, extra, current }: Pr
 
   const steps = room.steps.filter((step) => (chosen === 'plan' ? step.chat === 'plan' : chosen === 'end' ? step.chat.startsWith('end-') : topicOfStep(step) === chosen));
   const waits = chosen === usual ? room.asks : '';
-  redraw(byId('steps'), [room.id, chosen, room.status, known.version, waits, stage?.state, steps.map((step) => [step.turn, step.answer, step.chatId, step.problem, step.queued])], () => {
+  redraw(byId('steps'), [room.id, chosen, room.status, known.version, waits, stage?.state, steps.map((step) => [step.turn, step.answer, step.chatId, step.problem, step.queued]), room.guests], () => {
     const finding = known.findings.find((item) => item.id === chosen);
     const topic = finding ?? known.queue.find((item) => item.id === chosen);
     return [
@@ -236,8 +237,34 @@ function whenHeard(room: Room): string {
   return current?.number ? t('waitsTopic', lead, String(current.number)) : t(current?.id === 'end' ? 'waitsEnd' : 'waitsPlan', lead);
 }
 
+/** The lead thinks that a chatbot does not help. The research goes on meanwhile, and the user decides. */
+function drawProposal(room: Room, known: Research): void {
+  const isLeft = room.status !== 'done' && !room.archived && progressOf(room, known).stages.some(({ number, phases }) => number && phases.some(({ name, tasks }) => name === 'review' && tasks.some(({ step }) => !step)));
+  const proposal = isLeft ? proposalOf(room, known) : null;
+  byId('proposal').hidden = !proposal;
+  if (!proposal) return;
+  const { chatbot, marks } = proposal;
+  const text = new Intl.ListFormat(chrome.i18n.getUILanguage()).format(marks.map((mark) => `${mark.toLocaleString(chrome.i18n.getUILanguage())}/5`));
+  const isGoingOn = room.status === 'running' || room.status === 'waiting';
+  redraw(byId('proposal'), [room.id, proposal, isGoingOn], () => {
+    const decide = (change: GuestChange['change'], label: string, className: string): HTMLElement => {
+      const button = element('button', className, label);
+      button.addEventListener('click', () => {
+        for (const item of byId('proposal').querySelectorAll('button')) item.disabled = true;
+        sendGuest(room, { chatbot, change, topic: null });
+      });
+      return button;
+    };
+    return [
+      element('p', '', element('strong', '', t('proposalTitle', nameOf(leadOf(room)), nameOf(chatbot))), ' ', t('proposalText', text), ...(isGoingOn ? [' ', t('proposalMeanwhile')] : [])),
+      element('div', 'buttons', decide('drop', t('proposalYes', nameOf(chatbot)), 'dark'), decide('keep', t('proposalNo'), 'quiet')),
+    ];
+  });
+}
+
 export function drawResearch(room: Room, drawStep: (step: Step) => HTMLElement): void {
   const all = make(room);
+  drawProposal(room, all.known);
   const isYours = isForUser(room);
   // When it starts to wait for the user, it shows what is new, whatever was open. An answer in the talk is not work.
   if (isYours && !waited.has(room.id) && room.steps.at(-1)?.part !== 'chat') for (const choices of [openTab, openTalk]) choices.delete(room.id);

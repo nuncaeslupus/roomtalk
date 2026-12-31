@@ -9,6 +9,7 @@ import { withCodeRequest } from './code.ts';
 import { busyChatbots, heldBy, heldChatbots } from './held.ts';
 import { PROMPTS } from './prompts.ts';
 import { setSkip, takeTurn } from './pace.ts';
+import { changeGuest, droppedSteps, type GuestChange } from './research/guests.ts';
 import { withTime } from './research/progress.ts';
 import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
@@ -391,7 +392,8 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     else if (order.order === 'topic') {
       const { rounds } = room.limits;
       await saveRoom({ ...room, limits: { ...room.limits, rounds: Math.min(NO_MAXIMUM, rounds + 1) }, asks: joined(room.asks, ADD_TOPIC[room.language](order.text.trim())) });
-    } else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
+    } else if (order.order === 'guest') await setGuest(room, order);
+    else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
     else if (order.order === 'archive' || order.order === 'restore') await saveRoom({ ...room, archived: order.order === 'archive' });
     else {
       if (isActive(room)) {
@@ -446,6 +448,25 @@ async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Pr
     ...(words && { lastTurn: Math.max(room.lastTurn ?? 0, ...room.steps.map((step) => step.turn)) }), says: [...(room.says ?? []).filter((item) => item.turn !== end?.turn), ...said],
     limits: { ...room.limits, rounds }, usedMs: 0, status: 'waiting', pauseReason: null, resumeAt: null,
   });
+  await startWaiting();
+}
+
+/** The user removes a chatbot or brings it back. If somebody waited only for it, the research goes on. */
+async function setGuest(room: Room, order: GuestChange): Promise<void> {
+  const dropped = droppedSteps(room, order);
+  const tabs = { ...room.tabs };
+  for (const { chat } of dropped) {
+    const tab = tabs[chat];
+    delete tabs[chat];
+    if (tab === undefined) continue;
+    await tell(tab, { chat: 'stop' }).catch(() => {});
+    await chrome.tabs.remove(tab).catch(() => {});
+  }
+  const next = await saveRoom({ ...changeGuest(room, order), tabs });
+  const open = next.steps.filter((step) => !isAnswered(step));
+  const wasWhy = dropped.some((step) => step.problem !== null) || (dropped.length > 0 && open.length === 0);
+  if (next.status === 'paused' && wasWhy && open.every((step) => step.problem === null)) return goOn(next);
+  await rest(next);
   await startWaiting();
 }
 
