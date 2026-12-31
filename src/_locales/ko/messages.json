@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "내가 관리하는 방에서 AI 챗봇들이 서로 대화합니다."
+  },
+  "openRoomtalk": {
+    "message": "Roomtalk 열기"
+  },
+  "checkTitle": {
+    "message": "챗봇 페이지 확인"
+  },
+  "checkIntro": {
+    "message": "Roomtalk가 챗봇의 페이지를 인식하지 못할 때 사용하세요. 테스트 질문을 하나 보내고, 페이지가 어떻게 바뀌는지 살펴본 뒤, Roomtalk를 고치는 데 도움이 되는 파일을 만듭니다. 1분 정도 걸립니다."
+  },
+  "checkLogin": {
+    "message": "먼저 이 브라우저에서 해당 챗봇에 로그인하세요."
+  },
+  "checkSends": {
+    "message": "채팅은 이 탭 옆의 탭에서 열리고, 끝나면 닫힙니다."
+  },
+  "checkTerms": {
+    "message": "이 사이트들의 약관은 자동 사용을 제한할 수 있으며, 계정이 제한되거나 차단될 수 있습니다. 시작을 누르면 이 메시지에 대해 그 위험을 받아들이는 것입니다."
+  },
+  "checkStart": {
+    "message": "확인 시작"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: 새 채팅을 여는 중",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: 질문을 입력하는 중",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: 질문을 보내지 못했습니다. 지금 열려 있는 탭에서 직접 보내 주세요. 입력란이 비어 있으면 RT-test-1-done이 들어간 아무 문장이나 입력하세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: 답변을 기다리는 중",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: 완료",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: 완료하지 못했습니다. 그래도 파일은 도움이 됩니다.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "파일이 준비되었습니다"
+  },
+  "resultMasked": {
+    "message": "페이지의 구조가 담겨 있습니다. 테스트 질문의 단어를 제외한 모든 단어는 x로 바뀌고, 채팅 주소는 삭제됩니다. 이전 채팅과 이름은 들어 있지 않습니다."
+  },
+  "resultDownload": {
+    "message": "파일 다운로드"
+  },
+  "roomTitle": {
+    "message": "새 방"
+  },
+  "roomQuestion": {
+    "message": "여기에 질문을 입력하세요"
+  },
+  "roomFirst": {
+    "message": "먼저 시작"
+  },
+  "roomLanguage": {
+    "message": "메시지 언어"
+  },
+  "roomTerms": {
+    "message": "이 사이트들의 약관이 자동 사용을 제한할 수 있으며, 계정이 제한되거나 차단될 수 있음을 이해합니다."
+  },
+  "noticeTitle": {
+    "message": "Roomtalk는 반복해서 복사하고 붙여넣는 수고만 덜어 줍니다"
+  },
+  "noticeWhat": {
+    "message": "큰 작업을 자동화하거나 토큰을 많이 쓰기 위해 만든 것이 아닙니다."
+  },
+  "noticeLimits": {
+    "message": "요금제를 남용하지 않도록 자체 제한이 있습니다. 챗봇마다 메시지 간격은 $GAP$초, 24시간에 메시지 $MAX$개까지입니다.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "설정에서 간격과 하루 최대 수를 껐습니다. 위험은 본인이 감수해야 합니다."
+  },
+  "noticeRisk": {
+    "message": "가볍게 사용하더라도 사이트에서 계정을 제한하거나 폐쇄할 수 있습니다."
+  },
+  "roomStart": {
+    "message": "시작"
+  },
+  "roomStop": {
+    "message": "중지"
+  },
+  "roomContinue": {
+    "message": "계속"
+  },
+  "roomVisible": {
+    "message": "Roomtalk는 이 창의 다른 탭에서 챗봇과 대화합니다. 탭을 열어 두세요. 끝나면 저절로 닫힙니다."
+  },
+  "roomRunning": {
+    "message": "작업 중"
+  },
+  "roomDone": {
+    "message": "완료"
+  },
+  "roomStopped": {
+    "message": "중지됨"
+  },
+  "stepWaiting": {
+    "message": "답변 중"
+  },
+  "pauseLogin": {
+    "message": "$CHATBOT$에 로그인한 다음 계속하세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "$CHATBOT$의 사용 한도에 도달했습니다. 한도가 초기화되면 계속하세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$에서 사람인지 확인하려고 합니다. 해당 탭에서 답한 다음 계속하세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$에 경고가 표시됩니다. 계속할지 정하기 전에 해당 탭에서 읽어 보세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk가 $CHATBOT$ 페이지를 인식하지 못합니다. 해당 탭을 확인한 다음 계속하세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "시간이 너무 오래 걸렸습니다. 마지막은 $CHATBOT$이었습니다.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "$CHATBOT$의 답변이 불완전할 수 있어 전달하지 않았습니다. \"다시 보기\"를 누르면 해당 탭을 다시 불러옵니다. 그대로 사용할 수도 있습니다.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$에서 답변할 수 없다고 합니다. \"계속\"을 누르면 제외하고 진행합니다.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "$CHATBOT$ 탭이 닫혔습니다. \"계속\"을 누르면 채팅을 다시 엽니다.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "방 보고서 다운로드"
+  },
+  "resultShow": {
+    "message": "내용 보기"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk는 내 드라이브에 전용 폴더를 만들며, 폴더를 옮기거나 이름을 바꿀 수 있습니다. 다른 파일은 볼 수 없습니다."
+  },
+  "driveCancelled": {
+    "message": "Google에서 액세스를 허용하지 않았습니다. 다시 시도할 수 있습니다."
+  },
+  "driveChoose": {
+    "message": "내 다른 폴더 사용"
+  },
+  "toolTitle": {
+    "message": "챗봇이 할 일"
+  },
+  "toolCompare": {
+    "message": "비교"
+  },
+  "toolCompareHint": {
+    "message": "답변을 나란히 보기"
+  },
+  "toolConversation": {
+    "message": "토론"
+  },
+  "toolConversationHint": {
+    "message": "차례로 답하기"
+  },
+  "roomEvaluator": {
+    "message": "최고의 답변 평가"
+  },
+  "roomRounds": {
+    "message": "최대 라운드"
+  },
+  "evaluatorTitle": {
+    "message": "$CHATBOT$의 평가",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "내 방 검색"
+  },
+  "listArchived": {
+    "message": "보관된 방도 표시"
+  },
+  "listEmpty": {
+    "message": "여기에는 방이 없습니다."
+  },
+  "roomWaiting": {
+    "message": "차례를 기다리는 중"
+  },
+  "roomPaused": {
+    "message": "일시중지됨"
+  },
+  "roomArchive": {
+    "message": "보관"
+  },
+  "roomRestore": {
+    "message": "보관함에서 꺼내기"
+  },
+  "roomDelete": {
+    "message": "삭제"
+  },
+  "deleteTitle": {
+    "message": "이 방을 삭제할까요?"
+  },
+  "deleteText": {
+    "message": "Roomtalk에서 삭제되며, 드라이브에 저장된 경우 폴더는 드라이브 휴지통으로 이동합니다. 채팅은 각 챗봇 사이트에 남습니다. 공유했다면 링크가 더 이상 작동하지 않습니다."
+  },
+  "deleteYes": {
+    "message": "삭제"
+  },
+  "deleteNo": {
+    "message": "유지"
+  },
+  "stepNoAnswer": {
+    "message": "아직 답변 없음"
+  },
+  "pauseUnsure": {
+    "message": "$CHATBOT$에 메시지를 보내는 중에 Chrome이 닫혔습니다. 그곳의 채팅에 메시지가 보이지 않으면 \"계속\"을 눌러 새 채팅으로 보내세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$에 경고가 표시되어 어떤 방도 메시지를 보내지 않고 있습니다. 먼저 사이트에서 경고를 읽어 보세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "$CHATBOT$ 다시 사용",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Google Drive에 연결"
+  },
+  "driveDisconnect": {
+    "message": "연결 해제"
+  },
+  "driveOff": {
+    "message": "연결 안 됨: 방이 이 브라우저에만 있습니다."
+  },
+  "driveOnChosen": {
+    "message": "연결됨. 방이 선택한 폴더에 저장됩니다."
+  },
+  "driveOnOwn": {
+    "message": "연결됨. 방이 Roomtalk 폴더에 저장됩니다."
+  },
+  "driveSignIn": {
+    "message": "Google에서 다시 연결하라고 합니다. 그때까지 방은 이 브라우저에 남습니다."
+  },
+  "driveFull": {
+    "message": "드라이브가 가득 차서 일부 방은 이 브라우저에만 있습니다."
+  },
+  "driveProblem": {
+    "message": "일부 방을 저장하지 못했습니다. Roomtalk가 자동으로 다시 시도합니다."
+  },
+  "savedInDrive": {
+    "message": "드라이브에 저장됨"
+  },
+  "savingInDrive": {
+    "message": "드라이브에 저장 중"
+  },
+  "savedNowhere": {
+    "message": "이 브라우저에만 있음"
+  },
+  "roomFetching": {
+    "message": "드라이브에서 읽는 중"
+  },
+  "roomNotFetched": {
+    "message": "드라이브에서 읽지 못했습니다. 설정을 확인하세요."
+  },
+  "driveGone": {
+    "message": "드라이브에서 폴더를 찾을 수 없어 일부 방은 이 브라우저에만 있습니다. 다시 연결하세요."
+  },
+  "driveClosed": {
+    "message": "Google에서 해당 폴더에 Roomtalk가 저장하는 것을 허용하지 않습니다. 대신 Roomtalk 폴더를 그 안으로 옮길 수 있습니다."
+  },
+  "tabSettings": {
+    "message": "설정"
+  },
+  "helpTitle": {
+    "message": "문제가 생기면"
+  },
+  "roomSummaryHint": {
+    "message": "보고서에는 단계마다 무슨 일이 있었고 얼마나 걸렸는지가 나와 있습니다. 질문이나 답변은 들어 있지 않습니다."
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$에 질문이 전달되었지만 답변이 없습니다. \"계속\"을 누르면 새 채팅에서 다시 질문합니다.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "대기 중: 먼저 $CHATBOT$에서 사용자의 확인이 필요합니다. 일시중지된 방을 확인하세요.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "무엇을 물어보고 싶으세요?"
+  },
+  "chatbotsTitle": {
+    "message": "챗봇"
+  },
+  "optionsTitle": {
+    "message": "옵션"
+  },
+  "toolResearch": {
+    "message": "조사"
+  },
+  "toolResearchHint": {
+    "message": "주제별로 깊이 있게"
+  },
+  "roomMinimum": {
+    "message": "챗봇을 두 개 이상 선택하세요."
+  },
+  "roomLanguageHint": {
+    "message": "Roomtalk가 질문에 덧붙이는 글의 언어입니다."
+  },
+  "roomMore": {
+    "message": "추가 작업"
+  },
+  "roomRound": {
+    "message": "라운드 $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "채팅 열기"
+  },
+  "openTab": {
+    "message": "$CHATBOT$ 탭 열기",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "확인 필요"
+  },
+  "groupActive": {
+    "message": "작업 중"
+  },
+  "groupOlder": {
+    "message": "이전"
+  },
+  "driveConnectShort": {
+    "message": "연결"
+  },
+  "driveOffShort": {
+    "message": "방을 드라이브와 동기화"
+  },
+  "driveOffWhy": {
+    "message": "지금은 이 브라우저에만 저장되어 있어 잃어버릴 수 있습니다."
+  },
+  "roomConclusion": {
+    "message": "결론 작성"
+  },
+  "conclusionTitle": {
+    "message": "$CHATBOT$의 결론",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "더 보기"
+  },
+  "seeLess": {
+    "message": "간략히 보기"
+  },
+  "roomsInDrive": {
+    "message": "방이 드라이브에 저장됨"
+  },
+  "roomArchived": {
+    "message": "보관됨"
+  },
+  "questionMissing": {
+    "message": "먼저 질문을 입력하세요."
+  },
+  "termsMissing": {
+    "message": "먼저 위의 확인란을 선택하세요."
+  },
+  "foldAnswer": {
+    "message": "접기"
+  },
+  "unfoldAnswer": {
+    "message": "펼치기"
+  },
+  "foldAll": {
+    "message": "모두 접기"
+  },
+  "unfoldAll": {
+    "message": "모두 펼치기"
+  },
+  "sideWidth": {
+    "message": "측면 패널 너비"
+  },
+  "languageOfQuestion": {
+    "message": "질문의 언어"
+  },
+  "researchLead": {
+    "message": "조사 진행"
+  },
+  "researchTopics": {
+    "message": "최대 주제 수"
+  },
+  "researchPlan": {
+    "message": "계획"
+  },
+  "researchBrief": {
+    "message": "주제 준비"
+  },
+  "researchOpinion": {
+    "message": "독립 조사"
+  },
+  "researchReview": {
+    "message": "비교와 결정"
+  },
+  "researchSynthesis": {
+    "message": "결론"
+  },
+  "researchTopic": {
+    "message": "주제 $N$/$M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "$CHATBOT$의 사용 한도에 도달했습니다. Chrome이 열려 있으면 Roomtalk가 자동으로 계속합니다($WHEN$).",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$에서 매우 긴 메시지를 받지 않았습니다. \"계속\"을 누르면 다시 시도합니다. 또 실패하면 다른 챗봇을 진행자로 사용하세요.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "질문이 있습니다"
+  },
+  "researchYourTurn": {
+    "message": "사용자를 기다리는 중"
+  },
+  "researchAsksFirst": {
+    "message": "시작하기 전에 나에게 질문하게 하기"
+  },
+  "researchLeadHint": {
+    "message": "진행자는 주제마다 조사 전체를 읽습니다. 유료 요금제가 없는 Gemini는 긴 조사의 일부를 잊을 수 있습니다."
+  },
+  "researchStateDone": {
+    "message": "완료"
+  },
+  "researchStateNow": {
+    "message": "진행 중"
+  },
+  "researchStateLeft": {
+    "message": "예정"
+  },
+  "researchIndex": {
+    "message": "조사의 구성"
+  },
+  "researchCheck": {
+    "message": "수정 사항"
+  },
+  "researchQuestions": {
+    "message": "질문"
+  },
+  "researchDirections": {
+    "message": "내 지시"
+  },
+  "researchTalk": {
+    "message": "$C$와(과) 대화",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "결과에 대해 묻거나, 바로잡거나, 주제를 제안하세요. 합의한 내용은 조사가 계속될 때 반영되며, 챗봇의 채팅에 직접 쓴 내용도 마찬가지입니다."
+  },
+  "researchTalkQuestions": {
+    "message": "아래에서 또는 챗봇의 채팅에서 직접 답하세요. 답하지 않고 시작할 수도 있습니다."
+  },
+  "researchYou": {
+    "message": "나"
+  },
+  "researchSend": {
+    "message": "보내기"
+  },
+  "researchBegin": {
+    "message": "조사 시작"
+  },
+  "researchGoOn": {
+    "message": "조사 계속"
+  },
+  "researchMoreTopics": {
+    "message": "추가 최대 주제 수"
+  },
+  "researchProblems": {
+    "message": "자동 검사에서 아직 다음 문제가 발견됩니다:"
+  },
+  "researchUnread": {
+    "message": "채팅을 다시 읽지 못해 그곳에 쓴 내용이 빠져 있을 수 있습니다."
+  },
+  "researchNoReport": {
+    "message": "보고서는 계획이 준비되면 시작됩니다."
+  },
+  "researchPending": {
+    "message": "앞의 주제들이 끝나면 시작됩니다."
+  },
+  "researchAnswerYou": {
+    "message": "나에게 온 답변"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk가 $C$에 하루 최대 수만큼 보냈습니다. 이 제한은 계정을 조심스럽게 사용하기 위해 일부러 둔 것입니다. Chrome이 열려 있으면 자동으로 계속합니다($W$).",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Roomtalk가 계정을 사용하는 방식"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk는 탭을 바꾸고 채팅 사이에서 복사해 붙여넣는 지루한 부분만 덜어 줍니다. 내 계정으로 내 브라우저에서 직접 손으로 하는 것과 거의 같습니다. 큰 작업을 자동화하거나, 토큰을 많이 쓰거나, 스크립트용으로 만든 것이 아니므로 의도적으로 제한을 두었습니다:"
+  },
+  "carefulOne": {
+    "message": "챗봇은 한 번에 한 방에만 답합니다. 다른 방은 그 챗봇을 기다리면서 나머지를 진행합니다."
+  },
+  "carefulGap": {
+    "message": "같은 챗봇에 보내는 두 메시지 사이에 최소 $N$초.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "모든 방을 합쳐 24시간에 챗봇마다 메시지 최대 $N$개.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "사이트에 사용 한도, 사람 확인 또는 경고가 표시되면 Roomtalk는 멈춥니다. 이를 우회하려 하지 않으며 사람인 척하지 않습니다."
+  },
+  "carefulWhy": {
+    "message": "이 제한은 사용을 가볍게 유지하고 사이트에 부담을 주지 않기 위한 것입니다."
+  },
+  "carefulRisk": {
+    "message": "그렇더라도 일부 사이트의 약관은 가벼운 사용이라도 자동 사용을 허용하지 않습니다. 계정이 제한되거나 폐쇄될 수 있으며, Gemini의 경우 Google 계정 전체가 될 수도 있습니다. 없어도 괜찮은 계정을 사용하세요. 계정이 차단되면 해당 사이트에 이의를 제기하는 방법이 있습니다."
+  },
+  "carefulUsed": {
+    "message": "지난 24시간 동안 보낸 메시지: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Roomtalk가 계정을 사용하는 방식"
+  },
+  "carefulSkip": {
+    "message": "위험을 감수하고 간격과 하루 최대 수를 적용하지 않기"
+  },
+  "carefulSee": {
+    "message": "제한 보기"
+  },
+  "researchStudy": {
+    "message": "독립 조사"
+  },
+  "researchNow": {
+    "message": "조사 진행 상황"
+  },
+  "researchTopicList": {
+    "message": "목차"
+  },
+  "researchStateHeld": {
+    "message": "일시중지됨"
+  },
+  "researchJustNow": {
+    "message": "1분 미만"
+  },
+  "researchQueued": {
+    "message": "차례를 기다리는 중"
+  },
+  "researchNobody": {
+    "message": "다른 방에서 사용 중인 챗봇을 기다리는 중입니다."
+  },
+  "researchMinutes": {
+    "message": "$N$분",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "주제 $M$개 중 $N$개 완료",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini의 Deep Research 사용"
+  },
+  "researchDeepHint": {
+    "message": "출처가 더 좋지만 주제마다 최대 1시간이 걸리고 요금제 사용량이 늘어납니다."
+  },
+  "doesIntake": {
+    "message": "알아야 할 것을 사용자에게 질문"
+  },
+  "doesPlan": {
+    "message": "질문을 주제로 나누기"
+  },
+  "doesBrief": {
+    "message": "주제 준비"
+  },
+  "doesTogether": {
+    "message": "독립 조사"
+  },
+  "doesReview": {
+    "message": "비교하고 결정"
+  },
+  "doesEnd": {
+    "message": "결론 작성"
+  },
+  "nowIntake": {
+    "message": "$A$: 시작하기 전에 무엇을 물어볼지 찾고 있습니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$: 질문을 주제로 나누고 있습니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$: 지금까지 알려진 내용을 다시 읽고 모두를 위한 지침을 쓰고 있습니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "모두가 서로의 답변을 보지 않고 동시에 주제를 조사합니다."
+  },
+  "nowReview": {
+    "message": "$A$: 답변을 비교하고, 출처를 확인하고, 보고서에 넣을 내용을 정하고 있습니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$: 모든 주제의 결론을 쓰고 있습니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "아직 끝나지 않음: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "다음 단계: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$에서 답변하는 중입니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$: 말씀하신 내용을 조사에 추가하고 있습니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "아무것도 하지 않아도 됩니다. 이 컴퓨터와 Chrome이 켜져 있는 동안 자동으로 진행됩니다."
+  },
+  "thinks": {
+    "message": "생각하는 중"
+  },
+  "thinksBrief": {
+    "message": "알려진 내용을 읽는 중"
+  },
+  "thinksTogether": {
+    "message": "생각하며 출처를 찾는 중"
+  },
+  "thinksReview": {
+    "message": "답변을 비교하는 중"
+  },
+  "liveWrites": {
+    "message": "작성 중: $A$단어",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "탭에서 소식이 없는 시간: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "탭을 다시 불러옴: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$시간",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "준비"
+  },
+  "stageTopic": {
+    "message": "주제 $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "주제 $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "클릭하여 보기"
+  },
+  "partPreflight": {
+    "message": "알려진 내용 읽기"
+  },
+  "partHypotheses": {
+    "message": "가설 세우기"
+  },
+  "partBrief": {
+    "message": "지침 쓰기"
+  },
+  "partFinding": {
+    "message": "결과 정하기"
+  },
+  "partSources": {
+    "message": "출처 확인하기"
+  },
+  "partOpinions": {
+    "message": "다른 답변 평가하기"
+  },
+  "partSections": {
+    "message": "보고서에서 맡은 부분 쓰기"
+  },
+  "partQueue": {
+    "message": "다음 주제 검토하기"
+  },
+  "researchFinished": {
+    "message": "조사가 끝났습니다"
+  },
+  "timeLeft": {
+    "message": "약 $A$ 남음",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "남은 시간은 첫 번째 주제가 끝난 뒤에 알 수 있습니다"
+  },
+  "mapTitle": {
+    "message": "조사 지도"
+  },
+  "mapNow": {
+    "message": "현재 단계로 이동"
+  },
+  "mapAll": {
+    "message": "모두 펼치기"
+  },
+  "mapLess": {
+    "message": "지도 축소"
+  },
+  "mapMore": {
+    "message": "지도 확대"
+  },
+  "followLink": {
+    "message": "휴대전화에서 보기"
+  },
+  "followHint": {
+    "message": "내 드라이브에 있는 문서로, 단계마다 바뀝니다."
+  },
+  "tabProgress": {
+    "message": "진행 상황"
+  },
+  "reportSoFar": {
+    "message": "현재까지의 보고서"
+  },
+  "reportFinal": {
+    "message": "최종 보고서"
+  },
+  "reportHas": {
+    "message": "주제 $B$개 중 $A$개를 조사한 현재까지 알려진 내용입니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "보고서에는 아직 계획만 있습니다. 주제 $B$개가 하나씩 끝날 때마다 늘어납니다.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "주제 $A$개를 조사한 전체 결과입니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "작성: $A$. 주제가 끝날 때마다 자동으로 업데이트됩니다. 버전 $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "작성: $A$. 버전 $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "알려진 내용"
+  },
+  "reportHow": {
+    "message": "알아낸 과정"
+  },
+  "reportProject": {
+    "message": "프로젝트"
+  },
+  "aboutState": {
+    "message": "찾은 내용과 남은 내용. VALIDATED: 충분히 입증됨. PROPOSED: 가능성이 높지만 출처가 적음. REJECTED: 제외됨."
+  },
+  "aboutSynthesis": {
+    "message": "모든 주제를 바탕으로 한 질문의 답변."
+  },
+  "aboutProject": {
+    "message": "요청한 내용과 그로부터 나온 계획."
+  },
+  "aboutQueue": {
+    "message": "아직 조사할 주제로, 중요한 순서입니다."
+  },
+  "aboutTracker": {
+    "message": "끝난 주제마다 한 줄."
+  },
+  "aboutRules": {
+    "message": "유효하다고 인정한 내용과 이를 뒷받침하는 출처."
+  },
+  "aboutDiscarded": {
+    "message": "검토 후 기각한 아이디어와 그 이유."
+  },
+  "aboutNotes": {
+    "message": "이 주제의 전체 작업: 가설, 출처, 평가."
+  },
+  "aboutJourney": {
+    "message": "주제를 거치며 결론이 어떻게 바뀌었는지."
+  },
+  "aboutReferences": {
+    "message": "사용한 모든 출처."
+  },
+  "aboutChanges": {
+    "message": "이 보고서의 버전마다 바뀐 내용."
+  },
+  "topicsWhy": {
+    "message": "$A$에서 질문을 바탕으로 주제를 골랐으며, 앞으로의 주제는 바뀔 수 있습니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "조사하지 않음"
+  },
+  "topicExtraAbout": {
+    "message": "$L$에서 제안했지만 최대 주제 수를 넘어 조사하지 않았습니다. 조사하려면 위에서 최대 수를 늘리세요. 조사가 끝났다면 주제를 하나 더 추가해 계속하세요.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "마지막 주제가 끝나면 작성됩니다."
+  },
+  "yourQuestion": {
+    "message": "내 질문"
+  },
+  "lookAgain": {
+    "message": "다시 보기"
+  },
+  "lookAgainAbout": {
+    "message": "챗봇의 탭을 다시 불러와 답변을 처음부터 읽습니다. 아무것도 잃지 않습니다."
+  },
+  "reloadTab": {
+    "message": "탭 다시 불러오기"
+  },
+  "useAsIs": {
+    "message": "그대로 사용"
+  },
+  "listKinds": {
+    "message": "표시할 방 종류"
+  },
+  "talkAbout": {
+    "message": "$A$에 조사에 대해 묻거나, 바로잡거나, 주제를 제안하세요",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "여기에서 $A$에 답하세요",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "대화 열기"
+  },
+  "talkClose": {
+    "message": "대화 닫기"
+  },
+  "topicEnd": {
+    "message": "주제 $A$ 완료",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "연속 조사"
+  },
+  "goesOnHint": {
+    "message": "사용자를 기다리지 않고 다음 주제로 넘어갑니다."
+  },
+  "goesOnYes": {
+    "message": "자동으로 다음 주제로 넘어갑니다"
+  },
+  "goesOnNo": {
+    "message": "주제마다 멈추고 사용자를 기다립니다"
+  },
+  "noMaximum": {
+    "message": "제한 없음"
+  },
+  "topicAdd": {
+    "message": "주제 추가"
+  },
+  "topicAddWhat": {
+    "message": "더 조사할 내용"
+  },
+  "topicAddYes": {
+    "message": "추가"
+  },
+  "tabAnswers": {
+    "message": "답변"
+  },
+  "notYet": {
+    "message": "예정"
+  },
+  "openAnswer": {
+    "message": "답변에서 보기"
+  },
+  "stageFold": {
+    "message": "단계 접기"
+  },
+  "stageUnfold": {
+    "message": "단계 펼치기"
+  },
+  "mapFold": {
+    "message": "접기"
+  },
+  "reportTopics": {
+    "message": "주제별"
+  },
+  "waitEdit": {
+    "message": "수정"
+  },
+  "waitDrop": {
+    "message": "제거"
+  },
+  "waitsShort": {
+    "message": "전송 대기 중"
+  },
+  "waitsGo": {
+    "message": "계속하면 $A$에 메시지가 전달됩니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$에서 답변을 마치면 메시지가 전달됩니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$에는 주제 $B$이(가) 끝날 때 메시지가 전달됩니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$에는 준비가 끝날 때 메시지가 전달됩니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$에는 결론이 끝날 때 메시지가 전달됩니다.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "내용을 반영한 다음 사용자를 기다립니다."
+  },
+  "waitsThenOn": {
+    "message": "내용을 반영하고 자동으로 계속합니다."
+  },
+  "talkBusy": {
+    "message": "$A$에 메시지를 쓰세요. 하던 일을 마치면 전달됩니다",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "일시중지됨: $A$에 도움이 필요합니다",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "중간에 중지됨"
+  },
+  "timeLeftHours": {
+    "message": "약 $A$ 남음",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "차례를 기다림"
+  },
+  "stepWillShow": {
+    "message": "작성하는 동안 답변이 여기에 표시됩니다."
+  },
+  "pendingAbout": {
+    "message": "아직 시작하지 않았습니다. 답변이 여기에 표시됩니다."
+  },
+  "stageDetail": {
+    "message": "자세히 보기"
+  },
+  "freeDone": {
+    "message": "주제를 더 조사할 수 있습니다."
+  },
+  "stoppedAbout": {
+    "message": "빠진 내용은 챗봇의 채팅에서 읽어 옵니다. 그곳에 없으면 다시 질문합니다."
+  },
+  "freeStopped": {
+    "message": "멈춘 곳에서 계속할 수 있습니다."
+  },
+  "freeQuestions": {
+    "message": "시작하기 전에 $A$의 질문이 있습니다. 아래에서 답하거나 바로 시작하세요.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "계획이 준비되었습니다. 원할 때 계속하세요. 바꾸고 싶은 것이 있으면 먼저 아래에서 $A$에 알려 주세요.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "주제 $N$이(가) 끝났습니다. 원할 때 계속하세요. 바꾸고 싶은 것이 있으면 먼저 아래에서 $A$에 알려 주세요.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "다음 · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$에서 주제 $N$에 답변하지 못해 그 의견 없이 진행했습니다.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "답변하지 못함"
+  },
+  "guestRemove": {
+    "message": "$C$ 제외",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "이 주제에 $C$ 다시 포함",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "전체 조사에 $C$ 다시 포함",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "다시 포함"
+  },
+  "guestOut": {
+    "message": "사용자가 제외함"
+  },
+  "guestOutAbout": {
+    "message": "이 주제에서 제외했으므로 여기에는 의견을 내지 않습니다."
+  },
+  "guestMark": {
+    "message": "$L$의 평가: $M$/5",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "$C$을(를) 제외할까요?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "$C$의 작업은 버려지고, $L$에서 다른 답변으로 계속합니다. 지도에서 다시 포함할 수 있습니다.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$에서는 $C$의 이 주제에 대한 기존 답변을 유지하고, 다음 주제부터는 묻지 않습니다. 지도에서 다시 포함할 수 있습니다.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "다른 2차 의견이 남지 않습니다. $L$ 혼자 계속합니다.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "주제 $N$에서만",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "전체 조사에서"
+  },
+  "removeNo": {
+    "message": "취소"
+  },
+  "proposalTitle": {
+    "message": "$L$에서 $C$ 없이 계속하자고 제안합니다.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "최근 두 답변의 점수: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "$C$ 제외",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "유지"
+  },
+  "proposalMeanwhile": {
+    "message": "결정하는 동안에도 조사는 계속됩니다."
+  },
+  "fileMdAbout": {
+    "message": "Markdown. $1(무료)로 쉽게 읽을 수 있습니다."
+  },
+  "fileHtmlAbout": {
+    "message": "모든 브라우저에서 열립니다."
+  },
+  "filePdfAbout": {
+    "message": "인쇄 창에서 \"PDF로 저장\"을 선택하세요."
+  },
+  "fileJsonAbout": {
+    "message": "방의 모든 내용으로, 다른 프로그램용입니다."
+  },
+  "fileArsenalAbout": {
+    "message": "$1에서 조사를 사양, 계획, 작업으로 바꿉니다."
+  },
+  "fileBuddyAbout": {
+    "message": "$1에서 조사를 계속할 수 있습니다."
+  },
+  "share": {
+    "message": "공유"
+  },
+  "shareTitle": {
+    "message": "이 대화 공유"
+  },
+  "shareLooking": {
+    "message": "드라이브를 확인하는 중…"
+  },
+  "shareWorking": {
+    "message": "문서를 만드는 중…"
+  },
+  "shareConnect": {
+    "message": "공유하는 대화는 내 드라이브의 Google 문서이므로 Roomtalk에 먼저 액세스 권한이 필요합니다. 그때부터 방도 그곳에 저장됩니다."
+  },
+  "shareWarning": {
+    "message": "링크가 있는 사람은 누구나 로그인하지 않고 내 질문과 모든 답변을 읽을 수 있습니다. Google에서 소유자로 내 이름을 표시할 수 있습니다. 개인적인 내용이 없는지 확인하세요."
+  },
+  "shareYes": {
+    "message": "공개하고 링크 받기"
+  },
+  "shareIsPublic": {
+    "message": "이 링크가 있는 사람은 누구나 대화를 읽을 수 있습니다."
+  },
+  "shareIsOld": {
+    "message": "이 링크가 있는 사람은 누구나 대화를 읽을 수 있습니다. 나중에 온 답변은 추가할 때까지 포함되지 않습니다."
+  },
+  "shareUpdate": {
+    "message": "새 답변 추가"
+  },
+  "shareAddress": {
+    "message": "대화 링크"
+  },
+  "shareCopy": {
+    "message": "복사"
+  },
+  "shareCopied": {
+    "message": "복사됨"
+  },
+  "shareOpen": {
+    "message": "열기"
+  },
+  "shareStop": {
+    "message": "공유 중지"
+  },
+  "shareStopped": {
+    "message": "링크가 더 이상 작동하지 않습니다. 문서는 내 드라이브에 남아 있으며 나만 볼 수 있습니다."
+  },
+  "shareCancel": {
+    "message": "취소"
+  },
+  "shareClose": {
+    "message": "닫기"
+  },
+  "shareNetwork": {
+    "message": "지금 드라이브가 응답하지 않습니다. 잠시 후 다시 시도하세요."
+  },
+  "shareRefused": {
+    "message": "Google에서 허용하지 않았습니다. 회사나 학교 계정이라면 규정상 공개 링크가 금지되어 있을 수 있습니다."
+  },
+  "shareNotKnown": {
+    "message": "이 대화가 공유되어 있는지 확인하지 못했습니다."
+  },
+  "answerWord": {
+    "message": "답변"
+  },
+  "download": {
+    "message": "다운로드"
+  },
+  "fileMd": {
+    "message": "텍스트"
+  },
+  "fileHtml": {
+    "message": "웹페이지"
+  },
+  "filePdf": {
+    "message": "인쇄용 문서"
+  },
+  "fileJson": {
+    "message": "데이터"
+  },
+  "fileArsenal": {
+    "message": "소프트웨어 프로젝트"
+  },
+  "fileBuddy": {
+    "message": "이어서 조사하기"
+  },
+  "pageLanguage": {
+    "message": "Roomtalk 언어"
+  },
+  "languageOfBrowser": {
+    "message": "브라우저 언어"
+  }
+}

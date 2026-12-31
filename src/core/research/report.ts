@@ -2,7 +2,7 @@
 import MarkdownIt from 'markdown-it';
 import { safeMarkdown } from '../safe-markdown.ts';
 import { tidyMarkdown } from '../tidy-markdown.ts';
-import type { RoomLanguage } from '../code.ts';
+import { ROOM_TEXTS, type RoomLanguage } from '../languages/index.ts';
 import { REPORT_SCRIPT, REPORT_STYLE } from './framework.ts';
 import type { Research, Rule } from './research.ts';
 import { withoutFramework } from './source.ts';
@@ -16,20 +16,6 @@ export interface ReportPart {
   body: string;
   contents: { id: string; title: string; level: number }[];
 }
-
-const SPANISH: Record<string, string> = {
-  'Project Specification': 'Especificación del proyecto', 'Open Research Queue': 'Cola de investigación', 'Research Tracker': 'Seguimiento de la investigación',
-  'Adopted Rules': 'Reglas adoptadas', 'Discarded Alternatives': 'Alternativas descartadas', 'Session Notes': 'Notas de sesión',
-  'Reasoning Journey': 'Recorrido del razonamiento', References: 'Referencias', Changelog: 'Registro de cambios', 'Deliverable Synthesis': 'Síntesis',
-  Domain: 'Dominio', 'Source tiers': 'Niveles de fuentes', 'Domain rules': 'Reglas del dominio',
-  'Current State': 'Resumen', Goal: 'Objetivo', 'What was found': 'Qué se ha encontrado', 'What is left': 'Qué falta', 'Last change': 'Último cambio',
-  'Nothing yet.': 'Nada todavía.', 'Nothing: every topic is researched.': 'Nada: todos los temas están investigados.', Topic: 'Tema', Finding: 'Resultado', Question: 'Pregunta',
-  'Objective / key question.': 'Objetivo o pregunta clave.', 'Finding.': 'Resultado.', 'Prior context.': 'Contexto previo.', 'Pre-registration.': 'Registro previo de hipótesis.',
-  'Hypothesis resolution.': 'Resolución de las hipótesis.', 'Results.': 'Resultados.', 'Sources consulted.': 'Fuentes consultadas.', 'Decisions adopted.': 'Decisiones adoptadas.',
-  'Rejected claims.': 'Afirmaciones rechazadas.', 'Second-opinion evaluation.': 'Evaluación de las otras respuestas.', 'Cross-section impact.': 'Efecto en otras secciones.', 'Compliance validation.': 'Comprobaciones.',
-  'Request of the user': 'Petición del usuario', Start: 'Inicio', 'Change that you asked for': 'Cambio que pediste', Conclusions: 'Conclusiones', 'Questions before the start': 'Preguntas antes de empezar', 'Answer of the user.': 'Respuesta del usuario.', 'Answer to the user.': 'Respuesta al usuario.',
-  'Domain:': 'Dominio:', 'Deliverable type:': 'Tipo de entrega:', 'Final goal:': 'Objetivo final:', 'Timing:': 'Plazos:', 'Validation gate:': 'Criterio de validación:', 'Assumptions:': 'Supuestos:', 'Tier 1:': 'Nivel 1:', 'Tier 2:': 'Nivel 2:', 'Discovery:': 'Descubrimiento:', 'Never:': 'Nunca:',
-};
 
 /** The parts of the notes of a topic. Inside of them there can be headings of their own. */
 const FIELDS = new Set(['Objective / key question.', 'Finding.', 'Prior context.', 'Pre-registration.', 'Hypothesis resolution.', 'Results.', 'Sources consulted.', 'Decisions adopted.', 'Rejected claims.', 'Second-opinion evaluation.', 'Cross-section impact.', 'Compliance validation.']);
@@ -54,7 +40,8 @@ function stateOf(research: Research, say: (text: string) => string): string {
 }
 
 export function reportParts(research: Research, source: string, language: RoomLanguage): ReportPart[] {
-  const say = (text: string): string => (language === 'es' ? SPANISH[text] ?? text : text);
+  const texts: Record<string, string> = ROOM_TEXTS[language].report;
+  const say = (text: string): string => (Object.hasOwn(texts, text) ? texts[text]! : text);
   const markdown = safeMarkdown();
   const { escapeHtml } = markdown.utils;
   const { rules } = markdown.renderer;

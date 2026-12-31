@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "AI 聊天機器人在由你掌控的房間裡互相交談。"
+  },
+  "openRoomtalk": {
+    "message": "開啟 Roomtalk"
+  },
+  "checkTitle": {
+    "message": "檢查聊天機器人的頁面"
+  },
+  "checkIntro": {
+    "message": "當 Roomtalk 無法辨識某個聊天機器人的頁面時使用。它會傳送一個測試問題，觀察頁面如何變化，並生成一個有助於修復 Roomtalk 的檔案。大約需要一分鐘。"
+  },
+  "checkLogin": {
+    "message": "請先在此瀏覽器中登入該聊天機器人。"
+  },
+  "checkSends": {
+    "message": "聊天會在此分頁旁邊的分頁中開啟，完成後關閉。"
+  },
+  "checkTerms": {
+    "message": "這些網站的條款可能限制自動使用，帳號可能會被限制或封鎖。按一下開始即表示你接受此訊息的該風險。"
+  },
+  "checkStart": {
+    "message": "開始檢查"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$：正在開啟新聊天",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$：正在輸入問題",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$：我無法傳送問題。請在現在開啟的分頁中自行傳送。如果輸入框為空，請輸入任何包含 RT-test-1-done 的內容。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$：正在等待回答",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$：已完成",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$：未能完成。檔案仍然有用。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "檔案已準備好"
+  },
+  "resultMasked": {
+    "message": "檔案包含頁面的結構。除測試問題中的詞以外，每個詞都替換為 x，聊天網址也已刪除。其中沒有你以前的聊天，也沒有你的姓名。"
+  },
+  "resultDownload": {
+    "message": "下載檔案"
+  },
+  "roomTitle": {
+    "message": "新增房間"
+  },
+  "roomQuestion": {
+    "message": "在此輸入你的問題"
+  },
+  "roomFirst": {
+    "message": "先開始"
+  },
+  "roomLanguage": {
+    "message": "訊息的語言"
+  },
+  "roomTerms": {
+    "message": "我了解這些網站的條款可能限制自動使用，並且帳號可能會被限制或封鎖。"
+  },
+  "noticeTitle": {
+    "message": "Roomtalk 只是讓你不必反覆複製和貼上"
+  },
+  "noticeWhat": {
+    "message": "它不是為了自動執行大型任務或消耗大量 token 而設計的。"
+  },
+  "noticeLimits": {
+    "message": "它有自己的限制，以免濫用你的方案：對每個聊天機器人，訊息間隔 $GAP$ 秒，24 小時內 $MAX$ 條訊息。",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "你已在設定中關閉了間隔和每日上限，風險自負。"
+  },
+  "noticeRisk": {
+    "message": "即使是輕度使用，網站也可能限制或關閉你的帳號。"
+  },
+  "roomStart": {
+    "message": "開始"
+  },
+  "roomStop": {
+    "message": "停止"
+  },
+  "roomContinue": {
+    "message": "繼續"
+  },
+  "roomVisible": {
+    "message": "Roomtalk 在此視窗的其他分頁中與聊天機器人交談。請保持開啟：結束時它們會自動關閉。"
+  },
+  "roomRunning": {
+    "message": "進行中"
+  },
+  "roomDone": {
+    "message": "已完成"
+  },
+  "roomStopped": {
+    "message": "已停止"
+  },
+  "stepWaiting": {
+    "message": "正在回答"
+  },
+  "pauseLogin": {
+    "message": "請先登入 $CHATBOT$，然後繼續。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "你已達到 $CHATBOT$ 的使用上限。上限重置後再繼續。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ 想確認你是真人。請在其分頁中回答，然後繼續。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ 顯示了一條警告。在決定繼續之前，請先在其分頁中閱讀。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk 無法辨識 $CHATBOT$ 的頁面。請檢視其分頁，然後繼續。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "耗時過長。最後一個是 $CHATBOT$。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "$CHATBOT$ 的回答可能不完整，因此沒有傳給其他機器人。「再看一次」會重新載入其分頁。你也可以直接使用現有回答。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ 表示無法回答。按一下「繼續」將跳過它。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "$CHATBOT$ 的分頁已關閉。按一下「繼續」會重新開啟聊天。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "下載房間報告"
+  },
+  "resultShow": {
+    "message": "檢視其中的內容"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk 會在你的雲端硬碟中建立自己的資料夾，你可以移動它或更改名稱。它看不到你的其他檔案。"
+  },
+  "driveCancelled": {
+    "message": "Google 沒有授予存取權。你可以重試。"
+  },
+  "driveChoose": {
+    "message": "使用我的其他資料夾"
+  },
+  "toolTitle": {
+    "message": "它們要做什麼"
+  },
+  "toolCompare": {
+    "message": "比較"
+  },
+  "toolCompareHint": {
+    "message": "並排顯示回答"
+  },
+  "toolConversation": {
+    "message": "討論"
+  },
+  "toolConversationHint": {
+    "message": "它們輪流回應"
+  },
+  "roomEvaluator": {
+    "message": "評選最佳回答"
+  },
+  "roomRounds": {
+    "message": "最多輪數"
+  },
+  "evaluatorTitle": {
+    "message": "由 $CHATBOT$ 評判",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "搜尋你的房間"
+  },
+  "listArchived": {
+    "message": "同時顯示已封存的房間"
+  },
+  "listEmpty": {
+    "message": "這裡沒有房間。"
+  },
+  "roomWaiting": {
+    "message": "等待輪到它"
+  },
+  "roomPaused": {
+    "message": "已暫停"
+  },
+  "roomArchive": {
+    "message": "封存"
+  },
+  "roomRestore": {
+    "message": "取消封存"
+  },
+  "roomDelete": {
+    "message": "刪除"
+  },
+  "deleteTitle": {
+    "message": "要刪除此房間嗎？"
+  },
+  "deleteText": {
+    "message": "房間將從 Roomtalk 中移除；如果已儲存到雲端硬碟，其資料夾會移至雲端硬碟的垃圾桶。聊天仍保留在各聊天機器人的網站上。如果你分享過它，連結將失效。"
+  },
+  "deleteYes": {
+    "message": "刪除"
+  },
+  "deleteNo": {
+    "message": "保留"
+  },
+  "stepNoAnswer": {
+    "message": "尚無回答"
+  },
+  "pauseUnsure": {
+    "message": "訊息傳送到 $CHATBOT$ 時 Chrome 關閉了。如果你在那裡的聊天中看不到該訊息，按一下「繼續」會在新聊天中傳送。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ 顯示了警告，因此沒有房間向它傳送訊息。請先在其網站上閱讀警告。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "重新使用 $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "連線 Google 雲端硬碟"
+  },
+  "driveDisconnect": {
+    "message": "斷開連線"
+  },
+  "driveOff": {
+    "message": "未連線：房間僅儲存在此瀏覽器中。"
+  },
+  "driveOnChosen": {
+    "message": "已連線。房間儲存在你選擇的資料夾中。"
+  },
+  "driveOnOwn": {
+    "message": "已連線。房間儲存在 Roomtalk 資料夾中。"
+  },
+  "driveSignIn": {
+    "message": "Google 要求你重新連線。在此之前，房間保留在此瀏覽器中。"
+  },
+  "driveFull": {
+    "message": "你的雲端硬碟已滿，因此部分房間僅儲存在此瀏覽器中。"
+  },
+  "driveProblem": {
+    "message": "部分房間無法儲存。Roomtalk 會自動重試。"
+  },
+  "savedInDrive": {
+    "message": "已儲存到雲端硬碟"
+  },
+  "savingInDrive": {
+    "message": "正在儲存到雲端硬碟"
+  },
+  "savedNowhere": {
+    "message": "僅在此瀏覽器中"
+  },
+  "roomFetching": {
+    "message": "正在從雲端硬碟讀取"
+  },
+  "roomNotFetched": {
+    "message": "無法從雲端硬碟讀取。請檢視設定。"
+  },
+  "driveGone": {
+    "message": "找不到雲端硬碟中的資料夾，因此部分房間僅儲存在此瀏覽器中。請重新連線。"
+  },
+  "driveClosed": {
+    "message": "Google 不允許 Roomtalk 儲存到該資料夾。你可以改為將 Roomtalk 資料夾移入其中。"
+  },
+  "tabSettings": {
+    "message": "設定"
+  },
+  "helpTitle": {
+    "message": "如果出現問題"
+  },
+  "roomSummaryHint": {
+    "message": "報告說明每一步發生了什麼以及用了多長時間。其中不包含你的任何問題或回答。"
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ 已收到問題但沒有回答。按一下「繼續」會在新聊天中再次提問。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "等待中：$CHATBOT$ 需要你先處理。請檢視已暫停的房間。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "你想問什麼？"
+  },
+  "chatbotsTitle": {
+    "message": "聊天機器人"
+  },
+  "optionsTitle": {
+    "message": "選項"
+  },
+  "toolResearch": {
+    "message": "研究"
+  },
+  "toolResearchHint": {
+    "message": "逐個主題，深入研究"
+  },
+  "roomMinimum": {
+    "message": "請至少選擇兩個聊天機器人。"
+  },
+  "roomLanguageHint": {
+    "message": "Roomtalk 在你的問題之外新增的文字所用的語言。"
+  },
+  "roomMore": {
+    "message": "更多操作"
+  },
+  "roomRound": {
+    "message": "第 $N$ 輪",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "開啟聊天"
+  },
+  "openTab": {
+    "message": "開啟 $CHATBOT$ 的分頁",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "需要你處理"
+  },
+  "groupActive": {
+    "message": "進行中"
+  },
+  "groupOlder": {
+    "message": "更早"
+  },
+  "driveConnectShort": {
+    "message": "連線"
+  },
+  "driveOffShort": {
+    "message": "將房間與雲端硬碟同步"
+  },
+  "driveOffWhy": {
+    "message": "現在它們僅儲存在此瀏覽器中，可能會遺失。"
+  },
+  "roomConclusion": {
+    "message": "撰寫結論"
+  },
+  "conclusionTitle": {
+    "message": "$CHATBOT$ 的結論",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "展開更多"
+  },
+  "seeLess": {
+    "message": "收起"
+  },
+  "roomsInDrive": {
+    "message": "房間已儲存到雲端硬碟"
+  },
+  "roomArchived": {
+    "message": "已封存"
+  },
+  "questionMissing": {
+    "message": "請先輸入你的問題。"
+  },
+  "termsMissing": {
+    "message": "請先勾選上方的核取方塊。"
+  },
+  "foldAnswer": {
+    "message": "摺疊"
+  },
+  "unfoldAnswer": {
+    "message": "展開"
+  },
+  "foldAll": {
+    "message": "全部摺疊"
+  },
+  "unfoldAll": {
+    "message": "全部展開"
+  },
+  "sideWidth": {
+    "message": "側邊面板寬度"
+  },
+  "languageOfQuestion": {
+    "message": "問題的語言"
+  },
+  "researchLead": {
+    "message": "主導研究"
+  },
+  "researchTopics": {
+    "message": "最多主題數"
+  },
+  "researchPlan": {
+    "message": "計畫"
+  },
+  "researchBrief": {
+    "message": "準備主題"
+  },
+  "researchOpinion": {
+    "message": "獨立研究"
+  },
+  "researchReview": {
+    "message": "比較與決定"
+  },
+  "researchSynthesis": {
+    "message": "結論"
+  },
+  "researchTopic": {
+    "message": "主題 $N$/$M$：$TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "你已達到 $CHATBOT$ 的使用上限。如果 Chrome 保持開啟，Roomtalk 會自動繼續（$WHEN$）。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ 沒有接受這條很長的訊息。按一下「繼續」會重試。如果再次失敗，請改用其他聊天機器人主導。",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "它有問題要問你"
+  },
+  "researchYourTurn": {
+    "message": "正在等你"
+  },
+  "researchAsksFirst": {
+    "message": "開始前先讓它問我"
+  },
+  "researchLeadHint": {
+    "message": "主導者在每個主題都會閱讀整個研究。沒有付費方案的 Gemini 可能會忘記較長研究的部分內容。"
+  },
+  "researchStateDone": {
+    "message": "完成"
+  },
+  "researchStateNow": {
+    "message": "進行中"
+  },
+  "researchStateLeft": {
+    "message": "待辦"
+  },
+  "researchIndex": {
+    "message": "研究的各部分"
+  },
+  "researchCheck": {
+    "message": "更正"
+  },
+  "researchQuestions": {
+    "message": "問題"
+  },
+  "researchDirections": {
+    "message": "你的指示"
+  },
+  "researchTalk": {
+    "message": "與 $C$ 交談",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "詢問結果、更正結果或提出主題。你們達成一致的內容會在研究繼續時加入，你直接在其聊天中寫的內容也一樣。"
+  },
+  "researchTalkQuestions": {
+    "message": "在下方或直接在其聊天中回答。你也可以不回答就開始。"
+  },
+  "researchYou": {
+    "message": "你"
+  },
+  "researchSend": {
+    "message": "傳送"
+  },
+  "researchBegin": {
+    "message": "開始研究"
+  },
+  "researchGoOn": {
+    "message": "繼續研究"
+  },
+  "researchMoreTopics": {
+    "message": "最多增加的主題數"
+  },
+  "researchProblems": {
+    "message": "自動檢查仍發現以下問題："
+  },
+  "researchUnread": {
+    "message": "無法再次讀取聊天，因此你在那裡寫的內容可能缺失。"
+  },
+  "researchNoReport": {
+    "message": "計畫準備好後，報告就會開始。"
+  },
+  "researchPending": {
+    "message": "前面的主題完成後開始。"
+  },
+  "researchAnswerYou": {
+    "message": "給你的回答"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk 向 $C$ 傳送的訊息已達到一天的上限。此限制是特意設定的，以便謹慎使用你的帳號。如果 Chrome 保持開啟，它會自動繼續（$W$）。",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Roomtalk 如何使用你的帳號"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk 只省去繁瑣的部分：切換分頁、在聊天之間複製和貼上。這幾乎與手動操作一樣，使用你自己的帳號，在你自己的瀏覽器中進行。它不是為自動執行大型任務、消耗大量 token 或供指令碼使用而設計的，因此特意設有限制："
+  },
+  "carefulOne": {
+    "message": "每個聊天機器人一次只回答一個房間。其他房間會等待它，並繼續進行其餘部分。"
+  },
+  "carefulGap": {
+    "message": "向同一個聊天機器人傳送兩條訊息之間至少間隔 $N$ 秒。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "24 小時內向每個聊天機器人最多傳送 $N$ 條訊息，所有房間合計。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "如果網站顯示使用上限、真人驗證或警告，Roomtalk 會停止。它從不試圖繞過這些限制，也不會冒充真人。"
+  },
+  "carefulWhy": {
+    "message": "這些限制使使用保持適度，並避免給網站增加負擔。"
+  },
+  "carefulRisk": {
+    "message": "即便如此，某些網站的條款仍不允許自動使用，即使是輕度使用。它們可能限制或關閉帳號；對於 Gemini，這可能是你的整個 Google 帳號。請使用你可以承受失去的帳號。如果帳號被封鎖，其網站提供申訴途徑。"
+  },
+  "carefulUsed": {
+    "message": "過去 24 小時內傳送：$L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Roomtalk 如何使用你的帳號"
+  },
+  "carefulSkip": {
+    "message": "跳過間隔和每日上限，風險自負"
+  },
+  "carefulSee": {
+    "message": "檢視限制"
+  },
+  "researchStudy": {
+    "message": "獨立研究"
+  },
+  "researchNow": {
+    "message": "研究進度"
+  },
+  "researchTopicList": {
+    "message": "目錄"
+  },
+  "researchStateHeld": {
+    "message": "已暫停"
+  },
+  "researchJustNow": {
+    "message": "不到 1 分鐘"
+  },
+  "researchQueued": {
+    "message": "等待輪到它"
+  },
+  "researchNobody": {
+    "message": "正在等待一個在其他房間忙碌的聊天機器人。"
+  },
+  "researchMinutes": {
+    "message": "$N$ 分鐘",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "已完成 $N$/$M$ 個主題",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini 使用其 Deep Research"
+  },
+  "researchDeepHint": {
+    "message": "來源更好，但每個主題最多可能需要一小時，並會消耗更多方案用量。"
+  },
+  "doesIntake": {
+    "message": "詢問你它需要了解的資訊"
+  },
+  "doesPlan": {
+    "message": "將你的問題分成多個主題"
+  },
+  "doesBrief": {
+    "message": "準備主題"
+  },
+  "doesTogether": {
+    "message": "獨立研究"
+  },
+  "doesReview": {
+    "message": "比較並決定"
+  },
+  "doesEnd": {
+    "message": "撰寫結論"
+  },
+  "nowIntake": {
+    "message": "$A$ 正在考慮開始前應該問你什麼。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ 正在將你的問題分成多個主題。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ 正在重讀所有已知內容，並為大家撰寫說明。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "大家同時研究該主題，彼此看不到對方的回答。"
+  },
+  "nowReview": {
+    "message": "$A$ 正在比較回答、核查來源，並決定報告的內容。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ 正在撰寫所有主題的結論。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "尚未完成：$A$。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "接下來：$A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ 正在回答你。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ 正在將你說的內容加入研究。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "你無需做任何事。只要這台電腦和 Chrome 開著，它就會自動繼續。"
+  },
+  "thinks": {
+    "message": "思考中"
+  },
+  "thinksBrief": {
+    "message": "正在閱讀已知內容"
+  },
+  "thinksTogether": {
+    "message": "正在思考並尋找來源"
+  },
+  "thinksReview": {
+    "message": "正在比較回答"
+  },
+  "liveWrites": {
+    "message": "正在撰寫：$A$ 個詞",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "其分頁沒有動靜已有 $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "其分頁已重新載入：$A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ 小時",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "準備"
+  },
+  "stageTopic": {
+    "message": "主題 $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "主題 $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "按一下即可檢視"
+  },
+  "partPreflight": {
+    "message": "閱讀已知內容"
+  },
+  "partHypotheses": {
+    "message": "提出假設"
+  },
+  "partBrief": {
+    "message": "撰寫說明"
+  },
+  "partFinding": {
+    "message": "確定結果"
+  },
+  "partSources": {
+    "message": "核查來源"
+  },
+  "partOpinions": {
+    "message": "為其他回答評分"
+  },
+  "partSections": {
+    "message": "撰寫報告中自己的部分"
+  },
+  "partQueue": {
+    "message": "檢查後續主題"
+  },
+  "researchFinished": {
+    "message": "研究已完成"
+  },
+  "timeLeft": {
+    "message": "大約還剩 $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "完成第一個主題後即可知道剩餘時間"
+  },
+  "mapTitle": {
+    "message": "研究地圖"
+  },
+  "mapNow": {
+    "message": "前往目前步驟"
+  },
+  "mapAll": {
+    "message": "全部展開"
+  },
+  "mapLess": {
+    "message": "縮小地圖"
+  },
+  "mapMore": {
+    "message": "放大地圖"
+  },
+  "followLink": {
+    "message": "在手機上關注進度"
+  },
+  "followHint": {
+    "message": "你的雲端硬碟中的一份文件，每一步之後都會更新。"
+  },
+  "tabProgress": {
+    "message": "進度"
+  },
+  "reportSoFar": {
+    "message": "目前的報告"
+  },
+  "reportFinal": {
+    "message": "最終報告"
+  },
+  "reportHas": {
+    "message": "目前已知的內容，已研究 $A$/$B$ 個主題。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "報告仍是空的：只有計畫。共 $B$ 個主題，每完成一個，報告就會增加內容。",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "完整結果，已研究 $A$ 個主題。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "寫於 $A$。每個主題完成時自動更新。版本 $B$。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "寫於 $A$。版本 $B$。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "已知內容"
+  },
+  "reportHow": {
+    "message": "如何得出"
+  },
+  "reportProject": {
+    "message": "專案"
+  },
+  "aboutState": {
+    "message": "已發現的內容和剩餘的內容。VALIDATED：證據充分。PROPOSED：很有可能，但來源較少。REJECTED：已排除。"
+  },
+  "aboutSynthesis": {
+    "message": "綜合所有主題，對你問題的回答。"
+  },
+  "aboutProject": {
+    "message": "你的要求，以及由此產生的計畫。"
+  },
+  "aboutQueue": {
+    "message": "仍需研究的主題，最重要的排在最前。"
+  },
+  "aboutTracker": {
+    "message": "每個已完成的主題一行。"
+  },
+  "aboutRules": {
+    "message": "被認定為有效的陳述，以及支持它們的來源。"
+  },
+  "aboutDiscarded": {
+    "message": "研究後被否決的想法，以及原因。"
+  },
+  "aboutNotes": {
+    "message": "該主題的完整工作：假設、來源和評估。"
+  },
+  "aboutJourney": {
+    "message": "結論如何隨各個主題變化。"
+  },
+  "aboutReferences": {
+    "message": "使用過的所有來源。"
+  },
+  "aboutChanges": {
+    "message": "此報告每個版本的變化。"
+  },
+  "topicsWhy": {
+    "message": "$A$ 根據你的問題選擇了主題，並可以更改後續主題。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "未研究"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ 提出了它，但它超出了你的最多主題數，因此沒有研究。要研究它，請在上方提高最多主題數。如果研究已完成，請再增加一個主題後繼續。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "最後一個主題完成後撰寫。"
+  },
+  "yourQuestion": {
+    "message": "你的問題"
+  },
+  "lookAgain": {
+    "message": "再看一次"
+  },
+  "lookAgainAbout": {
+    "message": "重新載入聊天機器人的分頁，並從頭讀取其回答。不會遺失任何內容。"
+  },
+  "reloadTab": {
+    "message": "重新載入其分頁"
+  },
+  "useAsIs": {
+    "message": "直接使用"
+  },
+  "listKinds": {
+    "message": "顯示的房間類型"
+  },
+  "talkAbout": {
+    "message": "向 $A$ 詢問研究情況、更正內容或提出主題",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "在此回答 $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "開啟對話"
+  },
+  "talkClose": {
+    "message": "關閉對話"
+  },
+  "topicEnd": {
+    "message": "主題 $A$ 已完成",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "連續研究"
+  },
+  "goesOnHint": {
+    "message": "無需等你，自動從一個主題進入下一個主題。"
+  },
+  "goesOnYes": {
+    "message": "自動進入下一個主題"
+  },
+  "goesOnNo": {
+    "message": "每個主題後停下來等你"
+  },
+  "noMaximum": {
+    "message": "不限"
+  },
+  "topicAdd": {
+    "message": "新增主題"
+  },
+  "topicAddWhat": {
+    "message": "還應該研究什麼"
+  },
+  "topicAddYes": {
+    "message": "新增"
+  },
+  "tabAnswers": {
+    "message": "回答"
+  },
+  "notYet": {
+    "message": "待辦"
+  },
+  "openAnswer": {
+    "message": "在「回答」中檢視"
+  },
+  "stageFold": {
+    "message": "摺疊步驟"
+  },
+  "stageUnfold": {
+    "message": "展開步驟"
+  },
+  "mapFold": {
+    "message": "摺疊"
+  },
+  "reportTopics": {
+    "message": "逐個主題"
+  },
+  "waitEdit": {
+    "message": "編輯"
+  },
+  "waitDrop": {
+    "message": "移除"
+  },
+  "waitsShort": {
+    "message": "等待傳送"
+  },
+  "waitsGo": {
+    "message": "你繼續後，$A$ 會收到你的訊息。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ 回答完你之後會收到你的訊息。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ 會在主題 $B$ 結束時收到你的訊息。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ 會在準備結束時收到你的訊息。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ 會在結論結束時收到你的訊息。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "它會考慮你的訊息，然後等你。"
+  },
+  "waitsThenOn": {
+    "message": "它會考慮你的訊息，並自動繼續。"
+  },
+  "talkBusy": {
+    "message": "寫給 $A$。它完成手頭的工作後就會收到",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "已暫停：$A$ 需要你的協助",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "中途停止"
+  },
+  "timeLeftHours": {
+    "message": "大約還剩 $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "等待輪到它"
+  },
+  "stepWillShow": {
+    "message": "撰寫時，它的回答會顯示在這裡。"
+  },
+  "pendingAbout": {
+    "message": "尚未開始。它的回答會顯示在這裡。"
+  },
+  "stageDetail": {
+    "message": "檢視詳情"
+  },
+  "freeDone": {
+    "message": "你可以研究更多主題。"
+  },
+  "stoppedAbout": {
+    "message": "缺少的內容會從其聊天中讀取。如果那裡沒有，就會再次提問。"
+  },
+  "freeStopped": {
+    "message": "你可以從中斷處繼續。"
+  },
+  "freeQuestions": {
+    "message": "$A$ 在開始前有問題。請在下方回答，或直接開始。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "計畫已準備好。你可以隨時繼續。如果想更改什麼，請先在下方告訴 $A$。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "主題 $N$ 已完成。你可以隨時繼續。如果想更改什麼，請先在下方告訴 $A$。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "下一個 · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ 無法回答主題 $N$，因此在沒有其意見的情況下繼續了。",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "無法回答"
+  },
+  "guestRemove": {
+    "message": "移除 $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "在此主題中恢復 $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "在整個研究中恢復 $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "恢復"
+  },
+  "guestOut": {
+    "message": "你已將其移除"
+  },
+  "guestOutAbout": {
+    "message": "你已將其從此主題中移除，因此它在這裡不提供意見。"
+  },
+  "guestMark": {
+    "message": "$L$ 的評分：$M$/5",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "要移除 $C$ 嗎？",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "$C$ 正在做的工作將被放棄，$L$ 會使用其他回答繼續。你可以在地圖中恢復它。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ 會保留 $C$ 在此主題中已給出的回答，並且在後續主題中不再詢問它。你可以在地圖中恢復它。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "沒有其他第二意見了：$L$ 將獨自繼續。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "僅在主題 $N$ 中",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "在整個研究中"
+  },
+  "removeNo": {
+    "message": "取消"
+  },
+  "proposalTitle": {
+    "message": "$L$ 建議在沒有 $C$ 的情況下繼續。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "它最近兩次回答的評分：$M$。",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "移除 $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "保留"
+  },
+  "proposalMeanwhile": {
+    "message": "在你決定期間，研究會繼續進行。"
+  },
+  "fileMdAbout": {
+    "message": "Markdown。用 $1 閱讀很方便，免費。"
+  },
+  "fileHtmlAbout": {
+    "message": "可在任何瀏覽器中開啟。"
+  },
+  "filePdfAbout": {
+    "message": "在列印視窗中選擇「另存為 PDF」。"
+  },
+  "fileJsonAbout": {
+    "message": "房間的全部內容，供其他程式使用。"
+  },
+  "fileArsenalAbout": {
+    "message": "$1 將研究轉化為規格說明、計畫和任務。"
+  },
+  "fileBuddyAbout": {
+    "message": "研究可在 $1 中繼續。"
+  },
+  "share": {
+    "message": "分享"
+  },
+  "shareTitle": {
+    "message": "分享此對話"
+  },
+  "shareLooking": {
+    "message": "正在檢視你的雲端硬碟…"
+  },
+  "shareWorking": {
+    "message": "正在建立文件…"
+  },
+  "shareConnect": {
+    "message": "分享的對話是你雲端硬碟中的一份 Google 文件，因此 Roomtalk 需要先獲得存取權。此後，你的房間也會儲存在那裡。"
+  },
+  "shareWarning": {
+    "message": "任何擁有連結的人都可以閱讀你的問題和所有回答，無需登入。Google 可能會向他們顯示你的姓名作為所有者。請確認其中沒有私密內容。"
+  },
+  "shareYes": {
+    "message": "公開並取得連結"
+  },
+  "shareIsPublic": {
+    "message": "任何擁有此連結的人都可以閱讀該對話。"
+  },
+  "shareIsOld": {
+    "message": "任何擁有此連結的人都可以閱讀該對話。之後的回答在你新增之前不會包含在內。"
+  },
+  "shareUpdate": {
+    "message": "加入新回答"
+  },
+  "shareAddress": {
+    "message": "對話連結"
+  },
+  "shareCopy": {
+    "message": "複製"
+  },
+  "shareCopied": {
+    "message": "已複製"
+  },
+  "shareOpen": {
+    "message": "開啟"
+  },
+  "shareStop": {
+    "message": "停止分享"
+  },
+  "shareStopped": {
+    "message": "連結已失效。文件仍保留在你的雲端硬碟中，僅你可見。"
+  },
+  "shareCancel": {
+    "message": "取消"
+  },
+  "shareClose": {
+    "message": "關閉"
+  },
+  "shareNetwork": {
+    "message": "雲端硬碟現在沒有回應。請稍後重試。"
+  },
+  "shareRefused": {
+    "message": "Google 不允許此操作。如果帳號屬於公司或學校，其規定可能禁止公開連結。"
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk 無法確認此對話是否已分享。"
+  },
+  "answerWord": {
+    "message": "回答"
+  },
+  "download": {
+    "message": "下載"
+  },
+  "fileMd": {
+    "message": "文字"
+  },
+  "fileHtml": {
+    "message": "網頁"
+  },
+  "filePdf": {
+    "message": "供列印的文件"
+  },
+  "fileJson": {
+    "message": "資料"
+  },
+  "fileArsenal": {
+    "message": "軟體專案"
+  },
+  "fileBuddy": {
+    "message": "用於繼續研究"
+  },
+  "pageLanguage": {
+    "message": "Roomtalk 的語言"
+  },
+  "languageOfBrowser": {
+    "message": "瀏覽器的語言"
+  }
+}

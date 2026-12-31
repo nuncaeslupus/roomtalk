@@ -7,7 +7,8 @@ import type { ChatEvent, ChatOrder, ReadReply, RoomOrder } from '../shared/messa
 import { LOAD_MS, SILENT_MS } from '#pace';
 import { withCodeRequest } from './code.ts';
 import { busyChatbots, heldBy, heldChatbots } from './held.ts';
-import { PROMPTS } from './prompts.ts';
+import { fill, ROOM_TEXTS } from './languages/index.ts';
+import { promptsIn } from './prompts.ts';
 import { setSkip, takeTurn } from './pace.ts';
 import { changeGuest, droppedSteps, type GuestChange } from './research/guests.ts';
 import { withTime } from './research/progress.ts';
@@ -276,8 +277,8 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
     chat: 'deliver', room: room.id, turn, text: step.sent,
     hasHistory: step.chatId !== null || step.phase === 'sent',
     startedChat: isFirstOfChat(room, step) ? step.chatId : null,
-    askCode: step.codeAskedAgain ? PROMPTS[room.language].codeAgain(`RT-${room.id}-${turn}-done`) : null,
-    askAnswer: step.unanswered ? PROMPTS[room.language].answerAgain(`RT-${room.id}-${turn}-done`) : null,
+    askCode: step.codeAskedAgain ? promptsIn(room.language).codeAgain(`RT-${room.id}-${turn}-done`) : null,
+    askAnswer: step.unanswered ? promptsIn(room.language).answerAgain(`RT-${room.id}-${turn}-done`) : null,
     minutes: answerMinutes(room, step),
     deep: isDeep(room, step),
     acceptAsIs: step.acceptAsIs,
@@ -391,7 +392,7 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     else if (order.order === 'most-topics') await saveRoom({ ...room, limits: { ...room.limits, rounds: order.most } });
     else if (order.order === 'topic') {
       const { rounds } = room.limits;
-      await saveRoom({ ...room, limits: { ...room.limits, rounds: Math.min(NO_MAXIMUM, rounds + 1) }, asks: joined(room.asks, ADD_TOPIC[room.language](order.text.trim())) });
+      await saveRoom({ ...room, limits: { ...room.limits, rounds: Math.min(NO_MAXIMUM, rounds + 1) }, asks: joined(room.asks, fill(ROOM_TEXTS[room.language].addTopic, { topic: order.text.trim() })) });
     } else if (order.order === 'guest') await setGuest(room, order);
     else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
     else if (order.order === 'archive' || order.order === 'restore') await saveRoom({ ...room, archived: order.order === 'archive' });
@@ -409,11 +410,6 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     return room.id;
   });
 }
-
-const ADD_TOPIC = {
-  en: (topic: string): string => `Add this topic to the research: ${topic}`,
-  es: (topic: string): string => `Añade este tema a la investigación: ${topic}`,
-};
 
 const joined = (...texts: (string | undefined)[]): string => texts.filter(Boolean).join('\n\n');
 

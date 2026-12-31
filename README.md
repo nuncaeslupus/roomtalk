@@ -57,9 +57,8 @@ You can also:
 
 - keep your rooms in a folder of your Google Drive;
 - share a conversation with a link, which makes a Google document that anyone with the link can read;
-- download a room to read it, or to go on with it in other tools.
-
-The page is in English and Spanish.
+- download a room to read it, or to go on with it in other tools;
+- use it in 19 languages: Catalan, Chinese (simplified and traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil and Portugal), Spanish, Turkish, Ukrainian and Vietnamese.
 
 ## How it works
 

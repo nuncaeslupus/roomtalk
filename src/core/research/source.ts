@@ -1,5 +1,5 @@
 /** The research as a source file of research-buddy: the complete record, that its own tools can validate, build and go on with. */
-import type { RoomLanguage } from '../code.ts';
+import type { RoomLanguage } from '../languages/index.ts';
 import { BUDDY_VERSION, STARTER } from './framework.ts';
 import type { Change, Finding, Research, Rule } from './research.ts';
 
@@ -104,6 +104,11 @@ function fill(source: string, anchor: string, text: string, from?: string): stri
   return `${source.slice(0, cut).trimEnd()}\n\n${text.trim()}\n\n${source.slice(end)}`.replace(/\n{3,}(?=<!-- @end)/, '\n\n');
 }
 
+const LABELS: Record<RoomLanguage, string> = {
+  ca: 'Català', de: 'Deutsch', en: 'English', es: 'Español', fr: 'Français', hi: 'हिन्दी', id: 'Bahasa Indonesia', it: 'Italiano', ja: '日本語', ko: '한국어', nl: 'Nederlands',
+  pl: 'Polski', pt: 'Português', 'pt-BR': 'Português (Brasil)', tr: 'Türkçe', uk: 'Українська', vi: 'Tiếng Việt', 'zh-CN': '简体中文', 'zh-TW': '繁體中文',
+};
+
 export function sourceOf(research: Research, language: RoomLanguage): string {
   const { project, findings, rules, discarded, changes, sections } = research;
   const known = new Set([...findings, ...rules, ...discarded].map(({ id }) => id));
@@ -121,7 +126,7 @@ title: ${quoted(research.title)}
 subtitle: null
 language:
   code: ${language}
-  label: ${language === 'es' ? 'Español' : 'English'}
+  label: ${LABELS[language]}
 project:
   domain: ${quoted(project.domain || research.title)}
   deliverable_type: ${quoted(project.deliverable || 'document')}

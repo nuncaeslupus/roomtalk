@@ -6,7 +6,7 @@ import { skipsLimits, usedToday } from '../core/pace.ts';
 import { loadRooms, loadWarned } from '../core/store.ts';
 import { nameOf } from '../core/export.ts';
 import { roomTitle } from '../core/title.ts';
-import { t } from '../shared/i18n.ts';
+import { languageTag, t } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { byId, element, offerFile, redraw, toolIcon, typing } from './dom.ts';
@@ -29,7 +29,7 @@ const dayOf = (date: Date): number => new Date(date).setHours(0, 0, 0, 0);
 
 /** Those that need the user first, then those at work, then the finished ones, newest first. */
 export function groupRooms(rooms: Room[], now: Date): { name: string; rooms: Room[] }[] {
-  const day = new Intl.RelativeTimeFormat(chrome.i18n.getUILanguage(), { numeric: 'auto' });
+  const day = new Intl.RelativeTimeFormat(languageTag(), { numeric: 'auto' });
   const groupOf = (room: Room): number => {
     if (room.status === 'paused') return 0;
     if (room.status === 'running' || room.status === 'waiting') return 1;

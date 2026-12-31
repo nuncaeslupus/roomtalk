@@ -5,7 +5,7 @@ import { isOut, type GuestChange } from '../core/research/guests.ts';
 import { leadOf, type Research } from '../core/research/research.ts';
 import { isActive, type Room, type Step } from '../core/room.ts';
 import { nameOf, type ChatbotId } from '../shared/chatbots.ts';
-import { t, type MessageKey } from '../shared/i18n.ts';
+import { languageTag, t, type MessageKey } from '../shared/i18n.ts';
 import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
 import { bubble, byId, element, redraw, typing } from './dom.ts';
 import { isForUser } from './status.ts';
@@ -21,8 +21,7 @@ const LEAST_ZOOM = 0.3;
 /** With more topics than these, those that are done and those to come share a box. */
 const MOST_BOXES = 6;
 
-const language = (): string => chrome.i18n.getUILanguage();
-export const listOf = (names: string[]): string => new Intl.ListFormat(language()).format(names);
+export const listOf = (names: string[]): string => new Intl.ListFormat(languageTag()).format(names);
 
 /** What the pages of the chatbots told since this page is open. */
 const live = new Map<string, { at: number; says: string | null; text: string }>();
@@ -46,7 +45,7 @@ export function activityOf(room: Room, step: Step, phase: PhaseName | undefined)
   const words = known?.text.split(/\s+/).filter(Boolean).length ?? 0;
   if (known && Date.now() - known.at > SILENT_MS) return t('liveSilent', spanText(Math.floor((Date.now() - known.at) / 60_000)));
   if (known?.says) return known.says;
-  return words ? t('liveWrites', words.toLocaleString(language())) : t(phase ? THINKS[phase] : 'thinks');
+  return words ? t('liveWrites', words.toLocaleString(languageTag())) : t(phase ? THINKS[phase] : 'thinks');
 }
 
 export const stageName = ({ id, number }: Stage): string => (id === 'plan' ? t('stagePlan') : id === 'end' ? t('researchSynthesis') : t('stageTopic', String(number)));
@@ -108,7 +107,7 @@ function askRemove(room: Room, stage: Stage, chatbot: ChatbotId, isAnswered: boo
   dialog.showModal();
 }
 
-export const markText = (mark: number, lead: string): string => t('guestMark', mark.toLocaleString(language()), lead);
+export const markText = (mark: number, lead: string): string => t('guestMark', mark.toLocaleString(languageTag()), lead);
 
 function drawTask({ name }: Phase, { chatbot, step, state, isOut, mark }: Task, lead: string, pick: () => void, side: HTMLElement | null): HTMLElement {
   if (isOut) return element('div', 'task is-left is-out', element('span', 'who', element('i', 'mark'), bubble(chatbot), nameOf(chatbot)), element('small', '', t('guestOut')), ...(side ? [side] : []));

@@ -89,7 +89,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 - Only the owner can publish a release, from the main branch, with keys kept apart from the checks.
 - A security page says how to report a problem privately.
 
-**Languages.** Every visible text lives in translation files from the first line of code, starting with English and Spanish. A room has its own language for the messages it sends. Plugins must recognise a site whatever language the site is shown in.
+**Languages.** Every visible text lives in translation files from the first line of code, in 19 languages (`src/_locales`). The page follows the browser's language, unless the user picks another in the settings. A room has its own language for the messages it sends. Plugins must recognise a site whatever language the site is shown in.
 
 **Browsers.** One codebase for Chrome, Edge and Firefox. Chrome is tested first. Firefox needs a different Google sign-in, so sign-in stays inside the Drive plugin.
 
@@ -134,7 +134,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 - [ ] The joined files from five Research topics pass `research-buddy validate --prior`
 - [ ] `unreviewed_permission_changes == 0`: a test pull request that adds a site or permission fails its checks
 - [ ] `sends_after_site_warning == 0` in a test page that shows one
-- [ ] `untranslated_visible_texts == 0` in English and Spanish, checked automatically
+- [ ] `untranslated_visible_texts == 0` in every language, checked automatically
 
 ## 2. Systems & Impact
 
@@ -301,6 +301,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-91 | Changes D-85: every kind of room has the width of a research, 68rem. From three answers on, Compare puts them two by two | agreed | 2026-12-31 |
 | D-92 | New room always shows a notice next to its options: Roomtalk only saves copying and pasting, it is not for big jobs or for spending many tokens, it has its own limits, and an account can be limited or closed. When the limits are skipped, the notice says so | agreed | 2026-12-31 |
 | D-93 | The line to write to the lead of a research has its own place under the page: what scrolls ends above it, and it never covers anything | agreed | 2026-12-31 |
+| D-94 | The page is in the 19 languages of AI Chats Exporter, by the browser's or picked in the settings. The room language offers the same 19, and what Roomtalk writes to the chatbots is translated too | proposed | 2026-12-31 |
 
 ---
 

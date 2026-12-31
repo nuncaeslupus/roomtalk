@@ -1,5 +1,5 @@
-import type { RoomLanguage } from '../core/code.ts';
-import { t } from '../shared/i18n.ts';
+import { ROOM_LANGUAGES, roomLanguageOf, type RoomLanguage } from '../core/languages/index.ts';
+import { languageTag, PAGE_LANGUAGES, pageLanguage, setPageLanguage, t } from '../shared/i18n.ts';
 import { byId } from './dom.ts';
 
 const KEY = 'language';
@@ -12,18 +12,39 @@ export async function roomLanguage(question: string): Promise<RoomLanguage> {
   const chosen = await choice();
   if (chosen !== 'question') return chosen;
   if (/[¿¡ñ]/i.test(question)) return 'es';
+  const own = roomLanguageOf(languageTag());
   const { isReliable, languages } = await chrome.i18n.detectLanguage(question);
-  const [first] = languages;
-  if (first?.language === 'es' || first?.language === 'en') return first.language;
-  // A question in a third language gets English; one too short to know, the language of the browser.
-  if (isReliable) return 'en';
-  return chrome.i18n.getUILanguage().startsWith('es') ? 'es' : 'en';
+  const found = languages[0]?.language;
+  // Portuguese is found without its country, which the browser knows.
+  if (found && own?.split('-')[0] === found && found !== 'zh') return own;
+  if (found && (isReliable || found === 'es' || found === 'en')) return roomLanguageOf(found) ?? 'en';
+  // Too short to know: the language of the user. One that Roomtalk does not have gets English.
+  return isReliable ? 'en' : own ?? 'en';
+}
+
+/** Each language says its own name, so that anybody finds theirs. */
+const nameOf = (tag: string): string => {
+  const name = new Intl.DisplayNames(tag, { type: 'language' }).of(tag) ?? tag;
+  return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
+};
+
+function fillLanguages(select: HTMLSelectElement, first: [value: string, text: string], languages: string[]): void {
+  select.replaceChildren(new Option(first[1], first[0]), ...languages.map((language) => {
+    const tag = language.replace('_', '-');
+    const option = new Option(nameOf(tag), language);
+    option.lang = tag;
+    return option;
+  }));
 }
 
 export function setUpLanguage(): void {
-  const select = byId<HTMLSelectElement>('language');
-  const names = new Intl.DisplayNames(chrome.i18n.getUILanguage(), { type: 'language' });
-  for (const option of select.options) option.textContent = option.value === 'question' ? t('languageOfQuestion') : names.of(option.value) ?? option.value;
-  void choice().then((chosen) => (select.value = chosen));
-  select.addEventListener('change', () => void chrome.storage.local.set({ [KEY]: select.value }));
+  const page = byId<HTMLSelectElement>('page-language');
+  fillLanguages(page, ['auto', t('languageOfBrowser')], PAGE_LANGUAGES);
+  void pageLanguage().then((chosen) => (page.value = chosen));
+  page.addEventListener('change', () => void setPageLanguage(page.value).then(() => location.reload()));
+
+  const room = byId<HTMLSelectElement>('language');
+  fillLanguages(room, ['question', t('languageOfQuestion')], ROOM_LANGUAGES);
+  void choice().then((chosen) => (room.value = chosen));
+  room.addEventListener('change', () => void chrome.storage.local.set({ [KEY]: room.value }));
 }

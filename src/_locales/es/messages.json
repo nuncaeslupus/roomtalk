@@ -1571,5 +1571,7 @@
   },
   "fileBuddy": {
     "message": "Para seguir investigando"
-  }
+  },
+  "pageLanguage": { "message": "Idioma de Roomtalk" },
+  "languageOfBrowser": { "message": "Idioma del navegador" }
 }

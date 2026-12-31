@@ -1,5 +1,6 @@
 import type { ChatbotId } from '../shared/chatbots.ts';
-import { newRoomId, type CodeStatus, type RoomLanguage } from './code.ts';
+import { newRoomId, type CodeStatus } from './code.ts';
+import type { RoomLanguage } from './languages/index.ts';
 
 export type ToolId = 'conversation' | 'compare' | 'research';
 

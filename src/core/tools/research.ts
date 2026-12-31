@@ -1,3 +1,4 @@
+import { fill, ROOM_TEXTS } from '../languages/index.ts';
 import { nameOf } from '../../shared/chatbots.ts';
 import { checkBrief, checkPlan, checkReview, checkSource, knownOf, opinionNames } from '../research/checks.ts';
 import {
@@ -9,11 +10,6 @@ import { documentOf, sourceOf } from '../research/source.ts';
 import { NO_MAXIMUM, type ResearchPart, type Room, type Step } from '../room.ts';
 import { withoutPictures } from './pictures.ts';
 import type { NextMessage, Tool } from './types.ts';
-
-const CHAT_TITLE = {
-  en: (title: string, topic: number, isGuest: boolean): string => `Title of this chat: ${topic ? `Topic ${topic}` : 'Conclusions'} · ${title}${isGuest ? ' (second opinion)' : ''}`,
-  es: (title: string, topic: number, isGuest: boolean): string => `Título de este chat: ${topic ? `Tema ${topic}` : 'Conclusiones'} · ${title}${isGuest ? ' (segunda opinión)' : ''}`,
-};
 
 const OPEN_END = '\n\nThe user set no maximum of topics: the research ends when the table in RT-QUEUE is empty. Keep in it only the topics that the question of the user still needs.';
 
@@ -62,7 +58,8 @@ export const research: Tool = {
       const isNew = !room.steps.some((step) => step.chat === chat) && chat !== PLAN;
       if (!isNew) return '';
       const number = started.findIndex(({ id }) => id === place) + 1 || started.length + 1;
-      return `${CHAT_TITLE[room.language](readResearch(room).title, place ? number : 0, part === 'opinion')}\n\n`;
+      const say = ROOM_TEXTS[room.language];
+      return `${fill(place ? say.chatTopic : say.chatEnd, { n: number, title: readResearch(room).title })}${part === 'opinion' ? ` ${say.chatGuest}` : ''}\n\n`;
     };
     const message = (part: ResearchPart, chat: string, text: string, chatbot = lead): NextMessage[] => [{ part, chat, chatbot, text: named(part, chat) + text, round: started.length }];
     const end = room.steps.at(-1);

@@ -16,6 +16,18 @@ describe('the letters of the answers in what a judge writes', () => {
     ['A is the best because it is short.', '[A] is the best because it is short.'],
     ['A and B agree. C: too short', '[A] and [B] agree. [C]: too short'],
     ['Answers A, B, and C', 'Answers [A], [B], and [C]'],
+    ['La resposta A és la millor', 'La resposta [A] és la millor'],
+    ['Antwort A und B', 'Antwort [A] und [B]'],
+    ['Antwoord A en B', 'Antwoord [A] en [B]'],
+    ['Odpowiedź A jest najlepsza', 'Odpowiedź [A] jest najlepsza'],
+    ['Відповідь A найкраща', 'Відповідь [A] найкраща'],
+    ['Jawaban A dan B', 'Jawaban [A] dan [B]'],
+    ['Câu trả lời A tốt nhất', 'Câu trả lời [A] tốt nhất'],
+    ['जवाब A और B', 'जवाब [A] और [B]'],
+    ["Yanıt A'nın", "Yanıt [A]'nın"],
+    ['回答Aが最も良い。回答 B は短い', '回答[A]が最も良い。回答 [B] は短い'],
+    ['답변 A가 가장 좋습니다', '답변 [A]가 가장 좋습니다'],
+    ['因为回答A和B很好', '因为回答[A]和[B]很好'],
   ])('test_letters_found: %s', (text, expected) => expect(marked(text)).toBe(expected));
 
   test.each([

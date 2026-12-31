@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "Els chatbots d'IA parlen entre ells en sales que tu controles."
+  },
+  "openRoomtalk": {
+    "message": "Obre Roomtalk"
+  },
+  "checkTitle": {
+    "message": "Comprova les pàgines dels chatbots"
+  },
+  "checkIntro": {
+    "message": "Fes-ho servir quan Roomtalk no reconegui la pàgina d'un chatbot. Envia una pregunta de prova, mira com canvia la pàgina i fa un fitxer que ajuda a arreglar Roomtalk. Triga més o menys un minut."
+  },
+  "checkLogin": {
+    "message": "Abans, inicia la sessió en aquell chatbot en aquest navegador."
+  },
+  "checkSends": {
+    "message": "El xat s'obre en una pestanya al costat d'aquesta i es tanca quan acaba."
+  },
+  "checkTerms": {
+    "message": "Les condicions d'aquests llocs poden restringir l'ús automàtic, i un compte podria quedar limitat o bloquejat. En prémer el botó de començar, acceptes aquest risc per a aquest missatge."
+  },
+  "checkStart": {
+    "message": "Comença la comprovació"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: obrint un xat nou",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: escrivint la pregunta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: no he pogut enviar la pregunta. Envia-la tu a la pestanya que ara és oberta. Si el quadre és buit, escriu qualsevol cosa que inclogui RT-test-1-done.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: esperant la resposta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: acabat",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: no ha pogut acabar. El fitxer ajuda igualment.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "El fitxer està a punt"
+  },
+  "resultMasked": {
+    "message": "Conté l'estructura de les pàgines. Cada paraula se substitueix per una x, tret de les de la pregunta de prova, i se'n treuen les adreces dels xats. No hi ha ni els teus xats antics ni el teu nom."
+  },
+  "resultDownload": {
+    "message": "Baixa el fitxer"
+  },
+  "roomTitle": {
+    "message": "Sala nova"
+  },
+  "roomQuestion": {
+    "message": "Escriu aquí la teva pregunta"
+  },
+  "roomFirst": {
+    "message": "Comença"
+  },
+  "roomLanguage": {
+    "message": "Idioma dels missatges"
+  },
+  "roomTerms": {
+    "message": "Entenc que les condicions d'aquests llocs poden restringir l'ús automàtic, i que un compte podria quedar limitat o bloquejat."
+  },
+  "noticeTitle": {
+    "message": "Roomtalk només t'estalvia copiar i enganxar una vegada i una altra"
+  },
+  "noticeWhat": {
+    "message": "No està fet per automatitzar grans feines ni per gastar molts tokens."
+  },
+  "noticeLimits": {
+    "message": "Té els seus propis límits per no abusar dels teus plans: $GAP$ segons entre missatges i $MAX$ missatges en 24 hores per a cada chatbot.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "Has desactivat la pausa i el màxim diari a la Configuració, sota la teva responsabilitat."
+  },
+  "noticeRisk": {
+    "message": "Fins i tot amb un ús lleuger, un lloc pot limitar o tancar el teu compte."
+  },
+  "roomStart": {
+    "message": "Comença"
+  },
+  "roomStop": {
+    "message": "Atura"
+  },
+  "roomContinue": {
+    "message": "Continua"
+  },
+  "roomVisible": {
+    "message": "Roomtalk parla amb els chatbots en altres pestanyes d'aquesta finestra. Deixa-les obertes: es tanquen soles al final."
+  },
+  "roomRunning": {
+    "message": "Treballant"
+  },
+  "roomDone": {
+    "message": "Acabada"
+  },
+  "roomStopped": {
+    "message": "Aturada"
+  },
+  "stepWaiting": {
+    "message": "Responent"
+  },
+  "pauseLogin": {
+    "message": "Inicia la sessió a $CHATBOT$ i després continua.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "Has arribat al límit d'ús de $CHATBOT$. Continua quan es restableixi.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ vol comprovar que ets una persona. Respon-hi a la seva pestanya i després continua.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ mostra un avís. Llegeix-lo a la seva pestanya abans de decidir si continues.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk no reconeix la pàgina de $CHATBOT$. Mira'n la pestanya i després continua.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "Ha trigat massa. L'últim era $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "La resposta de $CHATBOT$ pot estar incompleta, i per això no s'ha passat als altres. «Torna a mirar» en recarrega la pestanya. També la pots fer servir tal com està.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ diu que no pot respondre. Continua segueix sense ell.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "S'ha tancat la pestanya de $CHATBOT$. Continua torna a obrir el xat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "Baixa un informe de les sales"
+  },
+  "resultShow": {
+    "message": "Mira què hi ha"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk crea la seva pròpia carpeta al teu Drive, i la pots moure o canviar-li el nom. No pot veure els teus altres fitxers."
+  },
+  "driveCancelled": {
+    "message": "Google no ha donat accés. Ho pots tornar a provar."
+  },
+  "driveChoose": {
+    "message": "Fes servir una altra carpeta meva"
+  },
+  "toolTitle": {
+    "message": "Què en fan"
+  },
+  "toolCompare": {
+    "message": "Comparar"
+  },
+  "toolCompareHint": {
+    "message": "Respostes de costat"
+  },
+  "toolConversation": {
+    "message": "Debatre"
+  },
+  "toolConversationHint": {
+    "message": "Es responen per torns"
+  },
+  "roomEvaluator": {
+    "message": "Jutja la millor resposta amb"
+  },
+  "roomRounds": {
+    "message": "Rondes com a màxim"
+  },
+  "evaluatorTitle": {
+    "message": "Jutjat per $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "Cerca a les teves sales"
+  },
+  "listArchived": {
+    "message": "Mostra també les arxivades"
+  },
+  "listEmpty": {
+    "message": "Aquí no hi ha cap sala."
+  },
+  "roomWaiting": {
+    "message": "Esperant el seu torn"
+  },
+  "roomPaused": {
+    "message": "En pausa"
+  },
+  "roomArchive": {
+    "message": "Arxiva"
+  },
+  "roomRestore": {
+    "message": "Treu de l'arxiu"
+  },
+  "roomDelete": {
+    "message": "Suprimeix"
+  },
+  "deleteTitle": {
+    "message": "Vols suprimir aquesta sala?"
+  },
+  "deleteText": {
+    "message": "Se suprimeix de Roomtalk, i la seva carpeta va a la paperera del teu Drive si s'hi havia desat. Els xats es queden als llocs dels chatbots. Si l'havies compartida, l'enllaç deixa de funcionar."
+  },
+  "deleteYes": {
+    "message": "Suprimeix"
+  },
+  "deleteNo": {
+    "message": "Conserva-la"
+  },
+  "stepNoAnswer": {
+    "message": "Encara sense resposta"
+  },
+  "pauseUnsure": {
+    "message": "Chrome s'ha tancat mentre el missatge anava cap a $CHATBOT$. Si no el veus als teus xats d'allà, Continua l'envia en un xat nou.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ ha mostrat un avís, i per això cap sala no li envia res. Llegeix primer l'avís al seu lloc.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "Torna a fer servir $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Connecta amb Google Drive"
+  },
+  "driveDisconnect": {
+    "message": "Desconnecta"
+  },
+  "driveOff": {
+    "message": "Sense connexió: les sales només són en aquest navegador."
+  },
+  "driveOnChosen": {
+    "message": "Connectat. Les sales es desen a la carpeta que has triat."
+  },
+  "driveOnOwn": {
+    "message": "Connectat. Les sales es desen a la carpeta Roomtalk."
+  },
+  "driveSignIn": {
+    "message": "Google demana que tornis a connectar-te. Fins aleshores, les sales es queden en aquest navegador."
+  },
+  "driveFull": {
+    "message": "El teu Drive és ple, i per això algunes sales només són en aquest navegador."
+  },
+  "driveProblem": {
+    "message": "Algunes sales no s'han pogut desar. Roomtalk ho torna a provar tot sol."
+  },
+  "savedInDrive": {
+    "message": "Desada a Drive"
+  },
+  "savingInDrive": {
+    "message": "Desant a Drive"
+  },
+  "savedNowhere": {
+    "message": "Només en aquest navegador"
+  },
+  "roomFetching": {
+    "message": "Llegint-la de Drive"
+  },
+  "roomNotFetched": {
+    "message": "No s'ha pogut llegir de Drive. Mira la Configuració."
+  },
+  "driveGone": {
+    "message": "No es troba la carpeta de Drive, i per això algunes sales només són en aquest navegador. Torna a connectar."
+  },
+  "driveClosed": {
+    "message": "Google no deixa que Roomtalk desi en aquesta carpeta. En lloc d'això, pots moure-hi a dins la carpeta Roomtalk."
+  },
+  "tabSettings": {
+    "message": "Configuració"
+  },
+  "helpTitle": {
+    "message": "Si alguna cosa falla"
+  },
+  "roomSummaryHint": {
+    "message": "L'informe diu què va passar a cada pas i quant va trigar. No hi ha cap de les teves preguntes ni respostes."
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ té la pregunta però no respon. Continua la torna a fer en un xat nou.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "En espera: $CHATBOT$ et necessita abans. Mira la sala en pausa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "Què vols preguntar?"
+  },
+  "chatbotsTitle": {
+    "message": "Chatbots"
+  },
+  "optionsTitle": {
+    "message": "Opcions"
+  },
+  "toolResearch": {
+    "message": "Investigar"
+  },
+  "toolResearchHint": {
+    "message": "Tema per tema, a fons"
+  },
+  "roomMinimum": {
+    "message": "Tria almenys dos chatbots."
+  },
+  "roomLanguageHint": {
+    "message": "L'idioma del que Roomtalk afegeix a les teves preguntes."
+  },
+  "roomMore": {
+    "message": "Més accions"
+  },
+  "roomRound": {
+    "message": "Ronda $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "Obre el xat"
+  },
+  "openTab": {
+    "message": "Obre la pestanya de $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "Et necessita"
+  },
+  "groupActive": {
+    "message": "Treballant"
+  },
+  "groupOlder": {
+    "message": "Anteriors"
+  },
+  "driveConnectShort": {
+    "message": "Connecta"
+  },
+  "driveOffShort": {
+    "message": "Sincronitza les sales amb Drive"
+  },
+  "driveOffWhy": {
+    "message": "Ara només es desen en aquest navegador, i les podries perdre."
+  },
+  "roomConclusion": {
+    "message": "Escriu la conclusió amb"
+  },
+  "conclusionTitle": {
+    "message": "Conclusió de $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "Mostra'n més"
+  },
+  "seeLess": {
+    "message": "Mostra'n menys"
+  },
+  "roomsInDrive": {
+    "message": "Sales desades a Drive"
+  },
+  "roomArchived": {
+    "message": "Arxivada"
+  },
+  "questionMissing": {
+    "message": "Escriu primer la pregunta."
+  },
+  "termsMissing": {
+    "message": "Marca primer la casella de dalt."
+  },
+  "foldAnswer": {
+    "message": "Plega"
+  },
+  "unfoldAnswer": {
+    "message": "Desplega"
+  },
+  "foldAll": {
+    "message": "Plega-ho tot"
+  },
+  "unfoldAll": {
+    "message": "Desplega-ho tot"
+  },
+  "sideWidth": {
+    "message": "Amplada del tauler lateral"
+  },
+  "languageOfQuestion": {
+    "message": "Idioma de la pregunta"
+  },
+  "researchLead": {
+    "message": "Dirigeix la investigació amb"
+  },
+  "researchTopics": {
+    "message": "Temes com a màxim"
+  },
+  "researchPlan": {
+    "message": "Pla"
+  },
+  "researchBrief": {
+    "message": "Preparació del tema"
+  },
+  "researchOpinion": {
+    "message": "Investigació independent"
+  },
+  "researchReview": {
+    "message": "Comparació i decisió"
+  },
+  "researchSynthesis": {
+    "message": "Conclusions"
+  },
+  "researchTopic": {
+    "message": "Tema $N$ de $M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "Has arribat al límit d'ús de $CHATBOT$. Roomtalk continua tot sol ($WHEN$) si Chrome és obert.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ no ha acceptat el missatge, que és molt llarg. Continua ho torna a provar. Si torna a fallar, fes servir un altre chatbot per dirigir.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "Té preguntes per a tu"
+  },
+  "researchYourTurn": {
+    "message": "T'espera"
+  },
+  "researchAsksFirst": {
+    "message": "Deixa que em pregunti abans de començar"
+  },
+  "researchLeadHint": {
+    "message": "Qui dirigeix llegeix tota la investigació a cada tema. Gemini sense un pla de pagament pot oblidar part d'una de llarga."
+  },
+  "researchStateDone": {
+    "message": "Fet"
+  },
+  "researchStateNow": {
+    "message": "En curs"
+  },
+  "researchStateLeft": {
+    "message": "Pendent"
+  },
+  "researchIndex": {
+    "message": "Parts de la investigació"
+  },
+  "researchCheck": {
+    "message": "Correccions"
+  },
+  "researchQuestions": {
+    "message": "Preguntes"
+  },
+  "researchDirections": {
+    "message": "Les teves indicacions"
+  },
+  "researchTalk": {
+    "message": "Parla amb $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "Pregunta sobre els resultats, corregeix-los o proposa temes. El que acordeu entra a la investigació quan continua, i també el que escriguis directament al seu xat."
+  },
+  "researchTalkQuestions": {
+    "message": "Respon aquí sota o directament al seu xat. També pots començar sense respondre."
+  },
+  "researchYou": {
+    "message": "Tu"
+  },
+  "researchSend": {
+    "message": "Envia"
+  },
+  "researchBegin": {
+    "message": "Comença la investigació"
+  },
+  "researchGoOn": {
+    "message": "Continua la investigació"
+  },
+  "researchMoreTopics": {
+    "message": "Més temes com a màxim"
+  },
+  "researchProblems": {
+    "message": "Les comprovacions automàtiques encara troben això:"
+  },
+  "researchUnread": {
+    "message": "No s'ha pogut tornar a llegir el xat, i pot faltar el que hi has escrit."
+  },
+  "researchNoReport": {
+    "message": "L'informe comença quan el pla està a punt."
+  },
+  "researchPending": {
+    "message": "Comença quan s'acaben els temes anteriors."
+  },
+  "researchAnswerYou": {
+    "message": "Resposta per a tu"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk ha enviat a $C$ el seu màxim d'un dia. Aquest límit hi és expressament, per fer servir el teu compte amb cura. Continua tot sol ($W$) si Chrome és obert.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Com fa servir Roomtalk els teus comptes"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk només s'estalvia la part pesada: canviar de pestanya, copiar i enganxar entre xats. És gairebé com fer-ho a mà, amb els teus comptes i al teu navegador. No està fet per automatitzar grans feines, per gastar molts tokens ni per a scripts, i per això té límits per disseny:"
+  },
+  "carefulOne": {
+    "message": "Cada chatbot respon a una sala cada vegada. Les altres sales l'esperen i continuen amb la resta."
+  },
+  "carefulGap": {
+    "message": "Almenys $N$ segons entre dos missatges al mateix chatbot.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "$N$ missatges com a màxim a cada chatbot en 24 hores, comptant totes les sales.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "Si un lloc mostra un límit d'ús, una comprovació humana o un avís, Roomtalk s'atura. Mai no intenta esquivar-los, i no es fa passar per una persona."
+  },
+  "carefulWhy": {
+    "message": "Mantenen un ús ocasional i eviten carregar els llocs."
+  },
+  "carefulRisk": {
+    "message": "Tot i així, les condicions d'alguns llocs no permeten l'ús automàtic, encara que sigui lleuger. Poden limitar o tancar un compte, i en el cas de Gemini pot ser tot el teu compte de Google. Fes servir comptes dels quals puguis prescindir. Si te'n bloquegen un, el lloc té una manera de reclamar."
+  },
+  "carefulUsed": {
+    "message": "Enviats en les últimes 24 hores: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Com fa servir Roomtalk els teus comptes"
+  },
+  "carefulSkip": {
+    "message": "Omet la pausa i el màxim del dia, sota la meva responsabilitat"
+  },
+  "carefulSee": {
+    "message": "Mostra els límits"
+  },
+  "researchStudy": {
+    "message": "Investigació independent"
+  },
+  "researchNow": {
+    "message": "Progrés de la investigació"
+  },
+  "researchTopicList": {
+    "message": "Contingut"
+  },
+  "researchStateHeld": {
+    "message": "En pausa"
+  },
+  "researchJustNow": {
+    "message": "menys d'1 min"
+  },
+  "researchQueued": {
+    "message": "esperant el seu torn"
+  },
+  "researchNobody": {
+    "message": "Esperant un chatbot que està ocupat en una altra sala."
+  },
+  "researchMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "$N$ de $M$ temes acabats",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini fa servir la seva Deep Research"
+  },
+  "researchDeepHint": {
+    "message": "Millors fonts, però fins a una hora per tema, i gasta més del teu pla."
+  },
+  "doesIntake": {
+    "message": "Et pregunta el que necessita saber"
+  },
+  "doesPlan": {
+    "message": "Divideix la pregunta en temes"
+  },
+  "doesBrief": {
+    "message": "Prepara el tema"
+  },
+  "doesTogether": {
+    "message": "Investigació independent"
+  },
+  "doesReview": {
+    "message": "Compara i decideix"
+  },
+  "doesEnd": {
+    "message": "Escriu les conclusions"
+  },
+  "nowIntake": {
+    "message": "$A$ mira què t'hauria de preguntar abans de començar.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ divideix la teva pregunta en temes.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ rellegeix tot el que se sap i escriu les instruccions per a tothom.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "tots investiguen el tema alhora, sense veure les respostes dels altres."
+  },
+  "nowReview": {
+    "message": "$A$ compara les respostes, comprova les fonts i decideix què va a l'informe.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ escriu les conclusions de tots els temes.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "Falta que acabi: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "Després d'això, $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ t'està responent.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ afegeix a la investigació el que has dit.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "No has de fer res. Continua tot sol mentre aquest ordinador i Chrome estiguin en marxa."
+  },
+  "thinks": {
+    "message": "Pensant"
+  },
+  "thinksBrief": {
+    "message": "Llegint el que se sap"
+  },
+  "thinksTogether": {
+    "message": "Pensant i cercant fonts"
+  },
+  "thinksReview": {
+    "message": "Comparant les respostes"
+  },
+  "liveWrites": {
+    "message": "Escrivint: $A$ paraules",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "Sense notícies de la seva pestanya des de fa $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "S'ha recarregat la pestanya: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ h",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "Preparació"
+  },
+  "stageTopic": {
+    "message": "Tema $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "Temes $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "Fes clic per veure'ls"
+  },
+  "partPreflight": {
+    "message": "Llegeix el que se sap"
+  },
+  "partHypotheses": {
+    "message": "Planteja les hipòtesis"
+  },
+  "partBrief": {
+    "message": "Escriu les instruccions"
+  },
+  "partFinding": {
+    "message": "Decideix el resultat"
+  },
+  "partSources": {
+    "message": "Comprova les fonts"
+  },
+  "partOpinions": {
+    "message": "Valora les altres respostes"
+  },
+  "partSections": {
+    "message": "Escriu la seva part de l'informe"
+  },
+  "partQueue": {
+    "message": "Revisa els temes següents"
+  },
+  "researchFinished": {
+    "message": "La investigació ha acabat"
+  },
+  "timeLeft": {
+    "message": "queden uns $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "el temps que queda se sap després del primer tema"
+  },
+  "mapTitle": {
+    "message": "Mapa de la investigació"
+  },
+  "mapNow": {
+    "message": "Ves al pas actual"
+  },
+  "mapAll": {
+    "message": "Desplega-ho tot"
+  },
+  "mapLess": {
+    "message": "Fes el mapa més petit"
+  },
+  "mapMore": {
+    "message": "Fes el mapa més gran"
+  },
+  "followLink": {
+    "message": "Segueix-ho des del mòbil"
+  },
+  "followHint": {
+    "message": "Un document al teu Drive que canvia després de cada pas."
+  },
+  "tabProgress": {
+    "message": "Progrés"
+  },
+  "reportSoFar": {
+    "message": "Informe fins ara"
+  },
+  "reportFinal": {
+    "message": "Informe final"
+  },
+  "reportHas": {
+    "message": "El que se sap fins ara, amb $A$ de $B$ temes investigats.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "L'informe encara és buit: només hi ha el pla. Creix quan s'acaba cadascun dels $B$ temes.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "El resultat complet, amb $A$ temes investigats.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "Escrit: $A$. S'actualitza sol quan s'acaba cada tema. Versió $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "Escrit: $A$. Versió $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "Què se sap"
+  },
+  "reportHow": {
+    "message": "Com s'ha trobat"
+  },
+  "reportProject": {
+    "message": "El projecte"
+  },
+  "aboutState": {
+    "message": "Què s'ha trobat i què falta. VALIDATED: ben provat. PROPOSED: probable, amb poques fonts. REJECTED: descartat."
+  },
+  "aboutSynthesis": {
+    "message": "La resposta a la teva pregunta, a partir de tots els temes."
+  },
+  "aboutProject": {
+    "message": "El que vas demanar i el pla que en va sortir."
+  },
+  "aboutQueue": {
+    "message": "Temes que falta investigar, el més important primer."
+  },
+  "aboutTracker": {
+    "message": "Una línia per cada tema acabat."
+  },
+  "aboutRules": {
+    "message": "Afirmacions acceptades com a vàlides, amb les fonts que les sostenen."
+  },
+  "aboutDiscarded": {
+    "message": "Idees que es van estudiar i rebutjar, i per què."
+  },
+  "aboutNotes": {
+    "message": "El treball complet d'aquest tema: hipòtesis, fonts i avaluació."
+  },
+  "aboutJourney": {
+    "message": "Com van canviar les conclusions d'un tema a l'altre."
+  },
+  "aboutReferences": {
+    "message": "Totes les fonts utilitzades."
+  },
+  "aboutChanges": {
+    "message": "Què ha canviat en cada versió d'aquest informe."
+  },
+  "topicsWhy": {
+    "message": "$A$ ha triat els temes a partir de la teva pregunta i pot canviar els que falten.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "No investigat"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ el va proposar, però supera el teu màxim de temes i no s'ha investigat. Per investigar-lo, apuja el màxim aquí dalt. Si la investigació ha acabat, continua amb un tema més.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "S'escriuen quan s'acaba l'últim tema."
+  },
+  "yourQuestion": {
+    "message": "La teva pregunta"
+  },
+  "lookAgain": {
+    "message": "Torna a mirar"
+  },
+  "lookAgainAbout": {
+    "message": "Recarrega la pestanya del chatbot i en llegeix la resposta des del principi. No es perd res."
+  },
+  "reloadTab": {
+    "message": "Recarrega'n la pestanya"
+  },
+  "useAsIs": {
+    "message": "Fes-la servir tal com està"
+  },
+  "listKinds": {
+    "message": "Tipus de sala que es mostren"
+  },
+  "talkAbout": {
+    "message": "Pregunta a $A$ sobre la investigació, corregeix-la o proposa un tema",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "Respon a $A$ aquí",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "Obre la conversa"
+  },
+  "talkClose": {
+    "message": "Tanca la conversa"
+  },
+  "topicEnd": {
+    "message": "Tema $A$ acabat",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "Investigació contínua"
+  },
+  "goesOnHint": {
+    "message": "Passa d'un tema al següent sense esperar-te."
+  },
+  "goesOnYes": {
+    "message": "Passa sola al tema següent"
+  },
+  "goesOnNo": {
+    "message": "S'atura després de cada tema i t'espera"
+  },
+  "noMaximum": {
+    "message": "Sense màxim"
+  },
+  "topicAdd": {
+    "message": "Afegeix un tema"
+  },
+  "topicAddWhat": {
+    "message": "Què més s'hauria d'investigar"
+  },
+  "topicAddYes": {
+    "message": "Afegeix"
+  },
+  "tabAnswers": {
+    "message": "Respostes"
+  },
+  "notYet": {
+    "message": "Pendent"
+  },
+  "openAnswer": {
+    "message": "Mostra-la a Respostes"
+  },
+  "stageFold": {
+    "message": "Plega els passos"
+  },
+  "stageUnfold": {
+    "message": "Desplega els passos"
+  },
+  "mapFold": {
+    "message": "Plega"
+  },
+  "reportTopics": {
+    "message": "Tema per tema"
+  },
+  "waitEdit": {
+    "message": "Edita"
+  },
+  "waitDrop": {
+    "message": "Treu"
+  },
+  "waitsShort": {
+    "message": "Pendent d'enviar"
+  },
+  "waitsGo": {
+    "message": "$A$ rep el teu missatge quan continuïs.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ rep el teu missatge quan acabi de respondre't.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ rep el teu missatge al final del tema $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ rep el teu missatge al final de la preparació.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ rep el teu missatge al final de les conclusions.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "Ho té en compte i després t'espera."
+  },
+  "waitsThenOn": {
+    "message": "Ho té en compte i continua tot sol."
+  },
+  "talkBusy": {
+    "message": "Escriu a $A$. Ho rep quan acaba el que està fent",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "En pausa: $A$ necessita la teva ajuda",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "Aturada a mitges"
+  },
+  "timeLeftHours": {
+    "message": "queden unes $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "Espera el seu torn"
+  },
+  "stepWillShow": {
+    "message": "La resposta es veurà aquí mentre l'escriu."
+  },
+  "pendingAbout": {
+    "message": "Encara no ha començat. La resposta serà aquí."
+  },
+  "stageDetail": {
+    "message": "Mostra el detall"
+  },
+  "freeDone": {
+    "message": "Pots investigar més temes."
+  },
+  "stoppedAbout": {
+    "message": "El que falta es llegeix del seu xat. Si no hi és, es torna a preguntar."
+  },
+  "freeStopped": {
+    "message": "Pots continuar on era."
+  },
+  "freeQuestions": {
+    "message": "$A$ té preguntes abans de començar. Respon-les aquí sota o comença ja.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "El pla està a punt. Continua quan vulguis. Si vols canviar alguna cosa, digues-ho abans a $A$ aquí sota.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "El tema $N$ ha acabat. Continua quan vulguis. Si vols canviar alguna cosa, digues-ho abans a $A$ aquí sota.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "Següent · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ no va poder respondre al tema $N$, i es va continuar sense la seva opinió.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "No ha pogut respondre"
+  },
+  "guestRemove": {
+    "message": "Treu $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "Torna a incloure $C$ en aquest tema",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "Torna a incloure $C$ en tota la investigació",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "Torna a incloure"
+  },
+  "guestOut": {
+    "message": "L'has tret"
+  },
+  "guestOutAbout": {
+    "message": "L'has tret d'aquest tema, i per això aquí no dona cap opinió."
+  },
+  "guestMark": {
+    "message": "$M$/5 segons $L$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "Vols treure $C$?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "Es descarta el que fa $C$, i $L$ continua amb les altres respostes. El pots tornar a incloure al mapa.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ conserva la resposta que $C$ ja va donar en aquest tema, i no li pregunta en els següents. El pots tornar a incloure al mapa.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "No queda cap altra segona opinió: $L$ continua sol.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "Només al tema $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "En tota la investigació"
+  },
+  "removeNo": {
+    "message": "Cancel·la"
+  },
+  "proposalTitle": {
+    "message": "$L$ proposa continuar sense $C$.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "Les seves dues últimes respostes van obtenir $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "Treu $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "Conserva'l"
+  },
+  "proposalMeanwhile": {
+    "message": "La investigació continua mentre ho decideixes."
+  },
+  "fileMdAbout": {
+    "message": "Markdown. Fàcil de llegir amb $1, gratuït."
+  },
+  "fileHtmlAbout": {
+    "message": "S'obre en qualsevol navegador."
+  },
+  "filePdfAbout": {
+    "message": "A la finestra d'impressió, tria «Desa com a PDF»."
+  },
+  "fileJsonAbout": {
+    "message": "Tota la sala, per a altres programes."
+  },
+  "fileArsenalAbout": {
+    "message": "$1 converteix la investigació en una especificació, un pla i tasques."
+  },
+  "fileBuddyAbout": {
+    "message": "La investigació continua a $1."
+  },
+  "share": {
+    "message": "Comparteix"
+  },
+  "shareTitle": {
+    "message": "Comparteix aquesta conversa"
+  },
+  "shareLooking": {
+    "message": "Mirant al teu Drive…"
+  },
+  "shareWorking": {
+    "message": "Creant el document…"
+  },
+  "shareConnect": {
+    "message": "La conversa compartida és un document de Google al teu Drive, i per això Roomtalk hi necessita accés abans. A partir d'aleshores, les teves sales també s'hi desen."
+  },
+  "shareWarning": {
+    "message": "Qualsevol persona que tingui l'enllaç podrà llegir la teva pregunta i totes les respostes, sense iniciar la sessió. Google pot mostrar-los el teu nom com a propietari. Comprova que no hi hagi res privat."
+  },
+  "shareYes": {
+    "message": "Fes-la pública i obtén l'enllaç"
+  },
+  "shareIsPublic": {
+    "message": "Qualsevol persona que tingui aquest enllaç pot llegir la conversa."
+  },
+  "shareIsOld": {
+    "message": "Qualsevol persona que tingui aquest enllaç pot llegir la conversa. Les respostes posteriors no hi són fins que les afegeixis."
+  },
+  "shareUpdate": {
+    "message": "Afegeix les respostes noves"
+  },
+  "shareAddress": {
+    "message": "Enllaç a la conversa"
+  },
+  "shareCopy": {
+    "message": "Copia"
+  },
+  "shareCopied": {
+    "message": "Copiat"
+  },
+  "shareOpen": {
+    "message": "Obre"
+  },
+  "shareStop": {
+    "message": "Deixa de compartir"
+  },
+  "shareStopped": {
+    "message": "L'enllaç ja no funciona. El document es queda al teu Drive, només per a tu."
+  },
+  "shareCancel": {
+    "message": "Cancel·la"
+  },
+  "shareClose": {
+    "message": "Tanca"
+  },
+  "shareNetwork": {
+    "message": "Drive no respon ara. Torna-ho a provar d'aquí a un moment."
+  },
+  "shareRefused": {
+    "message": "Google no ho ha permès. Si el compte és d'una empresa o d'una escola, les seves normes poden prohibir els enllaços públics."
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk no ha pogut veure si aquesta conversa està compartida."
+  },
+  "answerWord": {
+    "message": "Resposta"
+  },
+  "download": {
+    "message": "Baixa"
+  },
+  "fileMd": {
+    "message": "Text"
+  },
+  "fileHtml": {
+    "message": "Pàgina web"
+  },
+  "filePdf": {
+    "message": "Document per imprimir"
+  },
+  "fileJson": {
+    "message": "Dades"
+  },
+  "fileArsenal": {
+    "message": "Projecte de programari"
+  },
+  "fileBuddy": {
+    "message": "Per continuar-la"
+  },
+  "pageLanguage": {
+    "message": "Idioma de Roomtalk"
+  },
+  "languageOfBrowser": {
+    "message": "Idioma del navegador"
+  }
+}
