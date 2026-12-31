@@ -105,20 +105,20 @@
             <div class="room-title"><span id="room-tool"></span><h1 id="room-question"></h1></div>
             <p><span id="room-status" role="status"></span><span id="room-saved"></span></p>
           </div>
+          <div id="actions">
           <div class="buttons">
             <button id="stop" class="ghost" data-i18n="roomStop"></button>
-            <a id="file-text" class="button ghost" data-i18n="roomDownload"></a>
+            <div id="file"><button id="file-text" class="ghost"></button><select id="file-format" data-i18n-label="fileFormat"></select></div>
             <details id="more" class="menu">
               <summary class="button ghost" data-i18n-label="roomMore"><span class="dots" aria-hidden="true"></span></summary>
               <div class="choices">
-                <a id="file-source" data-i18n="researchSource"></a>
-                <a id="file-arsenal" data-i18n="researchArsenal"></a>
-                <a id="file-data" data-i18n="roomDownloadData"></a>
                 <button id="archive" data-i18n="roomArchive"></button>
                 <button id="restore" data-i18n="roomRestore"></button>
                 <button id="delete" data-i18n="roomDelete"></button>
               </div>
             </details>
+          </div>
+          <p id="file-about"></p>
           </div>
         </header>
         <div id="pause" class="card yellow" role="alert" hidden>

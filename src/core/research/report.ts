@@ -1,5 +1,6 @@
 /** The complete report: every section of the document, with the look of research-buddy. It opens anywhere and asks nothing from the network. */
 import MarkdownIt from 'markdown-it';
+import { safeMarkdown } from '../safe-markdown.ts';
 import { tidyMarkdown } from '../tidy-markdown.ts';
 import type { RoomLanguage } from '../code.ts';
 import { REPORT_SCRIPT, REPORT_STYLE } from './framework.ts';
@@ -54,9 +55,7 @@ function stateOf(research: Research, say: (text: string) => string): string {
 
 export function reportParts(research: Research, source: string, language: RoomLanguage): ReportPart[] {
   const say = (text: string): string => (language === 'es' ? SPANISH[text] ?? text : text);
-  const markdown = new MarkdownIt({ html: false, breaks: true, linkify: true });
-  // Only whole addresses: "room.md" is not one.
-  markdown.linkify.set({ fuzzyLink: false, fuzzyEmail: false });
+  const markdown = safeMarkdown();
   const { escapeHtml } = markdown.utils;
   const { rules } = markdown.renderer;
   const sources = (rule: Rule): string => ([['Tier 1', rule.tier1], ['Tier 2', rule.tier2]] as const)
@@ -65,19 +64,6 @@ export function reportParts(research: Research, source: string, language: RoomLa
   rules.fence = (all, index, options, env, self) => {
     const rule = all[index]!.info.trim() === 'yaml rule' && research.rules.find((item) => item.id === /^id: (.+)$/m.exec(all[index]!.content)?.[1]);
     return rule ? `<p class="rt-rule">${rule.id} · ${rule.supersededBy ? 'SUPERSEDED' : rule.status} · ${rule.force} · v${rule.version}${sources(rule)}</p>\n` : fence(all, index, options, env, self);
-  };
-  // A picture would call its site: it stays as a link.
-  rules.image = (all, index) => {
-    const address = escapeHtml(String(all[index]!.attrGet('src')));
-    return `<a href="${address}">${escapeHtml(all[index]!.content) || address}</a>`;
-  };
-  const open = rules.link_open ?? ((all, index, options, _, self) => self.renderToken(all, index, options));
-  rules.link_open = (all, index, options, env, self) => {
-    if (/^https?:/.test(String(all[index]!.attrGet('href')))) {
-      all[index]!.attrSet('target', '_blank');
-      all[index]!.attrSet('rel', 'noopener noreferrer');
-    }
-    return open(all, index, options, env, self);
   };
 
   let headings = 0;

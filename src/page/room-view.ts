@@ -1,11 +1,12 @@
-import { authorsOf, letterOf, nameOf, orderedSteps, roomToMarkdown } from '../core/export.ts';
+import { authorsOf, letterOf, nameOf, orderedSteps } from '../core/export.ts';
 import { isActive, type PauseReason, type Room, type Step } from '../core/room.ts';
 import { isSafe, storageState } from '../core/saver.ts';
 import { isWhole, roomTitle } from '../core/title.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
-import { awayIcon, bubble, byId, element, offerFile, redraw, toolIcon } from './dom.ts';
+import { drawDownload, setUpDownload } from './download.ts';
+import { awayIcon, bubble, byId, element, redraw, toolIcon } from './dom.ts';
 import { foldAll, makeFoldable, showFoldAll, stateLine } from './fold.ts';
 import { readable } from '../core/research/sections.ts';
 import { drawMarkdown } from './markdown.ts';
@@ -126,7 +127,7 @@ function showQuestion(room: Room): void {
 function showReading(room: Room): void {
   showQuestion(room);
   byId('room-status').textContent = t('roomFetching');
-  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'file-text']) byId(id).hidden = true;
+  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'file', 'file-about']) byId(id).hidden = true;
   redraw(byId('steps'), [room.id, 'reading'], () => [element('div', 'card answer reading')]);
 }
 
@@ -199,15 +200,8 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('archive').hidden = isActive(room) || room.archived;
   byId('restore').hidden = !room.archived;
   const hasAnswers = room.steps.some((step) => step.answer !== null);
-  byId('file-text').hidden = byId('file-data').hidden = !hasAnswers;
-  byId('file-arsenal').title = t('researchArsenalAbout');
-  byId('file-source').hidden = byId('file-arsenal').hidden = !hasAnswers || !isResearch;
+  drawDownload(room, hasAnswers);
   byId('more').hidden = isActive(room) && !hasAnswers;
-  if (hasAnswers) {
-    // A research offers its report instead.
-    if (!isResearch) offerFile('file-text', `roomtalk-${room.id}.md`, roomToMarkdown(room));
-    offerFile('file-data', `roomtalk-${room.id}.json`, JSON.stringify(room, null, 2));
-  }
 }
 
 export function askDelete(id: string): void {
@@ -225,6 +219,7 @@ export function foldQuestion(fold: boolean): void {
 }
 
 export function setUpRoom(openId: () => string | null, close: () => void, refresh: () => Promise<void>): void {
+  setUpDownload(() => (shown?.id === openId() ? shown : null));
   setUpResearch(openId, refresh, () => (shown?.id === openId() ? shown : null));
   byId('look').addEventListener('click', () => {
     const id = openId();

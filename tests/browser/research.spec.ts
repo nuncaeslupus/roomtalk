@@ -114,6 +114,8 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   const report = await (await download).path();
   expect((await download).suggestedFilename()).toBe('the-best-fruit_v1.3.html');
   expect(readFileSync(report, 'utf8')).toContain('Remember dates');
+  await home.locator('#file-format').selectOption('arsenal');
+  await expect(home.locator('#file-about a')).toHaveAttribute('href', 'https://github.com/nuncaeslupus/claude-arsenal');
   await context.close();
 });
 

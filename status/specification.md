@@ -293,6 +293,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-83 | In every kind of room, an answer without our code has its page loaded again and read before the chatbot is asked for the code. Grok's page stopped in the middle of an answer that was complete in its chat | agreed | 2026-12-31 |
 | D-84 | While Roomtalk waits for an answer in a tab that nobody sees, the page gets its animation frames from Roomtalk, since Chrome gives none and the sites draw their answers with them. It uses a small script in the world of the page, with no new permission. The page still knows that it is hidden | agreed | 2026-12-31 |
 | D-85 | In Compare, the random order that hides from the judge who wrote what is chosen when the room starts, so the page shows the same order and the same letters before and after the judge. From three answers on, the page is wider and no answer is narrower than 26rem while there is room: the others go on another line | agreed | 2026-12-31 |
+| D-86 | One button downloads a room, and a select box at its end changes the format: MD, HTML, PDF or JSON, and for a research also the files for claude-arsenal and research-buddy. Roomtalk remembers the last format for each kind of room. A line below says what the format is for, with a link to the owner's tool that uses it: Nacho Viewer for MD, claude-arsenal, research-buddy. The PDF comes from the print window of the browser, without a library or a permission | agreed | 2026-12-31 |
 
 ---
 
@@ -362,7 +363,7 @@ Kept in the browser's extension storage and written before and after every step.
 | `alarms` | Ends a step that takes too long |
 | `https://chatgpt.com/*`, `https://gemini.google.com/*` | Reads and writes in those two sites only |
 
-Downloads use a normal page link, so they need no permission.
+Downloads use a normal page link, and the PDF is the print window of the browser, so they need no permission.
 
 ## 6. Risks & Validation
 
