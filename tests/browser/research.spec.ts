@@ -66,6 +66,8 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect(home.locator('#map .stage.is-left')).toHaveCount(1);
   await home.locator('#map-all').click();
   await expect(home.locator('#map .task')).toHaveCount(7);
+  // Questions to plan; and the brief to two, and these to the review.
+  await expect(home.locator('#map .wire')).toHaveCount(5);
   // A step opens its answer.
   await home.locator('#map .task', { hasText: 'Compares and decides' }).click();
   await expect(home.locator('#steps [data-task="review-gemini"]')).not.toHaveClass(/folded/);

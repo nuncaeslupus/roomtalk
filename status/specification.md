@@ -276,6 +276,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-67 | What the user writes while a research works reaches the lead at the end of the topic, and the research goes on after it, or waits when "Continuous research" is off. Until then it can be edited or removed | agreed | 2026-12-31 |
 | D-68 | A chatbot page that hangs does not hold the rest: after some tries its chat is opened in a new tab, and the message is not sent again | agreed | 2026-12-31 |
 | D-69 | The kinds of room are all marked in the list, and unmarking one hides it | agreed | 2026-12-31 |
+| D-70 | The steps of a topic are joined by arrows drawn over the live boxes, and balls move along those that lead to who works now. Without them when the system asks for less motion | agreed | 2026-12-31 |
 
 ---
 

@@ -297,26 +297,26 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .stage-line .fold[aria-expanded='true'] { rotate: 180deg; }
 .topic-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .who { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
-.branch { display: flex; align-items: center; justify-content: safe center; padding: 0.5rem 0.8rem 0; overflow-x: auto; }
+.branch { display: flex; justify-content: safe center; padding: 0.5rem 0.8rem 0.1rem; overflow-x: auto; }
+.flow { position: relative; flex: none; display: flex; align-items: center; }
 .phase { display: grid; gap: 0.6rem; }
-.phase + .phase { margin-left: 2.4rem; }
-.task { position: relative; box-sizing: border-box; width: 11.6rem; min-height: 0; padding: 0.5rem 0.65rem; display: grid; justify-content: stretch; justify-items: start; gap: 0.1rem; border: 1.5px solid var(--line); border-radius: 0.75rem; background: var(--paper); color: inherit; font-weight: 600; text-align: start; line-height: 1.35; }
+.phase + .phase { margin-left: 5.5rem; }
+.task { position: relative; box-sizing: border-box; width: 15.5rem; min-height: 0; padding: 0.5rem 0.65rem; display: grid; justify-content: stretch; justify-items: start; gap: 0.1rem; border: 1.5px solid var(--line); border-radius: 0.75rem; background: var(--paper); color: inherit; font-weight: 600; text-align: start; line-height: 1.35; }
 .task small { font-weight: 400; }
 .task .bubble { width: 1.4rem; height: 1.4rem; }
 .task.is-active { border-color: #c06a1c; background: #fdebd8; }
 .task.is-active .live { font-weight: 600; color: #7d420b; }
 .task.is-held { border-color: #8a6500; background: #fff1cc; }
 .task .typing { margin-left: 0.35rem; vertical-align: 0.1rem; }
-/* The lines that open towards everyone, and close again in the lead. */
-.phase + .phase > .task::before, .phase:has(+ .phase) > .task::after { content: ''; position: absolute; width: 1.2rem; border: 0 solid #a9a28f; }
-.phase + .phase > .task::before { right: calc(100% + 1.5px); }
-.phase:has(+ .phase) > .task::after { left: calc(100% + 1.5px); }
-.task:only-child::before, .task:only-child::after { top: 50%; border-top-width: 2px !important; }
-.task:not(:only-child)::before { border-left-width: 2px !important; }
-.task:not(:only-child)::after { border-right-width: 2px !important; }
-.task:not(:only-child)::before, .task:not(:only-child)::after { top: -0.4rem; bottom: -0.4rem; background: linear-gradient(#a9a28f 0 0) center / 100% 2px no-repeat; }
-.task:first-child:not(:only-child)::before, .task:first-child:not(:only-child)::after { top: 50%; border-top-width: 2px; background: none; }
-.task:last-child:not(:only-child)::before, .task:last-child:not(:only-child)::after { bottom: 50%; border-bottom-width: 2px; background: none; }
+/* The arrows between them. The balls go to who works now. */
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wire { fill: none; stroke: #a9a28f; stroke-width: 2; }
+.wire.is-left { stroke-dasharray: 5 5; }
+.wire:is(.is-done, .is-ready) { stroke: #4f8a73; }
+.wire.is-active { stroke: #e0a872; }
+.point { fill: #a9a28f; }
+.point.is-done { fill: #4f8a73; }
+.point.is-active, .ball { fill: #c06a1c; }
 .parts { margin-top: 0.3rem; display: grid; gap: 0.15rem; font-size: 0.82rem; font-weight: 400; }
 .parts > span { display: flex; align-items: center; gap: 0.4rem; }
 .parts .mark { width: 0.85rem; height: 0.85rem; border-width: 1.5px; }
