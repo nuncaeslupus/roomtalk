@@ -2,8 +2,10 @@
 
 const SVG = 'http://www.w3.org/2000/svg';
 const POINT = 7;
-/** Between a line and the corner of its box, and between two lines. */
+/** Between a line and the corner of its box. */
 const EDGE = 12;
+/** Between two lines of the same box. */
+const GAP = 18;
 
 function shape<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string>): SVGElementTagNameMap[K] {
   const made = document.createElementNS(SVG, tag);
@@ -21,13 +23,10 @@ interface Box {
   state: string;
 }
 
-/** Where each line leaves or enters a box: in front of the other box if it can, and never two at the same place. */
+/** Where the lines leave or enter a box: around its middle, close together but never two at the same place. */
 function doorsOf({ top, bottom }: Box, others: Box[]): number[] {
-  const [first, last] = [top + EDGE, bottom - EDGE];
-  if (others.length === 1) return [(top + bottom) / 2];
-  const doors = others.map((other) => Math.min(last, Math.max(first, (other.top + other.bottom) / 2)));
-  const isFree = doors.every((door, index) => index === 0 || door - doors[index - 1]! >= EDGE);
-  return isFree ? doors : others.map((_, index) => first + ((last - first) * index) / (others.length - 1));
+  const gap = Math.min(GAP, (bottom - top - 2 * EDGE) / Math.max(1, others.length - 1));
+  return others.map((_, index) => (top + bottom) / 2 + (index - (others.length - 1) / 2) * gap);
 }
 
 function drawWires(flow: HTMLElement): void {
