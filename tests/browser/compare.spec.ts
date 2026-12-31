@@ -1,9 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Download } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { chatPage, GOOD, launch, readRooms, start, waitForStatus } from './extension.ts';
 
 test('test_compare_runs_from_start_to_result_without_clicks', async () => {
-  const { context, home } = await launch('dist-pretend', chatPage(GOOD));
+  const { context, home } = await launch('dist-pretend', chatPage("return 'Answer B is best for fruit ' + turn + '.\\nRT-' + room + '-' + turn + '-done';"));
   await home.locator('[name=question]').fill('Which fruit is best?');
   await home.locator('[name=evaluator]').selectOption('gemini');
   await home.locator('[name=terms]').check();
@@ -20,28 +20,37 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   expect(boxes[0]!.y).toBe(boxes[1]!.y);
   // The judge comes first.
   expect(boxes[2]!.y).toBeLessThan(boxes[1]!.y);
-  await expect(home.locator('#steps article').nth(2)).toContainText(/A = (ChatGPT, B = Gemini|Gemini, B = ChatGPT)/);
   const letters = await home.locator('#steps article:not(.yellow) h2 .hint').allTextContents();
-  expect(letters).toEqual(['Answer A', 'Answer B']);
+  expect(letters).toEqual([expect.stringMatching(/^Answer\sA \((ChatGPT|Gemini)\)$/), expect.stringMatching(/^Answer\sB \((ChatGPT|Gemini)\)$/)]);
+  // The judge wrote only a letter: here its balloon tells whose answer it is.
+  const second = await home.locator('#steps article').nth(1).locator('h2 .letter').getAttribute('data-tip');
+  const named = home.locator('#steps .yellow .text .letter');
+  await expect(named).toHaveAttribute('data-tip', second!);
+  await named.hover();
+  await expect(home.locator('#tip')).toHaveText(second!);
   expect(boxes[0]!.x).toBeLessThan(boxes[1]!.x);
   // Together they are as wide as the judge.
   expect(boxes[1]!.x + boxes[1]!.width).toBeCloseTo(boxes[2]!.x + boxes[2]!.width, 0);
 
-  const download = home.waitForEvent('download');
-  await home.locator('#file-text').click();
-  expect(readFileSync(await (await download).path(), 'utf8')).toContain('# Which fruit is best?');
-
-  // The select box changes the button, its explanation and the file, and the choice stays.
-  await expect(home.locator('#file-about a')).toHaveAttribute('href', 'https://nuncaeslupus.github.io/nacho-viewer/');
-  await home.locator('#file-format').selectOption('json');
-  await expect(home.locator('#file-text')).toHaveText('Download JSON');
-  const data = home.waitForEvent('download');
-  await home.locator('#file-text').click();
-  expect((await data).suggestedFilename()).toMatch(/\.json$/);
-  await home.reload();
-  await expect(home.locator('#file-text')).toHaveText('Download JSON');
-  await home.locator('#file-format').selectOption('pdf');
-  await home.locator('#file-text').click();
+  // Every format is in the menu with what it is good for, and nothing else moves when it opens.
+  const menu = home.locator('#file summary');
+  const place = await home.locator('#steps').boundingBox();
+  const save = async (format: string): Promise<Download> => {
+    await menu.click();
+    const download = home.waitForEvent('download');
+    await home.locator(`[data-format=${format}]`).click();
+    await expect(home.locator('#formats')).toBeHidden();
+    return download;
+  };
+  expect(readFileSync(await (await save('md')).path(), 'utf8')).toContain('# Which fruit is best?');
+  expect((await save('json')).suggestedFilename()).toMatch(/\.json$/);
+  await menu.click();
+  expect(await home.locator('#steps').boundingBox()).toEqual(place);
+  await expect(home.locator('#formats a')).toHaveAttribute('href', 'https://nuncaeslupus.github.io/nacho-viewer/');
+  await home.keyboard.press('Escape');
+  await expect(home.locator('#formats')).toBeHidden();
+  await menu.click();
+  await home.locator('[data-format=pdf]').click();
   await expect(home.frameLocator('#print').locator('h1')).toHaveText('Which fruit is best?');
   await context.close();
 });
@@ -63,6 +72,8 @@ test('test_list_searches_archives_and_deletes', async () => {
   await home.locator('#more summary').click();
   await expect(home.locator('#restore')).toBeVisible();
   await home.locator('#new').click();
+  // The question takes the focus: before that, the search could lose it while it is emptied.
+  await expect(home.locator('[name=question]')).toBeFocused();
   await expect(rows).toHaveCount(0);
   await home.locator('#search').fill('');
   await expect(rows).toHaveCount(1);

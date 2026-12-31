@@ -108,14 +108,13 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
   await expect(home.locator('#room-question')).toHaveText('The best fruit');
 
-  await expect(home.locator('#file-text')).toBeVisible();
+  await home.locator('#file summary').click();
   const download = home.waitForEvent('download');
-  await home.locator('#file-text').click();
+  await home.locator('[data-format=html]').click();
   const report = await (await download).path();
   expect((await download).suggestedFilename()).toBe('the-best-fruit_v1.3.html');
   expect(readFileSync(report, 'utf8')).toContain('Remember dates');
-  await home.locator('#file-format').selectOption('arsenal');
-  await expect(home.locator('#file-about a')).toHaveAttribute('href', 'https://github.com/nuncaeslupus/claude-arsenal');
+  await expect(home.locator('#about-arsenal a')).toHaveAttribute('href', 'https://github.com/nuncaeslupus/claude-arsenal');
   await context.close();
 });
 

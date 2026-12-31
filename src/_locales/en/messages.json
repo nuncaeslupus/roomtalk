@@ -443,14 +443,6 @@
       }
     }
   },
-  "answerLetter": {
-    "message": "Answer $LETTER$",
-    "placeholders": {
-      "letter": {
-        "content": "$1"
-      }
-    }
-  },
   "seeMore": {
     "message": "See more"
   },
@@ -1446,32 +1438,23 @@
   "proposalMeanwhile": {
     "message": "The research goes on while you decide."
   },
-  "downloadAs": {
-    "message": "Download $1"
-  },
-  "downloadFor": {
-    "message": "Download for $1"
-  },
-  "fileFormat": {
-    "message": "Download format"
-  },
   "fileMdAbout": {
-    "message": "Text with format. To read it as a page: $1, free and open source."
+    "message": "Markdown. Easy to read with $1, free."
   },
   "fileHtmlAbout": {
-    "message": "A page that opens in any browser."
+    "message": "Opens in any browser."
   },
   "filePdfAbout": {
     "message": "In the print window, choose “Save as PDF”."
   },
   "fileJsonAbout": {
-    "message": "All the data of the room, for other programs."
+    "message": "All of the room, for other programs."
   },
   "fileArsenalAbout": {
-    "message": "For a software project: $1 turns the research into a specification, a plan and tasks."
+    "message": "$1 turns the research into a specification, a plan and tasks."
   },
   "fileBuddyAbout": {
-    "message": "To go on with the research in $1."
+    "message": "The research goes on in $1."
   },
   "share": {
     "message": "Share"
@@ -1535,5 +1518,29 @@
   },
   "shareNotKnown": {
     "message": "Roomtalk could not see if this conversation is shared."
+  },
+  "answerWord": {
+    "message": "Answer"
+  },
+  "download": {
+    "message": "Download"
+  },
+  "fileMd": {
+    "message": "Text"
+  },
+  "fileHtml": {
+    "message": "Web page"
+  },
+  "filePdf": {
+    "message": "Document to print"
+  },
+  "fileJson": {
+    "message": "Data"
+  },
+  "fileArsenal": {
+    "message": "Software project"
+  },
+  "fileBuddy": {
+    "message": "To go on with it"
   }
 }

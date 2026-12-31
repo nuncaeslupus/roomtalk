@@ -443,14 +443,6 @@
       }
     }
   },
-  "answerLetter": {
-    "message": "Respuesta $LETTER$",
-    "placeholders": {
-      "letter": {
-        "content": "$1"
-      }
-    }
-  },
   "seeMore": {
     "message": "Ver más"
   },
@@ -1446,32 +1438,23 @@
   "proposalMeanwhile": {
     "message": "La investigación sigue mientras decides."
   },
-  "downloadAs": {
-    "message": "Descargar $1"
-  },
-  "downloadFor": {
-    "message": "Descargar para $1"
-  },
-  "fileFormat": {
-    "message": "Formato de la descarga"
-  },
   "fileMdAbout": {
-    "message": "Texto con formato. Para leerlo como una página: $1, gratis y de código abierto."
+    "message": "Markdown. Se lee bien con $1, gratis."
   },
   "fileHtmlAbout": {
-    "message": "Una página que se abre en cualquier navegador."
+    "message": "Se abre en cualquier navegador."
   },
   "filePdfAbout": {
     "message": "En la ventana de impresión, elige «Guardar como PDF»."
   },
   "fileJsonAbout": {
-    "message": "Todos los datos de la sala, para otros programas."
+    "message": "Toda la sala, para otros programas."
   },
   "fileArsenalAbout": {
-    "message": "Para un proyecto de software: $1 convierte la investigación en una especificación, un plan y tareas."
+    "message": "$1 convierte la investigación en una especificación, un plan y tareas."
   },
   "fileBuddyAbout": {
-    "message": "Para seguir la investigación en $1."
+    "message": "La investigación continúa en $1."
   },
   "share": {
     "message": "Compartir"
@@ -1535,5 +1518,29 @@
   },
   "shareNotKnown": {
     "message": "Roomtalk no ha podido ver si esta conversación está compartida."
+  },
+  "answerWord": {
+    "message": "Respuesta"
+  },
+  "download": {
+    "message": "Descargar"
+  },
+  "fileMd": {
+    "message": "Texto"
+  },
+  "fileHtml": {
+    "message": "Página web"
+  },
+  "filePdf": {
+    "message": "Documento para imprimir"
+  },
+  "fileJson": {
+    "message": "Datos"
+  },
+  "fileArsenal": {
+    "message": "Proyecto de software"
+  },
+  "fileBuddy": {
+    "message": "Para seguir investigando"
   }
 }

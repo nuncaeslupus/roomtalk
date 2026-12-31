@@ -4,7 +4,7 @@
   color-scheme: light;
   --ground: #1d4438; --side: #16352b; --chosen: #2c5e4b; --edge: #7fa594;
   --paper: #fbf6ea; --ink: #16241f; --line: #d9d0b9; --mint: #dcebe2;
-  --red: #b3261e; --yellow: #ffc94a; --dim: #b9d2c6;
+  --red: #b3261e; --yellow: #ffc94a; --butter: #fff1c4; --dim: #b9d2c6; --rise: 0 1px 2px #0002, 0 10px 28px -8px #0005;
   font: 16px/1.5 Figtree, system-ui, sans-serif;
 }
 /* Chrome gives extension pages a font and a small size of its own. */
@@ -27,12 +27,17 @@ button, .button {
   box-sizing: border-box; min-height: 2.75rem; border: 0; border-radius: 0.75rem; padding: 0 1.25rem;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   background: var(--ground); color: var(--paper); font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, filter 0.15s;
 }
+button:not(:disabled):hover, .button:hover { filter: brightness(1.08); }
 button:disabled { opacity: 0.5; cursor: default; }
+button.quiet:hover, .button.quiet:hover { background: #16241f12; }
 .quiet { background: transparent; color: var(--ink); border: 1px solid var(--ink); font-weight: 600; }
-.ghost { background: transparent; border: 1px solid var(--edge); font-weight: 600; }
+.ghost { background: #ffffff12; border: 1px solid #ffffff2e; font-weight: 600; }
+.ghost:hover, [open] > .ghost { background: #ffffff26; }
+.ghost .icon { width: 1.15rem; height: 1.15rem; }
 .dark { background: var(--ink); }
-.link { min-height: 2.25rem; padding: 0; background: none; color: var(--yellow); text-decoration: underline; text-underline-offset: 3px; }
+.link { min-height: 2.25rem; padding: 0; background: none; color: var(--yellow); text-decoration: underline 1px; text-underline-offset: 4px; }
 .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .hint { color: var(--dim); font-size: 0.9rem; }
 .check { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
@@ -54,7 +59,7 @@ select:disabled { opacity: 0.45; cursor: default; }
 #brand { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.5rem; color: inherit; text-decoration: none; font: 800 1.5rem/1.2 Bricolage, sans-serif; }
 .start { flex: none; min-height: 3rem; background: var(--yellow); color: var(--ink); }
 .plus { width: 1rem; height: 1rem; background: linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat, linear-gradient(currentColor 0 0) center / 2.5px 100% no-repeat; }
-#search { flex: none; box-sizing: border-box; width: 100%; min-height: 2.75rem; border: 1px solid #3d6a59; border-radius: 0.75rem; background: transparent; padding: 0 0.9rem; color-scheme: dark; }
+#search { flex: none; box-sizing: border-box; width: 100%; min-height: 2.75rem; border: 1px solid #3d6a59; border-radius: 0.75rem; background: #ffffff0d url('icons/search.svg') no-repeat 0.8rem center / 1.05rem; padding: 0 0.6rem 0 2.4rem; color-scheme: dark; }
 #search::placeholder { color: var(--dim); }
 /* Only the rooms move: what is under them is always in sight. Their bar lies in the margin, and shows when it is needed. */
 #side > #room-list { flex: 1 1 0; min-height: 6rem; overflow-y: auto; margin-right: -0.9rem; padding-right: 0.4rem; scrollbar-gutter: stable; }
@@ -65,12 +70,12 @@ select:disabled { opacity: 0.45; cursor: default; }
 #room-list:hover::-webkit-scrollbar-thumb { background: #7fa594a0; }
 #room-list h2 { padding: 0.6rem 0.6rem 0.25rem; font-size: 0.9rem; font-weight: 600; color: var(--dim); }
 #room-list .row { position: relative; }
-#room-list a { padding: 0.45rem 2.75rem 0.45rem 0.6rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.55rem; align-items: center; border-radius: 0.75rem; color: inherit; text-decoration: none; line-height: 1.35; }
+#room-list a { padding: 0.45rem 2.75rem 0.45rem 0.6rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.7rem; align-items: center; border-radius: 0.75rem; color: inherit; text-decoration: none; line-height: 1.35; }
 #room-list a:hover, #show-settings:hover { background: #24513f; }
 #room-list a[aria-current], #show-settings[aria-current] { background: var(--chosen); }
 #room-list a > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #room-list small { grid-column: 2; color: var(--dim); font-size: 0.82rem; }
-#room-list .icon { width: 1.1rem; height: 1.1rem; color: var(--kind); }
+#room-list .icon { grid-row: 1 / 3; box-sizing: border-box; width: 2.1rem; height: 2.1rem; padding: 0.5rem; border-radius: 0.65rem; background: color-mix(in srgb, var(--kind) 15%, transparent); color: var(--kind); }
 /* Each kind of room has its color. */
 .compare { --kind: #8ecbff; } .conversation { --kind: #ffb08e; } .research { --kind: #cdb8ff; }
 #filters { display: flex; gap: 0.4rem; }
@@ -83,11 +88,8 @@ select:disabled { opacity: 0.45; cursor: default; }
 #kinds button { flex: 1 1 auto; min-width: 0; min-height: 2rem; padding: 0 0.2rem; gap: 0.25rem; border: 1px solid #3d6a59; border-radius: 2rem; background: none; font-size: 0.8rem; font-weight: 600; color: #93b3a4; }
 #kinds button:hover { background: #24513f; }
 #kinds button[aria-pressed='true'] { background: color-mix(in srgb, var(--kind) 18%, transparent); border-color: var(--kind); color: var(--kind); }
-#kinds button[aria-pressed='false'] { border-style: dashed; text-decoration: line-through; }
+#kinds button[aria-pressed='false'] { border-style: dashed; text-decoration: line-through; opacity: 0.8; }
 #kinds .icon { flex: none; width: 0.9rem; height: 0.9rem; }
-.room-title { display: flex; align-items: center; gap: 1.1rem; }
-#room-tool { flex: none; min-width: 4.5rem; display: grid; justify-items: center; gap: 0.2rem; font-size: 0.85rem; font-weight: 700; color: var(--kind); }
-#room-tool .icon { width: 2.1rem; height: 2.1rem; }
 #room-list .archived a { color: #93b3a4; font-style: italic; }
 #room-list .archived small { color: inherit; }
 .row-more { position: absolute; right: 0.3rem; top: 50%; translate: 0 -50%; min-height: 2.25rem; width: 2.25rem; padding: 0; border-radius: 0.6rem; background: none; opacity: 0; }
@@ -103,8 +105,8 @@ select:disabled { opacity: 0.45; cursor: default; }
 #side .with-icon .icon { flex: none; width: 1.1rem; height: 1.1rem; }
 @keyframes beat { 50% { opacity: 0.25; } }
 
-main { scroll-behavior: smooth; overflow-y: auto; padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
-.card { background: var(--paper); color: var(--ink); border-radius: 1.25rem; padding: 1.25rem 1.5rem; }
+main { background: radial-gradient(70rem 32rem at 75% -12rem, #2f6853, transparent) no-repeat; scroll-behavior: smooth; overflow-y: auto; padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
+.card { background: var(--paper); color: var(--ink); border-radius: 1.25rem; padding: 1.25rem 1.5rem; box-shadow: var(--rise); }
 .card.yellow { background: var(--yellow); }
 .card .hint { color: #56625b; }
 
@@ -123,8 +125,9 @@ input[aria-invalid] { outline: 3px solid var(--red) !important; outline-offset: 
 fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
 legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 0.6rem; }
-.tools label { position: relative; border: 2px solid var(--line); border-radius: 1rem; background: #fff; padding: 0.7rem 0.9rem; cursor: pointer; line-height: 1.35; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.7rem; align-content: center; align-items: center; }
-.tools .icon { grid-row: 1 / 3; }
+.tools label { position: relative; border: 2px solid var(--line); border-radius: 1rem; background: #fff; padding: 0.7rem 0.8rem; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; line-height: 1.35; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.7rem; align-content: center; align-items: center; }
+.tools .icon { grid-row: 1 / 3; box-sizing: border-box; width: 2.5rem; height: 2.5rem; padding: 0.55rem; border-radius: 0.75rem; background: var(--kind); }
+.tools label:hover { border-color: var(--edge); }
 .tools label > :not(.icon, input) { grid-column: 2; }
 .tools label:has(:checked) { border-color: var(--ground); background: var(--mint); }
 .tools strong { display: block; font-size: 1.06rem; }
@@ -144,14 +147,17 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 
 /* A room. */
 #current { width: 100%; max-width: 68rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-#current header { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; }
-#current header > div:first-child { flex: 1 1 24rem; min-width: 0; }
-#current header p { margin-top: 0.5rem; color: #d5e4dc; }
+#current header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+#room-about { flex: 1 1 18rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; color: #d5e4dc; }
+#room-about > * + :not(:empty)::before { content: '·'; margin-right: 0.75rem; }
+#room-tool { padding: 0.3rem 0.8rem 0.3rem 0.6rem; border-radius: 2rem; display: flex; align-items: center; gap: 0.45rem; background: color-mix(in srgb, var(--kind) 16%, transparent); color: var(--kind); font-size: 0.95rem; font-weight: 700; }
+#room-tool .icon { width: 1.15rem; height: 1.15rem; }
+#room-tool + #room-status::before { display: none; }
+#room-question { flex-basis: 100%; max-width: 32em; }
 #room-question { overflow-wrap: anywhere; }
 #question-text { max-width: 75ch; white-space: pre-wrap; overflow-wrap: anywhere; }
 #question-text.folded { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .dots { width: 1.25rem; height: 0.3rem; background: radial-gradient(circle, currentColor 0.14rem, transparent 0.16rem) 0 / 33.4% 100%; }
-#room-saved::before { content: ' · '; }
 .menu { position: relative; }
 .menu summary { list-style: none; padding: 0 0.9rem; }
 .menu > div { position: absolute; width: 19rem; max-width: 80vw; right: 0; top: 3.1rem; z-index: 1; }
@@ -159,16 +165,22 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .choices { box-sizing: border-box; min-width: 13rem; padding: 0.4rem; border-radius: 0.9rem; background: #fff; box-shadow: 0 8px 28px #0006; }
 .choices > * { box-sizing: border-box; width: 100%; min-height: 2.75rem; display: flex; align-items: center; justify-content: flex-start; padding: 0.4rem 0.8rem; line-height: 1.3; border-radius: 0.6rem; background: none; color: var(--ink); font-weight: 500; text-decoration: none; }
 .choices > :hover { background: var(--mint); }
-/* What the button downloads, and at its end the arrow to choose something else. */
-#actions { max-width: 24rem; }
-#actions > .buttons { justify-content: flex-end; }
-#file-about { font-size: 0.9rem; text-align: right; }
-#file-about a { color: var(--yellow); }
-#file { display: flex; position: relative; }
-#file-text { border-radius: 0.75rem 0 0 0.75rem; }
-#file-format { width: 2.75rem; padding: 0; border: 1px solid var(--edge); border-left: 0; border-radius: 0 0.75rem 0.75rem 0; background: none; color: transparent; }
-#file-format option { color: var(--ink); background: #fff; }
-#file::after { content: ''; position: absolute; right: 1rem; top: calc(50% - 4px); width: 12px; height: 8px; background: currentColor; mask: url('icons/arrow.svg') center / contain no-repeat; pointer-events: none; }
+/* Every button of a room keeps its place, whatever is chosen. */
+.arrow { width: 12px; height: 8px; margin-left: 0.15rem; background: currentColor; mask: url('icons/arrow.svg') center / contain no-repeat; }
+#file > .choices { width: 26rem; }
+.choices > .format { position: relative; display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0 0.8rem; padding: 0.6rem; }
+.format > .kind { grid-row: 1 / 3; align-self: center; padding: 0.55rem 0; border-radius: 0.6rem; background: var(--ground); color: var(--paper); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.03em; text-align: center; }
+.format > button { min-height: 0; padding: 0; justify-content: start; background: none; color: inherit; }
+/* All of the line saves the file, except the link. */
+.format > button::before { content: ''; position: absolute; inset: 0; border-radius: 0.6rem; }
+.format > button:focus-visible { outline: none; }
+.format > button:focus-visible::before { outline: 3px solid var(--ground); outline-offset: -3px; }
+.format > p { color: #56625b; font-size: 0.9rem; }
+.format a { position: relative; color: #1f5f8a; font-weight: 600; white-space: nowrap; }
+/* The balloon of an answer that is called by its letter. */
+.letter { position: relative; z-index: 0; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; color: var(--ink); font-size: 0.95em; font-weight: 800; line-height: 1; text-align: center; cursor: help; }
+.letter::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--of); mask: url('icons/balloon.svg') center / contain no-repeat; }
+#tip { position: fixed; z-index: 9; translate: -50% -100%; padding: 0.25rem 0.65rem; border-radius: 0.5rem; background: var(--ink); color: var(--paper); font-size: 0.9rem; font-weight: 600; pointer-events: none; }
 #pause { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 #proposal { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 #proposal > p { flex: 1 1 20rem; }
@@ -182,7 +194,7 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #steps.compare:has(> :nth-child(3 of :not(.yellow))) > * { flex-basis: min(100%, 26rem); }
 #steps.compare:has(> :nth-child(4 of :not(.yellow))):not(:has(> :nth-child(5 of :not(.yellow)))) > * { flex-basis: min(100%, max(26rem, 40%)); }
 #steps.compare > .yellow > .text { max-width: 65rem; }
-#steps.conversation { max-width: 50rem; }
+#current:has(#steps.conversation) { max-width: 54rem; }
 #steps.conversation > * { flex-basis: 100%; }
 #steps.research > * { flex-basis: 100%; }
 #steps.research :is(.answer, .pending) { scroll-margin-top: 1rem; }
@@ -203,11 +215,16 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .topic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .topic > h2 { margin-top: 0.75rem; overflow-wrap: anywhere; }
 .answer { min-width: 0; }
-.answer.yellow { flex-basis: 100% !important; order: -1; scroll-margin-top: 1.25rem; }
+.answer.yellow { flex-basis: 100% !important; order: -1; scroll-margin-top: 1.25rem; background: var(--butter); }
+/* Its yellow is in the title: the balloons of all the chatbots are seen well on the rest. */
+.answer.yellow > h2:has(.fold) { margin: -1.25rem -1.5rem 1.1rem; padding: 0.9rem 1.5rem; border-radius: 1.25rem 1.25rem 0 0; background: var(--yellow); }
+/* A yellow face on the yellow title. */
+.answer.yellow > h2 .bubble { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff); }
+.answer.yellow.folded > h2:has(.fold) { margin-bottom: 0.9rem; }
 .answer h2 { display: flex; align-items: center; gap: 0.6rem; }
 /* All of the title opens it. */
 :is(.answer, .pending) h2:has(.fold) { cursor: pointer; margin: -0.6rem -0.75rem; padding: 0.6rem 0.75rem; border-radius: 0.9rem; }
-.answer h2:has(.fold):hover { background: #16241f0a; }
+.answer:not(.yellow) h2:has(.fold):hover { background: #16241f0a; }
 .pending h2:has(.fold):hover { background: #ffffff14; }
 .answer > .buttons { margin-top: 0.75rem; }
 .answer > .buttons button { min-height: 2.25rem; padding: 0 0.9rem; font-size: 0.95rem; }
@@ -245,7 +262,7 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #new-topic { flex-basis: 100%; display: flex; gap: 0.6rem; }
 #new-topic textarea { flex: 1; width: auto; min-width: 0; padding: 0.45rem 0.9rem; font-size: 1.06rem; resize: none; field-sizing: content; max-height: 9rem; }
 /* Not there yet: the place where it will be. */
-.card.pending { background: transparent; color: var(--paper); border: 2px dashed var(--edge); }
+.card.pending { box-shadow: none; background: transparent; color: var(--paper); border: 2px dashed var(--edge); }
 .card.pending .fold { filter: invert(1); }
 .card.pending:not(.folded) h2 { margin-bottom: 0; }
 .card.pending h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.1rem; }
@@ -441,5 +458,9 @@ dialog::backdrop { background: #0009; }
   #side-edge { display: none; }
   #side > #room-list { flex: none; max-height: 14rem; min-height: 0; }
   main { overflow: visible; }
+  #actions { position: relative; }
+  #actions .menu { position: static; }
+  #actions .choices { left: 0; right: auto; max-width: calc(100vw - 2.5rem); }
+  #room-about > * + :not(:empty)::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }

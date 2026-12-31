@@ -1,49 +1,41 @@
-/** The download button of a room, and the select box that changes its format. */
+/** The download menu of a room: each format says what it is good for, and one click saves it. */
 import { downloadOf, formatsOf, type Format } from '../core/downloads.ts';
 import type { Room } from '../core/room.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import { byId, element, redraw, saveFile } from './dom.ts';
 
-/** What each format is good for. The name of a tool is a link to it. */
-const ABOUT: Record<Format, { text: MessageKey; tool?: string; address?: string }> = {
-  md: { text: 'fileMdAbout', tool: 'Nacho Viewer', address: 'https://nuncaeslupus.github.io/nacho-viewer/' },
-  html: { text: 'fileHtmlAbout' },
-  pdf: { text: 'filePdfAbout' },
-  json: { text: 'fileJsonAbout' },
-  arsenal: { text: 'fileArsenalAbout', tool: 'claude-arsenal', address: 'https://github.com/nuncaeslupus/claude-arsenal' },
-  buddy: { text: 'fileBuddyAbout', tool: 'research-buddy', address: 'https://github.com/nuncaeslupus/research-buddy' },
+/** The name of a tool is a link to it. */
+const ABOUT: Record<Format, { kind: string; name: MessageKey; text: MessageKey; tool?: string; address?: string }> = {
+  md: { kind: 'MD', name: 'fileMd', text: 'fileMdAbout', tool: 'Nacho Viewer', address: 'https://nuncaeslupus.github.io/nacho-viewer/' },
+  html: { kind: 'HTML', name: 'fileHtml', text: 'fileHtmlAbout' },
+  pdf: { kind: 'PDF', name: 'filePdf', text: 'filePdfAbout' },
+  json: { kind: 'JSON', name: 'fileJson', text: 'fileJsonAbout' },
+  arsenal: { kind: 'MD', name: 'fileArsenal', text: 'fileArsenalAbout', tool: 'claude-arsenal', address: 'https://github.com/nuncaeslupus/claude-arsenal' },
+  buddy: { kind: 'MD', name: 'fileBuddy', text: 'fileBuddyAbout', tool: 'research-buddy', address: 'https://github.com/nuncaeslupus/research-buddy' },
 };
 
-const labelOf = (format: Format): string => {
-  const { tool } = ABOUT[format];
-  return tool && format !== 'md' ? t('downloadFor', tool) : t('downloadAs', format.toUpperCase());
-};
+function about(format: Format): (Node | string)[] {
+  const { text, tool, address } = ABOUT[format];
+  if (!tool || !address) return [t(text)];
+  const link = element('a', '', tool);
+  Object.assign(link, { href: address, target: '_blank', rel: 'noopener noreferrer' });
+  const [before, after] = t(text, '\n').split('\n');
+  return [before!, link, after!];
+}
 
-const keyOf = (room: Room): string => (room.tool === 'research' ? 'format-research' : 'format-room');
-
-/** The last format that the user chose for this kind of room. */
-function chosenFor(room: Room): Format {
-  const formats = formatsOf(room);
-  return formats.find((format) => format === localStorage.getItem(keyOf(room))) ?? formats[0]!;
+function drawFormat(format: Format): HTMLElement {
+  const button = element('button', '', t(ABOUT[format].name));
+  button.dataset.format = format;
+  const text = element('p', '', ...about(format));
+  text.id = `about-${format}`;
+  button.setAttribute('aria-describedby', text.id);
+  return element('div', 'format', element('span', 'kind', ABOUT[format].kind), button, text);
 }
 
 export function drawDownload(room: Room, isReady: boolean): void {
-  byId('file').hidden = byId('file-about').hidden = !isReady;
-  if (!isReady) return;
+  byId('file').hidden = !isReady;
   const formats = formatsOf(room);
-  const chosen = chosenFor(room);
-  const select = byId<HTMLSelectElement>('file-format');
-  redraw(select, formats, () => formats.map((format) => new Option(labelOf(format), format)));
-  select.value = chosen;
-  byId('file-text').textContent = labelOf(chosen);
-  redraw(byId('file-about'), chosen, () => {
-    const { text, tool, address } = ABOUT[chosen];
-    if (!tool || !address) return [new Text(t(text))];
-    const link = element('a', '', tool);
-    Object.assign(link, { href: address, target: '_blank', rel: 'noopener noreferrer' });
-    const [before, after] = t(text, '\n').split('\n');
-    return [new Text(before), link, new Text(after)];
-  });
+  if (isReady) redraw(byId('formats'), formats, () => formats.map(drawFormat));
 }
 
 /** The print window of the browser makes the PDF: it needs no permission and no library. */
@@ -66,16 +58,10 @@ function printPage(name: string, html: string): void {
 }
 
 export function setUpDownload(current: () => Room | null): void {
-  byId('file-format').addEventListener('change', () => {
+  byId('formats').addEventListener('click', ({ target }) => {
+    const format = (target as Element).closest<HTMLElement>('[data-format]')?.dataset.format as Format | undefined;
     const room = current();
-    if (!room) return;
-    localStorage.setItem(keyOf(room), byId<HTMLSelectElement>('file-format').value);
-    drawDownload(room, true);
-  });
-  byId('file-text').addEventListener('click', () => {
-    const room = current();
-    if (!room) return;
-    const format = chosenFor(room);
+    if (!room || !format) return;
     const { name, text } = downloadOf(room, format);
     if (format === 'pdf') printPage(name.replace(/\.html$/, ''), text);
     else saveFile(name, text);

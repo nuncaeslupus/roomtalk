@@ -1,10 +1,11 @@
-import { authorsOf, letterOf, nameOf, orderedSteps } from '../core/export.ts';
+import { letterOf, nameOf, orderedSteps } from '../core/export.ts';
 import { isActive, type PauseReason, type Room, type Step } from '../core/room.ts';
 import { isSafe, storageState } from '../core/saver.ts';
 import { isWhole, roomTitle } from '../core/title.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
+import { letterBubble, nameAnswers, setUpTips } from './answer-name.ts';
 import { drawDownload, setUpDownload } from './download.ts';
 import { awayIcon, bubble, byId, element, redraw, toolIcon } from './dom.ts';
 import { foldAll, makeFoldable, showFoldAll, stateLine } from './fold.ts';
@@ -40,7 +41,9 @@ function showGrowing(event: ChatEvent): void {
   redrawTalk();
   const place = card?.querySelector('.so-far');
   if (!place) return;
-  place.replaceChildren(drawMarkdown(shown?.tool === 'research' ? readable(event.text) : event.text));
+  const text = drawMarkdown(shown?.tool === 'research' ? readable(event.text) : event.text);
+  const authors = shown?.steps.find((step) => step.turn === event.turn)?.authors;
+  place.replaceChildren(authors ? nameAnswers(text, authors) : text);
 }
 
 /** For who sees nothing move: the tab of the chatbot, and a way to load it again. */
@@ -71,7 +74,7 @@ function drawStep(room: Room, step: Step): HTMLElement {
   if (room.tool === 'conversation' && !step.authors) words.append(element('span', 'hint', t('roomRound', String(step.round))));
   // The judge speaks of answers A and B: say here which one this is.
   const letter = letterOf(room, step);
-  if (letter) words.append(element('span', 'hint', t('answerLetter', letter)));
+  if (letter) words.append(element('span', 'hint', `${t('answerWord')}\u00a0`, letterBubble(letter, step.chatbot)));
   let link: HTMLAnchorElement | null = null;
   if (step.chatId && step.answer !== null) {
     link = element('a', '', awayIcon());
@@ -84,18 +87,20 @@ function drawStep(room: Room, step: Step): HTMLElement {
   const card = element('article', step.authors ? 'card answer yellow' : 'card answer', title);
   words.append(stateOf(room, step));
   if (link) title.append(link);
-  const draw = (text: string): HTMLElement => drawMarkdown(room.tool === 'research' ? readable(text) : text);
-  const authors = step.authors ? [element('p', 'hint', authorsOf(step))] : [];
+  const draw = (text: string): HTMLElement => {
+    const drawn = drawMarkdown(room.tool === 'research' ? readable(text) : text);
+    return step.authors ? nameAnswers(drawn, step.authors) : drawn;
+  };
   if (step.answer === null) {
     const text = room.status === 'running' ? growing.get(key) : undefined;
-    card.append(...authors, element('div', 'so-far', text ? draw(text) : element('p', 'hint', t(room.status === 'running' ? 'stepWillShow' : 'stepNoAnswer'))), ...(room.tool === 'research' ? [tabButtons(room, step)] : []));
+    card.append(element('div', 'so-far', text ? draw(text) : element('p', 'hint', t(room.status === 'running' ? 'stepWillShow' : 'stepNoAnswer'))), ...(room.tool === 'research' ? [tabButtons(room, step)] : []));
     makeFoldable(card, title, key, false);
     return card;
   }
   growing.delete(key);
   const text = draw(step.answer);
   // Folded, a card says how its answer starts.
-  card.append(...authors, element('p', 'preview hint', text.textContent.trim().slice(0, 200)), text);
+  card.append(element('p', 'preview hint', text.textContent.trim().slice(0, 200)), text);
   // A research has many long answers.
   makeFoldable(card, title, key, room.tool === 'research');
   return card;
@@ -128,7 +133,7 @@ function showQuestion(room: Room): void {
 function showReading(room: Room): void {
   showQuestion(room);
   byId('room-status').textContent = t('roomFetching');
-  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'file', 'file-about', 'share']) byId(id).hidden = true;
+  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'file', 'share']) byId(id).hidden = true;
   redraw(byId('steps'), [room.id, 'reading'], () => [element('div', 'card answer reading')]);
 }
 
@@ -264,9 +269,16 @@ export function setUpRoom(openId: () => string | null, close: () => void, refres
   byId('open-tab').addEventListener('click', () => {
     if (tabToOpen !== undefined) void chrome.tabs.update(tabToOpen, { active: true });
   });
+  setUpTips();
   // A menu closes after its use, and when the user goes on with something else.
+  const menus = [byId<HTMLDetailsElement>('file'), byId<HTMLDetailsElement>('more')];
   document.addEventListener('click', ({ target }) => {
-    const menu = byId<HTMLDetailsElement>('more');
-    if (!menu.querySelector('summary')!.contains(target as Node)) menu.open = false;
+    for (const menu of menus) if (!menu.querySelector('summary')!.contains(target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', ({ key }) => {
+    const menu = menus.find(({ open }) => open);
+    if (key !== 'Escape' || !menu) return;
+    menu.open = false;
+    menu.querySelector('summary')!.focus();
   });
 }
