@@ -506,7 +506,7 @@
     "message": "Preparation of the topic"
   },
   "researchOpinion": {
-    "message": "Second opinion"
+    "message": "Independent research"
   },
   "researchReview": {
     "message": "Comparison and decision"
@@ -696,7 +696,7 @@
     "message": "See the limits"
   },
   "researchStudy": {
-    "message": "Own research"
+    "message": "Independent research"
   },
   "researchNow": {
     "message": "Progress of the research"
@@ -754,10 +754,7 @@
     "message": "Prepares the topic"
   },
   "doesTogether": {
-    "message": "Its own research"
-  },
-  "doesOpinion": {
-    "message": "Second opinion"
+    "message": "Independent research"
   },
   "doesReview": {
     "message": "Compares and decides"
@@ -1138,5 +1135,13 @@
   },
   "talkClose": {
     "message": "Close the talk"
+  },
+  "topicEnd": {
+    "message": "Topic $A$ finished",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
   }
 }

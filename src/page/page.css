@@ -163,6 +163,20 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #steps.conversation > * { flex-basis: 100%; }
 #steps.research > * { flex-basis: 100%; }
 #steps.research .answer { scroll-margin-top: 1rem; }
+/* Everyone at the same time: an arrow to each one at the left, and at the right they meet again. */
+.fork { --turn: 2.3rem; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 0 2.75rem; }
+.limb, .fork .answer { position: relative; }
+.limb::before, .limb::after, .fork .answer::before, .fork .answer::after { content: ''; position: absolute; box-sizing: border-box; width: 1.5rem; border: 0 solid var(--edge); }
+.limb::before { left: -1.6rem; top: -1rem; height: calc(var(--turn) + 1rem); border-width: 0 0 2px 2px; border-bottom-left-radius: 0.75rem; }
+.limb:not(:last-child)::after { left: -1.6rem; top: 0; bottom: 0; border-left-width: 2px; }
+.fork .answer::before { right: -1.6rem; top: var(--turn); bottom: -1rem; border-width: 2px 2px 0 0; border-top-right-radius: 0.75rem; }
+.limb:not(:first-child) > .answer::after { right: -1.6rem; top: 0; height: calc(var(--turn) + 1rem); border-right-width: 2px; }
+/* The point of the arrow. */
+.fork::after { content: ''; position: absolute; right: calc(1.15rem - 0.35rem + 1px); bottom: -1rem; width: 0.7rem; height: 0.55rem; background: var(--edge); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.fork:last-child::after { display: none; }
+.topic-end { display: flex; align-items: center; gap: 1rem; font-weight: 700; }
+.topic-end::before, .topic-end::after { content: ''; flex: 1; height: 2px; background: var(--edge); }
+.topic-end > span { display: flex; align-items: center; gap: 0.5rem; }
 .topic { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
 .topic > h2 { margin-top: 0.75rem; overflow-wrap: anywhere; }
 .answer { min-width: 0; }

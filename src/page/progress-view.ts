@@ -70,8 +70,8 @@ function boxesOf({ stages, current }: Progress, picked: string | undefined): Box
   return boxes.flatMap((box): Box[] => (box.kind === 'group' && (box.stages.length < 2 || opened.has(box.key)) ? box.stages.map((stage) => ({ kind: 'stage', stage, isOpen: false })) : [box]));
 }
 
-function drawTask({ name }: Phase, { chatbot, step, state }: Task, isLead: boolean, pick: (step?: Step) => void): HTMLElement {
-  const box = element('button', `task is-${state}`, element('span', 'who', element('i', 'mark'), bubble(chatbot), nameOf(chatbot)), element('small', '', t(isLead || name !== 'together' ? DOES[name] : 'doesOpinion')));
+function drawTask({ name }: Phase, { chatbot, step, state }: Task, pick: (step?: Step) => void): HTMLElement {
+  const box = element('button', `task is-${state}`, element('span', 'who', element('i', 'mark'), bubble(chatbot), nameOf(chatbot)), element('small', '', t(DOES[name])));
   if (step && state !== 'left') {
     const about = element('small', 'live');
     about.dataset.turn = String(step.turn);
@@ -88,14 +88,14 @@ function drawTask({ name }: Phase, { chatbot, step, state }: Task, isLead: boole
   return box;
 }
 
-function drawStage(room: Room, stage: Stage, isOpen: boolean, isPicked: boolean, isCurrent: boolean, pick: (id: string, step?: Step) => void): HTMLElement {
+function drawStage(stage: Stage, isOpen: boolean, isPicked: boolean, isCurrent: boolean, pick: (id: string, step?: Step) => void): HTMLElement {
   const title = element('button', 'stage-title', element('span', 'who', element('i', 'mark'), element('strong', '', stageName(stage))), ...(stage.topic ? [element('span', 'topic-name', stage.topic.topic)] : []));
   title.title = [stage.topic?.topic, stage.topic?.question, t(STATE_TEXT[stage.state])].filter(Boolean).join('\n\n');
   title.addEventListener('click', () => pick(stage.id));
   const box = element('li', `stage is-${stage.state}${isOpen ? ' open' : ''}${isPicked ? ' picked' : ''}${isCurrent ? ' current' : ''}`, title);
   if (isOpen) {
     box.append(element('div', 'branch', ...stage.phases.map((phase) =>
-      element('div', 'phase', ...phase.tasks.map((task) => drawTask(phase, task, task.chatbot === leadOf(room), (step) => pick(stage.id, step)))))));
+      element('div', 'phase', ...phase.tasks.map((task) => drawTask(phase, task, (step) => pick(stage.id, step)))))));
   }
   return box;
 }
@@ -150,7 +150,7 @@ export function drawProgress(room: Room, known: Research, picked: string | undef
   const shape = stages.map(({ id, topic, state, phases }) => [id, topic?.topic, state, phases.map((phase) => phase.tasks.map((task) => [task.state, task.step?.turn]))]);
   const draw = (): void => redraw(byId('map'), [room.id, picked, shape, showsAll, [...opened], current?.id], () =>
     boxesOf(progress, picked).map((box) => {
-      if (box.kind === 'stage') return drawStage(room, box.stage, box.isOpen, box.stage.id === picked, box.stage === current, pick);
+      if (box.kind === 'stage') return drawStage(box.stage, box.isOpen, box.stage.id === picked, box.stage === current, pick);
       const [first, last] = [box.stages[0]!, box.stages.at(-1)!];
       const button = element('button', 'stage-title', element('span', 'who', element('i', 'mark'), element('strong', '', t('stageTopics', String(first.number), String(last.number)))), element('span', 'topic-name', t('stageOpen')));
       button.title = box.stages.map((stage) => `${stage.number}. ${stage.topic!.topic}`).join('\n');

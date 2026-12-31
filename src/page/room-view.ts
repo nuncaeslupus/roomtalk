@@ -64,7 +64,7 @@ function showGrowing(event: ChatEvent): void {
   // An answer that is complete has its arrow already.
   if (!card || card.querySelector('.fold')) return;
   card.querySelector('.text')?.remove();
-  card.append(drawMarkdown(event.text));
+  card.append(drawMarkdown(shown?.tool === 'research' ? readable(event.text) : event.text));
 }
 
 /** For who sees nothing move: the tab of the chatbot, and a way to load it again. */
@@ -102,7 +102,7 @@ function drawStep(room: Room, step: Step): HTMLElement {
   const waiting = room.status === 'running' ? t('stepWaiting') : t('stepNoAnswer');
   if (step.answer === null) {
     const text = room.status === 'running' ? growing.get(key) : undefined;
-    card.append(element('p', 'hint', step.queued ? t('researchQueued') : waiting), ...(room.tool === 'research' ? [tabButtons(room, step)] : []), ...(text ? [drawMarkdown(text)] : []));
+    card.append(element('p', 'hint', step.queued ? t('researchQueued') : waiting), ...(room.tool === 'research' ? [tabButtons(room, step)] : []), ...(text ? [drawMarkdown(room.tool === 'research' ? readable(text) : text)] : []));
     return card;
   }
   growing.delete(key);

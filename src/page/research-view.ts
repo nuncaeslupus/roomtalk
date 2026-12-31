@@ -121,6 +121,20 @@ function drawReport(room: Room, { known, parts, key }: Made): void {
   });
 }
 
+/** The answers of a stage, one below the other. Those who work at the same time leave from the one before and meet in the next. */
+function drawTree(room: Room, steps: Step[], drawStep: (step: Step) => HTMLElement): HTMLElement[] {
+  const drawn: HTMLElement[] = [];
+  for (const step of steps) {
+    const said = step.part === 'chat' && room.says?.findLast(({ turn }) => turn < step.turn)?.text;
+    if (said) drawn.push(element('article', 'card', element('h2', '', t('researchYou')), drawMarkdown(said)));
+    if (step.part === 'study' || step.part === 'opinion') {
+      if (drawn.at(-1)?.className !== 'fork') drawn.push(element('div', 'fork'));
+      drawn.at(-1)!.append(element('div', 'limb', drawStep(step)));
+    } else drawn.push(drawStep(step));
+  }
+  return drawn;
+}
+
 function drawStages(room: Room, known: Research, drawStep: (step: Step) => HTMLElement): void {
   const go = (id: string, step?: Step): void => {
     openStage.set(room.id, id);
@@ -153,10 +167,8 @@ function drawStages(room: Room, known: Research, drawStep: (step: Step) => HTMLE
     return [
       ...(chosen === 'plan' ? [element('article', 'card', element('h2', '', t('yourQuestion')), drawMarkdown(room.question))] : []),
       ...(topic ? [element('article', 'card', element('h2', '', topic.topic), drawMarkdown(finding ? `${topic.question}\n\n**${finding.finding}**\n\n${known.changes.find(({ version }) => version === finding.version)?.summary ?? ''}` : topic.question))] : []),
-      ...steps.flatMap((step) => {
-        const said = step.part === 'chat' && room.says?.findLast(({ turn }) => turn < step.turn)?.text;
-        return [...(said ? [element('article', 'card', element('h2', '', t('researchYou')), drawMarkdown(said))] : []), drawStep(step)];
-      }),
+      ...drawTree(room, steps, drawStep),
+      ...(finding ? [element('p', 'topic-end', element('span', 'is-done', element('i', 'mark'), t('topicEnd', String(topics.find(({ id }) => id === chosen)!.number))))] : []),
       ...(steps.length ? [] : [element('p', 'hint', t(topics.find(({ id }) => id === chosen)?.state === ('extra' as string) ? 'topicExtraAbout' : chosen === 'end' ? 'endPending' : 'researchPending'))]),
     ];
   });
