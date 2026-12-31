@@ -665,10 +665,10 @@
     "message": "Cómo usa Roomtalk tus cuentas"
   },
   "carefulWhat": {
-    "message": "Roomtalk hace solo lo que podrías hacer a mano: copiar una pregunta o una respuesta de un chat y pegarla en otro. Está pensado para un uso personal y ocasional, así que tiene límites que no se pueden cambiar:"
+    "message": "Roomtalk solo ahorra la parte pesada: cambiar de pestaña, copiar y pegar entre chats. Es casi como hacerlo a mano, con tus propias cuentas y en tu propio navegador. No está pensado para un uso masivo ni para scripts, así que tiene límites por diseño:"
   },
   "carefulOne": {
-    "message": "Solo envía una sala a la vez. Las demás esperan."
+    "message": "Cada chatbot responde a una sala a la vez. Las demás salas lo esperan, y siguen con el resto."
   },
   "carefulGap": {
     "message": "Al menos $N$ segundos entre dos mensajes al mismo chatbot.",
@@ -690,7 +690,7 @@
     "message": "Si un sitio muestra un límite de uso, una comprobación humana o un aviso, Roomtalk se detiene. Nunca intenta esquivarlos, ni se hace pasar por una persona."
   },
   "carefulWhy": {
-    "message": "Los límites existen por diseño: mantienen un uso ocasional y evitan cargar los sitios."
+    "message": "Mantienen un uso ocasional y evitan cargar los sitios."
   },
   "carefulRisk": {
     "message": "Aun así, las condiciones de algunos sitios no permiten el uso automático, aunque sea poco. Pueden limitar o cerrar una cuenta, y con Gemini puede ser toda tu cuenta de Google. Usa cuentas de las que podrías prescindir. Si bloquean una, su sitio tiene una forma de reclamar."
@@ -705,5 +705,11 @@
   },
   "carefulMore": {
     "message": "Cómo usa Roomtalk tus cuentas"
+  },
+  "carefulSkip": {
+    "message": "Saltar la pausa y el máximo del día, bajo mi responsabilidad"
+  },
+  "carefulSee": {
+    "message": "Ver los límites"
   }
 }

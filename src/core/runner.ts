@@ -1,13 +1,13 @@
 /**
- * Runs the rooms from the background, one at a time. Chrome can stop this code at any moment,
+ * Runs the rooms from the background. Chrome can stop this code at any moment,
  * so it keeps nothing important in memory: each event reads the room, changes it and saves it.
  */
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, ChatOrder, ReadReply, RoomOrder } from '../shared/messages.ts';
 import { withCodeRequest } from './code.ts';
-import { heldBy, heldChatbots } from './held.ts';
+import { busyChatbots, heldBy, heldChatbots } from './held.ts';
 import { PROMPTS } from './prompts.ts';
-import { takeTurn } from './pace.ts';
+import { setSkip, takeTurn } from './pace.ts';
 import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
 import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
@@ -81,19 +81,30 @@ async function setResumeAlarm(): Promise<void> {
   else await chrome.alarms.clear(RESUME_ALARM);
 }
 
-/** Starts the oldest waiting room when no other is sending. */
+/**
+ * Gives work to every room that can go on. Rooms run side by side, and each chatbot answers one of them
+ * at a time: a room waits only for the chatbots that are busy.
+ */
 async function startWaiting(): Promise<void> {
-  const rooms = await loadRooms();
-  if (rooms.some((room) => room.status === 'running')) return;
-  const held = heldChatbots(rooms, await loadWarned());
-  const ready = rooms.filter((room) => room.status === 'waiting' && !heldBy(room, held));
-  // A research can take days, so the others go before its next step.
-  const isLong = (room: Room): number => Number(room.tool === 'research' && !isTalking(room));
-  const next = ready.sort((a, b) => isLong(a) - isLong(b) || a.createdAt.localeCompare(b.createdAt))[0];
-  if (!next) return void (await chrome.alarms.clear(WAKE_ALARM));
-
-  await chrome.alarms.create(WAKE_ALARM, { periodInMinutes: 0.5 });
-  await proceed(await setStatus(next, 'running'));
+  for (;;) {
+    const rooms = await loadRooms();
+    const held = heldChatbots(rooms, await loadWarned());
+    const taken = new Set([...held, ...busyChatbots(rooms)]);
+    const ready = rooms.filter((room) =>
+      !stopRequested.has(room.id) && (room.status === 'running' || (room.status === 'waiting' && !heldBy(room, held)))
+      && (room.steps.every(isAnswered) || room.steps.some((step) => step.queued && !taken.has(step.chatbot))));
+    // A research can take days, so the others get each chatbot first.
+    const isLong = (room: Room): number => Number(room.tool === 'research' && !isTalking(room));
+    const next = ready.sort((a, b) => isLong(a) - isLong(b) || a.createdAt.localeCompare(b.createdAt))[0];
+    if (!next) {
+      if (rooms.some((room) => room.status === 'running' || room.status === 'waiting')) await chrome.alarms.create(WAKE_ALARM, { periodInMinutes: 0.5 });
+      else await chrome.alarms.clear(WAKE_ALARM);
+      return;
+    }
+    const room = next.status === 'running' ? next : await setStatus(next, 'running');
+    if (room.steps.every(isAnswered)) await plan(room);
+    else await handOut(room, taken);
+  }
 }
 
 /** The user waits for the lead to answer. */
@@ -105,44 +116,60 @@ async function finish(room: Room, status: 'done' | 'stopped'): Promise<void> {
   for (const tab of Object.values(room.tabs)) await chrome.tabs.remove(tab).catch(() => {});
 }
 
-/** Plans what comes next if everything is answered, and gives every open message to its chat. */
-async function proceed(room: Room): Promise<void> {
-  let current = room;
-  if (current.steps.every(isAnswered)) {
-    if (await letOthersGo(current)) return;
-    current = await hear(current);
-    const tool = TOOLS[current.tool];
-    current = { ...current, title: current.title ?? tool.title?.(current) ?? null };
-    const next = tool.next(current);
-    if (typeof next === 'string') {
-      // After its conclusions, a talk leaves the research as finished as it was.
-      if (current.steps.findLast((step) => step.part !== 'chat')?.part === 'synthesis') {
-        await finish(current, 'done');
-        return startWaiting();
-      }
-      return pause(current, next);
-    }
-    if (next.length === 0) {
-      await finish(current, 'done');
-      return startWaiting();
-    }
-    if (current.tool === 'research') current = await closeOldChats(current, next.map(({ chat }) => chat));
-    const first = Math.max(current.lastTurn ?? 0, ...current.steps.map((step) => step.turn)) + 1;
-    const steps = next.map(({ chat, chatbot, text, round, authors, part }, index): Step => ({
-      turn: first + index, round, chat, chatbot, ...(part && { part }),
-      chatId: current.steps.findLast((step) => step.chat === chat)?.chatId ?? null,
-      phase: 'planned', problem: null, codeAskedAgain: false, acceptAsIs: false, copies: 0, authors: authors ?? null,
-      sent: withCodeRequest(text, current.id, first + index, current.language),
-      answer: null, code: null, startedAt: new Date().toISOString(), endedAt: null,
-    }));
-    current = await saveRoom({ ...current, steps: [...current.steps, ...steps] });
+/** Everything is answered: writes the next messages, which wait for their chatbots, or ends the room. */
+async function plan(room: Room): Promise<void> {
+  let current = await hear(room);
+  const tool = TOOLS[current.tool];
+  current = { ...current, title: current.title ?? tool.title?.(current) ?? null };
+  const next = tool.next(current);
+  if (typeof next === 'string') {
+    // After its conclusions, a talk leaves the research as finished as it was.
+    if (current.steps.findLast((step) => step.part !== 'chat')?.part === 'synthesis') return finish(current, 'done');
+    return pause(current, next);
   }
+  if (next.length === 0) return finish(current, 'done');
+  if (current.tool === 'research') current = await closeOldChats(current, next.map(({ chat }) => chat));
+  const first = Math.max(current.lastTurn ?? 0, ...current.steps.map((step) => step.turn)) + 1;
+  const steps = next.map(({ chat, chatbot, text, round, authors, part }, index): Step => ({
+    turn: first + index, round, chat, chatbot, ...(part && { part }),
+    chatId: current.steps.findLast((step) => step.chat === chat)?.chatId ?? null,
+    phase: 'planned', queued: true, problem: null, codeAskedAgain: false, acceptAsIs: false, copies: 0, authors: authors ?? null,
+    sent: withCodeRequest(text, current.id, first + index, current.language),
+    answer: null, code: null, startedAt: new Date().toISOString(), endedAt: null,
+  }));
+  await rest(await saveRoom({ ...current, steps: [...current.steps, ...steps] }));
+}
 
-  for (const { turn } of current.steps.filter((step) => !isAnswered(step))) {
-    const result = await deliver(current, turn);
-    if (typeof result === 'string') return pause(changeStep(current, turn, { problem: result }), result);
-    current = result;
+/** Gives each message to its chat, if its chatbot is free. With all of them busy, the room waits and its clock stops. */
+async function handOut(room: Room, taken: Set<ChatbotId>): Promise<void> {
+  let current = room;
+  for (const { turn, chatbot } of room.steps.filter((step) => step.queued)) {
+    if (taken.has(chatbot)) continue;
+    taken.add(chatbot);
+    const done = await give(await saveRoom(changeStep(current, turn, { queued: false })), turn);
+    if (!done) return;
+    current = done;
   }
+}
+
+/** Null when the room had to stop. */
+async function give(room: Room, turn: number): Promise<Room | null> {
+  const result = await deliver(room, turn);
+  if (typeof result !== 'string') return result;
+  await pause(changeStep(room, turn, { problem: result }), result);
+  return null;
+}
+
+/** A room whose messages all wait for a chatbot waits too, and its clock stops. */
+async function rest(room: Room): Promise<void> {
+  const open = room.steps.filter((step) => !isAnswered(step));
+  if (room.status === 'running' && open.length > 0 && open.every((step) => step.queued)) await setStatus(room, 'waiting');
+}
+
+/** Gives again the messages that their chats have already: Chrome may have stopped this code, or closed a tab. */
+async function giveAgain(room: Room): Promise<void> {
+  let current: Room | null = room;
+  for (const { turn } of room.steps.filter((step) => !isAnswered(step) && !step.queued)) if (current) current = await give(current, turn);
 }
 
 /** Takes what the user said meanwhile, and what they wrote in the chat of the lead. */
@@ -182,17 +209,6 @@ async function readChat(room: Room, last: Step): Promise<{ room: Room; extra: st
     before = extra ? JSON.stringify(extra) : '';
   }
   return { room: current, extra: null };
-}
-
-/** Between two steps of a research, a room that waits can go first. */
-async function letOthersGo(room: Room): Promise<boolean> {
-  if (room.tool !== 'research' || isTalking(room)) return false;
-  const rooms = await loadRooms();
-  const held = heldChatbots(rooms, await loadWarned());
-  if (!rooms.some((other) => other.status === 'waiting' && other.tool !== 'research' && !heldBy(other, held))) return false;
-  await setStatus(room, 'waiting');
-  await startWaiting();
-  return true;
 }
 
 /** Every topic has its own chats, so those of the one before are over. The time limit is for each step. */
@@ -280,6 +296,12 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
       await startWaiting();
       return null;
     }
+    if (order.order === 'skip-limits') {
+      await setSkip(order.on);
+      // Those that waited for the next day can go now.
+      if (order.on) for (const room of await loadRooms()) if (room.status === 'paused' && room.pauseReason === 'day-limit') await goOn(room);
+      return null;
+    }
     const room = await loadRoom(order.id);
     if (!room) return null;
     if (order.order === 'continue') await goOn(room);
@@ -344,15 +366,17 @@ async function goOn(room: Room): Promise<void> {
     delete tabs[chat];
   }
   const steps = room.steps.map((step): Step => {
-    if (step.problem === null || isAnswered(step)) return step;
+    if (isAnswered(step)) return step;
+    // It waits for its chatbot again, which may be busy with another room now.
+    if (step.problem === null) return { ...step, queued: true };
     // The user looked, and accepts that the message is sent again, in a new chat.
-    if (isAgain(step)) return { ...step, phase: 'planned', chatId: null, codeAskedAgain: false, problem: null };
+    if (isAgain(step)) return { ...step, queued: true, phase: 'planned', chatId: null, codeAskedAgain: false, problem: null };
     const change: Partial<Step> =
       // Looking at the same answer again would only pause again.
       step.problem === 'no-code' ? { acceptAsIs: true }
       : step.problem === 'limit' ? { unanswered: true }
       : { codeAskedAgain: false };
-    return { ...step, ...change, problem: null };
+    return { ...step, ...change, queued: true, problem: null };
   });
   const allowed = room.steps.filter((step) => step.problem === 'warning').map((step) => step.chatbot);
   if (allowed.length) await saveWarned((await loadWarned()).filter((id) => !allowed.includes(id)));
@@ -388,12 +412,15 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
       });
       if (room.status === 'paused') await saveRoom(answered);
       else if (result.code === 'blocked') await pause(answered, 'blocked');
-      else await proceedWhenReady(await saveRoom(answered));
+      else {
+        await rest(await saveRoom(answered));
+        await startWaiting();
+      }
     } else if (room.status === 'paused') {
       // Already waiting for the user, who will find this problem too when going on.
       if (result.outcome === 'warning') await warn(step.chatbot);
     } else if (result.outcome === 'no-code' && !step.codeAskedAgain) {
-      await proceed(await saveRoom(changeStep(room, step.turn, { chatId, codeAskedAgain: true })));
+      await give(await saveRoom(changeStep(room, step.turn, { chatId, codeAskedAgain: true })), step.turn);
     } else {
       if (result.outcome === 'warning') await warn(step.chatbot);
       const shapes = [...room.shapes, ...(result.shape ? [result.shape] : [])].slice(-MAX_SHAPES);
@@ -419,22 +446,20 @@ async function maySend(room: Room | null, step: Step | undefined, tabId: number 
   return true;
 }
 
-const proceedWhenReady = async (room: Room): Promise<void> => {
-  if (room.steps.every(isAnswered)) await proceed(room);
-};
-
 /** Called by the alarm and when Chrome opens: goes on after an interruption, and enforces the time limit. */
 export function wakeUp(): Promise<void> {
   return inOrder(async () => {
     for (const paused of await loadRooms()) if (paused.status === 'paused' && paused.resumeAt && paused.resumeAt <= Date.now()) await goOn(paused);
     await setResumeAlarm();
-    const room = (await loadRooms()).find((item) => item.status === 'running');
-    if (!room) return startWaiting();
-    await chrome.alarms.create(WAKE_ALARM, { periodInMinutes: 0.5 });
-    if (isOverTime(room, Date.now())) {
-      for (const tab of Object.values(room.tabs)) await tell(tab, { chat: 'stop' }).catch(() => {});
-      return pause(room, 'timeout');
+    for (const { id } of (await loadRooms()).filter((room) => room.status === 'running')) {
+      // What happened to the one before can change this one.
+      const room = await loadRoom(id);
+      if (room?.status !== 'running') continue;
+      if (isOverTime(room, Date.now())) {
+        for (const tab of Object.values(room.tabs)) await tell(tab, { chat: 'stop' }).catch(() => {});
+        await pause(room, 'timeout');
+      } else await giveAgain(room);
     }
-    return proceed(room);
+    await startWaiting();
   });
 }

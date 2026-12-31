@@ -53,6 +53,8 @@ export type RoomOrder =
   | { order: 'start'; request: RoomRequest }
   /** The user read the warning of a site and wants to use it again. */
   | { order: 'allow'; chatbot: ChatbotId }
+  /** Without our own limits, which the user chose at their own risk. Those of the sites stay. */
+  | { order: 'skip-limits'; on: boolean }
   /** The user talks with the lead of a research, or lets it go on, with `more` topics at most. */
   | { order: 'say'; id: string; text: string; kind: 'chat' }
   | { order: 'say'; id: string; text: string; kind: 'go'; more: number }

@@ -131,6 +131,39 @@ test('test_runner_after_a_warning_no_room_sends_to_that_site', async () => {
   await context.close();
 });
 
+test('test_runner_a_busy_chatbot_makes_only_its_messages_wait', async () => {
+  // This ChatGPT writes and never ends.
+  const { context, home, chats } = await open(`if (location.host === 'chatgpt.com') {
+    fetch('/log', { method: 'POST', body: JSON.stringify({ path: location.pathname, messages: [['user', question]] }) });
+    add('user', question); add('assistant', 'Well'); document.body.dataset.state = 'writing'; throw new Error('busy');
+  } ${GOOD}`);
+  const first = await start(home);
+  await expect.poll(() => sentMessages(chats).length, { timeout: 20_000 }).toBe(1);
+  const second = await start(home, { tool: 'compare' });
+  await expect.poll(async () => (await readRoom(home, second)).steps.map((step) => [step.chatbot, step.answer !== null]), { timeout: 20_000 })
+    .toEqual([['chatgpt', false], ['gemini', true]]);
+  // Its clock does not run while it only waits.
+  expect(await readRoom(home, second)).toMatchObject({ status: 'waiting', runningSince: null });
+  expect((await readRoom(home, first)).status).toBe('running');
+  expect(sentMessages(chats)).toHaveLength(2);
+  await order(home, { order: 'stop', id: first });
+  await expect.poll(() => sentMessages(chats).length, { timeout: 20_000 }).toBe(3);
+  await context.close();
+});
+
+test('test_runner_skipping_the_limits_goes_on_at_once', async () => {
+  const { context, home } = await open(GOOD);
+  await home.evaluate(() => chrome.storage.local.set({ sent: { chatgpt: Array.from({ length: 80 }, () => Date.now() - 3_600_000) } }));
+  await start(home, { rounds: 1 });
+  await waitForStatus(home, 'paused');
+  await home.locator('#room-list a').click();
+  await home.locator('#see-limits').click();
+  await expect(home.locator('#skip-limits')).not.toBeChecked();
+  await home.locator('#skip-limits').check();
+  await waitForStatus(home, 'done');
+  await context.close();
+});
+
 test('test_runner_day_limit_waits_without_sending_and_goes_on_by_itself', async () => {
   const { context, home, chats } = await open(GOOD);
   await home.evaluate(() => chrome.storage.local.set({ sent: { chatgpt: Array.from({ length: 80 }, () => Date.now() - 3_600_000) } }));

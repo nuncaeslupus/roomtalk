@@ -43,6 +43,8 @@ export interface Step {
   chatbot: ChatbotId;
   part?: ResearchPart;
   chatId: string | null;
+  /** Its chatbot has not been given to it yet: others may be using it. */
+  queued?: boolean;
   phase: 'planned' | 'sending' | 'sent' | 'answered';
   problem: PauseReason | null;
   /** The code was already asked for a second time. */
@@ -72,7 +74,7 @@ export interface Room {
   title?: string | null;
   chatbots: ChatbotId[];
   evaluator: ChatbotId | null;
-  /** `waiting`: its turn has not come, because one room sends at a time. */
+  /** `waiting`: its chatbots are busy with other rooms. */
   status: 'waiting' | 'running' | 'paused' | 'done' | 'stopped';
   pauseReason: PauseReason | null;
   /** When a room that waits for a usage limit tries again. */
