@@ -13,6 +13,7 @@ import { drawMarkdown } from './markdown.ts';
 import { progressAddress } from '../core/saver.ts';
 import { drawLive, hearLive, STATE_TEXT } from './progress-view.ts';
 import { drawResearch, drawTalk, setUpResearch, stepTitle } from './research-view.ts';
+import { setUpShare } from './share-view.ts';
 import { readRoom, readyRoom } from './texts.ts';
 import { explainPause, freeText, isForUser, problemStep, shortStatus, toolName } from './status.ts';
 
@@ -127,7 +128,7 @@ function showQuestion(room: Room): void {
 function showReading(room: Room): void {
   showQuestion(room);
   byId('room-status').textContent = t('roomFetching');
-  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'file', 'file-about']) byId(id).hidden = true;
+  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'file', 'file-about', 'share']) byId(id).hidden = true;
   redraw(byId('steps'), [room.id, 'reading'], () => [element('div', 'card answer reading')]);
 }
 
@@ -201,6 +202,7 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('restore').hidden = !room.archived;
   const hasAnswers = room.steps.some((step) => step.answer !== null);
   drawDownload(room, hasAnswers);
+  byId('share').hidden = !hasAnswers;
   byId('more').hidden = isActive(room) && !hasAnswers;
 }
 
@@ -219,6 +221,7 @@ export function foldQuestion(fold: boolean): void {
 }
 
 export function setUpRoom(openId: () => string | null, close: () => void, refresh: () => Promise<void>): void {
+  setUpShare(() => (shown?.id === openId() ? shown : null));
   setUpDownload(() => (shown?.id === openId() ? shown : null));
   setUpResearch(openId, refresh, () => (shown?.id === openId() ? shown : null));
   byId('look').addEventListener('click', () => {

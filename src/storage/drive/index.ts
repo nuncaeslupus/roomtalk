@@ -1,5 +1,5 @@
 /** Google Drive, through its web interface. */
-import { StorageError, type StoragePlugin, type StoredFile, type StoredRoom } from '../types.ts';
+import { StorageError, type SharedDocument, type StoragePlugin, type StoredFile, type StoredRoom } from '../types.ts';
 import { access, chooseFolder, forgetAccess } from './sign-in.ts';
 
 const FILES = 'https://www.googleapis.com/drive/v3/files';
@@ -84,14 +84,49 @@ export async function save({ id, name, folder, text }: StoredFile): Promise<void
   }
 }
 
-async function saveDocument({ id, name, folder, html }: { id: string | null; name: string; folder: string; html: string }): Promise<string> {
-  const change = id && (await call(`${UPLOAD}/${id}?uploadType=multipart&fields=id`, { method: 'PATCH', ...withText({ name }, 'progress.html', html) }).catch((error: unknown) => {
+async function saveDocument({ id, name, folder, html, marks }: Parameters<StoragePlugin['saveDocument']>[0]): Promise<string> {
+  const change = id && (await call(`${UPLOAD}/${id}?uploadType=multipart&fields=id`, { method: 'PATCH', ...withText({ name, appProperties: marks }, 'document.html', html) }).catch((error: unknown) => {
     // The user can throw it away: then it is made again.
     if (error instanceof StorageError && error.reason === 'gone') return null;
     throw error;
   }));
-  const answer = change || (await call(`${UPLOAD}?uploadType=multipart&fields=id`, { method: 'POST', ...withText({ name, parents: [folder], mimeType: DOCUMENT_TYPE }, 'progress.html', html) }));
+  const answer = change || (await call(`${UPLOAD}?uploadType=multipart&fields=id`, { method: 'POST', ...withText({ name, parents: [folder], mimeType: DOCUMENT_TYPE, appProperties: marks }, 'document.html', html) }));
   return ((await answer.json()) as { id?: string }).id ?? id ?? '';
+}
+
+interface FoundDocument {
+  id: string;
+  trashed?: boolean;
+  appProperties?: Record<string, string>;
+  permissions?: { id: string; type: string }[];
+}
+
+const isOpen = ({ type }: { type: string }): boolean => type === 'anyone';
+
+/** Only Roomtalk sees its marks, so they say which room a document is for. */
+async function documentsOf(room: string): Promise<FoundDocument[]> {
+  const search = new URLSearchParams({
+    q: `appProperties has { key='sharedRoom' and value='${room}' }`, orderBy: 'createdTime', fields: 'files(id,trashed,appProperties,permissions(id,type))',
+  });
+  return ((await (await call(`${FILES}?${search}`)).json()) as { files: FoundDocument[] }).files;
+}
+
+async function shared(room: string): Promise<SharedDocument | null> {
+  const found = (await documentsOf(room)).find(({ trashed }) => !trashed);
+  return found ? { id: found.id, isPublic: (found.permissions ?? []).some(isOpen), answers: Number(found.appProperties?.answers) } : null;
+}
+
+async function share(document: string): Promise<void> {
+  // With the link only: searches do not find it.
+  await call(`${FILES}/${document}/permissions?fields=id`, { method: 'POST', ...asJson({ type: 'anyone', role: 'reader', allowFileDiscovery: false }) });
+}
+
+async function unshare(room: string): Promise<string[]> {
+  const documents = await documentsOf(room);
+  for (const { id, permissions = [] } of documents) {
+    for (const permission of permissions.filter(isOpen)) await call(`${FILES}/${id}/permissions/${permission.id}`, { method: 'DELETE' });
+  }
+  return documents.map(({ id }) => id);
 }
 
 export async function useFolder(folder: string, chosen: boolean): Promise<void> {
@@ -177,6 +212,9 @@ export const drive: StoragePlugin = {
   newIds,
   save,
   saveDocument,
+  shared,
+  share,
+  unshare,
   list,
   read: async (id) => (await call(`${FILES}/${id}?alt=media`)).text(),
   trash: async (id) => {

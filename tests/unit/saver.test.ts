@@ -9,6 +9,7 @@ import { play, roomOf } from './rooms.ts';
 const storage = vi.hoisted(() => ({
   files: new Map<string, { name: string; folder?: string; text?: string }>(),
   trashed: [] as string[],
+  unshared: [] as string[],
   connected: true,
   /** Fails at this call and at all that follow. */
   failsAt: Infinity,
@@ -39,6 +40,11 @@ vi.mock('../../src/storage/drive/index.ts', () => {
         call();
         storage.files.set(id, file);
       },
+      unshare: async (room: string) => {
+        call();
+        storage.unshared.push(room);
+        return [];
+      },
       saveDocument: async () => {
         call();
         return 'document';
@@ -57,7 +63,7 @@ let data: Record<string, unknown>;
 beforeEach(() => {
   data = {};
   storage.files.clear();
-  Object.assign(storage, { trashed: [], connected: true, failsAt: Infinity, reason: 'network', calls: 0 });
+  Object.assign(storage, { trashed: [], unshared: [], connected: true, failsAt: Infinity, reason: 'network', calls: 0 });
   vi.stubGlobal('chrome', {
     alarms: { create: async () => {}, clear: async () => true },
     storage: {
@@ -143,6 +149,7 @@ test('test_deleted_room_goes_to_the_trash_of_the_storage', async () => {
   await removeRoom(room.id);
   await saveAll();
   expect(storage.trashed).toEqual([folder]);
+  expect(storage.unshared).toEqual([room.id]);
   expect(data).toEqual({ storageProblem: null, broughtFrom: 'here' });
 });
 

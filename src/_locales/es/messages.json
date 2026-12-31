@@ -269,7 +269,7 @@
     "message": "¿Eliminar esta sala?"
   },
   "deleteText": {
-    "message": "Se quita de Roomtalk, y su carpeta va a la papelera de tu Drive si estaba guardada allí. Los chats siguen en las páginas de los chatbots."
+    "message": "Se quita de Roomtalk, y su carpeta va a la papelera de tu Drive si estaba guardada allí. Los chats siguen en las páginas de los chatbots. Si la compartiste, su enlace deja de funcionar."
   },
   "deleteYes": {
     "message": "Eliminar"
@@ -1472,5 +1472,68 @@
   },
   "fileBuddyAbout": {
     "message": "Para seguir la investigación en $1."
+  },
+  "share": {
+    "message": "Compartir"
+  },
+  "shareTitle": {
+    "message": "Compartir esta conversación"
+  },
+  "shareLooking": {
+    "message": "Mirando en tu Drive…"
+  },
+  "shareWorking": {
+    "message": "Creando el documento…"
+  },
+  "shareConnect": {
+    "message": "La conversación compartida es un documento de Google en tu Drive, así que Roomtalk necesita acceso primero. A partir de entonces, tus salas también se guardan allí."
+  },
+  "shareWarning": {
+    "message": "Cualquiera que tenga el enlace podrá leer tu pregunta y todas las respuestas, sin iniciar sesión. Google puede mostrarle tu nombre como propietario. Comprueba que no haya nada privado."
+  },
+  "shareYes": {
+    "message": "Hacerla pública y obtener el enlace"
+  },
+  "shareIsPublic": {
+    "message": "Cualquiera que tenga este enlace puede leer la conversación."
+  },
+  "shareIsOld": {
+    "message": "Cualquiera que tenga este enlace puede leer la conversación. Las respuestas que llegaron después no están hasta que las añadas."
+  },
+  "shareUpdate": {
+    "message": "Añadir las respuestas nuevas"
+  },
+  "shareAddress": {
+    "message": "Enlace a la conversación"
+  },
+  "shareCopy": {
+    "message": "Copiar"
+  },
+  "shareCopied": {
+    "message": "Copiado"
+  },
+  "shareOpen": {
+    "message": "Abrir"
+  },
+  "shareStop": {
+    "message": "Dejar de compartir"
+  },
+  "shareStopped": {
+    "message": "El enlace ya no funciona. El documento sigue en tu Drive, solo para ti."
+  },
+  "shareCancel": {
+    "message": "Cancelar"
+  },
+  "shareClose": {
+    "message": "Cerrar"
+  },
+  "shareNetwork": {
+    "message": "Drive no responde ahora. Inténtalo de nuevo dentro de un momento."
+  },
+  "shareRefused": {
+    "message": "Google no lo ha permitido. Si la cuenta es de una empresa o un centro educativo, puede que sus normas prohíban los enlaces públicos."
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk no ha podido ver si esta conversación está compartida."
   }
 }

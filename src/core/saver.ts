@@ -93,6 +93,12 @@ export async function progressAddress(id: string): Promise<string | null> {
   return progress ? `https://docs.google.com/document/d/${progress}/view` : null;
 }
 
+/** Where the files of a room are, once they are there. */
+export async function savedFolder(id: string): Promise<string | null> {
+  const saved = await loadSaved(id);
+  return saved?.moment ? saved.folder : null;
+}
+
 /** What stays in the browser of a room that is safe in the storage. */
 function entryOf(room: Room): Room {
   const steps = room.steps.map((step) => ({ ...step, sent: '', answer: step.answer === null ? null : '' }));
@@ -132,6 +138,12 @@ async function emptyTrash(): Promise<void> {
   const all = await chrome.storage.local.get(null);
   for (const [key, value] of Object.entries(all)) {
     if (!key.startsWith(PREFIX) || !(value as Saved).trash) continue;
+    const orLeave = (error: unknown): string[] => {
+      if (error instanceof StorageError && ['gone', 'refused'].includes(error.reason)) return [];
+      throw error;
+    };
+    // What is in the trash can still be read by whoever has its link, so that is closed first.
+    for (const document of await drive.unshare(key.slice(PREFIX.length)).catch(orLeave)) await drive.trash(document).catch(orLeave);
     await drive.trash((value as Saved).folder).catch((error: unknown) => {
       if (!(error instanceof StorageError) || error.reason !== 'gone') throw error;
     });
