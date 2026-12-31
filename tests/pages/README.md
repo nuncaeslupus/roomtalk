@@ -4,21 +4,14 @@ Structure of the real pages, copied by hand on 2026-12-26 from a test chat with 
 questions about fruit. Shortened, with no menu, no account and no chat addresses.
 Each `{{action}}` or `{{button}}` is filled by the test with the state of the button at that moment.
 
-## Seen for later plugins (2026-12-26)
+## DeepSeek, Mistral and Grok (2026-12-31)
 
-One question was sent on each site from a new chat. `execCommand('insertText')` and
-`.click()` work on both, and both followed the code.
+One or two questions were sent on each site from a new chat, with `execCommand('insertText')` and
+`.click()`. All followed the code. Their pages are in the tests of their plugins, shortened.
 
-| | DeepSeek (`chat.deepseek.com`) | Grok (`grok.com`) |
-|---|---|---|
-| Composer | `textarea` | `[data-query-bar-editor]` |
-| Send | last `[role=button].ds-button--circle` | `[data-composer-action="send"]` |
-| Writing | the same button, not disabled, with another icon; with an empty composer it is disabled when the answer is complete | no `[data-composer-action]` at all; `voice` when complete |
-| User message | `.ds-message` without `.ds-markdown` | `[data-testid="user-message"]` |
-| Answer | `.ds-message .ds-markdown` outside `.ds-think-content` | `[data-testid="assistant-message"]` |
-| Code | `.md-code-block pre` | `[data-markdown-code] pre code` |
-| To leave out | `.ds-markdown-cite` | the buttons of the code and table cards |
-| Chat address | `/a/chat/s/<id>` | `/c/<id>`, plus `?rid=` |
+- DeepSeek writes until the buttons under the answer join its row. Reasoning and search stay as the user left them.
+- Mistral opens `/work`. Its stop button is known by its icon, since its label is translated. The
+  buttons under an answer are there from the start, so they say nothing.
+- Grok swaps its send button for one that stops. Its address can end in `?rid=`.
 
-DeepSeek's search and reasoning were on by default, so its answer took 11 seconds. Grok's
-took 12. Login, usage limit and warning pages were not seen.
+Not seen: usage limits, warnings, human checks, the login pages of DeepSeek and Grok, and how the sites behave in a hidden tab.
