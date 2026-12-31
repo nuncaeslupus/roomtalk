@@ -1,4 +1,4 @@
 {
   "permissions": ["storage", "alarms", "identity"],
-  "sites": ["https://chatgpt.com/*", "https://gemini.google.com/*"]
+  "sites": ["https://chatgpt.com/*", "https://gemini.google.com/*", "https://claude.ai/*"]
 }
