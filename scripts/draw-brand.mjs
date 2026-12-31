@@ -21,13 +21,13 @@ const pair = (size, back, front, backFace, frontFace, gap) =>
   + `<g mask="url(#gap)">${bubble(back, 1, `fill="${ORANGE}"`)}${backFace}</g>${bubble(front, -1, `fill="${BLUE}"`)}${frontFace}`;
 const svg = (box, inside) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}">${inside}</svg>\n`;
 
-const wide = svg('0 -2 156 100', pair(156, [48, 47, 1], [108, 47, 1], face([35, 46, 1], true), face([104, 46, 1], false), 8));
-const square = pair(128, [41, 41, 0.9], [87, 83, 0.9], face([37, 38, 0.84], true), face([85, 82, 0.86], false), 8);
-const tile = svg('0 0 128 128', `<rect width="128" height="128" rx="29" fill="${GREEN}"/><g transform="translate(12 13) scale(.81)">${square}</g>`);
-// Small ones are drawn apart: larger eyes at 32, and at 16 only eyes, on whole pixels.
-const small = svg('0 0 128 128', pair(128, [41, 41, 0.93], [86, 84, 0.96], face([37, 39, 0.84, 9], true), face([84, 83, 0.9, 9], false), 10));
-const eyes = (...places) => `<path fill="${INK}" d="${places.map(([x, y]) => `M${x} ${y}h2v3h-2z`).join('')}"/>`;
-const tiny = svg('0 0 16 16', pair(16, [5, 5, 0.114], [11, 10.9, 0.114], eyes([2, 3], [6, 3]), eyes([8, 9], [12, 9]), 13));
+const drawing = pair(156, [48, 47, 1], [108, 47, 1], face([35, 46, 1], true), face([104, 46, 1], false), 8);
+const wide = svg('0 -2 156 100', drawing);
+// The icons are the same drawing in a square. Small ones have larger eyes, and at 16 only eyes, on whole pixels.
+const square = svg('0 -30 156 156', drawing);
+const small = svg('0 -30 156 156', pair(156, [48, 47, 1], [108, 47, 1], face([33, 46, 1, 9], true), face([104, 46, 1, 9], false), 10));
+const eyes = (...places) => `<path fill="${INK}" d="${places.map(([x, y, width]) => `M${x} ${y}h${width}v3h-${width}z`).join('')}"/>`;
+const tiny = svg('0 0 16 16', pair(16, [4.8, 8, 0.109], [11.2, 8, 0.109], eyes([1, 6, 1], [4, 6, 1]), eyes([9, 6, 1], [12, 6, 1]), 12));
 
 const uri = (type, data) => `data:${type};base64,${Buffer.from(data).toString('base64')}`;
 const picture = (drawing) => uri('image/svg+xml', drawing);
@@ -87,8 +87,8 @@ const icon = (drawing, size, file) => draw(`<body style="margin:0"><img src="${p
 writeFileSync('src/icons/logo.svg', wide);
 await icon(tiny, 16, 'src/icons/16.png');
 await icon(small, 32, 'src/icons/32.png');
-await icon(tile, 48, 'src/icons/48.png');
-await icon(tile, 128, 'src/icons/128.png');
-await icon(tile, 512, 'docs/logo.png');
+await icon(square, 48, 'src/icons/48.png');
+await icon(square, 128, 'src/icons/128.png');
+await icon(square, 512, 'docs/logo.png');
 await draw(hero, 1280, 640, 2, 'docs/hero.png');
 await browser.close();
