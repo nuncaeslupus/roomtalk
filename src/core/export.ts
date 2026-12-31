@@ -4,7 +4,7 @@ import { isWhole, titleOf } from './title.ts';
 
 export const nameOf = (id: ChatbotId): string => CHATBOTS.find((item) => item.id === id)!.name;
 
-const LETTERS = 'ABCDEFGH';
+export const LETTERS = 'ABCDEFGH';
 
 /** "A = Gemini, B = ChatGPT": the evaluator did not know, the reader should. */
 export const authorsOf = (step: Step): string =>

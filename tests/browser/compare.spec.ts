@@ -20,6 +20,8 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   // The judge comes first.
   expect(boxes[2]!.y).toBeLessThan(boxes[1]!.y);
   await expect(home.locator('#steps article').nth(2)).toContainText(/A = (ChatGPT, B = Gemini|Gemini, B = ChatGPT)/);
+  const letters = await home.locator('#steps article:not(.yellow) h2 .hint').allTextContents();
+  expect(letters.toSorted()).toEqual(['Answer A', 'Answer B']);
 
   const download = home.waitForEvent('download');
   await home.locator('#file-text').click();
