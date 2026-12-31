@@ -244,6 +244,8 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-35 | Connecting a storage puts in the list the rooms that are already in its folder | agreed | 2026-12-31 |
 | D-36 | Answers show the pictures of the chatbot's own site, and any other picture as a link. Other chatbots get only the names of the pictures | agreed | 2026-12-31 |
 | D-37 | The archived rooms are listed with the others, and look different. Each room of the list has its own menu | agreed | 2026-12-31 |
+| D-38 | Claude is the third chatbot, so Roomtalk may also work in claude.ai. Approved by the owner | agreed | 2026-12-31 |
+| D-39 | The texts of finished rooms that were read stay in the memory of the browser until it closes, never on its disk | agreed | 2026-12-31 |
 
 ---
 
