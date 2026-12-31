@@ -298,6 +298,9 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-88 | A room that stopped before its end can go on, also one that came back from Drive. What was on its way is read from its chat, without sending anything; only what has no known chat, or is not there, is asked again. To make that possible, Drive also gets the address of each chat as soon as it is known, and the record of the room is the first file of each save | proposed | 2026-12-31 |
 | D-89 | Changes D-86: the download button opens a menu with every format and what it is good for, and one click saves the file. Nothing in the page moves, and there is no last format to remember | agreed | 2026-12-31 |
 | D-90 | Where the judge names an answer by its letter, the page shows the letter in a balloon with the color of its chatbot, and its name on hover. Above the text, a list says who wrote each one, in place of the line "A = Claude, B = ...". The judge still sees only letters, and is asked to write "answer A" and not only "A" | agreed | 2026-12-31 |
+| D-91 | Changes D-85: every kind of room has the width of a research, 68rem. From three answers on, Compare puts them two by two | agreed | 2026-12-31 |
+| D-92 | New room always shows a notice next to its options: Roomtalk only saves copying and pasting, it is not for big jobs or for spending many tokens, it has its own limits, and an account can be limited or closed. When the limits are skipped, the notice says so | agreed | 2026-12-31 |
+| D-93 | The line to write to the lead of a research has its own place under the page: what scrolls ends above it, and it never covers anything | agreed | 2026-12-31 |
 
 ---
 

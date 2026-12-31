@@ -85,6 +85,7 @@
               <legend data-i18n="chatbotsTitle"></legend>
               <div id="chatbots" class="block"></div>
             </fieldset>
+            <div class="right">
             <fieldset>
               <legend data-i18n="optionsTitle"></legend>
               <div class="block">
@@ -103,8 +104,14 @@
               </div>
               </div>
             </fieldset>
+            <section id="notice" aria-labelledby="notice-title">
+              <strong id="notice-title" data-i18n="noticeTitle"></strong>
+              <p><span data-i18n="noticeWhat"></span> <span id="notice-limits"></span></p>
+              <p><span data-i18n="noticeRisk"></span> <a href="#settings" data-i18n="carefulMore"></a></p>
+            </section>
+            </div>
           </div>
-          <label id="terms" class="check"><input name="terms" type="checkbox" /><span><span data-i18n="roomTerms"></span> <a href="#settings" data-i18n="carefulMore"></a></span></label>
+          <label id="terms" class="check"><input name="terms" type="checkbox" /><span data-i18n="roomTerms"></span></label>
           <div class="end"><p id="form-problem" class="problem" role="alert"></p><button data-i18n="roomStart"></button></div>
         </div>
       </form>
@@ -175,24 +182,6 @@
           <nav id="topics" class="card" data-i18n-label="researchTopicList" hidden></nav>
           <div id="steps"></div>
         </div>
-        <form id="talk" class="card" hidden>
-          <div id="talk-more">
-            <h2 id="talk-title"></h2>
-            <p id="talk-hint" class="hint"></p>
-            <div id="talk-log" aria-live="polite"></div>
-          </div>
-          <div id="talk-wait" hidden>
-            <p><strong id="talk-wait-when" role="status"></strong> <span id="talk-wait-text"></span></p>
-            <button id="talk-edit" type="button" class="link" data-i18n="waitEdit"></button>
-            <button id="talk-drop" type="button" class="link" data-i18n="waitDrop"></button>
-          </div>
-          <div class="talk-line">
-            <span id="talk-face"></span>
-            <textarea id="talk-text" rows="1"></textarea>
-            <button id="talk-send" class="quiet" data-i18n="researchSend"></button>
-            <button id="talk-open" type="button" class="fold"></button>
-          </div>
-        </form>
       </section>
 
       <section id="settings" hidden>
@@ -257,6 +246,26 @@
         </section>
       </section>
     </main>
+    <div id="talk-place">
+      <form id="talk" class="card" hidden>
+        <div id="talk-more">
+          <h2 id="talk-title"></h2>
+          <p id="talk-hint" class="hint"></p>
+          <div id="talk-log" aria-live="polite"></div>
+        </div>
+        <div id="talk-wait" hidden>
+          <p><strong id="talk-wait-when" role="status"></strong> <span id="talk-wait-text"></span></p>
+          <button id="talk-edit" type="button" class="link" data-i18n="waitEdit"></button>
+          <button id="talk-drop" type="button" class="link" data-i18n="waitDrop"></button>
+        </div>
+        <div class="talk-line">
+          <span id="talk-face"></span>
+          <textarea id="talk-text" rows="1"></textarea>
+          <button id="talk-send" class="quiet" data-i18n="researchSend"></button>
+          <button id="talk-open" type="button" class="fold"></button>
+        </div>
+      </form>
+    </div>
     <dialog id="delete-dialog">
       <form method="dialog">
         <h2 data-i18n="deleteTitle"></h2>

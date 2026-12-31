@@ -47,6 +47,13 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   // The words of the plan are there, and it says who has to act.
   await home.locator('#topics button', { hasText: 'Apples' }).click();
   await expect(home.locator('#steps')).toContainText('Are apples good?');
+  // What scrolls ends above the line to write, open or not, and both have the same width.
+  for (let times = 0; times < 2; times++) {
+    const [page, room, talk] = await home.evaluate(() => ['main', '#current', '#talk'].map((one) => document.querySelector(one)!.getBoundingClientRect().toJSON() as DOMRect));
+    expect(page!.bottom).toBeLessThanOrEqual(talk!.top);
+    expect([talk!.left, talk!.right]).toEqual([room!.left, room!.right]);
+    await home.locator('#talk-open').click();
+  }
   // What is to come has its place already.
   await expect(home.locator('#steps .pending')).toHaveCount(4);
   await home.locator('#talk-go').click();
