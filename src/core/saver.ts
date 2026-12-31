@@ -18,6 +18,8 @@ export const SAVE_ALARM = 'save';
 interface Saved {
   folder: string;
   files: Record<string, string>;
+  /** A mark of what each file says there, so that a long research does not send all its files at every step. */
+  marks?: Record<string, string>;
   /** Which moment of the room is safe in the storage. */
   moment: string | null;
   /** The user deleted the room: its folder goes to the trash. */
@@ -33,6 +35,17 @@ async function loadSaved(id: string): Promise<Saved | null> {
 
 const keepSaved = (id: string, saved: Saved): Promise<void> => chrome.storage.local.set({ [PREFIX + id]: saved });
 
+/** The room may have been deleted meanwhile, so the rest of its note is read again. */
+async function keepMarks(id: string, marks: Record<string, string>): Promise<void> {
+  const saved = await loadSaved(id);
+  if (saved) await keepSaved(id, { ...saved, marks });
+}
+
+async function markOf(text: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return btoa(String.fromCharCode(...new Uint8Array(digest).slice(0, 12)));
+}
+
 async function saveRoomFiles(room: Room): Promise<void> {
   const moment = momentOf(room);
   let saved = await loadSaved(room.id);
@@ -45,18 +58,23 @@ async function saveRoomFiles(room: Room): Promise<void> {
     // The IDs are kept before they are used: an interrupted save goes on with the same files.
     const [folder, ...ids] = await drive.newIds(missing.length + 1);
     saved = {
-      folder: saved?.folder ?? folder!, moment: null, trash: false,
+      folder: saved?.folder ?? folder!, moment: null, trash: false, marks: saved?.marks ?? {},
       files: { ...saved?.files, ...Object.fromEntries(missing.map((name, index) => [name, ids[index]!])) },
     };
     await keepSaved(room.id, saved);
   }
   if (saved.moment === null) await drive.save({ id: saved.folder, name: folderName(room) });
+  const marks = { ...saved.marks };
   for (const [name, text] of Object.entries(files)) {
+    const mark = await markOf(text);
+    if (marks[name] === mark) continue;
     await drive.save({ id: saved.files[name]!, name, folder: saved.folder, text });
+    marks[name] = mark;
+    await keepMarks(room.id, marks);
   }
   // The room may have been deleted meanwhile.
   const { trash } = (await loadSaved(room.id)) ?? saved;
-  await keepSaved(room.id, { ...saved, moment, trash });
+  await keepSaved(room.id, { ...saved, marks, moment, trash });
 }
 
 /** What stays in the browser of a room that is safe in the storage. */

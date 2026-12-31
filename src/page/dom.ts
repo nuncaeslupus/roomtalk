@@ -38,7 +38,7 @@ export function redraw(box: HTMLElement, content: unknown, draw: () => Node[]): 
 export function offerFile(id: string, name: string, text: string): void {
   const link = byId<HTMLAnchorElement>(id);
   if (link.href) URL.revokeObjectURL(link.href);
-  link.href = URL.createObjectURL(new Blob([text], { type: name.endsWith('.md') ? 'text/markdown' : 'application/json' }));
+  link.href = URL.createObjectURL(new Blob([text], { type: name.endsWith('.md') ? 'text/markdown' : name.endsWith('.html') ? 'text/html' : 'application/json' }));
   link.download = name;
 }
 

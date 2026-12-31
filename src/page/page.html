@@ -62,7 +62,7 @@
               <svg class="icon" aria-hidden="true"><use href="#tool-compare" /></svg><strong data-i18n="toolCompare"></strong><span data-i18n="toolCompareHint"></span></label>
             <label><input class="unseen" name="tool" type="radio" value="conversation" />
               <svg class="icon" aria-hidden="true"><use href="#tool-conversation" /></svg><strong data-i18n="toolConversation"></strong><span data-i18n="toolConversationHint"></span></label>
-            <label class="later"><input class="unseen" name="tool" type="radio" value="research" disabled />
+            <label><input class="unseen" name="tool" type="radio" value="research" />
               <svg class="icon" aria-hidden="true"><use href="#tool-research" /></svg><strong data-i18n="toolResearch"></strong><span data-i18n="toolResearchHint"></span></label>
             </div>
           </fieldset>
@@ -75,8 +75,10 @@
               <legend data-i18n="optionsTitle"></legend>
               <div class="block">
               <label data-tool="conversation" class="option"><span data-i18n="roomFirst"></span><select name="first"></select></label>
+              <label data-tool="research" class="option"><span data-i18n="researchLead"></span><select name="lead"></select></label>
+              <label data-tool="research" class="option"><span data-i18n="researchTopics"></span><select name="topics"></select></label>
               <label data-tool="conversation" class="option"><span data-i18n="roomRounds"></span><select name="rounds"></select></label>
-              <div class="option">
+              <div data-tool="compare conversation" class="option">
                 <label class="check"><input name="judging" type="checkbox" checked />
                   <span id="final-word"><span data-tool="compare" data-i18n="roomEvaluator"></span><span data-tool="conversation" data-i18n="roomConclusion"></span></span></label>
                 <select name="evaluator" aria-labelledby="final-word"></select>
@@ -96,11 +98,13 @@
             <p><span id="room-status" role="status"></span><span id="room-saved"></span></p>
           </div>
           <div class="buttons">
+            <button id="go-on" class="ghost"></button>
             <button id="stop" class="ghost" data-i18n="roomStop"></button>
             <a id="file-text" class="button ghost" data-i18n="roomDownload"></a>
             <details id="more" class="menu">
               <summary class="button ghost" data-i18n-label="roomMore"><span class="dots" aria-hidden="true"></span></summary>
               <div class="choices">
+                <a id="file-page" data-i18n="researchPage"></a>
                 <a id="file-data" data-i18n="roomDownloadData"></a>
                 <button id="archive" data-i18n="roomArchive"></button>
                 <button id="restore" data-i18n="roomRestore"></button>

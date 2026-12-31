@@ -1,5 +1,5 @@
 import { heldBy } from '../core/held.ts';
-import type { PauseReason, Room, Step } from '../core/room.ts';
+import type { PauseReason, Room, Step, ToolId } from '../core/room.ts';
 import { nameOf } from '../core/export.ts';
 import type { ChatbotId } from '../shared/chatbots.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
@@ -26,7 +26,9 @@ const STATUS_TEXT: Record<Room['status'], MessageKey> = {
   stopped: 'roomStopped',
 };
 
-export const toolName = (room: Room): string => t(room.tool === 'compare' ? 'toolCompare' : 'toolConversation');
+const TOOL_TEXT: Record<ToolId, MessageKey> = { compare: 'toolCompare', conversation: 'toolConversation', research: 'toolResearch' };
+
+export const toolName = (room: Room): string => t(TOOL_TEXT[room.tool]);
 
 /** The step that explains a pause. */
 export const problemStep = (room: Room): Step | undefined => room.steps.find((item) => item.problem !== null) ?? room.steps.at(-1);
@@ -40,5 +42,9 @@ export function shortStatus(room: Room, held: Set<ChatbotId>): string {
 /** What happened, and what the user can do about it. */
 export function explainPause(room: Room): string {
   const step = problemStep(room);
+  if (room.pauseReason === 'limit' && room.resumeAt && step) {
+    const when = new Intl.DateTimeFormat(chrome.i18n.getUILanguage(), { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(room.resumeAt);
+    return t('pauseLimitUntil', nameOf(step.chatbot), when);
+  }
   return room.pauseReason ? t(PAUSE_TEXT[room.pauseReason], step ? nameOf(step.chatbot) : '') : '';
 }

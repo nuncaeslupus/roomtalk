@@ -1,7 +1,7 @@
 import type { ChatbotId } from '../shared/chatbots.ts';
 import { newRoomId, type CodeStatus, type RoomLanguage } from './code.ts';
 
-export type ToolId = 'conversation' | 'compare';
+export type ToolId = 'conversation' | 'compare' | 'research';
 
 export type PauseReason =
   | 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout'
@@ -23,6 +23,8 @@ export interface Step {
   problem: PauseReason | null;
   /** The code was already asked for a second time. */
   codeAskedAgain: boolean;
+  /** The message may be in the chat without an answer, because of a limit: ask for it. */
+  unanswered?: boolean;
   /** The user saw the answer without its code and chose to go on with it. */
   acceptAsIs: boolean;
   /** How many times the message is in the chat. More than one is a mistake of ours. */
@@ -42,11 +44,15 @@ export interface Room {
   tool: ToolId;
   language: RoomLanguage;
   question: string;
+  /** Written by a chatbot; without it the start of the question is the title. */
+  title?: string | null;
   chatbots: ChatbotId[];
   evaluator: ChatbotId | null;
   /** `waiting`: its turn has not come, because one room sends at a time. */
   status: 'waiting' | 'running' | 'paused' | 'done' | 'stopped';
   pauseReason: PauseReason | null;
+  /** When a room that waits for a usage limit tries again. */
+  resumeAt?: number | null;
   /** Every pause so far, also those already solved. */
   pauses: PauseReason[];
   /** The page at each pause, with all its text masked, to find out later what happened. */
@@ -80,7 +86,7 @@ export function createRoom(request: RoomRequest): Room {
   return {
     version: 2, id: newRoomId(), ...rest,
     status: 'waiting', pauseReason: null, pauses: [], shapes: [],
-    limits: { rounds, minutes: 30 }, usedMs: 0, runningSince: null,
+    limits: { rounds, minutes: request.tool === 'research' ? 60 : 30 }, usedMs: 0, runningSince: null,
     createdAt: now, updatedAt: now, archived: false, textAway: false, tabs: {}, steps: [],
   };
 }

@@ -178,3 +178,19 @@ test('test_archiving_a_room_whose_text_is_away_reaches_the_storage', async () =>
   expect(record.archived).toBe(true);
   expect(answers(record)).toEqual(answers(room));
 });
+
+test('test_research_sends_only_the_files_that_changed_and_comes_back_whole', async () => {
+  const room = play(roomOf({ tool: 'research', rounds: 1 }), (turn) => `Plain answer number ${turn} about fruit.`);
+  const before = { ...room, status: 'running' as const, steps: room.steps.slice(0, 4) };
+  await saveRoom(before);
+  await saveAll();
+  const calls = storage.calls;
+  await saveRoom({ ...room, status: 'done' });
+  await saveAll();
+  // The look at what is there is one more; the topic did not change, the document, the page and the record did.
+  expect(storage.calls - calls).toBe(3);
+  await putAwayTexts();
+  const entry = (await loadRoom(room.id))!;
+  expect(entry.steps.every((step) => !step.answer)).toBe(true);
+  expect((await wholeRoom(entry)).steps).toEqual(room.steps);
+});

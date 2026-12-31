@@ -41,6 +41,7 @@ export async function launch(
 }
 
 /** A pretend chat. `answer` is the body of a function of the question; its result is written little by little.
+ * With `null` the site shows that its limit was reached.
  * With `savesLate` the site keeps a chat only once it is answered, as Gemini does. */
 export const chatPage = (answer: string, { savesLate = false } = {}): string => `<!doctype html><title>Pretend chat</title>
 <body data-state="ready"><div id="log"></div><textarea></textarea><button>Send</button>
@@ -54,6 +55,13 @@ document.querySelector('button').onclick = () => {
   const [, room, turn] = question.match(/RT-(\\w{4})-(\\d+)-/);
   if (location.pathname.indexOf('/c/') < 0) history.pushState(null, '', '/c/' + Math.random().toString(36).slice(2));
   const answer = answerTo(question, Number(turn), room);
+  // Without an answer: the site says that the limit was reached.
+  if (answer === null) {
+    fetch('/log', { method: 'POST', keepalive: true, body: JSON.stringify({ path: location.pathname, messages: [['user', question]] }) });
+    add('user', question);
+    const notice = document.createElement('p'); notice.textContent = 'You have reached your limit. Try again in 3 hours.'; document.body.append(notice);
+    return;
+  }
   const save = () => fetch('/log', { method: 'POST', keepalive: true, body: JSON.stringify({ path: location.pathname, messages: [['user', question], ['assistant', answer]] }) });
   if (!${savesLate}) save();
   add('user', question);

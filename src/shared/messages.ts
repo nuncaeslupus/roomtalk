@@ -14,6 +14,10 @@ export type ChatOrder =
       /** The chat that this message is the first of. If the site lost that chat, the message goes again. */
       startedChat: string | null;
       askCode: string | null;
+      /** What to say when the message is there and nothing answers it. Only after a usage limit. */
+      askAnswer: string | null;
+      /** How long an answer can take. */
+      minutes: number;
       acceptAsIs: boolean;
     }
   | { chat: 'stop' };
@@ -22,6 +26,8 @@ export type Settled =
   | { outcome: 'answered'; code: CodeStatus | null; text: string; copies: number }
   | {
       outcome: Extract<PauseReason, 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout' | 'no-code' | 'no-answer' | 'unsure'>;
+      /** For `limit`: when it ends, if the site says so. */
+      ends?: number | null;
       /** The page with its text masked. */
       shape?: string;
     };

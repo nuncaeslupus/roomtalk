@@ -393,7 +393,7 @@
     "message": "Research"
   },
   "toolResearchHint": {
-    "message": "Coming later"
+    "message": "Topic by topic, in depth"
   },
   "roomMinimum": {
     "message": "Choose at least two chatbots."
@@ -492,5 +492,73 @@
   },
   "languageOfQuestion": {
     "message": "Language of the question"
+  },
+  "researchLead": {
+    "message": "Lead the research with"
+  },
+  "researchTopics": {
+    "message": "Topics at most"
+  },
+  "researchPlan": {
+    "message": "Plan"
+  },
+  "researchBrief": {
+    "message": "Brief and first answer"
+  },
+  "researchOpinion": {
+    "message": "Answer"
+  },
+  "researchReview": {
+    "message": "Review"
+  },
+  "researchSynthesis": {
+    "message": "Conclusions"
+  },
+  "researchDocument": {
+    "message": "The research so far, version $V$",
+    "placeholders": {
+      "v": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchPlanning": {
+    "message": "Planning the topics"
+  },
+  "researchTopic": {
+    "message": "Topic $N$ of $M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "researchMore": {
+    "message": "Research $N$ more topics",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchPage": {
+    "message": "Download as a web page (HTML)"
+  },
+  "pauseLimitUntil": {
+    "message": "You reached the usage limit of $CHATBOT$. Roomtalk goes on by itself on $WHEN$, if Chrome is open.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
   }
 }

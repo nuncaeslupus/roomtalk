@@ -3,7 +3,7 @@ import { heldChatbots } from '../core/held.ts';
 import { isActive, type Room } from '../core/room.ts';
 import { loadRooms, loadWarned } from '../core/store.ts';
 import { nameOf } from '../core/export.ts';
-import { titleOf } from '../core/title.ts';
+import { roomTitle } from '../core/title.ts';
 import { t } from '../shared/i18n.ts';
 import type { ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
@@ -18,7 +18,7 @@ const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu,
 
 /** Every word has to be there, in any order, with or without accents. */
 export function matches(room: Room, search: string): boolean {
-  const text = plain(room.question);
+  const text = plain(`${room.title ?? ''} ${room.question}`);
   return plain(search).split(/\s+/).every((word) => text.includes(word));
 }
 
@@ -49,13 +49,13 @@ const close = (): void => void (location.hash = '');
 function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
   const archived = room.archived ? [t('roomArchived')] : [];
   const state = room.status === 'waiting' || room.status === 'stopped' ? [shortStatus(room, held)] : [];
-  const link = element('a', room.status, toolIcon(room.tool), element('span', '', titleOf(room.question)), element('small', '', [...archived, toolName(room), ...state].join(' · ')));
+  const link = element('a', room.status, toolIcon(room.tool), element('span', '', roomTitle(room)), element('small', '', [...archived, toolName(room), ...state].join(' · ')));
   link.href = `#room-${room.id}`;
-  link.title = titleOf(room.question);
+  link.title = roomTitle(room);
   if (room.id === openId()) link.setAttribute('aria-current', 'page');
   const more = element('button', 'row-more', element('span', 'dots'));
   more.title = t('roomMore');
-  more.setAttribute('aria-label', `${t('roomMore')}: ${titleOf(room.question)}`);
+  more.setAttribute('aria-label', `${t('roomMore')}: ${roomTitle(room)}`);
   const menu = byId('row-menu');
   more.popoverTargetElement = menu;
   // This runs before the menu opens.
@@ -95,7 +95,7 @@ async function refresh(): Promise<void> {
   const search = byId<HTMLInputElement>('search').value;
   const archived = byId<HTMLInputElement>('show-archived').checked;
   const groups = groupRooms(rooms.filter((room) => (archived || !room.archived) && matches(room, search)), new Date());
-  const content = groups.map((group) => [group.name, group.rooms.map((room) => [room.id, room.status, room.archived, shortStatus(room, held)])]);
+  const content = groups.map((group) => [group.name, group.rooms.map((room) => [room.id, room.title, room.status, room.archived, shortStatus(room, held)])]);
   redraw(byId('room-list'), [openId(), content], () =>
     groups.map((group) => element('section', '', element('h2', '', group.name), ...group.rooms.map((room) => drawRow(room, held)))),
   );

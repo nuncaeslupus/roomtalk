@@ -8,6 +8,8 @@ import { bubble, byId, element } from './dom.ts';
 import { roomLanguage } from './language.ts';
 
 const MAX_ROUNDS = 5;
+const TOPICS = [1, 3, 5, 8, 12];
+const USUAL_TOPICS = 5;
 /** The chatbots of the last room. */
 const CHOSEN_KEY = 'chatbots';
 
@@ -15,15 +17,15 @@ async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
   const data = new FormData(form);
   const tool = data.get('tool') as ToolId;
   const chatbots = data.getAll('chatbot') as ChatbotId[];
-  const first = data.get('first') as ChatbotId;
+  const first = data.get(tool === 'research' ? 'lead' : 'first') as ChatbotId;
   const isCompare = tool === 'compare';
   return {
     tool,
     question: String(data.get('question')).trim(),
     language: await roomLanguage(String(data.get('question'))),
     chatbots: isCompare ? chatbots : [first, ...chatbots.filter((id) => id !== first)],
-    evaluator: data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
-    rounds: isCompare ? 1 : Number(data.get('rounds')),
+    evaluator: tool !== 'research' && data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
+    rounds: isCompare ? 1 : Number(data.get(tool === 'research' ? 'topics' : 'rounds')),
   };
 }
 
@@ -41,14 +43,17 @@ export function setUpForm(opened: (id: string) => void): void {
   }
   for (let count = 1; count <= MAX_ROUNDS; count++) field('rounds').add(new Option(String(count), String(count), count === 3, count === 3));
 
+  for (const count of TOPICS) field('topics').add(new Option(String(count), String(count), count === USUAL_TOPICS, count === USUAL_TOPICS));
+
   const showOptions = (): void => {
     const data = new FormData(form);
-    for (const part of form.querySelectorAll<HTMLElement>('[data-tool]')) part.hidden = part.dataset.tool !== data.get('tool');
+    for (const part of form.querySelectorAll<HTMLElement>('[data-tool]')) part.hidden = !part.dataset.tool!.split(' ').includes(String(data.get('tool')));
     field('evaluator').disabled = !data.has('judging');
     const chosen = data.getAll('chatbot') as ChatbotId[];
-    const first = field('first');
-    const before = first.value;
-    first.replaceChildren(...chosen.map((id) => new Option(nameOf(id), id, false, id === before)));
+    for (const select of [field('first'), field('lead')]) {
+      const before = select.value;
+      select.replaceChildren(...chosen.map((id) => new Option(nameOf(id), id, false, id === before)));
+    }
     byId('form-problem').textContent = chosen.length < 2 ? t('roomMinimum') : '';
   };
   form.addEventListener('change', showOptions);

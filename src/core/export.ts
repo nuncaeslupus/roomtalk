@@ -1,6 +1,8 @@
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
+import { documentOf } from './research/document.ts';
+import { readResearch } from './research/research.ts';
 import type { Room, Step } from './room.ts';
-import { isWhole, titleOf } from './title.ts';
+import { isWhole, roomTitle, titleOf } from './title.ts';
 
 export const nameOf = (id: ChatbotId): string => CHATBOTS.find((item) => item.id === id)!.name;
 
@@ -26,6 +28,7 @@ export const heading = (room: Room): string =>
   isWhole(room.question) ? `# ${titleOf(room.question)}` : `# ${titleOf(room.question)}\n\n${room.question.trim()}`;
 
 export function roomToMarkdown(room: Room): string {
+  if (room.tool === 'research') return documentOf(readResearch(room), roomTitle(room), room.language);
   const answers = orderedSteps(room).filter((step) => step.answer !== null);
   const parts = answers.map((step) => {
     const authors = step.authors ? ` (${authorsOf(step)})` : '';
