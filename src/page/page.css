@@ -301,8 +301,10 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .flow { position: relative; flex: none; display: flex; align-items: center; }
 .phase { display: grid; gap: 0.6rem; }
 .phase + .phase { margin-left: 5.5rem; }
-.task { position: relative; box-sizing: border-box; width: 15.5rem; min-height: 0; padding: 0.5rem 0.65rem; display: grid; justify-content: stretch; justify-items: start; gap: 0.1rem; border: 1.5px solid var(--line); border-radius: 0.75rem; background: var(--paper); color: inherit; font-weight: 600; text-align: start; line-height: 1.35; }
+.task { position: relative; box-sizing: border-box; width: 16.5rem; min-height: 0; padding: 0.5rem 0.65rem; display: grid; justify-content: stretch; justify-items: start; gap: 0.1rem; border: 1.5px solid var(--line); border-radius: 0.75rem; background: var(--paper); color: inherit; font-weight: 600; text-align: start; line-height: 1.35; }
 .task small { font-weight: 400; }
+/* The state, the face and the name are the title, and the rest hangs from it. */
+.task > :not(.who) { margin-inline-start: 1.65rem; }
 .task .bubble { width: 1.4rem; height: 1.4rem; }
 .task.is-active { border-color: #c06a1c; background: #fdebd8; }
 .task.is-active .live { font-weight: 600; color: #7d420b; }
@@ -315,7 +317,7 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .wire:is(.is-done, .is-ready) { stroke: #4f8a73; }
 .wire.is-active { stroke: #e0a872; }
 .point { fill: #a9a28f; }
-.point.is-done { fill: #4f8a73; }
+.point:is(.is-done, .is-ready) { fill: #4f8a73; }
 .point.is-active, .ball { fill: #c06a1c; }
 .parts { margin-top: 0.3rem; display: grid; gap: 0.15rem; font-size: 0.82rem; font-weight: 400; }
 .parts > span { display: flex; align-items: center; gap: 0.4rem; }
