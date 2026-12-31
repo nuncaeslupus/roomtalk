@@ -18,6 +18,9 @@ with ChatGPT, Gemini, Claude, DeepSeek, Mistral and Grok. Nothing is ready for g
 3. Press **Load unpacked** and choose the folder.
 4. Press the Roomtalk icon.
 
+To change to a newer version, do not press **Remove**: Chrome then deletes the rooms that are only in this browser.
+Put the new files in the same folder and press the reload arrow of Roomtalk, or press **Load unpacked** and choose the new folder.
+
 ## Development
 
 `pnpm check` runs the types, the style rules, the tests and the build.

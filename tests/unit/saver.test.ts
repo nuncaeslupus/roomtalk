@@ -206,3 +206,22 @@ test('test_research_sends_only_the_files_that_changed_and_comes_back_whole', asy
   expect(entry.steps.every((step) => !step.answer)).toBe(true);
   expect((await wholeRoom(entry)).steps).toEqual(room.steps);
 });
+
+test('test_room_removed_with_the_extension_comes_back_with_the_chat_of_its_last_message', async () => {
+  const room = finished();
+  const open = (chatId: string | null): Room => ({
+    ...room, status: 'running', steps: room.steps.map((step, index) => (index === room.steps.length - 1 ? { ...step, phase: 'sent', answer: null, chatId } : step)),
+  });
+  await saveRoom(open(null));
+  await saveAll();
+  // The address of the chat arrives later than the message. Then the save breaks after its first file.
+  await saveRoom(open('late'));
+  storage.failsAt = storage.calls + 2;
+  await saveAll();
+  storage.failsAt = Infinity;
+  data = {};
+  await saveAll();
+  const entry = (await loadRoom(room.id))!;
+  expect(entry).toMatchObject({ status: 'stopped', textAway: true });
+  expect((await wholeRoom(entry)).steps.at(-1)).toMatchObject({ chatId: 'late', answer: null });
+});

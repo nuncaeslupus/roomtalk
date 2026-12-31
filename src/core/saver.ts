@@ -29,8 +29,14 @@ interface Saved {
   trash: boolean;
 }
 
-/** Changes when there is something new worth saving. */
-const momentOf = (room: Room): string => [room.status, room.archived, room.steps.length, room.steps.filter(isAnswered).length].join();
+/**
+ * Changes when there is something new worth saving. The chats of the messages without an answer count too:
+ * with them, a room that lost this browser finds the answers that finished meanwhile.
+ */
+const momentOf = (room: Room): string => [
+  room.status, room.archived, room.steps.length, room.steps.filter(isAnswered).length,
+  ...room.steps.flatMap((step) => (!isAnswered(step) && step.chatId ? [step.chatId] : [])),
+].join();
 
 async function loadSaved(id: string): Promise<Saved | null> {
   return ((await chrome.storage.local.get(PREFIX + id))[PREFIX + id] as Saved | undefined) ?? null;
@@ -68,7 +74,9 @@ async function saveRoomFiles(room: Room): Promise<void> {
   }
   if (saved.moment === null) await drive.save({ id: saved.folder, name: folderName(room) });
   const marks = { ...saved.marks };
-  for (const [name, text] of Object.entries(files)) {
+  // The record goes first: a room can come back from it alone, and the extension can be removed at any moment.
+  const inOrder = Object.entries(files).sort(([a], [b]) => Number(b === RECORD_FILE) - Number(a === RECORD_FILE));
+  for (const [name, text] of inOrder) {
     const mark = await markOf(text);
     if (marks[name] === mark) continue;
     await drive.save({ id: saved.files[name]!, name, folder: saved.folder, text });
@@ -116,7 +124,7 @@ async function bringRooms(): Promise<void> {
     const text = await drive.read(files[RECORD_FILE]);
     const room = readRecord(text);
     if (!room || (await loadRoom(room.id))) continue;
-    // Its tabs are gone: a room that was not finished ends here.
+    // Its tabs are gone: a room that was not finished stops here until the user continues it.
     const entry = entryOf({ ...room, tabs: {}, runningSince: null, status: isActive(room) ? 'stopped' : room.status });
     await keepSaved(room.id, { folder, files, moment: momentOf(entry), trash: false });
     await chrome.storage.local.set({ [roomKey(room.id)]: entry });

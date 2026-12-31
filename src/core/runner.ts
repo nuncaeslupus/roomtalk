@@ -427,6 +427,8 @@ async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Pr
     if (text) await saveRoom({ ...entry, asks: joined(entry.asks, text) });
     return;
   }
+  // With nothing new to say, the answers that were on their way are read from their chats and not asked again.
+  if (entry.status === 'stopped' && order.kind === 'go' && !text && order.more === undefined && !entry.steps.every(isAnswered)) return goOn(entry);
   // Its text may be only in the storage.
   const room = await wholeRoom(entry).catch(() => null);
   if (!room) return;
@@ -483,12 +485,18 @@ async function lookAgain(room: Room, turn: number): Promise<void> {
 }
 
 /** `looks`: a message whose page must be loaded again. */
-async function goOn(room: Room, looks?: number): Promise<void> {
-  if (room.status !== 'paused') return;
+async function goOn(entry: Room, looks?: number): Promise<void> {
+  const wasStopped = entry.status === 'stopped';
+  if (entry.status !== 'paused' && !wasStopped) return;
+  // The text of a stopped room may be only in the storage.
+  const room = await wholeRoom(entry).catch(() => null);
+  if (!room) return;
   stopRequested.delete(room.id);
   const tabs = { ...room.tabs };
   for (const [chat, tab] of Object.entries(tabs)) if (!(await chrome.tabs.get(tab).catch(() => null))) delete tabs[chat];
-  const isAgain = (step: Step): boolean => !isAnswered(step) && (step.problem === 'unsure' || step.problem === 'no-answer' || step.problem === 'limit' || (step.problem === 'too-long' && step.chatId === null)) && isFirstOfChat(room, step);
+  // Nobody knows the chat of this one, and the user was told that it is asked again.
+  const isLost = (step: Step): boolean => wasStopped && step.phase !== 'planned' && step.chatId === null;
+  const isAgain = (step: Step): boolean => !isAnswered(step) && (isLost(step) || step.problem === 'unsure' || step.problem === 'no-answer' || step.problem === 'limit' || (step.problem === 'too-long' && step.chatId === null)) && isFirstOfChat(room, step);
   for (const { chat } of room.steps.filter((step) => isAgain(step) || step.turn === looks)) {
     if (tabs[chat] !== undefined) await chrome.tabs.remove(tabs[chat]).catch(() => {});
     delete tabs[chat];
@@ -496,19 +504,20 @@ async function goOn(room: Room, looks?: number): Promise<void> {
   const steps = room.steps.map((step): Step => {
     if (isAnswered(step)) return step;
     // It waits for its chatbot again, which may be busy with another room now.
-    if (step.problem === null) return { ...step, queued: true };
+    if (step.problem === null && !isLost(step)) return { ...step, queued: true };
     // The user looked, and accepts that the message is sent again, in a new chat.
     if (isAgain(step)) return { ...step, queued: true, refreshed: 0, phase: 'planned', chatId: null, codeAskedAgain: false, problem: null };
     const change: Partial<Step> =
       // Looking at the same answer again would only pause again.
-      step.problem === 'no-code' ? { acceptAsIs: true }
+      step.problem === 'no-code' && !wasStopped ? { acceptAsIs: true }
       : step.problem === 'limit' ? { unanswered: true }
       : { codeAskedAgain: false };
     return { ...step, ...change, queued: true, refreshed: step.turn === looks ? 1 : 0, problem: null };
   });
-  const allowed = room.steps.filter((step) => step.problem === 'warning').map((step) => step.chatbot);
+  // Only a pause shows the warning, so only then the user accepts it.
+  const allowed = wasStopped ? [] : room.steps.filter((step) => step.problem === 'warning').map((step) => step.chatbot);
   if (allowed.length) await saveWarned((await loadWarned()).filter((id) => !allowed.includes(id)));
-  const usedMs = room.pauseReason === 'timeout' ? 0 : room.usedMs;
+  const usedMs = wasStopped || room.pauseReason === 'timeout' ? 0 : room.usedMs;
   await saveRoom({ ...room, tabs, steps, usedMs, status: 'waiting', pauseReason: null, resumeAt: null });
   await setResumeAlarm();
   await startWaiting();
