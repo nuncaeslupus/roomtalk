@@ -194,12 +194,6 @@
       }
     }
   },
-  "roomDownload": {
-    "message": "Descargar"
-  },
-  "roomDownloadData": {
-    "message": "Descargar los datos (JSON)"
-  },
   "roomSummary": {
     "message": "Descargar un informe de las salas"
   },
@@ -614,9 +608,6 @@
   },
   "researchUnread": {
     "message": "No se ha podido releer el chat, así que puede faltar lo que escribiste allí."
-  },
-  "researchSource": {
-    "message": "Descargar para research-buddy (Markdown)"
   },
   "researchNoReport": {
     "message": "El informe empieza cuando el plan esté listo."
@@ -1326,12 +1317,6 @@
   "stepBlocked": {
     "message": "No pudo responder"
   },
-  "researchArsenal": {
-    "message": "Descargar para empezar un proyecto con claude-arsenal"
-  },
-  "researchArsenalAbout": {
-    "message": "Para un proyecto de software: claude-arsenal convierte la investigación en una especificación, un plan y tareas."
-  },
   "guestRemove": {
     "message": "Quitar a $C$",
     "placeholders": {
@@ -1460,5 +1445,32 @@
   },
   "proposalMeanwhile": {
     "message": "La investigación sigue mientras decides."
+  },
+  "downloadAs": {
+    "message": "Descargar $1"
+  },
+  "downloadFor": {
+    "message": "Descargar para $1"
+  },
+  "fileFormat": {
+    "message": "Formato de la descarga"
+  },
+  "fileMdAbout": {
+    "message": "Texto con formato. Para leerlo como una página: $1, gratis y de código abierto."
+  },
+  "fileHtmlAbout": {
+    "message": "Una página que se abre en cualquier navegador."
+  },
+  "filePdfAbout": {
+    "message": "En la ventana de impresión, elige «Guardar como PDF»."
+  },
+  "fileJsonAbout": {
+    "message": "Todos los datos de la sala, para otros programas."
+  },
+  "fileArsenalAbout": {
+    "message": "Para un proyecto de software: $1 convierte la investigación en una especificación, un plan y tareas."
+  },
+  "fileBuddyAbout": {
+    "message": "Para seguir la investigación en $1."
   }
 }

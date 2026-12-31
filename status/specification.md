@@ -290,6 +290,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-72 | DeepSeek, Mistral and Grok join the other chatbots, so Roomtalk may also work in chat.deepseek.com, chat.mistral.ai and grok.com. Approved by the owner, who was told that Grok's policy forbids bots and scripts, DeepSeek's terms copying with robots, and Mistral's taking content out and having several accounts | agreed | 2026-12-31 |
 | D-81 | The user can remove a second opinion from a research while it runs, with an X on its box in the map: only in that topic or in the whole research, and bring it back there. What it was doing is dropped, an answer that is there stays, and the lead compares what there is. If the research was paused only for that chatbot, it goes on. The lead itself cannot be removed | agreed | 2026-12-31 |
 | D-82 | The map shows the mark from 1 to 5 that the lead gives to each second opinion. After 2 or less in two topics in a row the lead proposes to go on without it, and the user decides while the research goes on. After a no, only new marks count | agreed | 2026-12-31 |
+| D-83 | One button downloads a room, and a select box at its end changes the format: MD, HTML, PDF or JSON, and for a research also the files for claude-arsenal and research-buddy. Roomtalk remembers the last format for each kind of room. A line below says what the format is for, with a link to the owner's tool that uses it: Nacho Viewer for MD, claude-arsenal, research-buddy. The PDF comes from the print window of the browser, without a library or a permission | agreed | 2026-12-31 |
 
 ---
 
@@ -359,7 +360,7 @@ Kept in the browser's extension storage and written before and after every step.
 | `alarms` | Ends a step that takes too long |
 | `https://chatgpt.com/*`, `https://gemini.google.com/*` | Reads and writes in those two sites only |
 
-Downloads use a normal page link, so they need no permission.
+Downloads use a normal page link, and the PDF is the print window of the browser, so they need no permission.
 
 ## 6. Risks & Validation
 

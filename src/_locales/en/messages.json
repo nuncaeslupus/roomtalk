@@ -194,12 +194,6 @@
       }
     }
   },
-  "roomDownload": {
-    "message": "Download"
-  },
-  "roomDownloadData": {
-    "message": "Download the data (JSON)"
-  },
   "roomSummary": {
     "message": "Download a report of the rooms"
   },
@@ -614,9 +608,6 @@
   },
   "researchUnread": {
     "message": "The chat could not be read again, so what you wrote there may be missing."
-  },
-  "researchSource": {
-    "message": "Download for research-buddy (Markdown)"
   },
   "researchNoReport": {
     "message": "The report starts when the plan is ready."
@@ -1326,12 +1317,6 @@
   "stepBlocked": {
     "message": "Could not answer"
   },
-  "researchArsenal": {
-    "message": "Download to start a project with claude-arsenal"
-  },
-  "researchArsenalAbout": {
-    "message": "For a software project: claude-arsenal turns the research into a specification, a plan and tasks."
-  },
   "guestRemove": {
     "message": "Remove $C$",
     "placeholders": {
@@ -1460,5 +1445,32 @@
   },
   "proposalMeanwhile": {
     "message": "The research goes on while you decide."
+  },
+  "downloadAs": {
+    "message": "Download $1"
+  },
+  "downloadFor": {
+    "message": "Download for $1"
+  },
+  "fileFormat": {
+    "message": "Download format"
+  },
+  "fileMdAbout": {
+    "message": "Text with format. To read it as a page: $1, free and open source."
+  },
+  "fileHtmlAbout": {
+    "message": "A page that opens in any browser."
+  },
+  "filePdfAbout": {
+    "message": "In the print window, choose “Save as PDF”."
+  },
+  "fileJsonAbout": {
+    "message": "All the data of the room, for other programs."
+  },
+  "fileArsenalAbout": {
+    "message": "For a software project: $1 turns the research into a specification, a plan and tasks."
+  },
+  "fileBuddyAbout": {
+    "message": "To go on with the research in $1."
   }
 }

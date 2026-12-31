@@ -3,15 +3,14 @@ import { knownOf } from '../core/research/checks.ts';
 import { leadOf, startedTopics, textOf, sectionsOf, topicOfStep, type Research } from '../core/research/research.ts';
 import { proposalOf, type GuestChange } from '../core/research/guests.ts';
 import { progressOf, type Phase, type Progress, type Stage, type Task } from '../core/research/progress.ts';
-import { reportOf, reportParts, topicParts, type ReportPart } from '../core/research/report.ts';
-import { arsenalName, arsenalOf } from '../core/research/arsenal.ts';
-import { sourceName, sourceOf } from '../core/research/source.ts';
+import { reportParts, topicParts, type ReportPart } from '../core/research/report.ts';
+import { sourceOf } from '../core/research/source.ts';
 import { isActive, isAnswered, type ResearchPart, type Room, type Step } from '../core/room.ts';
 import { allProblems, lastWork } from '../core/tools/research.ts';
 import { CHATBOTS, nameOf } from '../shared/chatbots.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import type { RoomOrder } from '../shared/messages.ts';
-import { awayIcon, bubble, byId, element, offerFile, redraw } from './dom.ts';
+import { awayIcon, bubble, byId, element, redraw } from './dom.ts';
 import { makeFoldable, stateLine } from './fold.ts';
 import { drawMarkdown, drawSafe } from './markdown.ts';
 import { drawProgress, sendGuest, setUpMap, stageName, STATE_TEXT, taskName } from './progress-view.ts';
@@ -32,7 +31,6 @@ const NOTES = 'Session Notes';
 interface Made {
   key: string;
   known: Research;
-  source: string;
   parts: ReportPart[];
 }
 let made: Made | null = null;
@@ -43,10 +41,7 @@ function make(room: Room): Made {
   if (made?.key === key) return made;
   const known = knownOf(room);
   const source = sourceOf(known, room.language);
-  made = { key, known, source, parts: known.version === '0' ? [] : reportParts(known, source, room.language).flatMap((part) => (part.name === NOTES && known.findings.length ? topicParts(part) : [part])) };
-  offerFile('file-text', `${sourceName(known).replace(/-source\.md$/, '')}.html`, reportOf(known, source, room.language));
-  offerFile('file-source', sourceName(known), source);
-  offerFile('file-arsenal', arsenalName(known), arsenalOf(known, source));
+  made = { key, known, parts: known.version === '0' ? [] : reportParts(known, source, room.language).flatMap((part) => (part.name === NOTES && known.findings.length ? topicParts(part) : [part])) };
   return made;
 }
 
