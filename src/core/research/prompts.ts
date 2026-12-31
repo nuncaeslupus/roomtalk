@@ -1,5 +1,6 @@
 /** What the chatbots are told in a research, in English as in research-buddy. The answers come in the language of the request. */
 import { FRAMEWORK } from './framework.ts';
+import { NO_MAXIMUM } from '../room.ts';
 import type { Topic } from './research.ts';
 
 const FORMAT = `Format of your answer: start each part with its heading exactly as shown, alone on its line, in capital letters and not translated. Inside a part use only smaller headings (#### or less). If a part has nothing, write "None" in it, and never leave a part out. Write directly in the chat, not in a file, canvas or artifact.`;
@@ -75,7 +76,7 @@ A list with exactly these labels in English, and their content in the language o
 The sections that the final result needs besides the findings, as a list of "Name: what goes in it" (for example Theory, Requirements, Architecture, Protocols, Materials, Costs). They fill up topic by topic. From 2 to 6, or "None".
 
 ## RT-QUEUE
-A table with the columns ID, Topic and Objective / Key Question, with 3 to 5 topics (fewer if the request is narrow), in order of priority by the rubric of the framework. Write "new" as the ID. Each objective is a concrete question that one session can answer, not an open task. At most ${topics} topics are researched before the first conclusions.
+A table with the columns ID, Topic and Objective / Key Question, with 3 to 5 topics (fewer if the request is narrow), in order of priority by the rubric of the framework. Write "new" as the ID. Each objective is a concrete question that one session can answer, not an open task. ${topics >= NO_MAXIMUM ? 'There is no maximum of topics: the research ends when no topic is left, so propose only what the request needs.' : `At most ${topics} topics are researched before the first conclusions.`}
 
 ## RT-JOURNEY
 One short paragraph: why this project exists, what it aims to deliver, and why it starts with this structure.`;

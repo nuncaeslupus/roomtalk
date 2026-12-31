@@ -25,9 +25,12 @@ const SPANISH: Record<string, string> = {
   'Objective / key question.': 'Objetivo o pregunta clave.', 'Finding.': 'Resultado.', 'Prior context.': 'Contexto previo.', 'Pre-registration.': 'Registro previo de hipótesis.',
   'Hypothesis resolution.': 'Resolución de las hipótesis.', 'Results.': 'Resultados.', 'Sources consulted.': 'Fuentes consultadas.', 'Decisions adopted.': 'Decisiones adoptadas.',
   'Rejected claims.': 'Afirmaciones rechazadas.', 'Second-opinion evaluation.': 'Evaluación de las otras respuestas.', 'Cross-section impact.': 'Efecto en otras secciones.', 'Compliance validation.': 'Comprobaciones.',
-  'Request of the user': 'Petición del usuario', 'Questions before the start': 'Preguntas antes de empezar', 'Answer of the user.': 'Respuesta del usuario.', 'Answer to the user.': 'Respuesta al usuario.',
+  'Request of the user': 'Petición del usuario', Start: 'Inicio', 'Change that you asked for': 'Cambio que pediste', Conclusions: 'Conclusiones', 'Questions before the start': 'Preguntas antes de empezar', 'Answer of the user.': 'Respuesta del usuario.', 'Answer to the user.': 'Respuesta al usuario.',
   'Domain:': 'Dominio:', 'Deliverable type:': 'Tipo de entrega:', 'Final goal:': 'Objetivo final:', 'Timing:': 'Plazos:', 'Validation gate:': 'Criterio de validación:', 'Assumptions:': 'Supuestos:', 'Tier 1:': 'Nivel 1:', 'Tier 2:': 'Nivel 2:', 'Discovery:': 'Descubrimiento:', 'Never:': 'Nunca:',
 };
+
+/** The parts of the notes of a topic. Inside of them there can be headings of their own. */
+const FIELDS = new Set(['Objective / key question.', 'Finding.', 'Prior context.', 'Pre-registration.', 'Hypothesis resolution.', 'Results.', 'Sources consulted.', 'Decisions adopted.', 'Rejected claims.', 'Second-opinion evaluation.', 'Cross-section impact.', 'Compliance validation.']);
 
 /** What the source says to who edits it, and not to who reads it. */
 const NOT_FOR_READERS = /^(\*\*(Block format|Supersession mechanics)|Specific venues per tier|Methodology rules specific|Pending topics in priority|Living status board|Each entry: |Newest first\. |Chronological narrative|One subsection per|All sources cited|Rules adopted during research|Permanent record of)/;
@@ -81,7 +84,11 @@ export function reportParts(research: Research, source: string, language: RoomLa
     const tokens = markdown.parse(text, {});
     const contents: ReportPart['contents'] = [];
     // The names of our own fields start their line, in bold.
-    for (const { type, children } of tokens) if (type === 'inline' && children?.[1]?.type === 'strong_open' && children[2]) children[2].content = say(children[2].content);
+    tokens.forEach(({ type, children }, index) => {
+      if (type !== 'inline' || children?.[1]?.type !== 'strong_open' || !children[2]) return;
+      if (FIELDS.has(children[2].content)) tokens[index - 1]!.attrJoin('class', 'rt-field');
+      children[2].content = say(children[2].content);
+    });
     tokens.forEach((token, index) => {
       const inline = tokens[index + 1];
       if (token.type === 'paragraph_open' && inline) {
@@ -101,6 +108,17 @@ export function reportParts(research: Research, source: string, language: RoomLa
     return { id, name, title: escapeHtml(say(name)), body: markdown.renderer.render(tokens, markdown.options, {}), contents };
   };
 
+  /** Whoever reads looks for the sources of a topic, in the order of the topics, and not for those of a version. */
+  const byTopic = (text: string): string => {
+    const names = { start: 'Start', user: 'Change that you asked for', synthesis: 'Conclusions' };
+    const [, ...groups] = text.split(/^(?=### v)/m);
+    return groups.length ? groups.reverse().map((group) => group.replace(/^### v(\S+).*$/m, (line, version: string) => {
+      const number = research.findings.findIndex((item) => item.version === version);
+      const kind = research.changes.find((item) => item.version === version)?.kind;
+      return number >= 0 ? `### ${say('Topic')} ${number + 1}: ${research.findings[number]!.topic}` : kind && kind !== 'topic' ? `### ${say(names[kind])}` : line;
+    })).join('\n') : text;
+  };
+
   const parts = [draw('state', 'Current State', stateOf(research, say))];
   let inCode = false;
   let current: { name: string; lines: string[] } | null = null;
@@ -109,13 +127,21 @@ export function reportParts(research: Research, source: string, language: RoomLa
     if (/^(```|~~~)/.test(line)) inCode = !inCode;
     const name = inCode ? undefined : /^## (.+)$/.exec(line)?.[1];
     if (name) sections.push((current = { name, lines: [] }));
-    else if (inCode || !(/^<!-- (@|Filled).*-->$/.test(line) || line === '---' || NOT_FOR_READERS.test(line))) current?.lines.push(line);
+    else if (inCode || !(/^<!-- (@|Filled).*-->$/.test(line) || line === '---' || NOT_FOR_READERS.test(line))) current?.lines.push(line === 'Nothing yet.' ? say(line) : line);
   }
-  const drawn = sections.map(({ name, lines }, index) => ({ name, part: draw(`part-${index + 1}`, name, lines.join('\n').replace(/<!--\n(AGENT|Example)[\s\S]*?-->/g, '')) }));
+  const drawn = sections.map(({ name, lines }, index) => ({ name, part: draw(`part-${index + 1}`, name, (name === 'References' ? byTopic : String)(lines.join('\n').replace(/<!--\n(AGENT|Example)[\s\S]*?-->/g, ''))) }));
   // The conclusions first, once there are some.
   const end = drawn.filter(({ name }) => name === 'Deliverable Synthesis');
   if (research.synthesis) parts.push(...end.map(({ part }) => part));
   return [...parts, ...drawn.filter((item) => !end.includes(item)).map(({ part }) => part)];
+}
+
+/** The notes of each topic by themselves: together they are the longest part by far. */
+export function topicParts({ name, body }: ReportPart): ReportPart[] {
+  return body.split(/(?=<a id="q-\d+"><\/a>)/).flatMap((text) => {
+    const [heading, id, title] = /<h3[^>]*>(Q-\d+): (.*?)(?: \([\d-]+\))?<\/h3>/.exec(text) ?? [];
+    return heading ? [{ id: id!, name, title: title!, body: text.replace(heading, ''), contents: [] }] : [];
+  });
 }
 
 export function reportOf(research: Research, source: string, language: RoomLanguage): string {
@@ -134,6 +160,7 @@ export function reportOf(research: Research, source: string, language: RoomLangu
 <style>
 ${REPORT_STYLE}
 .rt-rule { font-size: 0.85em; color: var(--text3); }
+.rt-field > strong:first-child { display: block; margin: 1.6em 0 0.5em; padding-bottom: 0.3em; border-bottom: 1px solid currentColor; font-size: 1.15em; }
 </style>
 </head>
 <body>

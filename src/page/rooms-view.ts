@@ -49,13 +49,13 @@ const open = (id: string): void => void (location.hash = `room-${id}`);
 const close = (): void => void (location.hash = '');
 
 function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
-  const archived = room.archived ? [t('roomArchived')] : [];
-  const state = room.status === 'done' ? [] : [shortStatus(room, held)];
-  const about = element('small', '', toolIcon(room.tool), element('b', '', toolName(room)), [...archived, ...state].map((text) => ` · ${text}`).join(''));
+  const state = [...(room.archived ? [t('roomArchived')] : []), shortStatus(room, held)].join(' · ');
+  const about = element('small', '', state);
   if (room.status === 'running') about.append(typing());
-  const link = element('a', `${room.status} ${room.tool}`, element('span', '', roomTitle(room)), about);
+  const kindName = `${toolName(room)}: `;
+  const link = element('a', `${room.status} ${room.tool}`, toolIcon(room.tool), element('span', '', element('span', 'unseen', kindName), roomTitle(room)), about);
   link.href = `#room-${room.id}`;
-  link.title = roomTitle(room);
+  link.title = kindName + roomTitle(room);
   if (room.id === openId()) link.setAttribute('aria-current', 'page');
   const more = element('button', 'row-more', element('span', 'dots'));
   more.title = t('roomMore');
@@ -74,15 +74,16 @@ function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
   return element('div', room.archived ? 'row archived' : 'row', link, more);
 }
 
-/** Which kind of room the list shows. Without one, all of them. */
-let kind: ToolId | null = null;
+/** Which kinds of room the list shows. Without any, all of them. */
+const kinds = new Set<ToolId>();
+let showsArchived = false;
 
 function drawKinds(): void {
-  redraw(byId('kinds'), kind, () => (['compare', 'conversation', 'research'] as const).map((tool) => {
+  redraw(byId('kinds'), [...kinds], () => (['compare', 'conversation', 'research'] as const).map((tool) => {
     const button = element('button', tool, toolIcon(tool), toolText(tool));
-    button.setAttribute('aria-pressed', String(kind === tool));
+    button.setAttribute('aria-pressed', String(kinds.has(tool)));
     button.addEventListener('click', () => {
-      kind = kind === tool ? null : tool;
+      if (!kinds.delete(tool)) kinds.add(tool);
       void refresh();
     });
     return button;
@@ -112,8 +113,7 @@ async function refresh(): Promise<void> {
 
   drawWarnings(warned);
   const search = byId<HTMLInputElement>('search').value;
-  const archived = byId<HTMLInputElement>('show-archived').checked;
-  const groups = groupRooms(rooms.filter((room) => (archived || !room.archived) && (!kind || room.tool === kind) && matches(room, search)), new Date());
+  const groups = groupRooms(rooms.filter((room) => (showsArchived || !room.archived) && (!kinds.size || kinds.has(room.tool)) && matches(room, search)), new Date());
   const content = groups.map((group) => [group.name, group.rooms.map((room) => [room.id, room.title, room.status, room.archived, shortStatus(room, held)])]);
   redraw(byId('room-list'), [openId(), content], () =>
     groups.map((group) => element('section', '', element('h2', '', group.name), ...group.rooms.map((room) => drawRow(room, held)))),
@@ -122,7 +122,9 @@ async function refresh(): Promise<void> {
   byId('kinds').hidden = new Set(rooms.map(({ tool }) => tool)).size < 2;
   byId('no-rooms').hidden = rooms.length === 0 || groups.length > 0;
   byId('search').hidden = rooms.length === 0;
-  byId('archived-tool').hidden = !archived && !rooms.some((room) => room.archived);
+  byId('show-archived').hidden = !showsArchived && !rooms.some((room) => room.archived);
+  byId('show-archived').setAttribute('aria-pressed', String(showsArchived));
+  byId('show-archived').title = t('listArchived');
   offerFile('file-summary', 'roomtalk-summary.json', JSON.stringify(summarize(rooms), null, 2));
   byId<HTMLInputElement>('skip-limits').checked = await skipsLimits();
   const used = await usedToday();
@@ -163,7 +165,10 @@ export function setUpRooms(): void {
   });
   byId('new').addEventListener('click', askAgain);
   byId('search').addEventListener('input', () => void refresh());
-  byId('show-archived').addEventListener('change', () => void refresh());
+  byId('show-archived').addEventListener('click', () => {
+    showsArchived = !showsArchived;
+    void refresh();
+  });
   chrome.storage.onChanged.addListener(() => void refresh());
   void refresh().then(askAgain);
   void loadRooms().then(readAhead);

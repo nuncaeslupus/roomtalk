@@ -5,7 +5,7 @@ import {
 } from '../research/prompts.ts';
 import { fixesOf, guestChat, isWork, leadChat, leadOf, PLAN, readResearch, saidAfter, sectionsOf, startedTopics, textOf, topicOfStep, wordsOf } from '../research/research.ts';
 import { documentOf, sourceOf } from '../research/source.ts';
-import type { ResearchPart, Room, Step } from '../room.ts';
+import { NO_MAXIMUM, type ResearchPart, type Room, type Step } from '../room.ts';
 import { withoutPictures } from './pictures.ts';
 import type { NextMessage, Tool } from './types.ts';
 
@@ -13,6 +13,8 @@ const CHAT_TITLE = {
   en: (title: string, topic: number, isGuest: boolean): string => `Title of this chat: ${topic ? `Topic ${topic}` : 'Conclusions'} · ${title}${isGuest ? ' (second opinion)' : ''}`,
   es: (title: string, topic: number, isGuest: boolean): string => `Título de este chat: ${topic ? `Tema ${topic}` : 'Conclusiones'} · ${title}${isGuest ? ' (segunda opinión)' : ''}`,
 };
+
+const OPEN_END = '\n\nThe user set no maximum of topics: the research ends when the table in RT-QUEUE is empty. Keep in it only the topics that the question of the user still needs.';
 
 /** How many times the lead is asked to correct one answer. */
 const MOST_FIXES = 2;
@@ -35,6 +37,13 @@ export function problemsOf(room: Room, step: Step): string[] {
   if (step.part === 'plan') return checkPlan(room, step);
   if (step.part === 'brief') return checkBrief(room, step, readResearch(room, step));
   return step.part === 'review' ? checkReview(room, step, opinionNames(room, step)) : [];
+}
+
+/** What the user says while a research works waits until nothing is in the middle: the plan, a topic, a change or the conclusions. */
+export function takesWords(room: Room): boolean {
+  const last = lastWork(room);
+  if (!last || room.steps.at(-1)!.part === 'chat') return Boolean(last);
+  return ['plan', 'review', 'direct', 'synthesis'].includes(last.part!) && !(problemsOf(room, last).length && fixesOf(room, last) < MOST_FIXES);
 }
 
 /** All that is wrong after a message: also in the document, which the lead does not write and so cannot correct. */
@@ -88,7 +97,7 @@ export const research: Tool = {
     if (last.part === 'synthesis') return stopOr(false);
     const problems = problemsOf(room, last);
     if (problems.length && !now && fixesOf(room, last) < MOST_FIXES) return message('fix', last.chat, fixPrompt(problems));
-    if (last.part === 'plan' || last.part === 'review' || last.part === 'direct') return stopOr((room.stopsEach === true && last.part !== 'direct') || allProblems(room, last).length > 0);
+    if (last.part === 'plan' || last.part === 'review' || last.part === 'direct') return stopOr((room.stopsEach === true && (last.part !== 'direct' || room.says?.findLast(({ turn }) => turn < last.turn)?.waited === true)) || allProblems(room, last).length > 0);
 
     const topic = topicOfStep(last);
     if (!topic) return 'review';
@@ -107,7 +116,7 @@ export const research: Tool = {
       return [...(isDone ? [] : message('study', brief.chat, studyPrompt(about))), ...waited.flatMap((chatbot) => message('opinion', guestChat(topic, chatbot), sent, chatbot))];
     }
     const words = wordsOf(steps.filter(isWork).flatMap((step) => saidAfter(room, step)));
-    return message('review', brief.chat, reviewPrompt(about, opinions.map((step) => ({ name: `${nameOf(step.chatbot)}-1`, text: withoutPictures(step.answer || 'It could not answer.') })), words));
+    return message('review', brief.chat, reviewPrompt(about, opinions.map((step) => ({ name: `${nameOf(step.chatbot)}-1`, text: withoutPictures(step.answer || 'It could not answer.') })), words) + (room.limits.rounds >= NO_MAXIMUM ? OPEN_END : ''));
   },
   record: withoutBlocks,
   title: (room) => (room.steps.some((step) => step.part === 'plan') ? readResearch(room).title : null),

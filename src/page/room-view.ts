@@ -149,7 +149,7 @@ function showQuestion(room: Room): void {
 function showReading(room: Room): void {
   showQuestion(room);
   byId('room-status').textContent = t('roomFetching');
-  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'now', 'report-about', 'file-text']) byId(id).hidden = true;
+  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'file-text']) byId(id).hidden = true;
   redraw(byId('steps'), [room.id, 'reading'], () => [element('div', 'card answer reading')]);
 }
 
@@ -184,7 +184,7 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   steps.className = room.tool;
   shown = room;
   const isResearch = room.tool === 'research' && !failed;
-  if (!isResearch) for (const id of ['talk', 'contents', 'topics', 'now', 'report-about']) byId(id).hidden = true;
+  if (!isResearch) for (const id of ['talk', 'contents', 'topics', 'topics-about', 'now', 'report-about']) byId(id).hidden = true;
   steps.hidden = false;
   if (isResearch) {
     drawResearch(room, (step) => drawStep(room, step));

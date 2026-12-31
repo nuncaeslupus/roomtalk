@@ -36,15 +36,19 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect(home.locator('#talk-log')).toContainText('Fresh or dried?');
   await expect(home.locator('#pause')).toBeHidden();
   await home.locator('#talk-text').fill('Fresh.');
-  await home.locator('#stops-each').check();
+  await home.locator('#goes-on').uncheck();
   await home.locator('#talk-go').click();
 
   // It stops after the plan, because the switch changed.
+  await expect(home.locator('#map')).toContainText('Apples', { timeout: 30_000 });
+  await home.locator('#contents button', { hasText: 'Answers' }).click();
   await expect(home.locator('#topics')).toContainText('Apples', { timeout: 30_000 });
   await waitForStatus(home, 'paused');
   // The words of the plan are there, and it says who has to act.
   await home.locator('#topics button', { hasText: 'Apples' }).click();
   await expect(home.locator('#steps')).toContainText('Are apples good?');
+  // What is to come has its place already.
+  await expect(home.locator('#steps .pending')).toHaveCount(4);
   await home.locator('#talk-go').click();
   await expect(home.locator('#report-about')).toContainText('Version 1.1', { timeout: 60_000 });
   await waitForStatus(home, 'paused');
@@ -52,18 +56,22 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
 
   // Each topic can be read, and the report too.
   await home.locator('#contents button', { hasText: 'Progress' }).click();
-  await home.locator('#topics button', { hasText: 'Apples' }).click();
+  await home.locator('#map .stage-title', { hasText: 'Apples' }).click();
   await expect(home.locator('#steps .answer.folded')).toHaveCount(4);
   await home.locator('#steps .answer h2').first().click();
   await expect(home.locator('#steps .answer.folded')).toHaveCount(3);
   // The map says the same: the topic is done, and the conclusions are left.
+  await home.locator('#contents button', { hasText: 'Progress' }).click();
   await expect(home.locator('#map .stage.is-done')).toHaveCount(2);
   await expect(home.locator('#map .stage.is-left')).toHaveCount(1);
   await home.locator('#map-all').click();
   await expect(home.locator('#map .task')).toHaveCount(7);
+  // A step opens its answer.
+  await home.locator('#map .task', { hasText: 'Compares and decides' }).click();
+  await expect(home.locator('#steps [data-task="review-gemini"]')).not.toHaveClass(/folded/);
   await home.locator('#contents button', { hasText: 'Report' }).click();
   await home.locator('.report a[href="#q-001"]').click();
-  await expect(home.locator('#topics [aria-current]')).toHaveText('Session Notes');
+  await expect(home.locator('#topics [aria-current]')).toHaveText('1. Apples');
   await expect(home.locator('.report')).toContainText('Long answer 1');
 
   // The user writes in the chat of the lead, and then here.
@@ -76,8 +84,7 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect(home.locator('#talk-log')).toContainText('Figs are sweeter.', { timeout: 30_000 });
   await expect(home.locator('#talk-log')).toContainText('Remember dates');
   await waitForStatus(home, 'paused');
-  await home.locator('#stops-each').uncheck();
-  await home.locator('#more-count').selectOption('0');
+  await home.locator('#goes-on').check();
   await home.locator('#talk-go').click();
   const room = await waitForStatus(home, 'done');
   expect(room.steps.map((step) => `${step.chatbot} ${step.chat} ${step.part}`)).toEqual([
@@ -122,7 +129,7 @@ test('test_research_waits_for_a_limit_and_goes_on_by_itself', async () => {
   const limit = "if (question.includes('## RT-OPINIONS') && !localStorage.limited) { localStorage.limited = 1; return null; }";
   const { context, home, chats } = await launch('dist-pretend', chatPage(research(limit)));
   test.setTimeout(150_000);
-  await start(home, { tool: 'research', rounds: 1 });
+  await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt'] });
   const paused = await waitForStatus(home, 'paused', { timeout: 110_000 });
   expect(paused.pauseReason).toBe('limit');
   expect(paused.resumeAt! - Date.now()).toBeGreaterThan(2.9 * 3_600_000);
@@ -131,16 +138,23 @@ test('test_research_waits_for_a_limit_and_goes_on_by_itself', async () => {
   // What the user says now waits for its turn.
   await home.locator('#talk-text').fill('And figs?');
   await home.locator('#talk-send').click();
-  await expect(home.locator('#talk-log')).toContainText('And figs?');
+  await expect(home.locator('#talk-wait')).toContainText('And figs?');
+  await home.locator('#talk-edit').click();
+  await expect(home.locator('#talk-wait')).toBeHidden();
+  await home.locator('#talk-text').fill('And dates?');
+  await home.locator('#talk-send').click();
+  await expect(home.locator('#talk-wait')).toContainText('at the end of topic 1');
   // Three hours later.
   await home.evaluate(async (id) => {
     const room = (await chrome.storage.local.get(`room:${id}`))[`room:${id}`] as object;
     await chrome.storage.local.set({ [`room:${id}`]: { ...room, resumeAt: 1 } });
     await chrome.alarms.create('resume', { when: Date.now() });
   }, paused.id);
-  await expect(home.locator('#talk-log')).toContainText('Figs are sweeter.', { timeout: 60_000 });
-  const room = await waitForStatus(home, 'paused');
-  expect(room.steps.map((step) => step.part)).toEqual(['plan', 'brief', 'study', 'opinion', 'review', 'chat']);
+  const room = await waitForStatus(home, 'done');
+  // This site forgets the format after the limit, so there are corrections. Then it went to the document, and the research did not stop for it.
+  expect(room.steps.map((step) => step.part)).toEqual(['plan', 'brief', 'study', 'opinion', 'review', 'fix', 'fix', 'direct', 'synthesis']);
+  expect(room.steps[7]!.sent).toContain('And dates?');
+  expect(room.asks).toBe('');
   // The review was not sent twice: the chatbot was only asked for its answer.
   expect(sentMessages(chats).filter((text) => text.includes('## RT-OPINIONS'))).toHaveLength(1);
   expect(sentMessages(chats).filter((text) => text.includes('Please answer my last message'))).toHaveLength(1);
@@ -178,5 +192,25 @@ test('test_research_reads_again_a_page_that_showed_half_of_an_answer', async () 
   const opinion = room.steps.find((step) => step.part === 'opinion')!;
   expect(opinion).toMatchObject({ answer: 'An opinion.', refreshed: 1, codeAskedAgain: false });
   expect(sentMessages(chats).filter((text) => text.includes(`-${opinion.turn}-done`))).toHaveLength(1);
+  await context.close();
+});
+
+test('test_research_without_a_maximum_takes_a_topic_of_the_user', async () => {
+  test.setTimeout(150_000);
+  const { context, home } = await launch('dist-pretend', chatPage(research()));
+  await start(home, { tool: 'research', rounds: 1, stopsEach: true });
+  await waitForStatus(home, 'paused');
+  await home.locator('#room-list a').click();
+  await home.locator('#contents button', { hasText: 'Answers' }).click();
+  await home.locator('#add-topic').click();
+  await home.locator('#new-topic-text').fill('Dates');
+  await home.locator('#new-topic button').click();
+  await expect(home.locator('#talk-wait')).toContainText('Add this topic to the research: Dates');
+  await expect(home.locator('#most-topics')).toHaveValue('2');
+  await home.locator('#most-topics').selectOption({ label: 'No maximum' });
+  await expect.poll(async () => (await readRoom(home)).limits.rounds).toBe(999);
+  await home.locator('#talk-go').click();
+  await expect.poll(async () => (await readRoom(home)).steps.map((step) => step.part)[1]).toBe('direct');
+  expect((await readRoom(home)).steps[1]!.sent).toContain('Dates');
   await context.close();
 });

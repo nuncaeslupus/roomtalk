@@ -4,11 +4,12 @@ import { checkBrief, checkPlan, checkReview, checkSource, knownOf } from '../../
 import { FRAMEWORK } from '../../src/core/research/framework.ts';
 import { withoutBlocks } from '../../src/core/research/prompts.ts';
 import { readResearch, readRule } from '../../src/core/research/research.ts';
-import { reportOf, reportParts } from '../../src/core/research/report.ts';
+import { reportOf, reportParts, topicParts } from '../../src/core/research/report.ts';
 import { readItems, readQueue, readSections } from '../../src/core/research/sections.ts';
 import { documentOf, sourceName, sourceOf } from '../../src/core/research/source.ts';
-import type { Room } from '../../src/core/room.ts';
-import { allProblems, problemsOf } from '../../src/core/tools/research.ts';
+import { NO_MAXIMUM, type Room } from '../../src/core/room.ts';
+import { TOOLS } from '../../src/core/tools/index.ts';
+import { allProblems, problemsOf, takesWords } from '../../src/core/tools/research.ts';
 import { BRIEF, fullRun, goodAnswer, PLAN, playResearch, researchRoom, reviewOf } from './research-room.ts';
 
 const run = (rounds = 2): Room => playResearch(researchRoom({ rounds })).room;
@@ -49,6 +50,37 @@ describe('order', () => {
     expect(room.steps[6]!.sent).toMatch(/^And figs\?/);
     expect(room.steps[8]!.sent).toContain('What you two said in this chat');
     expect(knownOf(room).changes.at(-2)).toMatchObject({ kind: 'user', said: 'And figs?\n\nSure?', reply: 'Dates are there now.' });
+  });
+
+  test('test_research_words_said_while_it_works_wait_for_the_end_of_the_topic', () => {
+    const { room } = playResearch(researchRoom({ rounds: 1 }));
+    const at = (count: number): Room => ({ ...room, steps: room.steps.slice(0, count) });
+    // plan, brief, study, two opinions, review.
+    expect([1, 2, 3, 5, 6].map((count) => takesWords(at(count)))).toEqual([true, false, false, false, true]);
+    const after = (stopsEach: boolean): unknown => {
+      const says = [{ turn: 6, kind: 'go' as const, waited: true, text: 'Dates too', extra: [] }];
+      const { room: told } = playResearch({ ...at(6), stopsEach, says }, [], goodAnswer, 7);
+      expect(told.steps.at(-1)!.part).toBe('direct');
+      return TOOLS.research.next(told);
+    };
+    expect(after(true)).toBe('review');
+    expect(after(false)).toHaveLength(1);
+  });
+
+  test('test_research_without_a_maximum_says_so_and_ends_when_no_topic_is_left', () => {
+    const { room, stops } = playResearch(researchRoom({ rounds: NO_MAXIMUM }));
+    expect(stops).toEqual(['done']);
+    expect(room.steps[0]!.sent).toContain('There is no maximum of topics');
+    expect(room.steps.find((step) => step.part === 'review')!.sent).toContain('The user set no maximum');
+  });
+
+  test('test_report_topics_by_themselves_and_sources_in_the_order_of_the_topics', () => {
+    const known = knownOf(run());
+    const parts = reportParts(known, sourceOf(known, 'en'), 'en');
+    const topics = topicParts(parts.find(({ name }) => name === 'Session Notes')!);
+    expect(topics.map(({ id, title }) => `${id} ${title}`)).toEqual(known.findings.map(({ id, topic }) => `${id} ${topic}`));
+    const sources = parts.find(({ name }) => name === 'References')!.contents.map(({ title }) => title).filter((title) => title.startsWith('Topic'));
+    expect(sources).toEqual(known.findings.map(({ topic }, index) => `Topic ${index + 1}: ${topic}`));
   });
 
   test('test_research_talk_in_the_middle_of_a_topic_reaches_its_review', () => {

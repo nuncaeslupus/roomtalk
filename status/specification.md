@@ -271,6 +271,9 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-62 | A Google document in the folder of the research follows it for a phone, with the access that Roomtalk already has. Mail needs a new permission, so it waits for the owner | proposed | 2026-12-31 |
 | D-63 | The first line of each chat of a research names its topic, so that the site's list of chats says which one it is | proposed | 2026-12-31 |
 | D-64 | Each kind of room has a color, shown with its icon and name in the list and in the room, and the list can show only one kind | agreed | 2026-12-31 |
+| D-65 | Progress is only the map, with the topics one below the other. The answers have their own tab, with a place for every step, also those to come; a click on the map opens the answer. The report shows the notes topic by topic, and the sources in the order of the topics | agreed | 2026-12-31 |
+| D-66 | A research can have no maximum of topics: it ends when its lead has none left. The user can change the maximum and add topics at any time | agreed | 2026-12-31 |
+| D-67 | What the user writes while a research works reaches the lead at the end of the topic, and the research goes on after it, or waits when "Continuous research" is off. Until then it can be edited or removed | agreed | 2026-12-31 |
 
 ---
 
