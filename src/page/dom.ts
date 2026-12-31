@@ -12,6 +12,8 @@ export function bubble(id: ChatbotId): SVGSVGElement {
 
 export const toolIcon = (tool: ToolId): SVGSVGElement => shape(`tool-${tool}`, 'icon');
 
+export const fileIcon = (name: string): SVGSVGElement => shape(`file-${name}`, 'icon');
+
 export const awayIcon = (): SVGSVGElement => shape('away', 'icon');
 
 /** One of the drawings at the start of the page. */

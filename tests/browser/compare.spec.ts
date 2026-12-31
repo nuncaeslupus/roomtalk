@@ -48,6 +48,18 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   await menu.click();
   expect(await home.locator('#steps').boundingBox()).toEqual(place);
   await expect(home.locator('#formats a')).toHaveAttribute('href', 'https://nuncaeslupus.github.io/nacho-viewer/');
+  // All of the line is the button, also while the mouse is on its explanation.
+  const about = (await home.locator('#about-html').boundingBox())!;
+  const [x, y] = [about.x + 20, about.y + about.height / 2];
+  for (const step of [0, 1, 2, 3]) {
+    await home.mouse.move(x + step, y);
+    await home.waitForTimeout(200);
+    expect(await home.evaluate(([left, top]) => document.elementFromPoint(left!, top!)?.getAttribute('data-format'), [x + step, y])).toBe('html');
+  }
+  const page = home.waitForEvent('download');
+  await home.mouse.click(x + 3, y);
+  expect((await page).suggestedFilename()).toMatch(/\.html$/);
+  await menu.click();
   await home.keyboard.press('Escape');
   await expect(home.locator('#formats')).toBeHidden();
   await menu.click();

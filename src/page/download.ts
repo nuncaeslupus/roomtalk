@@ -2,7 +2,7 @@
 import { downloadOf, formatsOf, type Format } from '../core/downloads.ts';
 import type { Room } from '../core/room.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
-import { byId, element, redraw, saveFile } from './dom.ts';
+import { byId, element, fileIcon, redraw, saveFile } from './dom.ts';
 
 /** The name of a tool is a link to it. */
 const ABOUT: Record<Format, { kind: string; name: MessageKey; text: MessageKey; tool?: string; address?: string }> = {
@@ -29,7 +29,7 @@ function drawFormat(format: Format): HTMLElement {
   const text = element('p', '', ...about(format));
   text.id = `about-${format}`;
   button.setAttribute('aria-describedby', text.id);
-  return element('div', 'format', element('span', 'kind', ABOUT[format].kind), button, text);
+  return element('div', 'format', element('span', 'kind', fileIcon(format), ABOUT[format].kind), button, text);
 }
 
 export function drawDownload(room: Room, isReady: boolean): void {
