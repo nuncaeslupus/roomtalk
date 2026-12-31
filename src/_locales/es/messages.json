@@ -426,11 +426,14 @@
   "groupOlder": {
     "message": "Antes"
   },
-  "driveSaveThere": {
-    "message": "Guardarlas en Drive"
+  "driveConnectShort": {
+    "message": "Conectar"
   },
   "driveOffShort": {
-    "message": "Las salas solo están en este navegador."
+    "message": "Sincroniza tus salas con Drive"
+  },
+  "driveOffWhy": {
+    "message": "Ahora solo se guardan en este navegador y podrías perderlas."
   },
   "roomConclusion": {
     "message": "Escribir la conclusión con"

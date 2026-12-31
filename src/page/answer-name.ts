@@ -13,6 +13,10 @@ export function letterBubble(letter: string, id: ChatbotId): HTMLElement {
   return made;
 }
 
+/** Who wrote each answer, one on each line. */
+export const authorList = (authors: ChatbotId[]): HTMLElement =>
+  element('ul', 'authors', ...authors.map((id, index) => element('li', '', letterBubble(LETTERS[index]!, id), element('span', '', CHATBOTS.find((item) => item.id === id)!.name))));
+
 /** Changes "Answer C" in what a judge wrote into "Answer" and the balloon of its author. */
 export function nameAnswers(box: HTMLElement, authors: ChatbotId[]): HTMLElement {
   const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);

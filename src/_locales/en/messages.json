@@ -426,11 +426,14 @@
   "groupOlder": {
     "message": "Earlier"
   },
-  "driveSaveThere": {
-    "message": "Save them in Drive"
+  "driveConnectShort": {
+    "message": "Connect"
   },
   "driveOffShort": {
-    "message": "The rooms are only in this browser."
+    "message": "Sync your rooms with Drive"
+  },
+  "driveOffWhy": {
+    "message": "Now they are saved only in this browser, and you could lose them."
   },
   "roomConclusion": {
     "message": "Write the conclusion with"

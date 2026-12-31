@@ -5,7 +5,7 @@ import { isWhole, roomTitle } from '../core/title.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
-import { letterBubble, nameAnswers, setUpTips } from './answer-name.ts';
+import { authorList, letterBubble, nameAnswers, setUpTips } from './answer-name.ts';
 import { drawDownload, setUpDownload } from './download.ts';
 import { awayIcon, bubble, byId, element, redraw, toolIcon } from './dom.ts';
 import { foldAll, makeFoldable, showFoldAll, stateLine } from './fold.ts';
@@ -91,16 +91,17 @@ function drawStep(room: Room, step: Step): HTMLElement {
     const drawn = drawMarkdown(room.tool === 'research' ? readable(text) : text);
     return step.authors ? nameAnswers(drawn, step.authors) : drawn;
   };
+  const authors = step.authors ? [authorList(step.authors)] : [];
   if (step.answer === null) {
     const text = room.status === 'running' ? growing.get(key) : undefined;
-    card.append(element('div', 'so-far', text ? draw(text) : element('p', 'hint', t(room.status === 'running' ? 'stepWillShow' : 'stepNoAnswer'))), ...(room.tool === 'research' ? [tabButtons(room, step)] : []));
+    card.append(...authors, element('div', 'so-far', text ? draw(text) : element('p', 'hint', t(room.status === 'running' ? 'stepWillShow' : 'stepNoAnswer'))), ...(room.tool === 'research' ? [tabButtons(room, step)] : []));
     makeFoldable(card, title, key, false);
     return card;
   }
   growing.delete(key);
   const text = draw(step.answer);
   // Folded, a card says how its answer starts.
-  card.append(element('p', 'preview hint', text.textContent.trim().slice(0, 200)), text);
+  card.append(element('p', 'preview hint', text.textContent.trim().slice(0, 200)), ...authors, text);
   // A research has many long answers.
   makeFoldable(card, title, key, room.tool === 'research');
   return card;
