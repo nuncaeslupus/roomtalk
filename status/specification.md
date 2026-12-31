@@ -278,6 +278,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-69 | The kinds of room are all marked in the list, and unmarking one hides it | agreed | 2026-12-31 |
 | D-70 | The steps of a topic are joined by straight arrows drawn over the live boxes, each with its own way, and balls move along those that lead to who works now. Without them when the system asks for less motion | agreed | 2026-12-31 |
 | D-71 | The tabs of a research also close when it stops for the user after a topic, and those left open by an update of the extension close when it starts again. A chat that is needed again opens by its address | agreed | 2026-12-31 |
+| D-72 | DeepSeek, Mistral and Grok join the other chatbots, so Roomtalk may also work in chat.deepseek.com, chat.mistral.ai and grok.com. Approved by the owner, who was told that Grok's policy forbids bots and scripts, DeepSeek's terms copying with robots, and Mistral's taking content out and having several accounts | agreed | 2026-12-31 |
 
 ---
 

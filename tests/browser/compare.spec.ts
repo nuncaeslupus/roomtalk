@@ -227,3 +227,16 @@ test('test_messages_are_in_the_language_of_the_question', async () => {
   expect(rooms.map((room) => room.language)).toEqual(['es', 'en']);
   await context.close();
 });
+
+test('test_compare_works_with_deepseek_mistral_and_grok', async () => {
+  const { context, home } = await launch('dist-pretend', chatPage(GOOD));
+  for (const id of ['chatgpt', 'gemini']) await home.locator(`[name=chatbot][value=${id}]`).uncheck();
+  for (const id of ['deepseek', 'mistral', 'grok']) await home.locator(`[name=chatbot][value=${id}]`).check();
+  await home.locator('[name=question]').fill('Which fruit is best?');
+  await home.locator('[name=terms]').check();
+  await home.locator('#new-room .end button').click();
+  await waitForStatus(home, 'done');
+  const links = await home.locator('#steps article a').evaluateAll((items) => items.map((item) => (item as HTMLAnchorElement).href.replace(/\w+$/, '')));
+  for (const site of ['https://chat.deepseek.com/a/chat/s/', 'https://chat.mistral.ai/work/', 'https://grok.com/c/']) expect(links).toContain(site);
+  await context.close();
+});

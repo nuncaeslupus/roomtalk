@@ -16,7 +16,7 @@ export async function launch(
     // Hidden tabs ask for their first page before Playwright can answer: nothing may reach the real sites.
     args: ['--proxy-server=http://127.0.0.1:9', `--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
   });
-  await context.route(/^https:\/\/(chatgpt\.com|gemini\.google\.com|claude\.ai)\//, async (route) => {
+  await context.route(/^https:\/\/(chatgpt\.com|gemini\.google\.com|claude\.ai|chat\.deepseek\.com|chat\.mistral\.ai|grok\.com)\//, async (route) => {
     const request = route.request();
     const { host, pathname } = new URL(request.url());
     if (request.method() === 'POST') {
@@ -25,7 +25,7 @@ export async function launch(
       return route.fulfill({ body: '' });
     }
     // Each site has its own addresses for a chat; here all of them are /c/.
-    const known = /^\/(?:app|chat)\/(\w+)$/.exec(pathname)?.[1];
+    const known = /^\/(?:app|chat|work|a\/chat\/s)\/(\w+)$/.exec(pathname)?.[1];
     if (known) return route.fulfill({ status: 302, headers: { Location: `/c/${known}` } });
     // Like the real sites: a chat that they do not know becomes a new one.
     if (pathname.startsWith('/c/') && !chats.has(host + pathname)) return route.fulfill({ status: 302, headers: { Location: '/' } });
