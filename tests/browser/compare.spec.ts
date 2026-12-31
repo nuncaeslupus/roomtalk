@@ -236,7 +236,7 @@ test('test_many_rooms_leave_the_settings_in_sight_and_the_side_can_be_wider', as
   await context.close();
 });
 
-test('test_three_chatbots_share_the_row_and_the_choice_is_remembered', async () => {
+test('test_three_chatbots_go_two_by_two_and_the_choice_is_remembered', async () => {
   const { context, home } = await launch('dist-pretend', chatPage(GOOD));
   await home.locator('[name=question]').fill('Which fruit is best?');
   await expect(home.locator('[name=chatbot][value=claude]')).not.toBeChecked();
