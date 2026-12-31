@@ -8,6 +8,7 @@ import { t, type MessageKey } from '../shared/i18n.ts';
 import type { ChatEvent } from '../shared/messages.ts';
 import { bubble, byId, element, redraw, typing } from './dom.ts';
 import { isForUser } from './status.ts';
+import { wire } from './wires.ts';
 
 const DOES: Record<PhaseName, MessageKey> = { intake: 'doesIntake', plan: 'doesPlan', brief: 'doesBrief', together: 'doesTogether', review: 'doesReview', end: 'doesEnd' };
 const NOW: Record<PhaseName, MessageKey> = { intake: 'nowIntake', plan: 'nowPlan', brief: 'nowBrief', together: 'nowTogether', review: 'nowReview', end: 'nowEnd' };
@@ -107,8 +108,8 @@ function drawStage(stage: Stage, isOpen: boolean, isCurrent: boolean, pick: Pick
     box.firstElementChild!.append(arrow);
   }
   if (isOpen) {
-    box.append(element('div', 'branch', ...stage.phases.map((phase) =>
-      element('div', 'phase', ...phase.tasks.map((task) => drawTask(phase, task, () => pick(stage.id, taskName(phase, task))))))));
+    box.append(element('div', 'branch', element('div', 'flow', ...stage.phases.map((phase) =>
+      element('div', 'phase', ...phase.tasks.map((task) => drawTask(phase, task, () => pick(stage.id, taskName(phase, task)))))))));
   }
   return box;
 }
@@ -120,7 +121,7 @@ export function drawLive(room: Room): void {
     if (!step) continue;
     const isBusy = room.status === 'running' && step.answer === null && !step.problem;
     const again = step.refreshed && step.answer === null ? t('liveRefreshed', String(step.refreshed)) : '';
-    const says = step.queued ? t('researchQueued') : isBusy ? `${activityOf(room, step, place.dataset.phase as PhaseName)} · ${minutesOf(step)}` : minutesOf(step);
+    const says = step.queued ? t('researchQueued') : isBusy ? `${activityOf(room, step, place.dataset.phase as PhaseName)} · ${minutesOf(step).replaceAll(' ', '\u00a0')}` : minutesOf(step);
     if (place.dataset.says === says) continue;
     place.dataset.says = says;
     place.replaceChildren(says, ...(isBusy ? [typing()] : []));
@@ -159,7 +160,7 @@ export function drawProgress(room: Room, known: Research, pick: Pick): Progress 
   const { stages, current, done, total, percent, minutesLeft } = progress;
   redraw(byId('now-text'), [room.id, room.status, room.pauseReason, current, total, room.steps.length], () => (isActive(room) ? sayNow(room, progress) : [element('h2', '', t(room.status === 'done' ? 'researchFinished' : 'roomStopped'))]));
   const shape = stages.map(({ id, topic, state, phases }) => [id, topic?.topic, state, phases.map((phase) => phase.tasks.map((task) => [task.state, task.step?.turn]))]);
-  const draw = (): void => redraw(byId('map'), [room.id, shape, showsAll, [...opened], current?.id], () =>
+  const drawBoxes = (): void => redraw(byId('map'), [room.id, shape, showsAll, [...opened], current?.id], () =>
     boxesOf(progress, room.id).map((box) => {
       if (box.kind === 'stage') {
         const key = `${room.id} ${box.stage.id}`;
@@ -177,6 +178,10 @@ export function drawProgress(room: Room, known: Research, pick: Pick): Progress 
       });
       return element('li', `stage group is-${first.state}`, element('div', 'stage-line', button));
     }));
+  const draw = (): void => {
+    drawBoxes();
+    wire(byId('map'));
+  };
   draw();
   byId('map-all').textContent = t(showsAll ? 'mapFold' : 'mapAll');
   drawLive(room);
