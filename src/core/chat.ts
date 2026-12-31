@@ -2,7 +2,7 @@
 import type { ChatbotPlugin, Message, PageState } from '../plugins/types.ts';
 import { maskElement } from '../site-check/mask.ts';
 import type { ChatEvent, ChatOrder, Settled } from '../shared/messages.ts';
-import { takeCode } from './code.ts';
+import { takeCode, withoutCode } from './code.ts';
 
 const POLL_MS = 500;
 const ALIVE_MS = 20_000;
@@ -125,9 +125,15 @@ export class ChatPage {
 
   private async watch(order: Delivery, active: () => boolean): Promise<Settled> {
     let answers: Message[] = [];
+    let shown = '';
     const problem = await this.settle(active, (state) => {
       const messages = this.plugin.read(this.doc);
       answers = messages.slice(messages.findLastIndex((item) => item.role === 'user') + 1);
+      const text = withoutCode(join(answers));
+      if (text && text !== shown && state === 'writing') {
+        shown = text;
+        void this.emit({ room: order.room, turn: order.turn, event: 'growing', text }).catch(() => {});
+      }
       return state === 'ready' && answers.length > 0;
     }, {
       empty: 'no-answer',

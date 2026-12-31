@@ -11,6 +11,8 @@ import { byId, element, offerFile, redraw } from './dom.ts';
 import { setUpForm } from './form-view.ts';
 import { askDelete, drawRoom, foldQuestion, setUpRoom } from './room-view.ts';
 import { shortStatus, toolName } from './status.ts';
+import { setUpSide } from './side.ts';
+import { readAhead } from './texts.ts';
 
 const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -124,6 +126,7 @@ export function setUpRooms(): void {
   setUpForm(open);
   setUpRoom(openId, close);
   setUpRowMenu();
+  setUpSide();
   addEventListener('hashchange', () => {
     foldQuestion(true);
     document.querySelector('main')!.scrollTo({ top: 0, behavior: 'instant' });
@@ -134,4 +137,5 @@ export function setUpRooms(): void {
   byId('show-archived').addEventListener('change', () => void refresh());
   chrome.storage.onChanged.addListener(() => void refresh());
   void refresh().then(askAgain);
+  void loadRooms().then(readAhead);
 }

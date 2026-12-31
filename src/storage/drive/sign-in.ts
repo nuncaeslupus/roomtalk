@@ -39,12 +39,16 @@ async function keep(answer: URLSearchParams): Promise<string> {
   return value;
 }
 
+/** Several readers can need access at the same moment: they share one request. */
+let silent: Promise<string> | null = null;
+
 export async function access(account: string | null, interactive = false): Promise<string> {
   const token = (await chrome.storage.session.get(TOKEN_KEY))[TOKEN_KEY] as Token | undefined;
   if (token && token.expires > Date.now()) return token.value;
   const hint: Record<string, string> = account ? { login_hint: account } : {};
   try {
-    return await keep(await ask({ response_type: 'token', prompt: 'none', ...hint }, false));
+    silent ??= ask({ response_type: 'token', prompt: 'none', ...hint }, false).then(keep).finally(() => (silent = null));
+    return await silent;
   } catch (error) {
     if (!interactive) throw error;
     return keep(await ask({ response_type: 'token', ...hint }, true));

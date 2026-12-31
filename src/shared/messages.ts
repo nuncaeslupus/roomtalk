@@ -29,6 +29,8 @@ export type Settled =
 /** From a chat page to the background. `alive` also keeps the background from being shut down. */
 export type ChatEvent = { room: string; turn: number } & (
   | { event: 'alive' }
+  /** What an answer says so far. Only the page of Roomtalk uses it, and nobody keeps it. */
+  | { event: 'growing'; text: string }
   /** Asks for leave right before sending. Until then, everyone knows that nothing was sent. */
   | { event: 'sending' }
   | { event: 'sent'; chatId: string | null }

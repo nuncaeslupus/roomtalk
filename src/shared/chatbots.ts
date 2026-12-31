@@ -16,5 +16,5 @@ export interface Chatbot {
 
 export const CHATBOTS: readonly Chatbot[] = [
   { id: 'chatgpt', name: 'ChatGPT', color: '#3fbf95', pictureHosts: ['images.openai.com'], newChatUrl: 'https://chatgpt.com/', chatUrl: (id) => `https://chatgpt.com/c/${id}`, forgetsUnanswered: false },
-  { id: 'gemini', name: 'Gemini', color: '#7b93ff', pictureHosts: [], newChatUrl: 'https://gemini.google.com/app', chatUrl: (id) => `https://gemini.google.com/app/${id}`, forgetsUnanswered: true },
+  { id: 'gemini', name: 'Gemini', color: '#7b93ff', pictureHosts: ['encrypted-tbn0.gstatic.com', 'encrypted-tbn1.gstatic.com', 'encrypted-tbn2.gstatic.com', 'encrypted-tbn3.gstatic.com'], newChatUrl: 'https://gemini.google.com/app', chatUrl: (id) => `https://gemini.google.com/app/${id}`, forgetsUnanswered: true },
 ];

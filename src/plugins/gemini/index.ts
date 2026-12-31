@@ -28,6 +28,15 @@ function readAnswer(message: Element): string {
           const language = box.querySelector('.code-block-decoration > span')?.textContent?.trim() ?? '';
           plainCode(box, box.querySelector('pre code')?.textContent ?? '', language);
         }
+        // A picture is inside a button, with its caption and its source around it.
+        for (const box of copy.querySelectorAll('.attachment-container')) {
+          const pictures = [...box.querySelectorAll('img')].filter((picture) => picture.src.startsWith('https:'));
+          box.replaceWith(...pictures.map((picture) => {
+            const line = copy.ownerDocument.createElement('p');
+            line.append(picture);
+            return line;
+          }));
+        }
         for (const formula of copy.querySelectorAll('[data-math]')) formula.replaceWith(`$${formula.getAttribute('data-math')}$`);
         for (const extra of copy.querySelectorAll('.table-footer, source-footnote, sources-carousel-inline')) extra.remove();
       }),

@@ -144,3 +144,49 @@ test('test_discussion_of_a_long_prompt_has_a_short_title_and_ends_with_a_conclus
   await expect(home.locator('#steps .yellow')).toBeInViewport();
   await context.close();
 });
+
+test('test_answers_grow_in_the_room_and_fold', async () => {
+  const { context, home } = await launch('dist-pretend', chatPage("return 'Slow pear. '.repeat(60) + '\\nRT-' + room + '-' + turn + '-done';"));
+  await home.locator('[name=question]').fill('Which fruit is best?');
+  await home.locator('[name=terms]').check();
+  await home.locator('.end button').click();
+  // The room is there before its chats are.
+  await expect(home.locator('#current')).toBeVisible({ timeout: 1_000 });
+  const first = home.locator('#steps article').first();
+  await expect(first.locator('.text')).toContainText('Slow pear', { timeout: 30_000 });
+  await expect(first).toContainText('Answering');
+  await waitForStatus(home, 'done');
+  await expect(first.locator('.text')).toHaveCount(1);
+  await first.locator('.fold').click();
+  await expect(first.locator('.text')).toBeHidden();
+  await expect(first.locator('.preview')).toBeVisible();
+  // The one line of a folded answer never makes the page wider.
+  expect(await home.locator('main').evaluate((main) => main.scrollWidth - main.clientWidth)).toBe(0);
+  await home.locator('#fold-all').click();
+  await expect(home.locator('#steps .folded')).toHaveCount(3);
+  await home.locator('#fold-all').click();
+  await expect(home.locator('#steps .folded')).toHaveCount(0);
+  await context.close();
+});
+
+test('test_many_rooms_leave_the_settings_in_sight_and_the_side_can_be_wider', async () => {
+  const { context, home } = await launch('dist-pretend', chatPage(GOOD));
+  await home.evaluate(async () => {
+    const rooms = Array.from({ length: 200 }, (_, index) => ({
+      version: 2, id: `r${index}`, tool: 'compare', language: 'en', question: `Question ${index} about a fruit with quite a long name`, chatbots: [], evaluator: null,
+      status: 'done', pauseReason: null, pauses: [], shapes: [], limits: { rounds: 1, minutes: 30 }, usedMs: 0, runningSince: null,
+      createdAt: new Date().toISOString(), updatedAt: '', archived: index === 0, textAway: false, tabs: {}, steps: [],
+    }));
+    await chrome.storage.local.set(Object.fromEntries(rooms.map((room) => [`room:${room.id}`, room])));
+  });
+  await expect(home.locator('#room-list a')).toHaveCount(199);
+  await expect(home.locator('#show-settings')).toBeInViewport({ ratio: 1 });
+  await expect(home.locator('#archived-tool')).toBeInViewport({ ratio: 1 });
+  const edge = (await home.locator('#side-edge').boundingBox())!;
+  await home.mouse.move(edge.x + 4, 300);
+  await home.mouse.down();
+  await home.mouse.move(2000, 300);
+  await home.mouse.up();
+  expect((await home.locator('#side').boundingBox())!.width).toBe(560);
+  await context.close();
+});
