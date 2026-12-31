@@ -25,5 +25,7 @@ export interface ChatbotPlugin {
     advance(doc: Document): 'none' | 'working' | 'report';
   };
   read(doc: Document): Message[];
+  /** What the site itself says that it is doing, such as how many pages it reads. */
+  activity?(doc: Document): string | null;
   stop(doc: Document): void;
 }

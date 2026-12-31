@@ -26,6 +26,7 @@
       <a id="brand" href="#"><img src="icons/logo.svg" alt="" width="50" height="32" /><span>Roomtalk</span></a>
       <a id="new" class="button start" href="#"><span aria-hidden="true" class="plus"></span><span data-i18n="roomTitle"></span></a>
       <input id="search" type="search" data-i18n-label="listSearch" />
+      <div id="kinds" role="group" data-i18n-label="listKinds"></div>
       <p id="no-rooms" class="hint" data-i18n="listEmpty"></p>
       <div id="room-list"></div>
       <label id="archived-tool" class="check hint"><input id="show-archived" type="checkbox" /><span data-i18n="listArchived"></span></label>
@@ -98,7 +99,7 @@
       <section id="current" hidden>
         <header>
           <div>
-            <h1 id="room-question"></h1>
+            <div class="room-title"><span id="room-tool"></span><h1 id="room-question"></h1></div>
             <p><span id="room-status" role="status"></span><span id="room-saved"></span></p>
           </div>
           <div class="buttons">
@@ -119,33 +120,54 @@
         <div id="pause" class="card yellow" role="alert" hidden>
           <p id="pause-text"></p>
           <div class="buttons">
+            <button id="look" class="dark" data-i18n="lookAgain" data-i18n-label="lookAgainAbout"></button>
             <button id="open-tab" class="dark"></button>
             <a id="see-limits" class="button dark" href="#settings" data-i18n="carefulSee"></a>
             <button id="continue" class="dark" data-i18n="roomContinue"></button>
           </div>
         </div>
-        <section id="now" class="card" data-i18n-label="researchNow" hidden></section>
         <div id="whole-question">
           <p id="question-text"></p>
           <button id="question-more" class="link" aria-expanded="false" aria-controls="question-text"></button>
         </div>
         <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
+        <nav id="contents" data-i18n-label="researchIndex" hidden></nav>
+        <section id="now" class="card" data-i18n-label="researchNow" hidden>
+          <div id="now-text" role="status"></div>
+          <div id="map-tools">
+            <button id="map-now" class="quiet" data-i18n="mapNow"></button>
+            <button id="map-all" class="quiet" data-i18n="mapAll"></button>
+            <button id="map-less" class="quiet" data-i18n-label="mapLess"><span class="minus" aria-hidden="true"></span></button>
+            <button id="map-more" class="quiet" data-i18n-label="mapMore"><span class="plus" aria-hidden="true"></span></button>
+          </div>
+          <div id="map-box" tabindex="0" data-i18n-label="mapTitle"><ol id="map"></ol></div>
+          <div id="now-count"></div>
+          <p id="follow" hidden><a id="follow-link" target="_blank" data-i18n="followLink"></a> <span class="hint" data-i18n="followHint"></span></p>
+        </section>
+        <div id="report-about" class="card" hidden></div>
+        <button id="fold-all" class="link" hidden></button>
+        <div id="split">
+          <nav id="topics" class="card" data-i18n-label="researchTopicList" hidden></nav>
+          <div id="steps"></div>
+        </div>
         <form id="talk" class="card" hidden>
-          <h2 id="talk-title"></h2>
-          <div id="talk-log" aria-live="polite"></div>
-          <p id="talk-hint" class="hint"></p>
-          <textarea id="talk-text" rows="2" data-i18n-label="researchTalkBox"></textarea>
-          <div class="talk-end">
-            <label class="check"><input id="stops-each" type="checkbox" /><span data-i18n="researchStopsEach"></span></label>
-            <label id="more-topics" class="check"><span data-i18n="researchMoreTopics"></span><select id="more-count"></select></label>
+          <div id="talk-more">
+            <h2 id="talk-title"></h2>
+            <p id="talk-hint" class="hint"></p>
+            <div id="talk-log" aria-live="polite"></div>
+            <div class="talk-end">
+              <label class="check"><input id="stops-each" type="checkbox" /><span data-i18n="researchStopsEach"></span></label>
+              <label id="more-topics" class="check"><span data-i18n="researchMoreTopics"></span><select id="more-count"></select></label>
+              <button id="talk-go" type="button"></button>
+            </div>
+          </div>
+          <div class="talk-line">
+            <span id="talk-face"></span>
+            <textarea id="talk-text" rows="1"></textarea>
             <button id="talk-send" class="quiet" data-i18n="researchSend"></button>
-            <button id="talk-go" type="button"></button>
+            <button id="talk-open" type="button" class="fold"></button>
           </div>
         </form>
-        <nav id="contents" data-i18n-label="researchIndex" hidden></nav>
-        <nav id="topics" class="card" data-i18n-label="researchTopicList" hidden></nav>
-        <button id="fold-all" class="link" hidden></button>
-        <div id="steps"></div>
       </section>
 
       <section id="settings" hidden>

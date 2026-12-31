@@ -265,6 +265,12 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-56 | A page that shows nothing or stops changing is loaded again before the user is asked: up to 10 times in a research, 2 in other rooms. Once, its tab is shown for a few seconds | proposed | 2026-12-31 |
 | D-57 | Only a discussion offers the codes "more" and "repeating". Elsewhere an answer is done or blocked | agreed | 2026-12-31 |
 | D-58 | The progress of a research is drawn by the page itself, since drawspec makes still pictures and this one changes all the time | proposed | 2026-12-31 |
+| D-59 | A research shows two tabs, Progress and Report so far, and the talk with the lead in one line at the bottom. The plan is the first stage of the progress | agreed | 2026-12-31 |
+| D-60 | Progress is a map from the preparation to the conclusions: what is done and what is to come is folded, the current topic is open, and "See everything" opens all of it. Each box says what its chatbot does now, from its page | agreed | 2026-12-31 |
+| D-61 | In a research, an answer without its code is read again from a page loaded again, up to 8 times, before asking for the code: Gemini's page can stop while its chat has the whole answer. The user can ask for the same with "Look again" | agreed | 2026-12-31 |
+| D-62 | A Google document in the folder of the research follows it for a phone, with the access that Roomtalk already has. Mail needs a new permission, so it waits for the owner | proposed | 2026-12-31 |
+| D-63 | The first line of each chat of a research names its topic, so that the site's list of chats says which one it is | proposed | 2026-12-31 |
+| D-64 | Each kind of room has a color, shown with its icon and name in the list and in the room, and the list can show only one kind | agreed | 2026-12-31 |
 
 ---
 

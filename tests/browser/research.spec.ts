@@ -42,19 +42,28 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   // It stops after the plan, because the switch changed.
   await expect(home.locator('#topics')).toContainText('Apples', { timeout: 30_000 });
   await waitForStatus(home, 'paused');
-  await expect(home.locator('.report')).toContainText('Are apples good?');
+  // The words of the plan are there, and it says who has to act.
+  await home.locator('#topics button', { hasText: 'Apples' }).click();
+  await expect(home.locator('#steps')).toContainText('Are apples good?');
   await home.locator('#talk-go').click();
-  await expect(home.locator('#contents')).toContainText('Version 1.1', { timeout: 60_000 });
+  await expect(home.locator('#report-about')).toContainText('Version 1.1', { timeout: 60_000 });
   await waitForStatus(home, 'paused');
   await expect(home.locator('#talk-log')).toContainText('Fruit 1 is fine.');
 
   // Each topic can be read, and the report too.
-  await home.locator('#contents button', { hasText: 'Topics' }).click();
-  await home.locator('#topics button', { hasText: 'Q-001' }).click();
+  await home.locator('#contents button', { hasText: 'Progress' }).click();
+  await home.locator('#topics button', { hasText: 'Apples' }).click();
   await expect(home.locator('#steps .answer.folded')).toHaveCount(4);
+  await home.locator('#steps .answer h2').first().click();
+  await expect(home.locator('#steps .answer.folded')).toHaveCount(3);
+  // The map says the same: the topic is done, and the conclusions are left.
+  await expect(home.locator('#map .stage.is-done')).toHaveCount(2);
+  await expect(home.locator('#map .stage.is-left')).toHaveCount(1);
+  await home.locator('#map-all').click();
+  await expect(home.locator('#map .task')).toHaveCount(7);
   await home.locator('#contents button', { hasText: 'Report' }).click();
   await home.locator('.report a[href="#q-001"]').click();
-  await expect(home.locator('.report-tabs [aria-current]')).toHaveText('Session Notes');
+  await expect(home.locator('#topics [aria-current]')).toHaveText('Session Notes');
   await expect(home.locator('.report')).toContainText('Long answer 1');
 
   // The user writes in the chat of the lead, and then here.
@@ -155,5 +164,19 @@ test('test_research_stopped_goes_on_and_lets_a_short_room_go_first', async () =>
   expect(room.steps.filter((step) => step.answer)).toHaveLength(6);
   const kept = stopped.steps.filter((step) => step.answer !== null);
   expect(room.steps.slice(0, kept.length)).toEqual(kept);
+  await context.close();
+});
+
+test('test_research_reads_again_a_page_that_showed_half_of_an_answer', async () => {
+  test.setTimeout(150_000);
+  // The page of the guest stops in the middle, and its chat has all of the answer: seen in Gemini on 2026-12-31.
+  const page = chatPage(research()).replace('p.textContent += parts.splice(0, step).join(\'\');', `p.textContent += parts.splice(0, step).join('');
+    if (location.host === 'chatgpt.com' && parts.length < 2) { p.textContent = 'An opi'; parts.length = 0; }`);
+  const { context, home, chats } = await launch('dist-pretend', page);
+  await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt'] });
+  const room = await waitForStatus(home, 'done', { timeout: 120_000 });
+  const opinion = room.steps.find((step) => step.part === 'opinion')!;
+  expect(opinion).toMatchObject({ answer: 'An opinion.', refreshed: 1, codeAskedAgain: false });
+  expect(sentMessages(chats).filter((text) => text.includes(`-${opinion.turn}-done`))).toHaveLength(1);
   await context.close();
 });

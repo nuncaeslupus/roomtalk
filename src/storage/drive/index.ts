@@ -5,6 +5,7 @@ import { access, chooseFolder, forgetAccess } from './sign-in.ts';
 const FILES = 'https://www.googleapis.com/drive/v3/files';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
 const FOLDER_TYPE = 'application/vnd.google-apps.folder';
+const DOCUMENT_TYPE = 'application/vnd.google-apps.document';
 const SETTINGS_KEY = 'drive';
 
 export interface DriveSettings {
@@ -81,6 +82,16 @@ export async function save({ id, name, folder, text }: StoredFile): Promise<void
       await call(`${UPLOAD}/${id}?uploadType=multipart&fields=id`, { method: 'PATCH', ...withText({ name }, name, text) });
     }
   }
+}
+
+async function saveDocument({ id, name, folder, html }: { id: string | null; name: string; folder: string; html: string }): Promise<string> {
+  const change = id && (await call(`${UPLOAD}/${id}?uploadType=multipart&fields=id`, { method: 'PATCH', ...withText({ name }, 'progress.html', html) }).catch((error: unknown) => {
+    // The user can throw it away: then it is made again.
+    if (error instanceof StorageError && error.reason === 'gone') return null;
+    throw error;
+  }));
+  const answer = change || (await call(`${UPLOAD}?uploadType=multipart&fields=id`, { method: 'POST', ...withText({ name, parents: [folder], mimeType: DOCUMENT_TYPE }, 'progress.html', html) }));
+  return ((await answer.json()) as { id?: string }).id ?? id ?? '';
 }
 
 export async function useFolder(folder: string, chosen: boolean): Promise<void> {
@@ -165,6 +176,7 @@ export const drive: StoragePlugin = {
   place: async () => (await driveSettings())?.folder ?? null,
   newIds,
   save,
+  saveDocument,
   list,
   read: async (id) => (await call(`${FILES}/${id}?alt=media`)).text(),
   trash: async (id) => {

@@ -43,9 +43,9 @@ export type Settled =
       shape?: string;
     };
 
-/** From a chat page to the background. `alive` also keeps the background from being shut down. */
+/** From a chat page to the background. `alive` also keeps the background from being shut down, and has what the site says about its work. */
 export type ChatEvent = { room: string; turn: number } & (
-  | { event: 'alive' }
+  | { event: 'alive'; says?: string | null }
   /** What an answer says so far. Only the page of Roomtalk uses it, and nobody keeps it. */
   | { event: 'growing'; text: string }
   /** Asks for leave right before sending. Until then, everyone knows that nothing was sent. */
@@ -64,6 +64,8 @@ export type RoomOrder =
   /** The user talks with the lead of a research, or lets it go on, with `more` topics at most. */
   | { order: 'say'; id: string; text: string; kind: 'chat' }
   | { order: 'say'; id: string; text: string; kind: 'go'; more: number }
+  /** Loads again the page of a message that is not answered, and looks at it from the start. */
+  | { order: 'look'; id: string; turn: number }
   /** If a research stops after each topic. It can change at any time. */
   | { order: 'stops-each'; id: string; on: boolean }
   | { order: 'stop' | 'continue' | 'archive' | 'restore' | 'delete'; id: string };

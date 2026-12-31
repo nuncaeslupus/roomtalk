@@ -40,7 +40,7 @@ afterEach(() => void vi.useRealTimers());
 test('test_chat_that_the_site_lost_gets_the_message_again', async () => {
   const { events, sent } = await deliver('', []);
   expect(sent).toEqual([TEXT]);
-  expect(events[0]!.event).toBe('sending');
+  expect(events.find(({ event }) => event !== 'alive')!.event).toBe('sending');
 });
 
 test('test_chat_that_stays_empty_asks_the_user_and_sends_nothing', async () => {

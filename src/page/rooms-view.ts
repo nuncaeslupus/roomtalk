@@ -1,6 +1,6 @@
 import { summarize } from '../core/summary.ts';
 import { heldChatbots } from '../core/held.ts';
-import { isActive, type Room } from '../core/room.ts';
+import { isActive, type Room, type ToolId } from '../core/room.ts';
 import { DAY_MAX, GAP_MS } from '#pace';
 import { skipsLimits, usedToday } from '../core/pace.ts';
 import { loadRooms, loadWarned } from '../core/store.ts';
@@ -12,7 +12,7 @@ import type { RoomOrder } from '../shared/messages.ts';
 import { byId, element, offerFile, redraw, toolIcon, typing } from './dom.ts';
 import { setUpForm } from './form-view.ts';
 import { askDelete, drawRoom, foldQuestion, setUpRoom } from './room-view.ts';
-import { shortStatus, toolName } from './status.ts';
+import { shortStatus, toolName, toolText } from './status.ts';
 import { setUpSide } from './side.ts';
 import { readAhead } from './texts.ts';
 
@@ -51,9 +51,9 @@ const close = (): void => void (location.hash = '');
 function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
   const archived = room.archived ? [t('roomArchived')] : [];
   const state = room.status === 'done' ? [] : [shortStatus(room, held)];
-  const about = element('small', '', [...archived, toolName(room), ...state].join(' · '));
+  const about = element('small', '', toolIcon(room.tool), element('b', '', toolName(room)), [...archived, ...state].map((text) => ` · ${text}`).join(''));
   if (room.status === 'running') about.append(typing());
-  const link = element('a', room.status, toolIcon(room.tool), element('span', '', roomTitle(room)), about);
+  const link = element('a', `${room.status} ${room.tool}`, element('span', '', roomTitle(room)), about);
   link.href = `#room-${room.id}`;
   link.title = roomTitle(room);
   if (room.id === openId()) link.setAttribute('aria-current', 'page');
@@ -72,6 +72,21 @@ function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
     Object.assign(menu.style, { left: `${left}px`, top: isLow ? 'auto' : `${bottom + 4}px`, bottom: isLow ? `${innerHeight - top + 4}px` : 'auto' });
   });
   return element('div', room.archived ? 'row archived' : 'row', link, more);
+}
+
+/** Which kind of room the list shows. Without one, all of them. */
+let kind: ToolId | null = null;
+
+function drawKinds(): void {
+  redraw(byId('kinds'), kind, () => (['compare', 'conversation', 'research'] as const).map((tool) => {
+    const button = element('button', tool, toolIcon(tool), toolText(tool));
+    button.setAttribute('aria-pressed', String(kind === tool));
+    button.addEventListener('click', () => {
+      kind = kind === tool ? null : tool;
+      void refresh();
+    });
+    return button;
+  }));
 }
 
 function drawWarnings(warned: Awaited<ReturnType<typeof loadWarned>>): void {
@@ -98,11 +113,13 @@ async function refresh(): Promise<void> {
   drawWarnings(warned);
   const search = byId<HTMLInputElement>('search').value;
   const archived = byId<HTMLInputElement>('show-archived').checked;
-  const groups = groupRooms(rooms.filter((room) => (archived || !room.archived) && matches(room, search)), new Date());
+  const groups = groupRooms(rooms.filter((room) => (archived || !room.archived) && (!kind || room.tool === kind) && matches(room, search)), new Date());
   const content = groups.map((group) => [group.name, group.rooms.map((room) => [room.id, room.title, room.status, room.archived, shortStatus(room, held)])]);
   redraw(byId('room-list'), [openId(), content], () =>
     groups.map((group) => element('section', '', element('h2', '', group.name), ...group.rooms.map((room) => drawRow(room, held)))),
   );
+  drawKinds();
+  byId('kinds').hidden = new Set(rooms.map(({ tool }) => tool)).size < 2;
   byId('no-rooms').hidden = rooms.length === 0 || groups.length > 0;
   byId('search').hidden = rooms.length === 0;
   byId('archived-tool').hidden = !archived && !rooms.some((room) => room.archived);

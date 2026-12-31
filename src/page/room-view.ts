@@ -1,14 +1,16 @@
 import { authorsOf, letterOf, nameOf, orderedSteps, roomToMarkdown } from '../core/export.ts';
-import { isActive, type Room, type Step } from '../core/room.ts';
+import { isActive, type PauseReason, type Room, type Step } from '../core/room.ts';
 import { isSafe, storageState } from '../core/saver.ts';
 import { isWhole, roomTitle } from '../core/title.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
-import { awayIcon, bubble, byId, element, offerFile, redraw } from './dom.ts';
+import { awayIcon, bubble, byId, element, offerFile, redraw, toolIcon } from './dom.ts';
 import { readable } from '../core/research/sections.ts';
 import { drawMarkdown } from './markdown.ts';
-import { drawNow, drawResearch, drawTalk, setUpResearch, stepTitle } from './research-view.ts';
+import { progressAddress } from '../core/saver.ts';
+import { drawLive, hearLive } from './progress-view.ts';
+import { drawResearch, drawTalk, setUpResearch, stepTitle } from './research-view.ts';
 import { readRoom, readyRoom } from './texts.ts';
 import { explainPause, isForUser, problemStep, shortStatus, toolName } from './status.ts';
 
@@ -50,6 +52,8 @@ const redrawTalk = (): void => {
 
 /** Draws in its card what a chatbot has written so far. */
 function showGrowing(event: ChatEvent): void {
+  hearLive(event);
+  if (shown?.tool === 'research' && shown.id === event.room && !byId('now').hidden) drawLive(shown);
   if (event.event !== 'growing') return;
   const key = keyOf(event.room, event.turn);
   growing.set(key, event.text);
@@ -60,7 +64,21 @@ function showGrowing(event: ChatEvent): void {
   // An answer that is complete has its arrow already.
   if (!card || card.querySelector('.fold')) return;
   card.querySelector('.text')?.remove();
-  card.append(drawMarkdown(event.text));
+  card.append(drawMarkdown(shown?.tool === 'research' ? readable(event.text) : event.text));
+}
+
+/** For who sees nothing move: the tab of the chatbot, and a way to load it again. */
+function tabButtons(room: Room, step: Step): HTMLElement {
+  const tab = room.tabs[step.chat];
+  const see = element('button', 'quiet', t('openTab', nameOf(step.chatbot)));
+  see.addEventListener('click', () => void chrome.tabs.update(tab!, { active: true }));
+  const look = element('button', 'quiet', t('reloadTab'));
+  look.title = t('lookAgainAbout');
+  look.addEventListener('click', () => {
+    look.disabled = true;
+    void chrome.runtime.sendMessage({ order: 'look', id: room.id, turn: step.turn } satisfies RoomOrder);
+  });
+  return element('div', 'buttons', ...(tab === undefined ? [] : [see, ...(room.status === 'running' && step.chatId ? [look] : [])]));
 }
 
 function drawStep(room: Room, step: Step): HTMLElement {
@@ -84,7 +102,7 @@ function drawStep(room: Room, step: Step): HTMLElement {
   const waiting = room.status === 'running' ? t('stepWaiting') : t('stepNoAnswer');
   if (step.answer === null) {
     const text = room.status === 'running' ? growing.get(key) : undefined;
-    card.append(element('p', 'hint', waiting), ...(text ? [drawMarkdown(text)] : []));
+    card.append(element('p', 'hint', step.queued ? t('researchQueued') : waiting), ...(room.tool === 'research' ? [tabButtons(room, step)] : []), ...(text ? [drawMarkdown(room.tool === 'research' ? readable(text) : text)] : []));
     return card;
   }
   growing.delete(key);
@@ -96,6 +114,10 @@ function drawStep(room: Room, step: Step): HTMLElement {
   const arrow = element('button', 'fold');
   arrow.addEventListener('click', () => fold(card, !folded.has(key)));
   title.append(arrow);
+  // All of its title opens it, as in a mail.
+  title.addEventListener('click', ({ target }) => {
+    if (!(target as Element).closest('a, button')) fold(card, !folded.has(key));
+  });
   fold(card, folded.has(key));
   return card;
 }
@@ -106,6 +128,9 @@ async function saveText(room: Room): Promise<MessageKey | null> {
   return (await storageState()).connected ? 'savingInDrive' : 'savedNowhere';
 }
 
+/** Problems that a page loaded again can solve. */
+const LOOKS: PauseReason[] = ['no-code', 'unknown', 'timeout', 'too-long'];
+
 /** The tab where the user can solve the pause. */
 let tabToOpen: number | undefined;
 
@@ -114,7 +139,9 @@ let drawing = 0;
 
 function showQuestion(room: Room): void {
   byId('room-question').textContent = roomTitle(room);
-  byId('whole-question').hidden = !room.title && isWhole(room.question);
+  redraw(byId('room-tool'), room.tool, () => [toolIcon(room.tool), new Text(toolName(room))]);
+  byId('room-tool').className = room.tool;
+  byId('whole-question').hidden = room.tool === 'research' || (!room.title && isWhole(room.question));
   if (byId('question-text').textContent !== room.question) byId('question-text').textContent = room.question;
 }
 
@@ -122,7 +149,7 @@ function showQuestion(room: Room): void {
 function showReading(room: Room): void {
   showQuestion(room);
   byId('room-status').textContent = t('roomFetching');
-  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'now', 'file-text']) byId(id).hidden = true;
+  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'now', 'report-about', 'file-text']) byId(id).hidden = true;
   redraw(byId('steps'), [room.id, 'reading'], () => [element('div', 'card answer reading')]);
 }
 
@@ -151,15 +178,15 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('room-saved').hidden = !saved;
   if (saved) byId('room-saved').textContent = t(saved);
   showQuestion(room);
-  byId('room-status').textContent = failed ? t('roomNotFetched') : [toolName(room), shortStatus(room, held)].join(' · ');
-  byId('room-hint').hidden = room.status !== 'running';
+  byId('room-status').textContent = failed ? t('roomNotFetched') : shortStatus(room, held);
+  byId('room-hint').hidden = room.status !== 'running' || room.tool === 'research';
   const steps = byId('steps');
   steps.className = room.tool;
   shown = room;
   const isResearch = room.tool === 'research' && !failed;
-  for (const id of ['talk', 'contents', 'topics', 'now']) byId(id).hidden = !isResearch;
+  if (!isResearch) for (const id of ['talk', 'contents', 'topics', 'now', 'report-about']) byId(id).hidden = true;
+  steps.hidden = false;
   if (isResearch) {
-    drawNow(room);
     drawResearch(room, (step) => drawStep(room, step));
     // The words of the user are kept with the room, also when its text is in the storage.
     drawTalk({ ...room, textAway: false }, growingOf);
@@ -175,6 +202,14 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('open-tab').hidden = !step || room.tabs[step.chat] === undefined || room.pauseReason === 'closed';
   if (step) byId('open-tab').textContent = t('openTab', nameOf(step.chatbot));
   tabToOpen = step && room.tabs[step.chat];
+  const canLook = Boolean(step?.chatId && step.answer === null && LOOKS.includes(room.pauseReason!));
+  byId('look').hidden = !canLook;
+  byId('look').dataset.turn = String(step?.turn);
+  byId('continue').textContent = t(canLook && room.pauseReason === 'no-code' ? 'useAsIs' : 'roomContinue');
+  const follow = isResearch ? await progressAddress(room.id) : null;
+  if (mine !== drawing) return;
+  byId('follow').hidden = !follow;
+  if (follow) byId<HTMLAnchorElement>('follow-link').href = follow;
 
   byId('stop').hidden = !isActive(room);
   byId('archive').hidden = isActive(room) || room.archived;
@@ -205,7 +240,11 @@ export function foldQuestion(fold: boolean): void {
 }
 
 export function setUpRoom(openId: () => string | null, close: () => void, refresh: () => Promise<void>): void {
-  setUpResearch(openId, refresh);
+  setUpResearch(openId, refresh, () => (shown?.id === openId() ? shown : null));
+  byId('look').addEventListener('click', () => {
+    const id = openId();
+    if (id) void chrome.runtime.sendMessage({ order: 'look', id, turn: Number(byId('look').dataset.turn) } satisfies RoomOrder);
+  });
   const send = (order: 'stop' | 'continue' | 'archive' | 'restore'): void => {
     const id = openId();
     if (id) void chrome.runtime.sendMessage({ order, id } satisfies RoomOrder);

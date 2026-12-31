@@ -39,6 +39,10 @@ vi.mock('../../src/storage/drive/index.ts', () => {
         call();
         storage.files.set(id, file);
       },
+      saveDocument: async () => {
+        call();
+        return 'document';
+      },
       read: async (id: string) => storage.files.get(id)!.text,
       trash: async (id: string) => {
         call();
@@ -188,8 +192,8 @@ test('test_research_sends_only_the_files_that_changed_and_comes_back_whole', asy
   const calls = storage.calls;
   await saveRoom({ ...room, status: 'done' });
   await saveAll();
-  // The look at what is there is one more; the topic did not change, the document, the page and the record did.
-  expect(storage.calls - calls).toBe(3);
+  // The look at what is there is one more; the topic did not change, the document, the page and the record did, and the document for the phone is always written.
+  expect(storage.calls - calls).toBe(4);
   await putAwayTexts();
   const entry = (await loadRoom(room.id))!;
   expect(entry.steps.every((step) => !step.answer)).toBe(true);

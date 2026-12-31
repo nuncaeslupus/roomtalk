@@ -108,7 +108,7 @@
     "message": "Continuar"
   },
   "roomVisible": {
-    "message": "Los chats están en las pestañas de al lado. Se cierran cuando termina la sala."
+    "message": "Roomtalk habla con los chatbots en otras pestañas de esta ventana. Déjalas abiertas: se cierran solas al terminar."
   },
   "roomRunning": {
     "message": "Trabajando"
@@ -171,7 +171,7 @@
     }
   },
   "pauseNoCode": {
-    "message": "La respuesta de $CHATBOT$ puede estar incompleta, así que no se ha pasado. Mírala en su pestaña: Continuar la usa tal como está.",
+    "message": "La respuesta de $CHATBOT$ puede estar incompleta, así que no se ha pasado. «Volver a mirar» recarga su pestaña y la lee otra vez. También puedes usarla como está.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -503,19 +503,16 @@
     "message": "Plan"
   },
   "researchBrief": {
-    "message": "Encargo"
+    "message": "Preparación del tema"
   },
   "researchOpinion": {
-    "message": "Respuesta"
+    "message": "Investigación independiente"
   },
   "researchReview": {
-    "message": "Revisión"
+    "message": "Comparación y decisión"
   },
   "researchSynthesis": {
     "message": "Conclusiones"
-  },
-  "researchPlanning": {
-    "message": "Decidiendo los temas"
   },
   "researchTopic": {
     "message": "Tema $N$ de $M$: $TOPIC$",
@@ -565,17 +562,6 @@
   "researchLeadHint": {
     "message": "El director lee toda la investigación en cada tema. Gemini sin plan de pago puede olvidar parte de una larga."
   },
-  "researchReport": {
-    "message": "Informe"
-  },
-  "researchReportVersion": {
-    "message": "Versión $V$",
-    "placeholders": {
-      "v": {
-        "content": "$1"
-      }
-    }
-  },
   "researchStateDone": {
     "message": "Hecho"
   },
@@ -586,7 +572,7 @@
     "message": "Pendiente"
   },
   "researchIndex": {
-    "message": "Contenido de la investigación"
+    "message": "Partes de la investigación"
   },
   "researchCheck": {
     "message": "Correcciones"
@@ -604,9 +590,6 @@
         "content": "$1"
       }
     }
-  },
-  "researchTalkBox": {
-    "message": "Tu mensaje"
   },
   "researchTalkHint": {
     "message": "Pregunta por los resultados, corrígelos o propón temas. Lo que acordéis entra en la investigación al continuar, y también lo que escribas directamente en su chat."
@@ -645,7 +628,7 @@
     "message": "El informe empieza cuando el plan esté listo."
   },
   "researchPending": {
-    "message": "Todavía no ha empezado."
+    "message": "Empieza cuando terminen los temas anteriores."
   },
   "researchAnswerYou": {
     "message": "Respuesta para ti"
@@ -713,16 +696,13 @@
     "message": "Ver los límites"
   },
   "researchStudy": {
-    "message": "Investigación propia"
-  },
-  "researchEveryone": {
-    "message": "Investigación, todos a la vez"
+    "message": "Investigación independiente"
   },
   "researchNow": {
-    "message": "Qué está pasando ahora"
+    "message": "Progreso de la investigación"
   },
   "researchTopicList": {
-    "message": "Temas"
+    "message": "Contenido"
   },
   "researchStateHeld": {
     "message": "En pausa"
@@ -747,22 +727,6 @@
       }
     }
   },
-  "researchIsWorking": {
-    "message": "$C$ está trabajando.",
-    "placeholders": {
-      "c": {
-        "content": "$1"
-      }
-    }
-  },
-  "researchAreWorking": {
-    "message": "$C$ están trabajando.",
-    "placeholders": {
-      "c": {
-        "content": "$1"
-      }
-    }
-  },
   "researchDone": {
     "message": "$N$ de $M$ temas terminados",
     "placeholders": {
@@ -779,5 +743,405 @@
   },
   "researchDeepHint": {
     "message": "Mejores fuentes, pero hasta una hora por tema, y gasta más de tu plan."
+  },
+  "doesIntake": {
+    "message": "Te pregunta lo que necesita saber"
+  },
+  "doesPlan": {
+    "message": "Divide tu pregunta en temas"
+  },
+  "doesBrief": {
+    "message": "Prepara el tema"
+  },
+  "doesTogether": {
+    "message": "Investigación independiente"
+  },
+  "doesReview": {
+    "message": "Compara y decide"
+  },
+  "doesEnd": {
+    "message": "Escribe las conclusiones"
+  },
+  "nowIntake": {
+    "message": "$A$ piensa qué debe preguntarte antes de empezar.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ divide tu pregunta en temas.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ repasa todo lo que ya se sabe y escribe las instrucciones para todos.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "todos investigan el tema a la vez, sin ver las respuestas de los demás."
+  },
+  "nowReview": {
+    "message": "$A$ compara las respuestas, comprueba las fuentes y decide qué entra en el informe.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ escribe las conclusiones de todos los temas.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "Falta: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "Después, $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ te está respondiendo.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ añade a la investigación lo que has dicho.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "No tienes que hacer nada. Sigue sola mientras este ordenador y Chrome estén encendidos."
+  },
+  "youTalk": {
+    "message": "Te toca a ti: habla con $A$ abajo, y continúa cuando quieras.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "thinks": {
+    "message": "Pensando"
+  },
+  "thinksBrief": {
+    "message": "Leyendo lo que ya se sabe"
+  },
+  "thinksTogether": {
+    "message": "Pensando y buscando fuentes"
+  },
+  "thinksReview": {
+    "message": "Comparando las respuestas"
+  },
+  "liveWrites": {
+    "message": "Escribiendo: $A$ palabras",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "Sin noticias de su pestaña desde hace $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "Veces que se ha recargado su pestaña: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ h",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "Preparación"
+  },
+  "stageTopic": {
+    "message": "Tema $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "Temas $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "Haz clic para verlos"
+  },
+  "partPreflight": {
+    "message": "Repasar lo que se sabe"
+  },
+  "partHypotheses": {
+    "message": "Fijar las hipótesis"
+  },
+  "partBrief": {
+    "message": "Escribir las instrucciones"
+  },
+  "partFinding": {
+    "message": "Decidir el resultado"
+  },
+  "partSources": {
+    "message": "Comprobar las fuentes"
+  },
+  "partOpinions": {
+    "message": "Valorar las otras respuestas"
+  },
+  "partSections": {
+    "message": "Escribir su parte del informe"
+  },
+  "partQueue": {
+    "message": "Revisar los siguientes temas"
+  },
+  "researchFinished": {
+    "message": "La investigación ha terminado"
+  },
+  "timeLeft": {
+    "message": "quedan unos $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "sabremos cuánto falta después del primer tema"
+  },
+  "mapTitle": {
+    "message": "Mapa de la investigación"
+  },
+  "mapNow": {
+    "message": "Ir al paso actual"
+  },
+  "mapAll": {
+    "message": "Ver todo"
+  },
+  "mapLess": {
+    "message": "Reducir el mapa"
+  },
+  "mapMore": {
+    "message": "Ampliar el mapa"
+  },
+  "followLink": {
+    "message": "Seguirla desde el móvil"
+  },
+  "followHint": {
+    "message": "Un documento en tu Drive que se actualiza después de cada paso."
+  },
+  "tabProgress": {
+    "message": "Progreso"
+  },
+  "reportSoFar": {
+    "message": "Informe parcial"
+  },
+  "reportFinal": {
+    "message": "Informe final"
+  },
+  "reportHas": {
+    "message": "Lo que se sabe hasta ahora, con $A$ de $B$ temas investigados.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "El informe aún está vacío: solo tiene el plan. Crece al terminar cada uno de los $B$ temas.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "El resultado completo, con $A$ temas investigados.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "Escrito el $A$. Se actualiza solo al terminar cada tema. Versión $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "Escrito el $A$. Versión $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "Lo que se sabe"
+  },
+  "reportHow": {
+    "message": "Cómo se ha llegado"
+  },
+  "reportProject": {
+    "message": "El proyecto"
+  },
+  "aboutState": {
+    "message": "Qué se ha encontrado y qué falta. VALIDATED: bien demostrado. PROPOSED: probable, con pocas fuentes. REJECTED: descartado."
+  },
+  "aboutSynthesis": {
+    "message": "La respuesta a tu pregunta, a partir de todos los temas."
+  },
+  "aboutProject": {
+    "message": "Lo que pediste, y el plan que salió de ahí."
+  },
+  "aboutQueue": {
+    "message": "Temas por investigar, primero los más importantes."
+  },
+  "aboutTracker": {
+    "message": "Una línea por cada tema terminado."
+  },
+  "aboutRules": {
+    "message": "Afirmaciones aceptadas como válidas, con las fuentes que las apoyan."
+  },
+  "aboutDiscarded": {
+    "message": "Ideas estudiadas y rechazadas, y por qué."
+  },
+  "aboutNotes": {
+    "message": "El trabajo completo de cada tema: hipótesis, fuentes y valoración."
+  },
+  "aboutJourney": {
+    "message": "Cómo han cambiado las conclusiones de un tema a otro."
+  },
+  "aboutReferences": {
+    "message": "Todas las fuentes usadas."
+  },
+  "aboutChanges": {
+    "message": "Qué cambió en cada versión de este informe."
+  },
+  "topicsWhy": {
+    "message": "$A$ eligió los temas a partir de tu pregunta y puede cambiar los que faltan. Tu máximo: $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "Supera el máximo"
+  },
+  "topicExtraAbout": {
+    "message": "Supera tu máximo de temas, así que no se investigará. Al terminar puedes pedir más temas."
+  },
+  "endPending": {
+    "message": "Se escriben al terminar el último tema."
+  },
+  "yourQuestion": {
+    "message": "Tu pregunta"
+  },
+  "lookAgain": {
+    "message": "Volver a mirar"
+  },
+  "lookAgainAbout": {
+    "message": "Recarga la pestaña del chatbot y vuelve a leer su respuesta. No se pierde nada."
+  },
+  "reloadTab": {
+    "message": "Recargar su pestaña"
+  },
+  "useAsIs": {
+    "message": "Usarla como está"
+  },
+  "listKinds": {
+    "message": "Mostrar solo un tipo de sala"
+  },
+  "talkAbout": {
+    "message": "Pregunta a $A$ por la investigación, corrígela o propón un tema",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "Responde aquí a $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "Abrir la conversación"
+  },
+  "talkClose": {
+    "message": "Cerrar la conversación"
+  },
+  "topicEnd": {
+    "message": "Tema $A$ completado",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
   }
 }

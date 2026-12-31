@@ -211,7 +211,7 @@ describe('files', () => {
     const known = knownOf(run(1));
     const source = sourceOf(known, 'es');
     const titles = reportParts(known, source, 'es').map(({ title }) => title);
-    expect(titles.slice(0, 5)).toEqual(['Estado actual', 'Síntesis', 'Especificación del proyecto', 'Theory', 'Buying guide']);
+    expect(titles.slice(0, 5)).toEqual(['Resumen', 'Síntesis', 'Especificación del proyecto', 'Theory', 'Buying guide']);
     const page = reportOf(known, source, 'es');
     for (const text of ['Qué falta', 'Are pears', '<a id="q-001"></a>', '<a href="#r-1">R-1</a>', 'Juice 1', '&lt;script&gt;alert(1)']) expect(page).toContain(text);
     expect(page.slice(page.indexOf('<body>'), page.lastIndexOf('<script>'))).not.toMatch(/<script>alert|<img|Block format|<!-- @/);
