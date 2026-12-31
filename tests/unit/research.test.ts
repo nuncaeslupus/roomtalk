@@ -19,9 +19,9 @@ describe('order', () => {
   test('test_research_order_of_messages_and_a_new_chat_for_each_topic', () => {
     expect(partsOf(run())).toEqual([
       'chatgpt plan plan',
-      'chatgpt Q-001-lead brief', 'gemini Q-001-gemini opinion', 'claude Q-001-claude opinion', 'chatgpt Q-001-lead review',
-      'chatgpt Q-003-lead brief', 'gemini Q-003-gemini opinion', 'claude Q-003-claude opinion', 'chatgpt Q-003-lead review',
-      'chatgpt end-9 synthesis',
+      'chatgpt Q-001-lead brief', 'chatgpt Q-001-lead study', 'gemini Q-001-gemini opinion', 'claude Q-001-claude opinion', 'chatgpt Q-001-lead review',
+      'chatgpt Q-003-lead brief', 'chatgpt Q-003-lead study', 'gemini Q-003-gemini opinion', 'claude Q-003-claude opinion', 'chatgpt Q-003-lead review',
+      'chatgpt end-11 synthesis',
     ]);
   });
 
@@ -45,54 +45,57 @@ describe('order', () => {
   test('test_research_talk_waits_for_the_user_and_then_goes_to_the_document', () => {
     const { room, stops } = playResearch(researchRoom({ stopsEach: true, rounds: 1 }), [{}, { kind: 'chat', text: 'And figs?' }, { kind: 'chat', text: 'Sure?' }, {}]);
     expect(stops).toEqual(['review', 'review', 'review', 'review', 'done']);
-    expect(partsOf(room).slice(5)).toEqual([`${LEAD} Q-001-lead chat`, `${LEAD} Q-001-lead chat`, `${LEAD} Q-001-lead direct`, `${LEAD} end-8 synthesis`]);
-    expect(room.steps[5]!.sent).toMatch(/^And figs\?/);
-    expect(room.steps[7]!.sent).toContain('What you two said in this chat');
+    expect(partsOf(room).slice(6)).toEqual([`${LEAD} Q-001-lead chat`, `${LEAD} Q-001-lead chat`, `${LEAD} Q-001-lead direct`, `${LEAD} end-9 synthesis`]);
+    expect(room.steps[6]!.sent).toMatch(/^And figs\?/);
+    expect(room.steps[8]!.sent).toContain('What you two said in this chat');
     expect(knownOf(room).changes.at(-2)).toMatchObject({ kind: 'user', said: 'And figs?\n\nSure?', reply: 'Dates are there now.' });
   });
 
   test('test_research_talk_in_the_middle_of_a_topic_reaches_its_review', () => {
     const start = run(1);
     // Asked while the others answered.
-    const middle: Room = { ...start, steps: start.steps.slice(0, 3), says: [{ turn: 3, kind: 'chat', text: 'Only red ones', extra: [] }] };
+    const middle: Room = { ...start, steps: start.steps.slice(0, 4), says: [{ turn: 4, kind: 'chat', text: 'Only red ones', extra: [] }] };
     const { room } = playResearch(middle, [{ text: 'And cheap' }]);
-    expect(partsOf(room).slice(3)).toEqual([`${LEAD} Q-001-lead chat`, 'claude Q-001-claude opinion', `${LEAD} Q-001-lead review`, `${LEAD} end-6 synthesis`]);
-    expect(room.steps[5]!.sent).toContain('Only red ones\n\nAnd cheap');
+    expect(partsOf(room).slice(4)).toEqual([`${LEAD} Q-001-lead chat`, 'claude Q-001-claude opinion', `${LEAD} Q-001-lead review`, `${LEAD} end-7 synthesis`]);
+    expect(room.steps[6]!.sent).toContain('Only red ones\n\nAnd cheap');
   });
 
   test('test_research_directions_change_the_queue_and_more_topics_follow_the_end', () => {
     const room = fullRun();
     expect(partsOf(room).map((item) => item.split(' ')[2])).toEqual([
-      'intake', 'plan', 'brief', 'opinion', 'opinion', 'review', 'chat', 'direct', 'brief', 'opinion', 'opinion', 'review', 'synthesis', 'direct', 'brief', 'opinion', 'opinion', 'review',
+      'intake', 'plan', 'brief', 'study', 'opinion', 'opinion', 'review', 'chat', 'direct', 'brief', 'study', 'opinion', 'opinion', 'review', 'synthesis', 'direct', 'brief', 'study', 'opinion', 'opinion', 'review',
     ]);
     // Dates were asked for, so they go first, and what the user dropped is gone.
-    expect(room.steps[8]!.chat).toBe('Q-004-lead');
+    expect(room.steps[9]!.chat).toBe('Q-004-lead');
     expect(room.steps.every((step) => allProblems(room, step).length === 0)).toBe(true);
   });
 
   test('test_research_asks_only_the_chatbots_that_did_not_answer_yet', () => {
     const room = run(1);
-    expect(playResearch({ ...room, steps: room.steps.slice(0, 3) }, [], goodAnswer, 4).room.steps[3]!.chat).toBe('Q-001-claude');
+    expect(playResearch({ ...room, steps: room.steps.slice(0, 4) }, [], goodAnswer, 5).room.steps[4]!.chat).toBe('Q-001-claude');
+    // A room from before had the research of the lead with its brief.
+    const old = room.steps.slice(0, 2).map((step) => (step.part === 'brief' ? { ...step, answer: `${step.answer}\n## RT-RESEARCH\nMine.` } : step));
+    expect(playResearch({ ...room, steps: old }, [], goodAnswer, 4).room.steps[2]!.part).toBe('opinion');
   });
 });
 
 describe('what each one reads', () => {
   test('test_research_others_get_only_the_brief', () => {
     const { steps } = run(1);
-    expect(steps[2]!.sent).toContain('Brief about fruit.');
-    expect(steps[2]!.sent).not.toMatch(/SECRET-OWN-FINDING|DOCUMENT|RT-/);
-    expect(steps[4]!.sent).toContain('---------- Gemini-1 ----------\nOPINION');
+    expect(steps[3]!.sent).toContain('Brief about fruit.');
+    expect(steps[3]!.sent).not.toMatch(/SECRET-OWN-FINDING|DOCUMENT|RT-/);
+    expect(steps[5]!.sent).toContain('---------- Gemini-1 ----------\nOPINION');
   });
 
   test('test_research_lead_gets_the_framework_and_the_whole_document_in_each_topic', () => {
     const long = 'word '.repeat(60_000);
     const { room } = playResearch(researchRoom(), [], (now, part) => goodAnswer(now, part).replace('See Q-001', `${long}See Q-001`));
-    const { sent } = room.steps[5]!;
+    const { sent } = room.steps[6]!;
     for (const text of ['weigh the fruit', 'Long answer 1', long.trim(), 'Juice 1', 'https://example.org/1a', 'Fruit 1 is fine.', 'quality 4', 'Study 1b', 'Are pears', 'Buy fruit 1.', 'Fruit 1 changed it.']) expect(sent).toContain(text);
     for (const title of ['Source tiers', 'Queue rules', 'Second-opinion brief', 'Synthesis matrix', 'Common failure modes']) expect(sent).toContain(`## ${title}`);
     // Its record does not repeat what is in the room already.
     expect(withoutBlocks(sent)).not.toContain('Long answer');
-    expect(withoutBlocks(room.steps[4]!.sent)).not.toContain('\nOPINION\n');
+    expect(withoutBlocks(room.steps[5]!.sent)).not.toContain('\nOPINION\n');
   });
 
   test('test_framework_has_no_marks_nor_links_of_the_file', () => {
@@ -144,8 +147,8 @@ describe('checks', () => {
 
   test('test_check_asks_to_correct_and_uses_the_corrected_part', () => {
     const { room, stops } = bad('review', reviewOf(1).replace(' ; Study 1b, B. Author, 2021, Fruit, https://example.org/1b', ''), ['## RT-RULES\n- **PROPOSED SHOULD** Eat it.\n  Tier 1: One']);
-    expect(partsOf(room).slice(4, 6)).toEqual([`${LEAD} Q-001-lead review`, `${LEAD} Q-001-lead fix`]);
-    expect(room.steps[5]!.sent).toContain('is VALIDATED with 1 Tier-1 sources');
+    expect(partsOf(room).slice(5, 7)).toEqual([`${LEAD} Q-001-lead review`, `${LEAD} Q-001-lead fix`]);
+    expect(room.steps[6]!.sent).toContain('is VALIDATED with 1 Tier-1 sources');
     expect(knownOf(room).rules.map(({ status }) => status)).toEqual(['PROPOSED']);
     // What was right stays.
     expect(knownOf(room).findings[0]!.finding).toBe('Fruit 1 is good. VALIDATED.');
@@ -169,12 +172,12 @@ describe('checks', () => {
       const step = { ...room.steps[index]!, answer };
       return [{ ...room, steps: room.steps.with(index, step) }, step];
     };
-    expect(problemsOf(room, room.steps[4]!)).toEqual([]);
+    expect(problemsOf(room, room.steps[5]!)).toEqual([]);
     expect(checkPlan(...change(0, PLAN.replace('- Tier 1', '- Level 1'))).join()).toContain('no "Tier 1:"');
-    const [other, brief] = change(5, BRIEF.replace('Brief about fruit.', 'For {{TOPIC}}\nAlready-rejected approaches:\nNone.'));
+    const [other, brief] = change(6, BRIEF.replace('Brief about fruit.', 'For {{TOPIC}}\nAlready-rejected approaches:\nNone.'));
     expect(checkBrief(other, brief, readResearch(other, brief))).toEqual([expect.stringContaining('placeholders'), expect.stringContaining('discarded alternatives')]);
     const weak = reviewOf(1).replace('| VALIDATED | Study', '| maybe | Study').replace('Claude-1: quality 5.', '').replace(/(RT-REFERENCES\n- Study 1).*/, '$1');
-    expect(checkReview(...change(4, weak), ['Gemini-1', 'Claude-1'])).toEqual([expect.stringContaining('no outcome'), expect.stringContaining('Claude-1'), expect.stringContaining('no address')]);
+    expect(checkReview(...change(5, weak), ['Gemini-1', 'Claude-1'])).toEqual([expect.stringContaining('no outcome'), expect.stringContaining('Claude-1'), expect.stringContaining('no address')]);
   });
 
   test('test_source_check_finds_lost_and_broken_things', () => {

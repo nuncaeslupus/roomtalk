@@ -503,7 +503,7 @@
     "message": "Plan"
   },
   "researchBrief": {
-    "message": "Brief and first answer"
+    "message": "Brief"
   },
   "researchOpinion": {
     "message": "Answer"
@@ -711,5 +711,67 @@
   },
   "carefulSee": {
     "message": "See the limits"
+  },
+  "researchStudy": {
+    "message": "Own research"
+  },
+  "researchEveryone": {
+    "message": "Research, all at once"
+  },
+  "researchNow": {
+    "message": "What is happening now"
+  },
+  "researchTopicList": {
+    "message": "Topics"
+  },
+  "researchStateHeld": {
+    "message": "Paused"
+  },
+  "researchJustNow": {
+    "message": "under 1 min"
+  },
+  "researchQueued": {
+    "message": "waiting for its turn"
+  },
+  "researchNobody": {
+    "message": "Waiting for a chatbot that is busy in another room."
+  },
+  "researchHeld": {
+    "message": "Paused. The notice above says why."
+  },
+  "researchMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchIsWorking": {
+    "message": "$C$ is working.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAreWorking": {
+    "message": "$C$ are working.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "$N$ of $M$ topics finished",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
   }
 }

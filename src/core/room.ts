@@ -4,7 +4,7 @@ import { newRoomId, type CodeStatus, type RoomLanguage } from './code.ts';
 export type ToolId = 'conversation' | 'compare' | 'research';
 
 /** What a message of a research is for. `fix` asks for corrections, `chat` is the user talking with the lead, and `direct` takes what they said to the document. */
-export type ResearchPart = 'intake' | 'plan' | 'brief' | 'opinion' | 'review' | 'fix' | 'chat' | 'direct' | 'synthesis';
+export type ResearchPart = 'intake' | 'plan' | 'brief' | 'study' | 'opinion' | 'review' | 'fix' | 'chat' | 'direct' | 'synthesis';
 
 /** What the user said to the lead of a research. */
 export interface Said {
@@ -51,6 +51,8 @@ export interface Step {
   codeAskedAgain: boolean;
   /** The message may be in the chat without an answer, because of a limit: ask for it. */
   unanswered?: boolean;
+  /** How many times its page was loaded again, because it showed nothing or stopped changing. */
+  refreshed?: number;
   /** The user saw the answer without its code and chose to go on with it. */
   acceptAsIs: boolean;
   /** How many times the message is in the chat. More than one is a mistake of ours. */

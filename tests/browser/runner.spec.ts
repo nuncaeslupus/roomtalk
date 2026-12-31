@@ -131,6 +131,17 @@ test('test_runner_after_a_warning_no_room_sends_to_that_site', async () => {
   await context.close();
 });
 
+test('test_runner_page_that_goes_blank_after_sending_is_loaded_again', async () => {
+  // As Claude did in a tab that nobody saw: the chat has its address, and the page shows nothing.
+  const { context, home, chats } = await open(`if (turn === 1) setInterval(() => { log.replaceChildren(); document.body.dataset.state = 'unknown'; }, 20); ${GOOD}`);
+  await start(home, { rounds: 1 });
+  const room = await waitForStatus(home, 'done');
+  expect(room.pauses).toEqual([]);
+  expect(room.steps[0]!.refreshed).toBe(1);
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2']);
+  await context.close();
+});
+
 test('test_runner_a_busy_chatbot_makes_only_its_messages_wait', async () => {
   // This ChatGPT writes and never ends.
   const { context, home, chats } = await open(`if (location.host === 'chatgpt.com') {

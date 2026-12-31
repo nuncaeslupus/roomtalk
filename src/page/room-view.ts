@@ -8,7 +8,7 @@ import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
 import { awayIcon, bubble, byId, element, offerFile, redraw } from './dom.ts';
 import { readable } from '../core/research/sections.ts';
 import { drawMarkdown } from './markdown.ts';
-import { drawResearch, drawTalk, progressOf, setUpResearch, stepTitle } from './research-view.ts';
+import { drawNow, drawResearch, drawTalk, setUpResearch, stepTitle } from './research-view.ts';
 import { readRoom, readyRoom } from './texts.ts';
 import { explainPause, isForUser, problemStep, shortStatus, toolName } from './status.ts';
 
@@ -122,7 +122,7 @@ function showQuestion(room: Room): void {
 function showReading(room: Room): void {
   showQuestion(room);
   byId('room-status').textContent = t('roomFetching');
-  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'file-text']) byId(id).hidden = true;
+  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'now', 'file-text']) byId(id).hidden = true;
   redraw(byId('steps'), [room.id, 'reading'], () => [element('div', 'card answer reading')]);
 }
 
@@ -151,14 +151,15 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('room-saved').hidden = !saved;
   if (saved) byId('room-saved').textContent = t(saved);
   showQuestion(room);
-  byId('room-status').textContent = failed ? t('roomNotFetched') : [toolName(room), shortStatus(room, held), ...(room.tool === 'research' && isActive(room) ? [progressOf(room)] : [])].join(' · ');
+  byId('room-status').textContent = failed ? t('roomNotFetched') : [toolName(room), shortStatus(room, held)].join(' · ');
   byId('room-hint').hidden = room.status !== 'running';
   const steps = byId('steps');
   steps.className = room.tool;
   shown = room;
   const isResearch = room.tool === 'research' && !failed;
-  byId('talk').hidden = byId('contents').hidden = !isResearch;
+  for (const id of ['talk', 'contents', 'topics', 'now']) byId(id).hidden = !isResearch;
   if (isResearch) {
+    drawNow(room);
     drawResearch(room, (step) => drawStep(room, step));
     // The words of the user are kept with the room, also when its text is in the storage.
     drawTalk({ ...room, textAway: false }, growingOf);

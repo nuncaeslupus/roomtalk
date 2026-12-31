@@ -28,10 +28,14 @@ describe('completion code', () => {
   });
 
   test.each(['en', 'es'] as const)('test_request_names_every_status_and_is_not_itself_an_answer: %s', (language) => {
-    const message = withCodeRequest('Question?', '7k2m', 1, language);
+    const message = withCodeRequest('Question?', '7k2m', 1, language, true);
     for (const status of STATUSES) expect(message).toContain(`RT-7k2m-1-${status}`);
     expect(message.startsWith('Question?')).toBe(true);
     expect(take(message)).toBeNull();
+    // Another round means nothing outside of a discussion.
+    const single = withCodeRequest('Question?', '7k2m', 1, language, false);
+    expect(single).toMatch(/1-done .+\n.*1-blocked/);
+    expect(single).not.toMatch(/-more|-repeating/);
   });
 
   test('test_room_id_has_four_plain_characters', () => {

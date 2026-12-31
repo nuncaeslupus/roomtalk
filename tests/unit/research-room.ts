@@ -36,9 +36,8 @@ Nothing touches it, only Q-001.
 ## RT-BRIEF
 Brief about fruit.
 ### Hypotheses
-- H1
-## RT-RESEARCH
-SECRET-OWN-FINDING`;
+- H1`;
+export const STUDY = '## RT-RESEARCH\nSECRET-OWN-FINDING';
 export const reviewOf = (n: number): string => `## RT-FINDING
 Fruit ${n} is good. VALIDATED.
 ## RT-HYPOTHESES
@@ -102,7 +101,7 @@ Dates go first.`;
 /** The usual answer to each message. */
 export function goodAnswer(room: Room, part: string | undefined): string {
   const reviews = room.steps.filter((step) => step.part === 'review').length;
-  return { intake: INTAKE, plan: PLAN, brief: BRIEF, opinion: 'OPINION', review: reviewOf(reviews + 1), chat: 'Figs are sweeter.', direct: DIRECT, synthesis: '## RT-SYNTHESIS\nEat fruit (Q-001, R-1).', fix: '' }[part ?? ''] ?? '';
+  return { intake: INTAKE, plan: PLAN, brief: BRIEF, study: STUDY, opinion: 'OPINION', review: reviewOf(reviews + 1), chat: 'Figs are sweeter.', direct: DIRECT, synthesis: '## RT-SYNTHESIS\nEat fruit (Q-001, R-1).', fix: '' }[part ?? ''] ?? '';
 }
 
 export const researchRoom = (more: Partial<Parameters<typeof roomOf>[0]> = {}): Room =>

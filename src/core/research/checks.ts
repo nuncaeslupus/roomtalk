@@ -28,7 +28,7 @@ const SLOTS: [RegExp, (research: Research) => number, string][] = [
 
 export function checkBrief(room: Room, step: Step, research: Research): string[] {
   const sections = sectionsOf(room, step);
-  const problems = missing(sections, ['HYPOTHESES', 'BRIEF', 'RESEARCH']);
+  const problems = missing(sections, ['HYPOTHESES', 'BRIEF']);
   const brief = sections.get('BRIEF') ?? '';
   if (/\{\{.+?\}\}/.test(brief)) problems.push('RT-BRIEF still has placeholders between {{ }}.');
   for (const [slot, count, name] of SLOTS) {

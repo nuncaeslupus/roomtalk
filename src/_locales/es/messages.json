@@ -503,7 +503,7 @@
     "message": "Plan"
   },
   "researchBrief": {
-    "message": "Encargo y primera respuesta"
+    "message": "Encargo"
   },
   "researchOpinion": {
     "message": "Respuesta"
@@ -711,5 +711,67 @@
   },
   "carefulSee": {
     "message": "Ver los límites"
+  },
+  "researchStudy": {
+    "message": "Investigación propia"
+  },
+  "researchEveryone": {
+    "message": "Investigación, todos a la vez"
+  },
+  "researchNow": {
+    "message": "Qué está pasando ahora"
+  },
+  "researchTopicList": {
+    "message": "Temas"
+  },
+  "researchStateHeld": {
+    "message": "En pausa"
+  },
+  "researchJustNow": {
+    "message": "menos de 1 min"
+  },
+  "researchQueued": {
+    "message": "espera su turno"
+  },
+  "researchNobody": {
+    "message": "Esperando a un chatbot que está ocupado en otra sala."
+  },
+  "researchHeld": {
+    "message": "En pausa. El aviso de arriba dice por qué."
+  },
+  "researchMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchIsWorking": {
+    "message": "$C$ está trabajando.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAreWorking": {
+    "message": "$C$ están trabajando.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "$N$ de $M$ temas terminados",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { BRIEF, DIRECT, INTAKE, PLAN, reviewOf } from '../unit/research-room.ts';
+import { BRIEF, DIRECT, INTAKE, PLAN, reviewOf, STUDY } from '../unit/research-room.ts';
 import { chatPage, launch, readRoom, sentMessages, start, waitForStatus } from './extension.ts';
 
 /** A text inside the script of the page. */
@@ -12,6 +12,7 @@ const research = (before = ''): string => `${before}
     : question.includes('## RT-QUESTIONS') ? ${asCode(INTAKE)}
     : question.includes('## RT-PROJECT') ? ${asCode(PLAN)}
     : question.includes('## RT-PREFLIGHT') ? ${asCode(BRIEF)}
+    : question.includes('## RT-RESEARCH') ? ${asCode(STUDY)}
     : question.includes('## RT-OPINIONS') ? ${asCode(reviewOf(1).replaceAll('Gemini-1', 'ChatGPT-1, Gemini-1'))}
     : question.includes('## RT-REPLY') ? ${asCode(DIRECT)}
     : question.includes('## RT-SYNTHESIS') ? '## RT-SYNTHESIS\\nEat fruit (Q-001).' : 'An opinion.';
@@ -39,7 +40,7 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await home.locator('#talk-go').click();
 
   // It stops after the plan, because the switch changed.
-  await expect(home.locator('#contents')).toContainText('Q-001: Apples', { timeout: 30_000 });
+  await expect(home.locator('#topics')).toContainText('Apples', { timeout: 30_000 });
   await waitForStatus(home, 'paused');
   await expect(home.locator('.report')).toContainText('Are apples good?');
   await home.locator('#talk-go').click();
@@ -48,8 +49,9 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect(home.locator('#talk-log')).toContainText('Fruit 1 is fine.');
 
   // Each topic can be read, and the report too.
-  await home.locator('#contents button', { hasText: 'Q-001' }).click();
-  await expect(home.locator('#steps .answer.folded')).toHaveCount(3);
+  await home.locator('#contents button', { hasText: 'Topics' }).click();
+  await home.locator('#topics button', { hasText: 'Q-001' }).click();
+  await expect(home.locator('#steps .answer.folded')).toHaveCount(4);
   await home.locator('#contents button', { hasText: 'Report' }).click();
   await home.locator('.report a[href="#q-001"]').click();
   await expect(home.locator('.report-tabs [aria-current]')).toHaveText('Session Notes');
@@ -70,8 +72,8 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await home.locator('#talk-go').click();
   const room = await waitForStatus(home, 'done');
   expect(room.steps.map((step) => `${step.chatbot} ${step.chat} ${step.part}`)).toEqual([
-    'gemini plan intake', 'gemini plan plan', 'gemini Q-001-lead brief', 'chatgpt Q-001-chatgpt opinion', 'gemini Q-001-lead review',
-    'gemini Q-001-lead chat', 'gemini Q-001-lead direct', 'gemini end-7 synthesis',
+    'gemini plan intake', 'gemini plan plan', 'gemini Q-001-lead brief', 'gemini Q-001-lead study', 'chatgpt Q-001-chatgpt opinion', 'gemini Q-001-lead review',
+    'gemini Q-001-lead chat', 'gemini Q-001-lead direct', 'gemini end-8 synthesis',
   ]);
   expect(chats.size).toBe(4);
   await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
@@ -103,7 +105,7 @@ test('test_research_finished_answers_questions_and_takes_more_topics', async () 
   await waitForStatus(home, 'running');
   const more = await waitForStatus(home, 'done');
   expect(more.says![0]!.unread).toBe(false);
-  expect(more.steps.slice(5).map((step) => step.part)).toEqual(['chat', 'direct', 'brief', 'opinion', 'review', 'synthesis']);
+  expect(more.steps.slice(6).map((step) => step.part)).toEqual(['chat', 'direct', 'brief', 'study', 'opinion', 'review', 'synthesis']);
   await context.close();
 });
 
@@ -129,7 +131,7 @@ test('test_research_waits_for_a_limit_and_goes_on_by_itself', async () => {
   }, paused.id);
   await expect(home.locator('#talk-log')).toContainText('Figs are sweeter.', { timeout: 60_000 });
   const room = await waitForStatus(home, 'paused');
-  expect(room.steps.map((step) => step.part)).toEqual(['plan', 'brief', 'opinion', 'review', 'chat']);
+  expect(room.steps.map((step) => step.part)).toEqual(['plan', 'brief', 'study', 'opinion', 'review', 'chat']);
   // The review was not sent twice: the chatbot was only asked for its answer.
   expect(sentMessages(chats).filter((text) => text.includes('## RT-OPINIONS'))).toHaveLength(1);
   expect(sentMessages(chats).filter((text) => text.includes('Please answer my last message'))).toHaveLength(1);
@@ -150,7 +152,7 @@ test('test_research_stopped_goes_on_and_lets_a_short_room_go_first', async () =>
   const stopped = await waitForStatus(home, 'stopped', { id });
   await home.locator('#talk-go').click();
   const room = await waitForStatus(home, 'done', { id });
-  expect(room.steps.filter((step) => step.answer)).toHaveLength(5);
+  expect(room.steps.filter((step) => step.answer)).toHaveLength(6);
   const kept = stopped.steps.filter((step) => step.answer !== null);
   expect(room.steps.slice(0, kept.length)).toEqual(kept);
   await context.close();

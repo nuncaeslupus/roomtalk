@@ -19,6 +19,8 @@ export type ChatOrder =
       /** How long an answer can take. */
       minutes: number;
       acceptAsIs: boolean;
+    /** Its page was loaded again. */
+    wasStuck?: boolean;
     }
   /** Asks for what the user and the chatbot wrote there after the answer to this message. The reply is `ReadReply`. */
   | { chat: 'read'; room: string; turn: number }

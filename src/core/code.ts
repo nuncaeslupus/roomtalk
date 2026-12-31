@@ -11,23 +11,26 @@ export function newRoomId(): string {
   return Array.from(bytes, (byte) => ROOM_LETTERS[byte % ROOM_LETTERS.length]).join('');
 }
 
-const REQUEST: Record<RoomLanguage, (code: (status: CodeStatus) => string) => string> = {
-  en: (code) =>
-    `When your answer is complete, end it with a last line that contains only one of these codes, exactly as written:
-${code('done')} if nothing important is left to discuss
-${code('more')} if another round would add something useful
-${code('repeating')} if the discussion is going round in circles
-${code('blocked')} if you cannot answer`,
-  es: (code) =>
-    `Cuando tu respuesta esté completa, termínala con una última línea que contenga solo uno de estos códigos, tal como está escrito:
-${code('done')} si no queda nada importante por tratar
-${code('more')} si otra ronda aportaría algo útil
-${code('repeating')} si la conversación da vueltas sobre lo mismo
-${code('blocked')} si no puedes responder`,
+const REQUEST: Record<RoomLanguage, { start: string } & Record<CodeStatus, string>> = {
+  en: {
+    start: 'When your answer is complete, end it with a last line that contains only one of these codes, exactly as written:',
+    done: 'if nothing important is left to discuss', more: 'if another round would add something useful',
+    repeating: 'if the discussion is going round in circles', blocked: 'if you cannot answer',
+  },
+  es: {
+    start: 'Cuando tu respuesta esté completa, termínala con una última línea que contenga solo uno de estos códigos, tal como está escrito:',
+    done: 'si no queda nada importante por tratar', more: 'si otra ronda aportaría algo útil',
+    repeating: 'si la conversación da vueltas sobre lo mismo', blocked: 'si no puedes responder',
+  },
 };
+const ANSWERED: Record<RoomLanguage, string> = { en: 'if you have answered', es: 'si has respondido' };
 
-export function withCodeRequest(text: string, room: string, turn: number, language: RoomLanguage): string {
-  return `${text}\n\n${REQUEST[language]((status) => `RT-${room}-${turn}-${status}`)}`;
+/** Only a discussion can need another round: anybody else just says whether they could answer. */
+export function withCodeRequest(text: string, room: string, turn: number, language: RoomLanguage, isDiscussion: boolean): string {
+  const { start, ...codes } = REQUEST[language];
+  const offered = STATUSES.filter((status) => isDiscussion || status === 'done' || status === 'blocked');
+  const lines = offered.map((status) => `RT-${room}-${turn}-${status} ${status === 'done' && !isDiscussion ? ANSWERED[language] : codes[status]}`);
+  return [`${text}\n\n${start}`, ...lines].join('\n');
 }
 
 /**
