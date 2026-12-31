@@ -16,7 +16,12 @@ export interface Said {
   /** What was written directly in the chat of the lead meanwhile: null until it is read, and `unread` if it could not be. */
   extra: string[] | null;
   unread?: boolean;
+  /** Said while it worked, and sent at the end of the topic: the research goes on after it as if nothing was said. */
+  waited?: boolean;
 }
+
+/** A research without a maximum of topics: it ends when its lead has no more. */
+export const NO_MAXIMUM = 999;
 
 export type PauseReason =
   | 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout'
@@ -92,7 +97,7 @@ export interface Room {
   /** Gemini answers the brief with its Deep Research. */
   deep?: boolean;
   says?: Said[];
-  /** Said while it works: it goes to the lead as soon as nobody is answering. */
+  /** Said while it works: it goes to the lead at the end of the topic. */
   asks?: string;
   /** The highest number that a message had, also of those that were taken back. */
   lastTurn?: number;

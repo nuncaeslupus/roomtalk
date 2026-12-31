@@ -6,10 +6,10 @@ import { t } from '../shared/i18n.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { bubble, byId, element } from './dom.ts';
 import { roomLanguage } from './language.ts';
+import { topicChoices } from './topic-count.ts';
 
 const OFFERS_DEEP: boolean = false;
 const MAX_ROUNDS = 5;
-const TOPICS = [1, 3, 5, 8, 12];
 const USUAL_TOPICS = 5;
 /** The chatbots of the last room. */
 const CHOSEN_KEY = 'chatbots';
@@ -27,7 +27,7 @@ async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
     chatbots: isCompare ? chatbots : [first, ...chatbots.filter((id) => id !== first)],
     evaluator: tool !== 'research' && data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
     rounds: isCompare ? 1 : Number(data.get(tool === 'research' ? 'topics' : 'rounds')),
-    ...(tool === 'research' && { asksFirst: data.has('asks-first'), stopsEach: data.has('stops-each'), deep: data.has('deep') && first !== 'gemini' && chatbots.includes('gemini') }),
+    ...(tool === 'research' && { asksFirst: data.has('asks-first'), stopsEach: !data.has('goes-on'), deep: data.has('deep') && first !== 'gemini' && chatbots.includes('gemini') }),
   };
 }
 
@@ -45,7 +45,7 @@ export function setUpForm(opened: (id: string) => void): void {
   }
   for (let count = 1; count <= MAX_ROUNDS; count++) field('rounds').add(new Option(String(count), String(count), count === 3, count === 3));
 
-  for (const count of TOPICS) field('topics').add(new Option(String(count), String(count), count === USUAL_TOPICS, count === USUAL_TOPICS));
+  field('topics').append(...topicChoices(USUAL_TOPICS));
 
   let leadPicked = false;
   const showOptions = (): void => {

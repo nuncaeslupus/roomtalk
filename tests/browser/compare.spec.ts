@@ -53,7 +53,7 @@ test('test_list_searches_archives_and_deletes', async () => {
   await home.locator('#search').fill('');
   await expect(rows).toHaveCount(1);
   // With the archived ones, all of them.
-  await home.locator('#show-archived').check();
+  await home.locator('#show-archived').click();
   await expect(rows).toHaveCount(2);
   const archived = home.locator('.row.archived');
   await expect(archived).toHaveCount(1);
@@ -181,7 +181,7 @@ test('test_many_rooms_leave_the_settings_in_sight_and_the_side_can_be_wider', as
   });
   await expect(home.locator('#room-list a')).toHaveCount(199);
   await expect(home.locator('#show-settings')).toBeInViewport({ ratio: 1 });
-  await expect(home.locator('#archived-tool')).toBeInViewport({ ratio: 1 });
+  await expect(home.locator('#show-archived')).toBeInViewport({ ratio: 1 });
   const edge = (await home.locator('#side-edge').boundingBox())!;
   await home.mouse.move(edge.x + 4, 300);
   await home.mouse.down();

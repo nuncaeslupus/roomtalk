@@ -63,7 +63,12 @@ export type RoomOrder =
   | { order: 'skip-limits'; on: boolean }
   /** The user talks with the lead of a research, or lets it go on, with `more` topics at most. */
   | { order: 'say'; id: string; text: string; kind: 'chat' }
-  | { order: 'say'; id: string; text: string; kind: 'go'; more: number }
+  | { order: 'say'; id: string; text: string; kind: 'go'; more?: number }
+  /** Writes again, or takes back, what waits to be sent to the lead. */
+  | { order: 'asks'; id: string; text: string }
+  /** One more topic, over the maximum if needed. */
+  | { order: 'topic'; id: string; text: string }
+  | { order: 'most-topics'; id: string; most: number }
   /** Loads again the page of a message that is not answered, and looks at it from the start. */
   | { order: 'look'; id: string; turn: number }
   /** If a research stops after each topic. It can change at any time. */

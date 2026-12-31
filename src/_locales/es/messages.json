@@ -251,7 +251,7 @@
     "message": "Buscar en tus salas"
   },
   "listArchived": {
-    "message": "Ver también las archivadas"
+    "message": "Mostrar también las archivadas"
   },
   "listEmpty": {
     "message": "No hay salas aquí."
@@ -556,9 +556,6 @@
   "researchAsksFirst": {
     "message": "Que me pregunte antes de empezar"
   },
-  "researchStopsEach": {
-    "message": "Parar después de cada tema"
-  },
   "researchLeadHint": {
     "message": "El director lee toda la investigación en cada tema. Gemini sin plan de pago puede olvidar parte de una larga."
   },
@@ -593,9 +590,6 @@
   },
   "researchTalkHint": {
     "message": "Pregunta por los resultados, corrígelos o propón temas. Lo que acordéis entra en la investigación al continuar, y también lo que escribas directamente en su chat."
-  },
-  "researchTalkBusy": {
-    "message": "Recibirá tu mensaje cuando termine la respuesta actual. Después la investigación te espera."
   },
   "researchTalkQuestions": {
     "message": "Responde abajo, o directamente en su chat. También puedes empezar sin responder."
@@ -962,7 +956,7 @@
     "message": "Ir al paso actual"
   },
   "mapAll": {
-    "message": "Ver todo"
+    "message": "Desplegar todo"
   },
   "mapLess": {
     "message": "Reducir el mapa"
@@ -1065,7 +1059,7 @@
     "message": "Ideas estudiadas y rechazadas, y por qué."
   },
   "aboutNotes": {
-    "message": "El trabajo completo de cada tema: hipótesis, fuentes y valoración."
+    "message": "El trabajo completo de este tema: hipótesis, fuentes y valoración."
   },
   "aboutJourney": {
     "message": "Cómo han cambiado las conclusiones de un tema a otro."
@@ -1077,13 +1071,10 @@
     "message": "Qué cambió en cada versión de este informe."
   },
   "topicsWhy": {
-    "message": "$A$ eligió los temas a partir de tu pregunta y puede cambiar los que faltan. Tu máximo: $B$.",
+    "message": "$A$ eligió los temas a partir de tu pregunta y puede cambiar los que faltan.",
     "placeholders": {
       "a": {
         "content": "$1"
-      },
-      "b": {
-        "content": "$2"
       }
     }
   },
@@ -1091,7 +1082,7 @@
     "message": "Supera el máximo"
   },
   "topicExtraAbout": {
-    "message": "Supera tu máximo de temas, así que no se investigará. Al terminar puedes pedir más temas."
+    "message": "Supera tu máximo de temas, así que no se investigará. Puedes subir el máximo arriba."
   },
   "endPending": {
     "message": "Se escriben al terminar el último tema."
@@ -1112,7 +1103,7 @@
     "message": "Usarla como está"
   },
   "listKinds": {
-    "message": "Mostrar solo un tipo de sala"
+    "message": "Mostrar solo estos tipos de sala"
   },
   "talkAbout": {
     "message": "Pregunta a $A$ por la investigación, corrígela o propón un tema",
@@ -1143,5 +1134,127 @@
         "content": "$1"
       }
     }
+  },
+  "goesOn": {
+    "message": "Investigación continua"
+  },
+  "goesOnHint": {
+    "message": "Pasa sola de un tema al siguiente, sin esperarte."
+  },
+  "goesOnYes": {
+    "message": "Pasa sola al tema siguiente"
+  },
+  "goesOnNo": {
+    "message": "Para tras cada tema y te espera"
+  },
+  "noMaximum": {
+    "message": "Sin tope"
+  },
+  "topicAdd": {
+    "message": "Añadir un tema"
+  },
+  "topicAddWhat": {
+    "message": "Qué quieres que se investigue también"
+  },
+  "topicAddYes": {
+    "message": "Añadir"
+  },
+  "tabAnswers": {
+    "message": "Respuestas"
+  },
+  "notYet": {
+    "message": "Todavía no toca"
+  },
+  "openAnswer": {
+    "message": "Ver en Respuestas"
+  },
+  "stageFold": {
+    "message": "Plegar los pasos"
+  },
+  "stageUnfold": {
+    "message": "Desplegar los pasos"
+  },
+  "mapFold": {
+    "message": "Plegar"
+  },
+  "reportTopics": {
+    "message": "Tema por tema"
+  },
+  "waitEdit": {
+    "message": "Editar"
+  },
+  "waitDrop": {
+    "message": "Quitar"
+  },
+  "waitsShort": {
+    "message": "Pendiente de enviar"
+  },
+  "waitsGo": {
+    "message": "$A$ recibirá tu mensaje cuando continúes.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ recibirá tu mensaje cuando termine de responderte.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ recibirá tu mensaje al terminar el tema $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ recibirá tu mensaje al terminar la preparación.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ recibirá tu mensaje al terminar las conclusiones.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "Lo tendrá en cuenta y después te esperará."
+  },
+  "waitsThenOn": {
+    "message": "Lo tendrá en cuenta y seguirá sola."
+  },
+  "talkBusy": {
+    "message": "Escribe a $A$. Lo recibirá al terminar lo que está haciendo",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "En pausa: $A$ necesita tu ayuda",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "Parado a medias"
   }
 }

@@ -16,8 +16,8 @@ export const STATE_TEXT: Record<State, MessageKey> = { done: 'researchStateDone'
 /** A chatbot page tells that it is there every 20 seconds. */
 const SILENT_MS = 90_000;
 const LEAST_ZOOM = 0.3;
-/** Two topics fit in a line. */
-const ALL_ZOOM = 0.7;
+/** With more topics than these, those that are done and those to come share a box. */
+const MOST_BOXES = 6;
 
 const language = (): string => chrome.i18n.getUILanguage();
 export const listOf = (names: string[]): string => new Intl.ListFormat(language()).format(names);
@@ -57,20 +57,21 @@ let zoom = 1;
 type Box = { kind: 'stage'; stage: Stage; isOpen: boolean } | { kind: 'group'; key: string; stages: Stage[] };
 
 /** Topics that are done, or still to come, share a box until the user opens it. */
-function boxesOf({ stages, current }: Progress, picked: string | undefined): Box[] {
+function boxesOf({ stages, current }: Progress, room: string): Box[] {
   const boxes: Box[] = [];
+  const isLong = stages.length > MOST_BOXES + 2;
   for (const stage of stages) {
-    const isOpen = showsAll || stage === current || stage.id === picked;
+    const isOpen = showsAll || stage === current || opened.has(`${room} ${stage.id}`);
     const last = boxes.at(-1);
-    const key = `${stage.state}-${stage.number}`;
-    if (!isOpen && stage.number && last?.kind === 'group' && last.stages[0]!.state === stage.state) last.stages.push(stage);
-    else if (!isOpen && stage.number) boxes.push({ kind: 'group', key, stages: [stage] });
+    const key = `${room} ${stage.state}-${stage.number}`;
+    if (isLong && !isOpen && stage.number && last?.kind === 'group' && last.stages[0]!.state === stage.state) last.stages.push(stage);
+    else if (isLong && !isOpen && stage.number) boxes.push({ kind: 'group', key, stages: [stage] });
     else boxes.push({ kind: 'stage', stage, isOpen });
   }
   return boxes.flatMap((box): Box[] => (box.kind === 'group' && (box.stages.length < 2 || opened.has(box.key)) ? box.stages.map((stage) => ({ kind: 'stage', stage, isOpen: false })) : [box]));
 }
 
-function drawTask({ name }: Phase, { chatbot, step, state }: Task, pick: (step?: Step) => void): HTMLElement {
+function drawTask({ name }: Phase, { chatbot, step, state }: Task, pick: () => void): HTMLElement {
   const box = element('button', `task is-${state}`, element('span', 'who', element('i', 'mark'), bubble(chatbot), nameOf(chatbot)), element('small', '', t(DOES[name])));
   if (step && state !== 'left') {
     const about = element('small', 'live');
@@ -84,18 +85,30 @@ function drawTask({ name }: Phase, { chatbot, step, state }: Task, pick: (step?:
     list.dataset.turn = String(step!.turn);
     box.append(list);
   }
-  box.addEventListener('click', () => pick(step));
+  box.addEventListener('click', pick);
+  box.title = t('openAnswer');
   return box;
 }
 
-function drawStage(stage: Stage, isOpen: boolean, isPicked: boolean, isCurrent: boolean, pick: (id: string, step?: Step) => void): HTMLElement {
-  const title = element('button', 'stage-title', element('span', 'who', element('i', 'mark'), element('strong', '', stageName(stage))), ...(stage.topic ? [element('span', 'topic-name', stage.topic.topic)] : []));
+/** Opens a stage among the answers, and in it what one chatbot did or will do. */
+export type Pick = (id: string, task?: string) => void;
+export const taskName = (phase: Phase, { chatbot }: Task): string => `${phase.name}-${chatbot}`;
+
+function drawStage(stage: Stage, isOpen: boolean, isCurrent: boolean, pick: Pick, fold: () => void): HTMLElement {
+  const title = element('button', 'stage-title', element('span', 'who', element('i', 'mark'), element('strong', '', stageName(stage))), element('span', 'topic-name', stage.topic?.topic ?? ''), element('small', '', t(STATE_TEXT[stage.state])));
   title.title = [stage.topic?.topic, stage.topic?.question, t(STATE_TEXT[stage.state])].filter(Boolean).join('\n\n');
   title.addEventListener('click', () => pick(stage.id));
-  const box = element('li', `stage is-${stage.state}${isOpen ? ' open' : ''}${isPicked ? ' picked' : ''}${isCurrent ? ' current' : ''}`, title);
+  const box = element('li', `stage is-${stage.state}${isOpen ? ' open' : ''}${isCurrent ? ' current' : ''}`, element('div', 'stage-line', title));
+  if (!isCurrent && !showsAll) {
+    const arrow = element('button', 'fold');
+    arrow.setAttribute('aria-expanded', String(isOpen));
+    arrow.setAttribute('aria-label', arrow.title = t(isOpen ? 'stageFold' : 'stageUnfold'));
+    arrow.addEventListener('click', fold);
+    box.firstElementChild!.append(arrow);
+  }
   if (isOpen) {
     box.append(element('div', 'branch', ...stage.phases.map((phase) =>
-      element('div', 'phase', ...phase.tasks.map((task) => drawTask(phase, task, (step) => pick(stage.id, step)))))));
+      element('div', 'phase', ...phase.tasks.map((task) => drawTask(phase, task, () => pick(stage.id, taskName(phase, task))))))));
   }
   return box;
 }
@@ -141,16 +154,20 @@ function sayNow(room: Room, { current, total }: Progress): Node[] {
   ];
 }
 
-let lastCurrent = '';
-
-export function drawProgress(room: Room, known: Research, picked: string | undefined, pick: (id: string, step?: Step) => void): Progress {
+export function drawProgress(room: Room, known: Research, pick: Pick): Progress {
   const progress = progressOf(room, known);
   const { stages, current, done, total, percent, minutesLeft } = progress;
   redraw(byId('now-text'), [room.id, room.status, room.pauseReason, current, total, room.steps.length], () => (isActive(room) ? sayNow(room, progress) : [element('h2', '', t(room.status === 'done' ? 'researchFinished' : 'roomStopped'))]));
   const shape = stages.map(({ id, topic, state, phases }) => [id, topic?.topic, state, phases.map((phase) => phase.tasks.map((task) => [task.state, task.step?.turn]))]);
-  const draw = (): void => redraw(byId('map'), [room.id, picked, shape, showsAll, [...opened], current?.id], () =>
-    boxesOf(progress, picked).map((box) => {
-      if (box.kind === 'stage') return drawStage(box.stage, box.isOpen, box.stage.id === picked, box.stage === current, pick);
+  const draw = (): void => redraw(byId('map'), [room.id, shape, showsAll, [...opened], current?.id], () =>
+    boxesOf(progress, room.id).map((box) => {
+      if (box.kind === 'stage') {
+        const key = `${room.id} ${box.stage.id}`;
+        return drawStage(box.stage, box.isOpen, box.stage === current, pick, () => {
+          if (!opened.delete(key)) opened.add(key);
+          draw();
+        });
+      }
       const [first, last] = [box.stages[0]!, box.stages.at(-1)!];
       const button = element('button', 'stage-title', element('span', 'who', element('i', 'mark'), element('strong', '', t('stageTopics', String(first.number), String(last.number)))), element('span', 'topic-name', t('stageOpen')));
       button.title = box.stages.map((stage) => `${stage.number}. ${stage.topic!.topic}`).join('\n');
@@ -158,20 +175,15 @@ export function drawProgress(room: Room, known: Research, picked: string | undef
         opened.add(box.key);
         draw();
       });
-      return element('li', `stage group is-${first.state}`, button);
+      return element('li', `stage group is-${first.state}`, element('div', 'stage-line', button));
     }));
   draw();
-  byId('map').classList.toggle('all', showsAll);
+  byId('map-all').textContent = t(showsAll ? 'mapFold' : 'mapAll');
   drawLive(room);
   redraw(byId('now-count'), [total, done, percent, minutesLeft, room.status], () => [
     Object.assign(element('progress'), { max: 100, value: percent }),
     element('p', 'count', [`${percent} %`, ...(total ? [t('researchDone', String(done), String(total))] : []), ...(isActive(room) ? [minutesLeft === null ? t('timeUnknown') : t('timeLeft', spanText(minutesLeft))] : [])].join(' · ')),
   ]);
-  const place = `${room.id} ${current?.id}`;
-  if (place !== lastCurrent && byId('map-box').clientWidth) {
-    lastCurrent = place;
-    centerMap();
-  }
   return progress;
 }
 
@@ -180,13 +192,7 @@ function setZoom(value: number): void {
   byId('map').style.zoom = String(zoom);
 }
 
-function centerMap(): void {
-  const box = byId('map-box');
-  const now = box.querySelector<HTMLElement>('.current') ?? box.querySelector<HTMLElement>('.picked');
-  if (!now) return;
-  const [place, around] = [now.getBoundingClientRect(), box.getBoundingClientRect()];
-  box.scrollLeft += place.left + place.width / 2 - around.left - around.width / 2;
-}
+const centerMap = (): void => byId('map').querySelector('.current')?.scrollIntoView({ block: 'center' });
 
 export function setUpMap(draw: () => Promise<unknown>, room: () => Room | null): void {
   byId('map-now').addEventListener('click', () => {
@@ -196,8 +202,7 @@ export function setUpMap(draw: () => Promise<unknown>, room: () => Room | null):
     void draw().then(centerMap);
   });
   byId('map-all').addEventListener('click', () => {
-    showsAll = true;
-    setZoom(ALL_ZOOM);
+    showsAll = !showsAll;
     void draw();
   });
   byId('map-less').addEventListener('click', () => setZoom(zoom / 1.25));

@@ -251,7 +251,7 @@
     "message": "Search your rooms"
   },
   "listArchived": {
-    "message": "Show archived rooms too"
+    "message": "Show the archived ones too"
   },
   "listEmpty": {
     "message": "There are no rooms here."
@@ -556,9 +556,6 @@
   "researchAsksFirst": {
     "message": "Let it ask me before starting"
   },
-  "researchStopsEach": {
-    "message": "Stop after each topic"
-  },
   "researchLeadHint": {
     "message": "The lead reads the whole research at each topic. Gemini without a paid plan may forget part of a long one."
   },
@@ -593,9 +590,6 @@
   },
   "researchTalkHint": {
     "message": "Ask about the results, correct them or propose topics. What you agree goes into the research when it continues, and so does what you write directly in its chat."
-  },
-  "researchTalkBusy": {
-    "message": "It gets your message as soon as the current answer is complete. Then the research waits for you."
   },
   "researchTalkQuestions": {
     "message": "Answer below, or directly in its chat. You can also start without answering."
@@ -962,7 +956,7 @@
     "message": "Go to the current step"
   },
   "mapAll": {
-    "message": "See everything"
+    "message": "Unfold all"
   },
   "mapLess": {
     "message": "Make the map smaller"
@@ -1065,7 +1059,7 @@
     "message": "Ideas that were studied and rejected, and why."
   },
   "aboutNotes": {
-    "message": "The complete work of each topic: hypotheses, sources and evaluation."
+    "message": "The complete work of this topic: hypotheses, sources and evaluation."
   },
   "aboutJourney": {
     "message": "How the conclusions changed from topic to topic."
@@ -1077,13 +1071,10 @@
     "message": "What changed in each version of this report."
   },
   "topicsWhy": {
-    "message": "$A$ chose the topics from your question and can change those to come. Your maximum: $B$.",
+    "message": "$A$ chose the topics from your question and can change those to come.",
     "placeholders": {
       "a": {
         "content": "$1"
-      },
-      "b": {
-        "content": "$2"
       }
     }
   },
@@ -1091,7 +1082,7 @@
     "message": "Over the maximum"
   },
   "topicExtraAbout": {
-    "message": "It is over your maximum of topics, so it will not be researched. At the end you can ask for more topics."
+    "message": "It is over your maximum of topics, so it will not be researched. You can raise the maximum above."
   },
   "endPending": {
     "message": "They are written when the last topic finishes."
@@ -1112,7 +1103,7 @@
     "message": "Use it as it is"
   },
   "listKinds": {
-    "message": "Show only one kind of room"
+    "message": "Show only these kinds of room"
   },
   "talkAbout": {
     "message": "Ask $A$ about the research, correct it or propose a topic",
@@ -1143,5 +1134,127 @@
         "content": "$1"
       }
     }
+  },
+  "goesOn": {
+    "message": "Continuous research"
+  },
+  "goesOnHint": {
+    "message": "It goes from one topic to the next without waiting for you."
+  },
+  "goesOnYes": {
+    "message": "Goes on to the next topic by itself"
+  },
+  "goesOnNo": {
+    "message": "Stops after each topic and waits for you"
+  },
+  "noMaximum": {
+    "message": "No maximum"
+  },
+  "topicAdd": {
+    "message": "Add a topic"
+  },
+  "topicAddWhat": {
+    "message": "What else should be researched"
+  },
+  "topicAddYes": {
+    "message": "Add"
+  },
+  "tabAnswers": {
+    "message": "Answers"
+  },
+  "notYet": {
+    "message": "Not yet"
+  },
+  "openAnswer": {
+    "message": "See it in Answers"
+  },
+  "stageFold": {
+    "message": "Fold the steps"
+  },
+  "stageUnfold": {
+    "message": "Unfold the steps"
+  },
+  "mapFold": {
+    "message": "Fold"
+  },
+  "reportTopics": {
+    "message": "Topic by topic"
+  },
+  "waitEdit": {
+    "message": "Edit"
+  },
+  "waitDrop": {
+    "message": "Remove"
+  },
+  "waitsShort": {
+    "message": "Waiting to be sent"
+  },
+  "waitsGo": {
+    "message": "$A$ gets your message when you go on.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ gets your message when it finishes answering you.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ gets your message at the end of topic $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ gets your message at the end of the preparation.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ gets your message at the end of the conclusions.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "It takes it into account and then waits for you."
+  },
+  "waitsThenOn": {
+    "message": "It takes it into account and goes on by itself."
+  },
+  "talkBusy": {
+    "message": "Write to $A$. It gets it when it finishes what it is doing",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "Paused: $A$ needs your help",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "Stopped halfway"
   }
 }

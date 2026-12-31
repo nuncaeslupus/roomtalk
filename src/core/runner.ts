@@ -11,10 +11,11 @@ import { setSkip, takeTurn } from './pace.ts';
 import { withTime } from './research/progress.ts';
 import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
-import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
+import { changeStep, createRoom, isActive, isAnswered, NO_MAXIMUM, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
 import { isOverTime, usedMs } from './stop.ts';
 import { loadRoom, loadRooms, loadWarned, moveOldRoom, removeRoom, saveRoom, saveWarned } from './store.ts';
 import { TOOLS } from './tools/index.ts';
+import { takesWords } from './tools/research.ts';
 
 const WAKE_ALARM = 'wake';
 const LOAD_MS = 45_000;
@@ -117,7 +118,7 @@ async function startWaiting(): Promise<void> {
 }
 
 /** The user waits for the lead to answer. */
-const isTalking = (room: Room): boolean => Boolean(room.asks) || (room.steps.length > 0 && room.says?.at(-1)?.turn === room.steps.at(-1)!.turn);
+const isTalking = (room: Room): boolean => room.steps.length > 0 && room.says?.at(-1)?.turn === room.steps.at(-1)!.turn;
 
 /** The answers are in the room now, and each one links to its chat. */
 async function finish(room: Room, status: 'done' | 'stopped'): Promise<void> {
@@ -189,8 +190,8 @@ async function hear(room: Room): Promise<Room> {
   if (!end) return room;
   let says = room.says ?? [];
   let current = room;
-  if (room.asks && !says.some((item) => item.turn === end.turn)) {
-    says = [...says, { turn: end.turn, text: room.asks, kind: 'chat', extra: null }];
+  if (room.asks && !says.some((item) => item.turn === end.turn) && takesWords(room)) {
+    says = [...says, { turn: end.turn, text: room.asks, extra: null, ...(end.part === 'chat' ? { kind: 'chat' } : { kind: 'go', waited: true }) }];
     current = { ...current, says, asks: '' };
   }
   const said = says.at(-1);
@@ -345,7 +346,12 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     if (order.order === 'continue') await goOn(room);
     else if (order.order === 'say') await say(room, order);
     else if (order.order === 'look') await lookAgain(room, order.turn);
-    else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
+    else if (order.order === 'asks') await saveRoom({ ...room, asks: order.text.trim() });
+    else if (order.order === 'most-topics') await saveRoom({ ...room, limits: { ...room.limits, rounds: order.most } });
+    else if (order.order === 'topic') {
+      const { rounds } = room.limits;
+      await saveRoom({ ...room, limits: { ...room.limits, rounds: Math.min(NO_MAXIMUM, rounds + 1) }, asks: joined(room.asks, ADD_TOPIC[room.language](order.text.trim())) });
+    } else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
     else if (order.order === 'archive' || order.order === 'restore') await saveRoom({ ...room, archived: order.order === 'archive' });
     else {
       if (isActive(room)) {
@@ -362,6 +368,13 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
   });
 }
 
+const ADD_TOPIC = {
+  en: (topic: string): string => `Add this topic to the research: ${topic}`,
+  es: (topic: string): string => `Añade este tema a la investigación: ${topic}`,
+};
+
+const joined = (...texts: (string | undefined)[]): string => texts.filter(Boolean).join('\n\n');
+
 /** The user talks with the lead of a research, or says that it can go on: also when it was stopped or finished. */
 async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Promise<void> {
   if (entry.tool !== 'research') return;
@@ -369,7 +382,7 @@ async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Pr
   const isHeldUp = entry.status === 'paused' && entry.pauseReason !== 'questions' && entry.pauseReason !== 'review';
   if (entry.status === 'running' || entry.status === 'waiting' || isHeldUp) {
     // Somebody is answering: it waits for its turn.
-    if (text) await saveRoom({ ...entry, asks: [entry.asks, text].filter(Boolean).join('\n\n') });
+    if (text) await saveRoom({ ...entry, asks: joined(entry.asks, text) });
     return;
   }
   // Its text may be only in the storage.
@@ -381,14 +394,16 @@ async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Pr
   const end = steps.at(-1);
   // Said before, and never sent.
   const before = room.says?.find((item) => item.turn === end?.turn)?.text;
-  const said: Said[] = end ? [{ turn: end.turn, text: [before, text].filter(Boolean).join('\n\n'), kind: order.kind, extra: null }] : [];
+  // What waited goes with it. An open talk does not take it: it is for the research.
+  const words = joined(before, order.kind === 'go' ? room.asks : '', text);
+  const said: Said[] = end ? [{ turn: end.turn, text: words, kind: order.kind, extra: null }] : [];
   // Before the first answer there is nobody to talk with.
-  const asks = !end && order.kind === 'chat' ? text : room.asks;
-  const rounds = order.kind === 'go' ? startedTopics({ ...room, steps }).length + order.more : room.limits.rounds;
+  const asks = !end ? joined(room.asks, text) : order.kind === 'go' ? '' : room.asks;
+  const rounds = order.kind === 'go' && order.more !== undefined ? Math.min(NO_MAXIMUM, startedTopics({ ...room, steps }).length + order.more) : room.limits.rounds;
   await saveRoom({
     ...room, steps, asks,
     // A message that was stopped can be in the chat already: with other words, it needs another number.
-    ...(text && { lastTurn: Math.max(room.lastTurn ?? 0, ...room.steps.map((step) => step.turn)) }), says: [...(room.says ?? []).filter((item) => item.turn !== end?.turn), ...said],
+    ...(words && { lastTurn: Math.max(room.lastTurn ?? 0, ...room.steps.map((step) => step.turn)) }), says: [...(room.says ?? []).filter((item) => item.turn !== end?.turn), ...said],
     limits: { ...room.limits, rounds }, usedMs: 0, status: 'waiting', pauseReason: null, resumeAt: null,
   });
   await startWaiting();

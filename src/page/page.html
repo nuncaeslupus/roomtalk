@@ -19,17 +19,20 @@
       <symbol id="tool-research" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" /><path d="M15.7 15.7 21 21" /></symbol>
       <symbol id="gear" viewBox="0 0 24 24"><path d="M18.8 10.4L21.5 10.5L21.5 13.5L18.8 13.6L17.9 15.7L19.8 17.6L17.6 19.8L15.7 17.9L13.6 18.8L13.5 21.5L10.5 21.5L10.4 18.8L8.3 17.9L6.4 19.8L4.2 17.6L6.1 15.7L5.2 13.6L2.5 13.5L2.5 10.5L5.2 10.4L6.1 8.3L4.2 6.4L6.4 4.2L8.3 6.1L10.4 5.2L10.5 2.5L13.5 2.5L13.6 5.2L15.7 6.1L17.6 4.2L19.8 6.4L17.9 8.3z" /><circle cx="12" cy="12" r="3" /></symbol>
       <symbol id="drive" viewBox="0 0 24 24"><path d="M8.5 3.500h7l6 10.5-3.5 6H6l-3.5-6zM8.5 3.5 15 14.500M15.5 3.5 6 20M2.8 14.500h18.4" /></symbol>
+      <symbol id="archived" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="5" rx="1.500" /><path d="M4.500 9v9a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V9M10 13h4" /></symbol>
       <symbol id="away" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></symbol>
     </svg>
 
     <nav id="side">
       <a id="brand" href="#"><img src="icons/logo.svg" alt="" width="50" height="32" /><span>Roomtalk</span></a>
       <a id="new" class="button start" href="#"><span aria-hidden="true" class="plus"></span><span data-i18n="roomTitle"></span></a>
-      <input id="search" type="search" data-i18n-label="listSearch" />
+      <div id="filters">
+        <input id="search" type="search" data-i18n-label="listSearch" />
+        <button id="show-archived" aria-pressed="false" data-i18n-label="listArchived"><svg class="icon" aria-hidden="true"><use href="#archived" /></svg></button>
+      </div>
       <div id="kinds" role="group" data-i18n-label="listKinds"></div>
       <p id="no-rooms" class="hint" data-i18n="listEmpty"></p>
       <div id="room-list"></div>
-      <label id="archived-tool" class="check hint"><input id="show-archived" type="checkbox" /><span data-i18n="listArchived"></span></label>
       <div id="drive-notice" hidden>
         <p class="with-icon"><svg class="icon" aria-hidden="true"><use href="#drive" /></svg><span id="drive-notice-text" role="status"></span></p>
         <button id="drive-notice-connect" class="link" data-i18n="driveSaveThere"></button>
@@ -79,7 +82,7 @@
               <label data-tool="research" class="option"><span data-i18n="researchLead"></span><select name="lead"></select></label>
               <label data-tool="research" class="option"><span data-i18n="researchTopics"></span><select name="topics"></select></label>
               <label data-tool="research" class="check"><input name="asks-first" type="checkbox" checked /><span data-i18n="researchAsksFirst"></span></label>
-              <label data-tool="research" class="check"><input name="stops-each" type="checkbox" /><span data-i18n="researchStopsEach"></span></label>
+              <label data-tool="research" class="check"><input name="goes-on" type="checkbox" checked /><span><span data-i18n="goesOn"></span> <span class="hint" data-i18n="goesOnHint"></span></span></label>
               <label id="deep" class="check" hidden><input name="deep" type="checkbox" /><span><span data-i18n="researchDeep"></span> <span class="hint" data-i18n="researchDeepHint"></span></span></label>
               <p id="lead-hint" class="hint" data-i18n="researchLeadHint" hidden></p>
               <label data-tool="conversation" class="option"><span data-i18n="roomRounds"></span><select name="rounds"></select></label>
@@ -131,7 +134,10 @@
           <button id="question-more" class="link" aria-expanded="false" aria-controls="question-text"></button>
         </div>
         <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
-        <nav id="contents" data-i18n-label="researchIndex" hidden></nav>
+        <div id="contents" hidden>
+          <nav id="tabs" data-i18n-label="researchIndex"></nav>
+          <label id="goes-on-line" class="switch"><span><strong data-i18n="goesOn"></strong><small id="goes-on-hint"></small></span><input id="goes-on" type="checkbox" role="switch" /></label>
+        </div>
         <section id="now" class="card" data-i18n-label="researchNow" hidden>
           <div id="now-text" role="status"></div>
           <div id="map-tools">
@@ -145,6 +151,12 @@
           <p id="follow" hidden><a id="follow-link" target="_blank" data-i18n="followLink"></a> <span class="hint" data-i18n="followHint"></span></p>
         </section>
         <div id="report-about" class="card" hidden></div>
+        <div id="topics-about" class="card" hidden>
+          <p id="topics-why"></p>
+          <label class="check"><span data-i18n="researchTopics"></span><select id="most-topics"></select></label>
+          <button id="add-topic" type="button" class="quiet" aria-expanded="false" aria-controls="new-topic"><span class="plus" aria-hidden="true"></span><span data-i18n="topicAdd"></span></button>
+          <form id="new-topic" hidden><textarea id="new-topic-text" rows="1" data-i18n-label="topicAddWhat"></textarea><button data-i18n="topicAddYes"></button></form>
+        </div>
         <button id="fold-all" class="link" hidden></button>
         <div id="split">
           <nav id="topics" class="card" data-i18n-label="researchTopicList" hidden></nav>
@@ -156,10 +168,14 @@
             <p id="talk-hint" class="hint"></p>
             <div id="talk-log" aria-live="polite"></div>
             <div class="talk-end">
-              <label class="check"><input id="stops-each" type="checkbox" /><span data-i18n="researchStopsEach"></span></label>
               <label id="more-topics" class="check"><span data-i18n="researchMoreTopics"></span><select id="more-count"></select></label>
               <button id="talk-go" type="button"></button>
             </div>
+          </div>
+          <div id="talk-wait" hidden>
+            <p><strong id="talk-wait-when" role="status"></strong> <span id="talk-wait-text"></span></p>
+            <button id="talk-edit" type="button" class="link" data-i18n="waitEdit"></button>
+            <button id="talk-drop" type="button" class="link" data-i18n="waitDrop"></button>
           </div>
           <div class="talk-line">
             <span id="talk-face"></span>

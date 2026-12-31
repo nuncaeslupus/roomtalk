@@ -45,6 +45,9 @@ export const problemStep = (room: Room): Step | undefined => room.steps.find((it
 export function shortStatus(room: Room, held: Set<ChatbotId>): string {
   const chatbot = heldBy(room, held);
   if (isForUser(room)) return t(PAUSE_TEXT[room.pauseReason!]);
+  const problem = room.status === 'paused' && room.steps.find((step) => step.problem !== null);
+  if (problem) return t('roomPausedBy', nameOf(problem.chatbot));
+  if (room.status === 'stopped' && room.steps.some((step) => step.phase === 'answered')) return t('roomHalf');
   return chatbot ? t('roomHeld', nameOf(chatbot)) : t(STATUS_TEXT[room.status]);
 }
 
