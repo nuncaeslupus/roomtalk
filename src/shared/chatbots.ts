@@ -19,3 +19,5 @@ export const CHATBOTS: readonly Chatbot[] = [
   { id: 'gemini', name: 'Gemini', color: '#7b93ff', pictureHosts: ['encrypted-tbn0.gstatic.com', 'encrypted-tbn1.gstatic.com', 'encrypted-tbn2.gstatic.com', 'encrypted-tbn3.gstatic.com'], newChatUrl: 'https://gemini.google.com/app', chatUrl: (id) => `https://gemini.google.com/app/${id}`, forgetsUnanswered: true },
   { id: 'claude', name: 'Claude', color: '#e8855c', pictureHosts: [], newChatUrl: 'https://claude.ai/new', chatUrl: (id) => `https://claude.ai/chat/${id}`, forgetsUnanswered: false },
 ];
+
+export const nameOf = (id: ChatbotId): string => CHATBOTS.find((item) => item.id === id)!.name;

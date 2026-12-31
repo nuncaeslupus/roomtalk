@@ -1,153 +1,219 @@
-import { expect, test } from 'vitest';
-import { roomToMarkdown } from '../../src/core/export.ts';
+import { describe, expect, test } from 'vitest';
 import { roomFiles } from '../../src/core/files.ts';
-import { documentOf } from '../../src/core/research/document.ts';
+import { checkBrief, checkPlan, checkReview, checkSource, knownOf } from '../../src/core/research/checks.ts';
+import { FRAMEWORK } from '../../src/core/research/framework.ts';
 import { withoutBlocks } from '../../src/core/research/prompts.ts';
-import { hasMoreTopics, partOfStep, readResearch } from '../../src/core/research/research.ts';
+import { readResearch, readRule } from '../../src/core/research/research.ts';
+import { reportOf, reportParts } from '../../src/core/research/report.ts';
 import { readItems, readQueue, readSections } from '../../src/core/research/sections.ts';
-import { toWebPage } from '../../src/core/research/web-page.ts';
+import { documentOf, sourceName, sourceOf } from '../../src/core/research/source.ts';
 import type { Room } from '../../src/core/room.ts';
-import { play, roomOf } from './rooms.ts';
+import { allProblems, problemsOf } from '../../src/core/tools/research.ts';
+import { BRIEF, fullRun, goodAnswer, PLAN, playResearch, researchRoom, reviewOf } from './research-room.ts';
 
-const PLAN = `## RT-TITLE
-**The best fruit**
+const run = (rounds = 2): Room => playResearch(researchRoom({ rounds })).room;
+const partsOf = (room: Room): string[] => room.steps.map((step) => `${step.chatbot} ${step.chat} ${step.part}`);
+const LEAD = 'chatgpt';
 
-## RT-PROJECT
-- Domain: fruit
+describe('order', () => {
+  test('test_research_order_of_messages_and_a_new_chat_for_each_topic', () => {
+    expect(partsOf(run())).toEqual([
+      'chatgpt plan plan',
+      'chatgpt Q-001-lead brief', 'gemini Q-001-gemini opinion', 'claude Q-001-claude opinion', 'chatgpt Q-001-lead review',
+      'chatgpt Q-003-lead brief', 'gemini Q-003-gemini opinion', 'claude Q-003-claude opinion', 'chatgpt Q-003-lead review',
+      'chatgpt end-9 synthesis',
+    ]);
+  });
 
-## RT\\-QUEUE
-| ID | Topic | Question |
-| --- | --- | --- |
-| new | Apples | Are apples good? |
-| new | Pears | Are pears \\| quinces good? |`;
-const BRIEF = '## RT-BRIEF\nBrief about fruit.\n\n### Hypotheses\n- H1\n\n## RT-RESEARCH\nSECRET-OWN-FINDING';
-const REVIEW = `## RT-FINDING
-Yes. VALIDATED.
-## RT-RULES
-- **VALIDATED SHOULD.** Eat them. Supersedes R-1
-## RT-DISCARDED
-- Juice, because of sugar
-## RT-NOTES
-# Long answer
-See Q-001 and R-1.
-## RT-REFERENCES
-- Apple Study, A. Author, 2020, Fruit, https://example.org/a
-## RT-QUEUE
-| ID | Topic | Question |
-|---|---|---|
-| new | Figs | Are figs good? |
-## RT-SUMMARY
-Apples are fine.`;
+  test('test_research_lead_asks_first_and_the_answers_reach_the_plan', () => {
+    const { room, stops } = playResearch(researchRoom({ asksFirst: true, rounds: 1 }), [{ text: 'Fresh, for adults.', extra: ['**User:** also cheap'] }]);
+    expect(stops).toEqual(['questions', 'done']);
+    expect(room.steps[1]!.sent).toMatch(/Fresh or dried\?[\s\S]*also cheap[\s\S]*Fresh, for adults\./);
+    expect(knownOf(room)).toMatchObject({ questions: expect.stringContaining('For whom?'), answers: '**User:** also cheap\n\nFresh, for adults.' });
+    // A clear request starts at once.
+    const clear = playResearch(researchRoom({ asksFirst: true, rounds: 1 }), [], (now, part) => (part === 'intake' ? '## RT-QUESTIONS\nNone' : goodAnswer(now, part)));
+    expect(clear.stops).toEqual(['done']);
+  });
 
-const three = { tool: 'research', chatbots: ['chatgpt', 'gemini', 'claude'] } as const;
-/** Turns: plan, then for each topic the brief, two answers and the review, then the conclusions. */
-const answer = (turn: number): string =>
-  turn === 1 ? PLAN : (['OPINION', REVIEW, BRIEF, 'OPINION'] as const)[turn % 4]!;
-const run = (rounds: number, most?: number): Room =>
-  play(roomOf({ ...three, chatbots: [...three.chatbots], rounds }), (turn) => {
-    const isEnd = turn === 2 + rounds * 4;
-    return isEnd ? '## RT-SYNTHESIS\nEat apples (Q-001).' : answer(turn);
-  }, undefined, most);
+  test('test_research_stops_after_the_plan_and_each_topic_when_asked', () => {
+    const { room, stops } = playResearch(researchRoom({ stopsEach: true }), [{}, {}, {}]);
+    expect(stops).toEqual(['review', 'review', 'review', 'done']);
+    // Without words nothing else is sent.
+    expect(room.steps.every((step) => step.part !== 'direct')).toBe(true);
+  });
 
-test('test_research_order_of_messages_and_a_new_chat_for_each_topic', () => {
-  const room = run(2);
-  expect(room.status).toBe('done');
-  expect(room.steps.map((step) => `${step.chatbot} ${step.chat} ${partOfStep(room, step)}`)).toEqual([
-    'chatgpt plan plan',
-    'chatgpt Q-001-lead brief', 'gemini Q-001-gemini opinion', 'claude Q-001-claude opinion', 'chatgpt Q-001-lead review',
-    'chatgpt Q-003-lead brief', 'gemini Q-003-gemini opinion', 'claude Q-003-claude opinion', 'chatgpt Q-003-lead review',
-    'chatgpt end-2 synthesis',
-  ]);
+  test('test_research_talk_waits_for_the_user_and_then_goes_to_the_document', () => {
+    const { room, stops } = playResearch(researchRoom({ stopsEach: true, rounds: 1 }), [{}, { kind: 'chat', text: 'And figs?' }, { kind: 'chat', text: 'Sure?' }, {}]);
+    expect(stops).toEqual(['review', 'review', 'review', 'review', 'done']);
+    expect(partsOf(room).slice(5)).toEqual([`${LEAD} Q-001-lead chat`, `${LEAD} Q-001-lead chat`, `${LEAD} Q-001-lead direct`, `${LEAD} end-8 synthesis`]);
+    expect(room.steps[5]!.sent).toMatch(/^And figs\?/);
+    expect(room.steps[7]!.sent).toContain('What you two said in this chat');
+    expect(knownOf(room).changes.at(-2)).toMatchObject({ kind: 'user', said: 'And figs?\n\nSure?', reply: 'Dates are there now.' });
+  });
+
+  test('test_research_talk_in_the_middle_of_a_topic_reaches_its_review', () => {
+    const start = run(1);
+    // Asked while the others answered.
+    const middle: Room = { ...start, steps: start.steps.slice(0, 3), says: [{ turn: 3, kind: 'chat', text: 'Only red ones', extra: [] }] };
+    const { room } = playResearch(middle, [{ text: 'And cheap' }]);
+    expect(partsOf(room).slice(3)).toEqual([`${LEAD} Q-001-lead chat`, 'claude Q-001-claude opinion', `${LEAD} Q-001-lead review`, `${LEAD} end-6 synthesis`]);
+    expect(room.steps[5]!.sent).toContain('Only red ones\n\nAnd cheap');
+  });
+
+  test('test_research_directions_change_the_queue_and_more_topics_follow_the_end', () => {
+    const room = fullRun();
+    expect(partsOf(room).map((item) => item.split(' ')[2])).toEqual([
+      'intake', 'plan', 'brief', 'opinion', 'opinion', 'review', 'chat', 'direct', 'brief', 'opinion', 'opinion', 'review', 'synthesis', 'direct', 'brief', 'opinion', 'opinion', 'review',
+    ]);
+    // Dates were asked for, so they go first, and what the user dropped is gone.
+    expect(room.steps[8]!.chat).toBe('Q-004-lead');
+    expect(room.steps.every((step) => allProblems(room, step).length === 0)).toBe(true);
+  });
+
+  test('test_research_asks_only_the_chatbots_that_did_not_answer_yet', () => {
+    const room = run(1);
+    expect(playResearch({ ...room, steps: room.steps.slice(0, 3) }, [], goodAnswer, 4).room.steps[3]!.chat).toBe('Q-001-claude');
+  });
 });
 
-test('test_research_others_get_only_the_brief', () => {
-  const { steps } = run(1);
-  expect(steps[2]!.sent).toContain('Brief about fruit.');
-  expect(steps[2]!.sent).toContain('### Hypotheses');
-  expect(steps[2]!.sent).not.toMatch(/SECRET-OWN-FINDING|DOCUMENT|RT-/);
-  expect(steps[4]!.sent).toContain('---------- Gemini-1 ----------\nOPINION');
+describe('what each one reads', () => {
+  test('test_research_others_get_only_the_brief', () => {
+    const { steps } = run(1);
+    expect(steps[2]!.sent).toContain('Brief about fruit.');
+    expect(steps[2]!.sent).not.toMatch(/SECRET-OWN-FINDING|DOCUMENT|RT-/);
+    expect(steps[4]!.sent).toContain('---------- Gemini-1 ----------\nOPINION');
+  });
+
+  test('test_research_lead_gets_the_framework_and_the_whole_document_in_each_topic', () => {
+    const long = 'word '.repeat(60_000);
+    const { room } = playResearch(researchRoom(), [], (now, part) => goodAnswer(now, part).replace('See Q-001', `${long}See Q-001`));
+    const { sent } = room.steps[5]!;
+    for (const text of ['weigh the fruit', 'Long answer 1', long.trim(), 'Juice 1', 'https://example.org/1a', 'Fruit 1 is fine.', 'quality 4', 'Study 1b', 'Are pears', 'Buy fruit 1.', 'Fruit 1 changed it.']) expect(sent).toContain(text);
+    for (const title of ['Source tiers', 'Queue rules', 'Second-opinion brief', 'Synthesis matrix', 'Common failure modes']) expect(sent).toContain(`## ${title}`);
+    // Its record does not repeat what is in the room already.
+    expect(withoutBlocks(sent)).not.toContain('Long answer');
+    expect(withoutBlocks(room.steps[4]!.sent)).not.toContain('\nOPINION\n');
+  });
+
+  test('test_framework_has_no_marks_nor_links_of_the_file', () => {
+    expect(FRAMEWORK).not.toMatch(/<!--|\]\(#|Shortcut:/);
+    expect(FRAMEWORK).toContain('{{RELEVANT_DISCARDED_ALTERNATIVES}}');
+  });
 });
 
-test('test_research_lead_gets_the_whole_document_in_each_topic', () => {
-  const { steps } = run(2);
-  for (const part of ['Domain: fruit', 'Long answer', 'Juice, because of sugar', 'https://example.org/a', 'Apples are fine.']) expect(steps[5]!.sent).toContain(part);
-  // Its record does not repeat what is in the room already.
-  expect(withoutBlocks(steps[5]!.sent)).not.toContain('Long answer');
-  expect(withoutBlocks(steps[4]!.sent)).not.toContain('OPINION');
+describe('what it knows', () => {
+  test('test_research_queue_keeps_forgotten_topics_and_names_new_ones', () => {
+    const known = readResearch(run(1));
+    // The lead forgot Pears, and named Figs as new.
+    expect(known.queue.map(({ id, topic }) => `${id} ${topic}`)).toEqual(['Q-003 Figs', 'Q-002 Pears']);
+    expect(known.queue[1]!.question).toBe('Are pears | quinces good?');
+    // The second topic repeats Figs, which is no longer new.
+    expect(readResearch(run()).queue.map(({ id }) => id)).toEqual(['Q-002']);
+  });
+
+  test('test_research_rules_are_numbered_and_superseded_never_deleted', () => {
+    const { rules, discarded, version, sections } = readResearch(run());
+    expect(rules.map(({ id, supersededBy, tier1 }) => [id, supersededBy, tier1.length])).toEqual([['R-1', 'R-2', 2], ['R-2', null, 2]]);
+    expect(discarded.map(({ id }) => id)).toEqual(['DA-1', 'DA-2']);
+    expect(sections.map(({ name, texts }) => [name, texts.length])).toEqual([['Theory', 0], ['Buying guide', 2]]);
+    expect(version).toBe('1.3');
+  });
+
+  test('test_rule_is_read_also_when_its_lines_came_joined', () => {
+    expect(readRule('**R-7: PROPOSED MUST NOT.** Eat it. Tags: a, b **Tier 1:** One ; Two Tier 2: none Supersedes: R-3')).toMatchObject({
+      status: 'PROPOSED', force: 'MUST NOT', text: 'Eat it.', tags: ['a', 'b'], tier1: ['One', 'Two'], tier2: [], supersedes: ['R-3'],
+    });
+  });
+
+  test('test_sections_survive_the_formatting_of_chatbots', () => {
+    const parts = readSections('Intro\n**RT-BRIEF**\nA\n```\n## RT-NOTES\n```\n### RT\\-FINDING:\nB');
+    expect([...parts]).toEqual([['BRIEF', 'A\n```\n## RT-NOTES\n```'], ['FINDING', 'B']]);
+    expect(readItems('- None.')).toEqual([]);
+    expect(readItems('Ninguna')).toEqual([]);
+    expect(readItems('1. One\n   more\n2. Two')).toEqual(['One\n   more', 'Two']);
+    expect(readQueue('1. **Apples**: Are they good?\n2. Q-004 Pears - Are they?')).toEqual([
+      { id: null, topic: 'Apples', question: 'Are they good?' }, { id: 'Q-004', topic: 'Pears', question: 'Are they?' },
+    ]);
+  });
 });
 
-test('test_research_queue_keeps_forgotten_topics_and_names_new_ones', () => {
-  const known = readResearch(run(1));
-  // The lead forgot Pears, and named Figs as new.
-  expect(known.queue.map(({ id, topic }) => `${id} ${topic}`)).toEqual(['Q-003 Figs', 'Q-002 Pears']);
-  expect(known.queue[1]!.question).toBe('Are pears | quinces good?');
-  expect(known.findings.map(({ id, finding }) => [id, finding])).toEqual([['Q-001', 'Yes. VALIDATED.']]);
-  expect(hasMoreTopics(run(1))).toBe(true);
-  // The second topic repeats Figs, which is no longer new.
-  expect(readResearch(run(2)).queue.map(({ id }) => id)).toEqual(['Q-002']);
+describe('checks', () => {
+  /** A research of one topic whose lead writes one of its answers badly. */
+  const bad = (part: string, text: string, fixes: string[] = []): ReturnType<typeof playResearch> =>
+    playResearch(researchRoom({ rounds: 1 }), [], (now, asked) => (asked === part ? text : asked === 'fix' ? fixes.shift() ?? 'Sorry.' : goodAnswer(now, asked)));
+
+  test('test_check_asks_to_correct_and_uses_the_corrected_part', () => {
+    const { room, stops } = bad('review', reviewOf(1).replace(' ; Study 1b, B. Author, 2021, Fruit, https://example.org/1b', ''), ['## RT-RULES\n- **PROPOSED SHOULD** Eat it.\n  Tier 1: One']);
+    expect(partsOf(room).slice(4, 6)).toEqual([`${LEAD} Q-001-lead review`, `${LEAD} Q-001-lead fix`]);
+    expect(room.steps[5]!.sent).toContain('is VALIDATED with 1 Tier-1 sources');
+    expect(knownOf(room).rules.map(({ status }) => status)).toEqual(['PROPOSED']);
+    // What was right stays.
+    expect(knownOf(room).findings[0]!.finding).toBe('Fruit 1 is good. VALIDATED.');
+    expect(stops).toEqual(['done']);
+  });
+
+  test('test_check_stops_for_the_user_after_two_corrections', () => {
+    const { room, stops } = bad('review', 'Just text about fruit.');
+    expect(room.steps.filter((step) => step.part === 'fix')).toHaveLength(2);
+    expect(stops).toEqual(['review']);
+    const known = knownOf(room);
+    expect(known.findings[0]).toMatchObject({ notes: 'Just text about fruit.', finding: 'Just text about fruit.' });
+    expect(sourceOf(known, 'en')).toContain('Open after asking for corrections:');
+    expect(bad('brief', 'No brief').stops).toEqual(['review']);
+    expect(bad('plan', 'No plan').stops).toEqual(['review']);
+  });
+
+  test('test_checks_find_what_is_missing', () => {
+    const room = run();
+    const change = (index: number, answer: string): [Room, Room['steps'][number]] => {
+      const step = { ...room.steps[index]!, answer };
+      return [{ ...room, steps: room.steps.with(index, step) }, step];
+    };
+    expect(problemsOf(room, room.steps[4]!)).toEqual([]);
+    expect(checkPlan(...change(0, PLAN.replace('- Tier 1', '- Level 1'))).join()).toContain('no "Tier 1:"');
+    const [other, brief] = change(5, BRIEF.replace('Brief about fruit.', 'For {{TOPIC}}\nAlready-rejected approaches:\nNone.'));
+    expect(checkBrief(other, brief, readResearch(other, brief))).toEqual([expect.stringContaining('placeholders'), expect.stringContaining('discarded alternatives')]);
+    const weak = reviewOf(1).replace('| VALIDATED | Study', '| maybe | Study').replace('Claude-1: quality 5.', '').replace(/(RT-REFERENCES\n- Study 1).*/, '$1');
+    expect(checkReview(...change(4, weak), ['Gemini-1', 'Claude-1'])).toEqual([expect.stringContaining('no outcome'), expect.stringContaining('Claude-1'), expect.stringContaining('no address')]);
+  });
+
+  test('test_source_check_finds_lost_and_broken_things', () => {
+    const [first, second] = [1, 2].map((rounds) => sourceOf(knownOf(run(rounds)), 'en')) as [string, string];
+    expect(checkSource(second, null)).toEqual([]);
+    expect(checkSource(second.replace('<a id="r-1"></a>', ''), null).join()).toMatch(/R-1 has no place[\s\S]*link to R-1/);
+    expect(checkSource(second.replace('Fruit 1 is good', 'Fruit 1 is bad'), first.replace(/<!-- @anchor: synthesis[\s\S]*/, '')).join()).toContain('tracker was lost or changed');
+  });
 });
 
-test('test_research_rules_are_numbered_and_superseded_never_deleted', () => {
-  const { rules, discarded, version } = readResearch(run(2));
-  expect(rules.map(({ id, supersededBy }) => [id, supersededBy])).toEqual([['R-1', 'R-2'], ['R-2', null]]);
-  expect(discarded.map(({ id }) => id)).toEqual(['DA-1', 'DA-2']);
-  expect(version).toBe('1.2');
-});
+describe('files', () => {
+  test('test_research_files_with_every_part', () => {
+    const files = roomFiles(run());
+    expect(Object.keys(files)).toEqual(['research-source.md', 'report.html', 'Q-001.md', 'Q-003.md', 'room.json']);
+    expect(files['Q-001.md']).toMatch(/^# Q-001: Apples[\s\S]*### Brief/);
+  });
 
-test('test_research_takes_more_topics_after_its_conclusions', () => {
-  const room = run(1);
-  const more = play({ ...room, limits: { ...room.limits, rounds: 2 } }, answer);
-  expect(more.steps.slice(6).map((step) => step.chat)).toEqual(['Q-003-lead', 'Q-003-gemini', 'Q-003-claude', 'Q-003-lead', 'end-2']);
-});
+  test('test_source_is_a_file_of_research_buddy', () => {
+    const known = knownOf(run());
+    const source = sourceOf(known, 'es');
+    expect(sourceName(known)).toBe('the-best-fruit_v1.3-source.md');
+    expect(source).toMatch(/^---\ndoc_format_version: 2\n/);
+    expect(source).toContain('agent_state: ready');
+    expect(documentOf(source)).not.toMatch(/\{\{(title|date|project|queue|Why|What)/);
+    // The marks in the code of a chatbot are not ours.
+    expect(source.match(/<!-- @end: sessions -->/g)).toHaveLength(1);
+    expect(documentOf(source)).not.toMatch(/<!-- @|<a id="|\]\(#/);
+  });
 
-test('test_research_asks_only_the_chatbots_that_did_not_answer_yet', () => {
-  const room = run(1);
-  // Stopped with one of the two answers.
-  const stopped = { ...room, steps: room.steps.slice(0, 3) };
-  expect(play(stopped, answer, undefined, 4).steps[3]!.chat).toBe('Q-001-claude');
-});
-
-test('test_research_goes_on_when_answers_have_no_parts', () => {
-  const room = play(roomOf({ ...three, chatbots: ['chatgpt', 'gemini'], rounds: 3 }), (turn) => `Plain answer number ${turn} about fruit.`);
-  const known = readResearch(room);
-  expect(known.findings).toHaveLength(1);
-  expect(known.findings[0]).toMatchObject({ question: 'Secret question', finding: 'Plain answer number 4 about fruit.' });
-  expect(room.steps[2]!.sent).toContain('Secret question');
-  expect(known.synthesis).toContain('number 5');
-});
-
-test('test_research_long_document_leaves_out_the_oldest_notes_only', () => {
-  const known = readResearch(run(2));
-  const whole = documentOf(known, 'T', 'en');
-  const short = documentOf(known, 'T', 'en', whole.length - 1);
-  expect(short.match(/Long answer/g)).toHaveLength(1);
-  expect(short).toContain('Left out here');
-  expect(short).toContain('Yes. VALIDATED.');
-});
-
-test('test_research_files_have_a_document_a_page_and_one_file_for_each_topic', () => {
-  const room = { ...run(2), title: 'The best fruit' };
-  const files = roomFiles(room);
-  expect(Object.keys(files)).toEqual(['research.md', 'research.html', 'Q-001.md', 'Q-003.md', 'room.json']);
-  expect(files['Q-001.md']).toMatch(/^# Q-001: Apples[\s\S]*### Brief/);
-  expect(roomToMarkdown(room)).toMatch(/^# The best fruit\n\nVersion 1\.2/);
-});
-
-test('test_web_page_links_names_and_has_nothing_active', () => {
-  const page = toWebPage('# T\n\n## Rules\n\n- **R-1** (Q-001) See DA-9\n\n### Q-001: Apples\n\nBy R-1. <script>x</script> ![a](https://example.org/p.png) [bad](javascript:x)', 'T <b>', 'en');
-  expect(page).toContain('<strong id="R-1">R-1</strong> (<a href="#Q-001">Q-001</a>) See DA-9');
-  expect(page).toContain('<h3 id="Q-001">Q-001: Apples</h3>');
-  expect(page).toContain('By <a href="#R-1">R-1</a>.');
-  expect(page).not.toMatch(/<script|<img|href="javascript|<title>T <b>/);
-});
-
-test('test_sections_survive_the_formatting_of_chatbots', () => {
-  const parts = readSections('Intro\n**RT-BRIEF**\nA\n```\n## RT-NOTES\n```\n### RT\\-FINDING:\nB');
-  expect([...parts]).toEqual([['BRIEF', 'A\n```\n## RT-NOTES\n```'], ['FINDING', 'B']]);
-  expect(readItems('- None.')).toEqual([]);
-  expect(readItems('Ninguna')).toEqual([]);
-  expect(readItems('1. One\n   more\n2. Two')).toEqual(['One\n   more', 'Two']);
-  expect(readQueue('1. **Apples**: Are they good?\n2. Q-004 Pears - Are they?')).toEqual([
-    { id: null, topic: 'Apples', question: 'Are they good?' }, { id: 'Q-004', topic: 'Pears', question: 'Are they?' },
-  ]);
+  test('test_report_has_everything_and_nothing_active_of_the_chatbots', () => {
+    const known = knownOf(run(1));
+    const source = sourceOf(known, 'es');
+    const titles = reportParts(known, source, 'es').map(({ title }) => title);
+    expect(titles.slice(0, 5)).toEqual(['Estado actual', 'Síntesis', 'Especificación del proyecto', 'Theory', 'Buying guide']);
+    const page = reportOf(known, source, 'es');
+    for (const text of ['Qué falta', 'Are pears', '<a id="q-001"></a>', '<a href="#r-1">R-1</a>', 'Juice 1', '&lt;script&gt;alert(1)']) expect(page).toContain(text);
+    expect(page.slice(page.indexOf('<body>'), page.lastIndexOf('<script>'))).not.toMatch(/<script>alert|<img|Block format|<!-- @/);
+    expect(page).toContain("default-src 'none'");
+    // Before the conclusions, their place is not shown.
+    expect(reportParts(knownOf({ ...run(1), steps: run(1).steps.slice(0, 5) }), source, 'en').some(({ title }) => title === 'Deliverable Synthesis')).toBe(false);
+  });
 });

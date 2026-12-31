@@ -3,13 +3,34 @@ import { newRoomId, type CodeStatus, type RoomLanguage } from './code.ts';
 
 export type ToolId = 'conversation' | 'compare' | 'research';
 
+/** What a message of a research is for. `fix` asks for corrections, `chat` is the user talking with the lead, and `direct` takes what they said to the document. */
+export type ResearchPart = 'intake' | 'plan' | 'brief' | 'opinion' | 'review' | 'fix' | 'chat' | 'direct' | 'synthesis';
+
+/** What the user said to the lead of a research. */
+export interface Said {
+  /** The message after which they said it. */
+  turn: number;
+  text: string;
+  /** `chat`: only talk, and the research waits. `go`: the research goes on with it. */
+  kind: 'chat' | 'go';
+  /** What was written directly in the chat of the lead meanwhile: null until it is read, and `unread` if it could not be. */
+  extra: string[] | null;
+  unread?: boolean;
+}
+
 export type PauseReason =
   | 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout'
   | 'no-code' | 'blocked' | 'closed'
   /** Chrome closed before we knew which chat the message went to, if it went at all. */
   | 'unsure'
   /** The message is in the chat, and nothing answers it. */
-  | 'no-answer';
+  | 'no-answer'
+  /** The site did not take the message, which is very long. */
+  | 'too-long'
+  /** The lead of a research asks the user before it starts. */
+  | 'questions'
+  /** A research stopped for the user to read it. */
+  | 'review';
 
 export interface Step {
   /** Counts the messages of the room; it is part of the completion code. */
@@ -18,6 +39,7 @@ export interface Step {
   /** Which of the room's chats: the name of the chatbot, or `evaluator`. */
   chat: string;
   chatbot: ChatbotId;
+  part?: ResearchPart;
   chatId: string | null;
   phase: 'planned' | 'sending' | 'sent' | 'answered';
   problem: PauseReason | null;
@@ -58,6 +80,14 @@ export interface Room {
   /** The page at each pause, with all its text masked, to find out later what happened. */
   shapes: string[];
   limits: { rounds: number; minutes: number };
+  /** Only in a research: the lead can ask first, it stops after each topic, and what the user said. */
+  asksFirst?: boolean;
+  stopsEach?: boolean;
+  says?: Said[];
+  /** Said while it works: it goes to the lead as soon as nobody is answering. */
+  asks?: string;
+  /** The highest number that a message had, also of those that were taken back. */
+  lastTurn?: number;
   /** Time already used before `runningSince`. */
   usedMs: number;
   runningSince: number | null;
@@ -78,6 +108,8 @@ export interface RoomRequest {
   chatbots: ChatbotId[];
   evaluator: ChatbotId | null;
   rounds: number;
+  asksFirst?: boolean;
+  stopsEach?: boolean;
 }
 
 export function createRoom(request: RoomRequest): Room {

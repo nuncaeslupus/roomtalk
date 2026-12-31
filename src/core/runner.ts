@@ -3,19 +3,20 @@
  * so it keeps nothing important in memory: each event reads the room, changes it and saves it.
  */
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
-import type { ChatEvent, ChatOrder, RoomOrder } from '../shared/messages.ts';
+import type { ChatEvent, ChatOrder, ReadReply, RoomOrder } from '../shared/messages.ts';
 import { withCodeRequest } from './code.ts';
 import { heldBy, heldChatbots } from './held.ts';
 import { PROMPTS } from './prompts.ts';
-import { hasMoreTopics, MORE_TOPICS } from './research/research.ts';
+import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
-import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type RoomRequest, type Step } from './room.ts';
+import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
 import { isOverTime, usedMs } from './stop.ts';
 import { loadRoom, loadRooms, loadWarned, moveOldRoom, removeRoom, saveRoom, saveWarned } from './store.ts';
 import { TOOLS } from './tools/index.ts';
 
 const WAKE_ALARM = 'wake';
 const LOAD_MS = 45_000;
+const READ_MS = 30_000;
 const RESUME_ALARM = 'resume';
 /** When a site does not say when its limit ends, and the least to wait before looking again. */
 const LIMIT_MS = 60 * 60_000;
@@ -86,13 +87,16 @@ async function startWaiting(): Promise<void> {
   const held = heldChatbots(rooms, await loadWarned());
   const ready = rooms.filter((room) => room.status === 'waiting' && !heldBy(room, held));
   // A research can take days, so the others go before its next step.
-  const isLong = (room: Room): number => Number(room.tool === 'research');
+  const isLong = (room: Room): number => Number(room.tool === 'research' && !isTalking(room));
   const next = ready.sort((a, b) => isLong(a) - isLong(b) || a.createdAt.localeCompare(b.createdAt))[0];
   if (!next) return void (await chrome.alarms.clear(WAKE_ALARM));
 
   await chrome.alarms.create(WAKE_ALARM, { periodInMinutes: 0.5 });
   await proceed(await setStatus(next, 'running'));
 }
+
+/** The user waits for the lead to answer. */
+const isTalking = (room: Room): boolean => Boolean(room.asks) || (room.steps.length > 0 && room.says?.at(-1)?.turn === room.steps.at(-1)!.turn);
 
 /** The answers are in the room now, and each one links to its chat. */
 async function finish(room: Room, status: 'done' | 'stopped'): Promise<void> {
@@ -105,17 +109,26 @@ async function proceed(room: Room): Promise<void> {
   let current = room;
   if (current.steps.every(isAnswered)) {
     if (await letOthersGo(current)) return;
+    current = await hear(current);
     const tool = TOOLS[current.tool];
     current = { ...current, title: current.title ?? tool.title?.(current) ?? null };
     const next = tool.next(current);
+    if (typeof next === 'string') {
+      // After its conclusions, a talk leaves the research as finished as it was.
+      if (current.steps.findLast((step) => step.part !== 'chat')?.part === 'synthesis') {
+        await finish(current, 'done');
+        return startWaiting();
+      }
+      return pause(current, next);
+    }
     if (next.length === 0) {
       await finish(current, 'done');
       return startWaiting();
     }
     if (current.tool === 'research') current = await closeOldChats(current, next.map(({ chat }) => chat));
-    const first = Math.max(0, ...current.steps.map((step) => step.turn)) + 1;
-    const steps = next.map(({ chat, chatbot, text, round, authors }, index): Step => ({
-      turn: first + index, round, chat, chatbot,
+    const first = Math.max(current.lastTurn ?? 0, ...current.steps.map((step) => step.turn)) + 1;
+    const steps = next.map(({ chat, chatbot, text, round, authors, part }, index): Step => ({
+      turn: first + index, round, chat, chatbot, ...(part && { part }),
       chatId: current.steps.findLast((step) => step.chat === chat)?.chatId ?? null,
       phase: 'planned', problem: null, codeAskedAgain: false, acceptAsIs: false, copies: 0, authors: authors ?? null,
       sent: withCodeRequest(text, current.id, first + index, current.language),
@@ -131,9 +144,48 @@ async function proceed(room: Room): Promise<void> {
   }
 }
 
+/** Takes what the user said meanwhile, and what they wrote in the chat of the lead. */
+async function hear(room: Room): Promise<Room> {
+  const end = room.steps.at(-1);
+  if (!end) return room;
+  let says = room.says ?? [];
+  let current = room;
+  if (room.asks && !says.some((item) => item.turn === end.turn)) {
+    says = [...says, { turn: end.turn, text: room.asks, kind: 'chat', extra: null }];
+    current = { ...current, says, asks: '' };
+  }
+  const said = says.at(-1);
+  if (said?.turn !== end.turn || said.extra !== null) return current;
+  const last = current.steps.findLast((step) => step.part !== undefined && step.part !== 'opinion');
+  const read = last ? await readChat(current, last) : { room: current, extra: null };
+  // The same words must not count twice, when the chat was read before.
+  const known = new Set(says.flatMap(({ extra }) => extra ?? []));
+  const heard: Said = { ...said, extra: (read.extra ?? []).filter((text) => !known.has(text)), unread: read.extra === null };
+  return saveRoom({ ...read.room, says: says.map((item) => (item === said ? heard : item)) });
+}
+
+/** What was written in a chat after its last answer, once it looks the same twice. */
+async function readChat(room: Room, last: Step): Promise<{ room: Room; extra: string[] | null }> {
+  if (!last.chatId) return { room, extra: null };
+  let current = room;
+  const open = room.tabs[last.chat];
+  if (open !== undefined && !(await chrome.tabs.get(open).catch(() => null))) {
+    current = { ...room, tabs: Object.fromEntries(Object.entries(room.tabs).filter(([chat]) => chat !== last.chat)) };
+  }
+  if (current.tabs[last.chat] === undefined) current = await openChat(current, last);
+  const tab = current.tabs[last.chat];
+  let before = '';
+  for (const end = Date.now() + READ_MS; tab !== undefined && Date.now() < end && !stopRequested.has(room.id); await sleep(1_000)) {
+    const extra = (await tell(tab, { chat: 'read', room: room.id, turn: last.turn }).catch(() => null)) as ReadReply;
+    if (extra && JSON.stringify(extra) === before) return { room: current, extra };
+    before = extra ? JSON.stringify(extra) : '';
+  }
+  return { room: current, extra: null };
+}
+
 /** Between two steps of a research, a room that waits can go first. */
 async function letOthersGo(room: Room): Promise<boolean> {
-  if (room.tool !== 'research') return false;
+  if (room.tool !== 'research' || isTalking(room)) return false;
   const rooms = await loadRooms();
   const held = heldChatbots(rooms, await loadWarned());
   if (!rooms.some((other) => other.status === 'waiting' && other.tool !== 'research' && !heldBy(other, held))) return false;
@@ -230,6 +282,8 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     const room = await loadRoom(order.id);
     if (!room) return null;
     if (order.order === 'continue') await goOn(room);
+    else if (order.order === 'say') await say(room, order);
+    else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
     else if (order.order === 'archive' || order.order === 'restore') await saveRoom({ ...room, archived: order.order === 'archive' });
     else {
       if (isActive(room)) {
@@ -246,25 +300,44 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
   });
 }
 
-/** A research that was stopped goes on where it was, and one that is finished takes more topics. */
-async function reopen(entry: Room): Promise<void> {
+/** The user talks with the lead of a research, or says that it can go on: also when it was stopped or finished. */
+async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Promise<void> {
+  if (entry.tool !== 'research') return;
+  const text = order.text.trim();
+  const isHeldUp = entry.status === 'paused' && entry.pauseReason !== 'questions' && entry.pauseReason !== 'review';
+  if (entry.status === 'running' || entry.status === 'waiting' || isHeldUp) {
+    // Somebody is answering: it waits for its turn.
+    if (text) await saveRoom({ ...entry, asks: [entry.asks, text].filter(Boolean).join('\n\n') });
+    return;
+  }
   // Its text may be only in the storage.
   const room = await wholeRoom(entry).catch(() => null);
-  if (!room || room.tool !== 'research' || (room.status === 'done' && !hasMoreTopics(room))) return;
+  if (!room) return;
   stopRequested.delete(room.id);
-  const rounds = room.limits.rounds + (room.status === 'done' ? MORE_TOPICS : 0);
   // What had no answer is asked again.
-  await saveRoom({ ...room, steps: room.steps.filter(isAnswered), limits: { ...room.limits, rounds }, usedMs: 0, status: 'waiting' });
+  const steps = room.steps.filter(isAnswered);
+  const end = steps.at(-1);
+  // Said before, and never sent.
+  const before = room.says?.find((item) => item.turn === end?.turn)?.text;
+  const said: Said[] = end ? [{ turn: end.turn, text: [before, text].filter(Boolean).join('\n\n'), kind: order.kind, extra: null }] : [];
+  // Before the first answer there is nobody to talk with.
+  const asks = !end && order.kind === 'chat' ? text : room.asks;
+  const rounds = order.kind === 'go' ? startedTopics({ ...room, steps }).length + order.more : room.limits.rounds;
+  await saveRoom({
+    ...room, steps, asks,
+    // A message that was stopped can be in the chat already: with other words, it needs another number.
+    ...(text && { lastTurn: Math.max(room.lastTurn ?? 0, ...room.steps.map((step) => step.turn)) }), says: [...(room.says ?? []).filter((item) => item.turn !== end?.turn), ...said],
+    limits: { ...room.limits, rounds }, usedMs: 0, status: 'waiting', pauseReason: null, resumeAt: null,
+  });
   await startWaiting();
 }
 
 async function goOn(room: Room): Promise<void> {
-  if (room.status === 'stopped' || room.status === 'done') return reopen(room);
   if (room.status !== 'paused') return;
   stopRequested.delete(room.id);
   const tabs = { ...room.tabs };
   for (const [chat, tab] of Object.entries(tabs)) if (!(await chrome.tabs.get(tab).catch(() => null))) delete tabs[chat];
-  const isAgain = (step: Step): boolean => !isAnswered(step) && (step.problem === 'unsure' || step.problem === 'no-answer' || step.problem === 'limit') && isFirstOfChat(room, step);
+  const isAgain = (step: Step): boolean => !isAnswered(step) && (step.problem === 'unsure' || step.problem === 'no-answer' || step.problem === 'limit' || step.problem === 'too-long') && isFirstOfChat(room, step);
   for (const { chat } of room.steps.filter(isAgain)) {
     if (tabs[chat] !== undefined) await chrome.tabs.remove(tabs[chat]).catch(() => {});
     delete tabs[chat];

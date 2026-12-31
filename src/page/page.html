@@ -77,6 +77,9 @@
               <label data-tool="conversation" class="option"><span data-i18n="roomFirst"></span><select name="first"></select></label>
               <label data-tool="research" class="option"><span data-i18n="researchLead"></span><select name="lead"></select></label>
               <label data-tool="research" class="option"><span data-i18n="researchTopics"></span><select name="topics"></select></label>
+              <label data-tool="research" class="check"><input name="asks-first" type="checkbox" checked /><span data-i18n="researchAsksFirst"></span></label>
+              <label data-tool="research" class="check"><input name="stops-each" type="checkbox" /><span data-i18n="researchStopsEach"></span></label>
+              <p id="lead-hint" class="hint" data-i18n="researchLeadHint" hidden></p>
               <label data-tool="conversation" class="option"><span data-i18n="roomRounds"></span><select name="rounds"></select></label>
               <div data-tool="compare conversation" class="option">
                 <label class="check"><input name="judging" type="checkbox" checked />
@@ -98,13 +101,12 @@
             <p><span id="room-status" role="status"></span><span id="room-saved"></span></p>
           </div>
           <div class="buttons">
-            <button id="go-on" class="ghost"></button>
             <button id="stop" class="ghost" data-i18n="roomStop"></button>
             <a id="file-text" class="button ghost" data-i18n="roomDownload"></a>
             <details id="more" class="menu">
               <summary class="button ghost" data-i18n-label="roomMore"><span class="dots" aria-hidden="true"></span></summary>
               <div class="choices">
-                <a id="file-page" data-i18n="researchPage"></a>
+                <a id="file-source" data-i18n="researchSource"></a>
                 <a id="file-data" data-i18n="roomDownloadData"></a>
                 <button id="archive" data-i18n="roomArchive"></button>
                 <button id="restore" data-i18n="roomRestore"></button>
@@ -125,6 +127,19 @@
           <button id="question-more" class="link" aria-expanded="false" aria-controls="question-text"></button>
         </div>
         <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
+        <form id="talk" class="card" hidden>
+          <h2 id="talk-title"></h2>
+          <div id="talk-log" aria-live="polite"></div>
+          <p id="talk-hint" class="hint"></p>
+          <textarea id="talk-text" rows="2" data-i18n-label="researchTalkBox"></textarea>
+          <div class="talk-end">
+            <label class="check"><input id="stops-each" type="checkbox" /><span data-i18n="researchStopsEach"></span></label>
+            <label id="more-topics" class="check"><span data-i18n="researchMoreTopics"></span><select id="more-count"></select></label>
+            <button id="talk-send" class="quiet" data-i18n="researchSend"></button>
+            <button id="talk-go" type="button"></button>
+          </div>
+        </form>
+        <nav id="contents" data-i18n-label="researchIndex" hidden></nav>
         <button id="fold-all" class="link" hidden></button>
         <div id="steps"></div>
       </section>

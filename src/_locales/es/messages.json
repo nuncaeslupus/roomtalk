@@ -514,14 +514,6 @@
   "researchSynthesis": {
     "message": "Conclusiones"
   },
-  "researchDocument": {
-    "message": "La investigación hasta ahora, versión $V$",
-    "placeholders": {
-      "v": {
-        "content": "$1"
-      }
-    }
-  },
   "researchPlanning": {
     "message": "Decidiendo los temas"
   },
@@ -539,17 +531,6 @@
       }
     }
   },
-  "researchMore": {
-    "message": "Investigar $N$ temas más",
-    "placeholders": {
-      "n": {
-        "content": "$1"
-      }
-    }
-  },
-  "researchPage": {
-    "message": "Descargar como página web (HTML)"
-  },
   "pauseLimitUntil": {
     "message": "Has llegado al límite de uso de $CHATBOT$. Roomtalk sigue solo el $WHEN$, si Chrome está abierto.",
     "placeholders": {
@@ -560,5 +541,113 @@
         "content": "$2"
       }
     }
+  },
+  "pauseTooLong": {
+    "message": "$C$ no ha aceptado el mensaje, que es muy largo. Continuar lo intenta otra vez. Si vuelve a fallar, usa otro chatbot como director.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "Tiene preguntas para ti"
+  },
+  "researchYourTurn": {
+    "message": "Esperándote"
+  },
+  "researchAsksFirst": {
+    "message": "Que me pregunte antes de empezar"
+  },
+  "researchStopsEach": {
+    "message": "Parar después de cada tema"
+  },
+  "researchLeadHint": {
+    "message": "El director lee toda la investigación en cada tema. Gemini sin plan de pago puede olvidar parte de una larga."
+  },
+  "researchReport": {
+    "message": "Informe"
+  },
+  "researchReportVersion": {
+    "message": "Versión $V$",
+    "placeholders": {
+      "v": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchStateDone": {
+    "message": "Hecho"
+  },
+  "researchStateNow": {
+    "message": "En curso"
+  },
+  "researchStateLeft": {
+    "message": "Pendiente"
+  },
+  "researchIndex": {
+    "message": "Contenido de la investigación"
+  },
+  "researchCheck": {
+    "message": "Correcciones"
+  },
+  "researchQuestions": {
+    "message": "Preguntas"
+  },
+  "researchDirections": {
+    "message": "Tus indicaciones"
+  },
+  "researchTalk": {
+    "message": "Habla con $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkBox": {
+    "message": "Tu mensaje"
+  },
+  "researchTalkHint": {
+    "message": "Pregunta por los resultados, corrígelos o propón temas. Lo que acordéis entra en la investigación al continuar, y también lo que escribas directamente en su chat."
+  },
+  "researchTalkBusy": {
+    "message": "Recibirá tu mensaje cuando termine la respuesta actual. Después la investigación te espera."
+  },
+  "researchTalkQuestions": {
+    "message": "Responde abajo, o directamente en su chat. También puedes empezar sin responder."
+  },
+  "researchYou": {
+    "message": "Tú"
+  },
+  "researchSend": {
+    "message": "Enviar"
+  },
+  "researchBegin": {
+    "message": "Empezar la investigación"
+  },
+  "researchGoOn": {
+    "message": "Continuar la investigación"
+  },
+  "researchMoreTopics": {
+    "message": "Temas más, como máximo"
+  },
+  "researchProblems": {
+    "message": "Las comprobaciones automáticas todavía encuentran esto:"
+  },
+  "researchUnread": {
+    "message": "No se ha podido releer el chat, así que puede faltar lo que escribiste allí."
+  },
+  "researchSource": {
+    "message": "Descargar para research-buddy (Markdown)"
+  },
+  "researchNoReport": {
+    "message": "El informe empieza cuando el plan esté listo."
+  },
+  "researchPending": {
+    "message": "Todavía no ha empezado."
+  },
+  "researchAnswerYou": {
+    "message": "Respuesta para ti"
   }
 }

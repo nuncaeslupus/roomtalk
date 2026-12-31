@@ -97,19 +97,19 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 
 **Research tool.** It carries the research-buddy method:
 
-1. Starts from an idea or an existing research-buddy file.
-2. Gives the lead what it needs for the topic and takes the brief from its answer.
+1. Starts from an idea. The lead can ask the user about it before planning the topics.
+2. Gives the lead the framework and the whole document, and takes the hypotheses, the brief and its own research from its answer.
 3. Sends the brief to the guests in new chats, and labels each answer with its source.
 4. Returns the answers in the lead's same chat and takes the changes for the new version.
-5. Checks the code, the version number and that nothing append-only was deleted. If a check fails, the room pauses and keeps the previous version.
-6. Saves the new version, stops if the user asked for it, and opens a fresh chat for the next topic.
+5. Checks the parts of each answer and the document, as research-buddy's validator does. What fails goes back to the lead twice at most; then the room stops and shows it to the user.
+6. Saves the new version with its complete report, stops if the user asked for it, and opens a fresh chat for the next topic.
 
-**How research is stored.** research-buddy keeps everything in one long file. Here a research is split into small files: goal and rules, an index with one line per finding, the queue, and one file per topic.
+**The user in a research.** They can talk with the lead at any time, in the room or in the chat itself; the research waits meanwhile. When it goes on, the lead writes in the document what they agreed. A switch, which can change at any time, makes it stop after each topic.
 
-- The lead always receives the goal, the rules, the index and the queue in full.
-- It asks for any other file by name with a line in its answer, and the extension sends it. This works on every chatbot, because it needs only text.
+**How research is stored.** The answers are the record, and the document is made from them each time: a source file of research-buddy, which its own tools accept, and its report as one web page. There is also one file per topic with everything that was said.
+
+- The lead always receives the whole document as one text, with a guide of what each section is for. Attached files would not help: chatbots do not choose well what to read of them.
 - Guests receive only the brief.
-- The extension can join the parts into one research-buddy file, so work moves both ways and the existing validator still applies.
 
 ### Limits it must respect
 
@@ -131,7 +131,6 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 - [ ] `basic_actions_added == 0` when Debate is built on top
 - [ ] Adding a chatbot changes only its own plugin folder, the plugin list and the extension's site permissions, judged by the diff
 - [ ] The joined files from five Research topics pass `research-buddy validate --prior`
-- [ ] `lead_message_growth <= 0.2` between topics 5 and 20 of one research, measured as the size of the first message to the lead
 - [ ] `unreviewed_permission_changes == 0`: a test pull request that adds a site or permission fails its checks
 - [ ] `sends_after_site_warning == 0` in a test page that shows one
 - [ ] `untranslated_visible_texts == 0` in English and Spanish, checked automatically
@@ -248,11 +247,15 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-39 | The texts of finished rooms that were read stay in the memory of the browser until it closes, never on its disk | agreed | 2026-12-31 |
 | D-40 | What Roomtalk adds to a question is in the language of the question, unless the user picks one in the settings | agreed | 2026-12-31 |
 | D-41 | Research keeps research-buddy's method and texts, which the user cannot change for now. The extension does the rest: names, versions, moving topics, history and checks that nothing is lost | agreed | 2026-12-31 |
-| D-42 | The lead gets the whole document in each topic, up to 60 000 characters; beyond that the oldest notes stay out and their findings stay in. Replaces the index with files on request, and with it the limit on how much the lead's message grows | agreed | 2026-12-31 |
+| D-42 | The lead gets the framework and the whole document in each topic, in one text that is never cut. Replaces the index with files on request, and with it the limit on how much the lead's message grows | agreed | 2026-12-31 |
 | D-43 | A room that meets a usage limit tries again by itself when the site says that it ends, or each hour if it does not say | agreed | 2026-12-31 |
 | D-44 | No skills of the chatbots: each one has its own system, the user would have to install them, and the method fits in one message | proposed | 2026-12-31 |
 | D-45 | A stopped research can go on, also on another computer through the storage, and a finished one can take more topics | proposed | 2026-12-31 |
-| D-46 | Reading and writing the files of research-buddy: not built yet | open | 2026-12-31 |
+| D-46 | The document of a research is a source file of research-buddy, with its report. Opening an existing one is not built yet | proposed | 2026-12-31 |
+| D-47 | The instructions of research-buddy keep their words. Only what Roomtalk does by itself is left out, and the steps of a session are split into messages | agreed | 2026-12-31 |
+| D-48 | The lead can ask before it starts, a research can stop after each topic, and the user can talk with the lead in the room or in its chat. What they say reaches the document when the research goes on | agreed | 2026-12-31 |
+| D-49 | Claude leads a research unless the user picks another chatbot | proposed | 2026-12-31 |
+| D-50 | If a research gets too long for a chatbot, Roomtalk will send the findings, rules and alternatives in full, and only the notes that the lead asks for by name | open | 2026-12-31 |
 
 ---
 

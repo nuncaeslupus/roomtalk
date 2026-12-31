@@ -24,6 +24,9 @@ export async function launch(
       chats.set(host + path, [...(chats.get(host + path) ?? []), ...messages]);
       return route.fulfill({ body: '' });
     }
+    // Each site has its own addresses for a chat; here all of them are /c/.
+    const known = /^\/(?:app|chat)\/(\w+)$/.exec(pathname)?.[1];
+    if (known) return route.fulfill({ status: 302, headers: { Location: `/c/${known}` } });
     // Like the real sites: a chat that they do not know becomes a new one.
     if (pathname.startsWith('/c/') && !chats.has(host + pathname)) return route.fulfill({ status: 302, headers: { Location: '/' } });
     const log = JSON.stringify(chats.get(host + pathname) ?? []).replaceAll('<', '\\u003c');
@@ -52,9 +55,10 @@ const add = (role, text) => { const p = document.createElement('div'); p.dataset
 for (const [role, text] of /*log*/[]) add(role, text);
 document.querySelector('button').onclick = () => {
   const question = box.value; box.value = '';
-  const [, room, turn] = question.match(/RT-(\\w{4})-(\\d+)-/);
+  const [, room, turn] = question.match(/RT-(\\w{4})-(\\d+)-/) ?? [];
   if (location.pathname.indexOf('/c/') < 0) history.pushState(null, '', '/c/' + Math.random().toString(36).slice(2));
-  const answer = answerTo(question, Number(turn), room);
+  // The user can also write here.
+  const answer = room ? answerTo(question, Number(turn), room) : 'Direct reply.';
   // Without an answer: the site says that the limit was reached.
   if (answer === null) {
     fetch('/log', { method: 'POST', keepalive: true, body: JSON.stringify({ path: location.pathname, messages: [['user', question]] }) });
@@ -65,11 +69,11 @@ document.querySelector('button').onclick = () => {
   const save = () => fetch('/log', { method: 'POST', keepalive: true, body: JSON.stringify({ path: location.pathname, messages: [['user', question], ['assistant', answer]] }) });
   if (!${savesLate}) save();
   add('user', question);
-  const parts = answer.split(/(?<=\\s)/);
+  const parts = answer.split(/(?<=\\s)/), step = Math.ceil(parts.length / 25);
   const p = add('assistant', '');
   document.body.dataset.state = 'writing';
   const timer = setInterval(() => {
-    p.textContent += parts.shift() ?? '';
+    p.textContent += parts.splice(0, step).join('');
     if (!parts.length) { clearInterval(timer); document.body.dataset.state = 'ready'; if (${savesLate}) save(); }
   }, 100);
 };
