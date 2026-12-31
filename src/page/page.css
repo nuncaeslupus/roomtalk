@@ -97,7 +97,9 @@ select:disabled { opacity: 0.45; cursor: default; }
 .row-more:hover { background: #3d6a59; }
 @media (hover: none) { .row-more { opacity: 1; } }
 #no-rooms { padding: 0 0.6rem; }
-#drive-notice { border: 1px solid var(--yellow); border-radius: 0.75rem; padding: 0.6rem 0.75rem; }
+#drive-notice { display: grid; gap: 0.5rem; border: 1px solid var(--yellow); border-radius: 0.75rem; padding: 0.75rem; line-height: 1.35; }
+#drive-notice-text { font-weight: 600; }
+#drive-notice-connect { min-height: 2.25rem; background: var(--yellow); color: var(--ink); }
 #show-settings { flex: none; box-sizing: border-box; min-height: 2.75rem; border-radius: 0.75rem; padding: 0.5rem 0.6rem; display: flex; align-items: center; color: inherit; text-decoration: none; font-weight: 600; }
 #drive-line { padding: 0 0.6rem; }
 #drive-line:has(#drive-short:empty) { display: none; }
@@ -180,6 +182,9 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 /* The balloon of an answer that is called by its letter. */
 .letter { position: relative; z-index: 0; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; color: var(--ink); font-size: 0.95em; font-weight: 800; line-height: 1; text-align: center; cursor: help; }
 .letter::before { content: ''; position: absolute; z-index: -1; inset: 0; background: var(--of); mask: url('icons/balloon.svg') center / contain no-repeat; }
+.authors { margin: 0 0 1rem; padding: 0 0 1rem; border-bottom: 1px solid #16241f26; list-style: none; display: grid; gap: 0.3rem; font-weight: 600; }
+.authors li { display: flex; align-items: center; gap: 0.6rem; }
+.authors .letter { cursor: default; }
 #tip { position: fixed; z-index: 9; translate: -50% -100%; padding: 0.25rem 0.65rem; border-radius: 0.5rem; background: var(--ink); color: var(--paper); font-size: 0.9rem; font-weight: 600; pointer-events: none; }
 #pause { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 #proposal { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }

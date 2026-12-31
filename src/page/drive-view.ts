@@ -23,7 +23,7 @@ async function drawState(): Promise<void> {
   const isFine = connected && !problem;
   byId('drive-notice').hidden = isFine;
   byId('drive-notice-text').textContent = t(connected ? text : 'driveOffShort');
-  byId('drive-notice-connect').textContent = t(connected ? 'driveConnect' : 'driveSaveThere');
+  byId('drive-notice-why').hidden = connected;
   byId('drive-notice-connect').hidden = connected && !needsConnecting(problem);
   byId('drive-short').textContent = isFine ? t(unsaved ? 'savingInDrive' : 'roomsInDrive') : '';
   byId('drive-intro').hidden = connected;

@@ -22,6 +22,7 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   expect(boxes[2]!.y).toBeLessThan(boxes[1]!.y);
   const letters = await home.locator('#steps article:not(.yellow) h2 .hint').allTextContents();
   expect(letters).toEqual([expect.stringMatching(/^Answer\sA \((ChatGPT|Gemini)\)$/), expect.stringMatching(/^Answer\sB \((ChatGPT|Gemini)\)$/)]);
+  await expect(home.locator('#steps .yellow .authors li')).toHaveCount(2);
   // The judge wrote only a letter: here its balloon tells whose answer it is.
   const second = await home.locator('#steps article').nth(1).locator('h2 .letter').getAttribute('data-tip');
   const named = home.locator('#steps .yellow .text .letter');
