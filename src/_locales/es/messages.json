@@ -460,9 +460,6 @@
       }
     }
   },
-  "roomWholeQuestion": {
-    "message": "Ver la pregunta completa"
-  },
   "answerLetter": {
     "message": "Respuesta $LETTER$",
     "placeholders": {
@@ -470,5 +467,11 @@
         "content": "$1"
       }
     }
+  },
+  "seeMore": {
+    "message": "Ver más"
+  },
+  "seeLess": {
+    "message": "Ver menos"
   }
 }

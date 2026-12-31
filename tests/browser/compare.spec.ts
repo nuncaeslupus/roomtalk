@@ -108,9 +108,13 @@ test('test_discussion_of_a_long_prompt_has_a_short_title_and_ends_with_a_conclus
   await home.locator('[name=terms]').check();
   await home.locator('.end button').click();
   await waitForStatus(home, 'done');
-  await expect(home.locator('#room-question')).toHaveText('Study of fruit for a small shop.');
-  await home.locator('#whole-question summary').click();
-  await expect(home.locator('#question-text')).toContainText('Look at the price');
+  await expect(home.locator('#room-question')).toHaveText('Study of fruit for a small shop…');
+  const height = async () => (await home.locator('#question-text').boundingBox())!.height;
+  const folded = await height();
+  await home.locator('#question-more').click();
+  expect(await height()).toBeGreaterThan(folded);
+  await home.locator('#question-more').click();
+  expect(await height()).toBe(folded);
   await expect(home.locator('#steps article')).toHaveCount(3);
   await expect(home.locator('#steps .yellow h2')).toContainText('Conclusion by Gemini');
   await context.close();

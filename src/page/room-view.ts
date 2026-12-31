@@ -60,7 +60,7 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   if (saved) byId('room-saved').textContent = t(saved);
   byId('room-question').textContent = titleOf(room.question);
   byId('whole-question').hidden = isWhole(room.question);
-  byId('question-text').textContent = room.question;
+  if (byId('question-text').textContent !== room.question) byId('question-text').textContent = room.question;
   byId('room-status').textContent = failed ? t('roomNotFetched') : `${toolName(room)} · ${shortStatus(room, held)}`;
   byId('room-hint').hidden = room.status !== 'running';
   const steps = byId('steps');
@@ -86,6 +86,14 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   }
 }
 
+/** Shows three lines of a long question, or all of it. */
+export function foldQuestion(fold: boolean): void {
+  const more = byId('question-more');
+  byId('question-text').classList.toggle('folded', fold);
+  more.setAttribute('aria-expanded', String(!fold));
+  more.textContent = t(fold ? 'seeMore' : 'seeLess');
+}
+
 export function setUpRoom(openId: () => string | null, close: () => void): void {
   const send = (order: 'stop' | 'continue' | 'archive' | 'restore' | 'delete'): void => {
     const id = openId();
@@ -102,6 +110,16 @@ export function setUpRoom(openId: () => string | null, close: () => void): void 
     }
     dialog.returnValue = '';
   });
+  const question = byId('question-text');
+  const isFolded = (): boolean => question.classList.contains('folded');
+  foldQuestion(true);
+  byId('question-more').addEventListener('click', () => foldQuestion(!isFolded()));
+  // The link is there only when something is hidden, which depends on the text and on the width of the page.
+  const showLink = (): void => {
+    if (isFolded()) byId('question-more').hidden = question.scrollHeight <= question.clientHeight;
+  };
+  new ResizeObserver(showLink).observe(question);
+  new MutationObserver(showLink).observe(question, { childList: true });
   byId('open-tab').addEventListener('click', () => {
     if (tabToOpen !== undefined) void chrome.tabs.update(tabToOpen, { active: true });
   });
