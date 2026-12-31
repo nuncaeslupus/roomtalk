@@ -6,7 +6,11 @@ chrome.action.onClicked.addListener(() => {
   void chrome.tabs.create({ url: chrome.runtime.getURL('page.html') });
 });
 
-chrome.runtime.onMessage.addListener((message: ChatEvent | RoomOrder, sender, reply) => {
+chrome.runtime.onMessage.addListener((message: ChatEvent | RoomOrder | { wait: number }, sender, reply) => {
+  if ('wait' in message) {
+    setTimeout(reply, Math.min(message.wait, 5_000));
+    return true;
+  }
   // Orders come only from our own page; chat pages can only report events.
   const fromPage = sender.url?.startsWith(chrome.runtime.getURL('')) ?? false;
   if ('order' in message) {

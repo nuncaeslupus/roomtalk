@@ -290,6 +290,8 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-72 | DeepSeek, Mistral and Grok join the other chatbots, so Roomtalk may also work in chat.deepseek.com, chat.mistral.ai and grok.com. Approved by the owner, who was told that Grok's policy forbids bots and scripts, DeepSeek's terms copying with robots, and Mistral's taking content out and having several accounts | agreed | 2026-12-31 |
 | D-81 | The user can remove a second opinion from a research while it runs, with an X on its box in the map: only in that topic or in the whole research, and bring it back there. What it was doing is dropped, an answer that is there stays, and the lead compares what there is. If the research was paused only for that chatbot, it goes on. The lead itself cannot be removed | agreed | 2026-12-31 |
 | D-82 | The map shows the mark from 1 to 5 that the lead gives to each second opinion. After 2 or less in two topics in a row the lead proposes to go on without it, and the user decides while the research goes on. After a no, only new marks count | agreed | 2026-12-31 |
+| D-83 | In every kind of room, an answer without our code has its page loaded again and read before the chatbot is asked for the code. Grok's page stopped in the middle of an answer that was complete in its chat | agreed | 2026-12-31 |
+| D-84 | While Roomtalk waits for an answer in a tab that nobody sees, the page gets its animation frames from Roomtalk, since Chrome gives none and the sites draw their answers with them. It uses a small script in the world of the page, with no new permission. The page still knows that it is hidden | agreed | 2026-12-31 |
 
 ---
 

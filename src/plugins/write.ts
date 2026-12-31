@@ -1,4 +1,4 @@
-const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+import { sleep } from '../shared/sleep.ts';
 
 /** Writes in the site's box as a person would, so that the site notices the change. */
 export async function writeAndSend(doc: Document, box: string, button: string, text: string): Promise<void> {

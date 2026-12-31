@@ -12,6 +12,7 @@ One or two questions were sent on each site from a new chat, with `execCommand('
 - DeepSeek writes until the buttons under the answer join its row. Reasoning and search stay as the user left them.
 - Mistral opens `/work`. Its stop button is known by its icon, since its label is translated. The
   buttons under an answer are there from the start, so they say nothing.
+- Grok draws its answer with animation frames, which a hidden tab does not get: with none, its page stayed at 110 of 1,583 characters with no stop button, and showed all with the first frames. Mistral does not need them.
 - Grok swaps its send button for one that stops. Its address can end in `?rid=`.
 
 Not seen: usage limits, warnings, human checks, the login pages of DeepSeek and Grok, and how the sites behave in a hidden tab.
