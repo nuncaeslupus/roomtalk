@@ -7,6 +7,7 @@ import type { RoomOrder } from '../shared/messages.ts';
 import { bubble, byId, element } from './dom.ts';
 import { roomLanguage } from './language.ts';
 
+const OFFERS_DEEP: boolean = false;
 const MAX_ROUNDS = 5;
 const TOPICS = [1, 3, 5, 8, 12];
 const USUAL_TOPICS = 5;
@@ -26,7 +27,7 @@ async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
     chatbots: isCompare ? chatbots : [first, ...chatbots.filter((id) => id !== first)],
     evaluator: tool !== 'research' && data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
     rounds: isCompare ? 1 : Number(data.get(tool === 'research' ? 'topics' : 'rounds')),
-    ...(tool === 'research' && { asksFirst: data.has('asks-first'), stopsEach: data.has('stops-each') }),
+    ...(tool === 'research' && { asksFirst: data.has('asks-first'), stopsEach: data.has('stops-each'), deep: data.has('deep') && first !== 'gemini' && chatbots.includes('gemini') }),
   };
 }
 
@@ -58,6 +59,8 @@ export function setUpForm(opened: (id: string) => void): void {
       select.replaceChildren(...chosen.map((id) => new Option(nameOf(id), id, false, id === before)));
     }
     byId('lead-hint').hidden = data.get('tool') !== 'research' || field('lead').value !== 'gemini';
+    // Not offered until its report was read once in the real site.
+    byId('deep').hidden = !OFFERS_DEEP || data.get('tool') !== 'research' || field('lead').value === 'gemini' || !chosen.includes('gemini');
     byId('form-problem').textContent = chosen.length < 2 ? t('roomMinimum') : '';
   };
   form.addEventListener('change', (event) => {

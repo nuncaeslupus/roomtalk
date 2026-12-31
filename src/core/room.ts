@@ -89,6 +89,8 @@ export interface Room {
   /** Only in a research: the lead can ask first, it stops after each topic, and what the user said. */
   asksFirst?: boolean;
   stopsEach?: boolean;
+  /** Gemini answers the brief with its Deep Research. */
+  deep?: boolean;
   says?: Said[];
   /** Said while it works: it goes to the lead as soon as nobody is answering. */
   asks?: string;
@@ -116,6 +118,7 @@ export interface RoomRequest {
   rounds: number;
   asksFirst?: boolean;
   stopsEach?: boolean;
+  deep?: boolean;
 }
 
 export function createRoom(request: RoomRequest): Room {
@@ -124,7 +127,7 @@ export function createRoom(request: RoomRequest): Room {
   return {
     version: 2, id: newRoomId(), ...rest,
     status: 'waiting', pauseReason: null, pauses: [], shapes: [],
-    limits: { rounds, minutes: request.tool === 'research' ? 60 : 30 }, usedMs: 0, runningSince: null,
+    limits: { rounds, minutes: request.deep ? 120 : request.tool === 'research' ? 60 : 30 }, usedMs: 0, runningSince: null,
     createdAt: now, updatedAt: now, archived: false, textAway: false, tabs: {}, steps: [],
   };
 }

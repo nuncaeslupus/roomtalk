@@ -18,6 +18,12 @@ export interface ChatbotPlugin {
   state(doc: Document): PageState;
   /** Replaces what is in the box, then sends it. */
   send(doc: Document, text: string): Promise<void>;
+  /** The site's own research mode. Without it, or when it can't be turned on, the message is an ordinary one. */
+  deep?: {
+    turnOn(doc: Document): Promise<void>;
+    /** Called while we wait: accepts the plan and opens the report. `none`: the last answer is an ordinary one. */
+    advance(doc: Document): 'none' | 'working' | 'report';
+  };
   read(doc: Document): Message[];
   stop(doc: Document): void;
 }

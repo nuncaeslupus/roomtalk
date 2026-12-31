@@ -8,7 +8,7 @@ import { allProblems, lastWork } from '../core/tools/research.ts';
 import { CHATBOTS, nameOf, type ChatbotId } from '../shared/chatbots.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import type { RoomOrder } from '../shared/messages.ts';
-import { awayIcon, bubble, byId, element, offerFile, redraw } from './dom.ts';
+import { awayIcon, bubble, byId, element, offerFile, redraw, typing } from './dom.ts';
 import { drawMarkdown, drawSafe } from './markdown.ts';
 import { isForUser } from './status.ts';
 
@@ -79,7 +79,7 @@ export function drawNow(room: Room): void {
       element('p', '', says),
       element('ol', 'flow', ...phases.map(({ name, state, tasks }) => element('li', `is-${state}`, element('strong', '', t(name)), ...tasks.map((task) => {
         const line = element('p', `is-${task.state}`, element('i', 'mark'), bubble(task.chatbot), nameOf(task.chatbot));
-        if (task.state === 'active') line.append(element('span', 'typing', element('i'), element('i'), element('i')));
+        if (task.state === 'active') line.append(typing());
         if (task.about) line.append(element('small', '', task.about));
         return line;
       })))),

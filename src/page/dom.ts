@@ -24,6 +24,9 @@ function shape(id: string, className: string): SVGSVGElement {
   return svg;
 }
 
+/** Three dots that move while somebody works. */
+export const typing = (): HTMLElement => element('span', 'typing', element('i'), element('i'), element('i'));
+
 const drawn = new WeakMap<HTMLElement, string>();
 
 /** Draws again only what changed, so the reader keeps the place, the selection and the focus. */
