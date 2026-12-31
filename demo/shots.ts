@@ -1,5 +1,5 @@
 // Photographs the real page for the video, with sample texts: pnpm build && node demo/shots.ts
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { chromium } from '@playwright/test';
@@ -8,6 +8,7 @@ import { compared, comparing, discussed, discussing, QUESTION, researched } from
 
 const out = 'demo/assets';
 mkdirSync(out, { recursive: true });
+copyFileSync('src/icons/logo.svg', `${out}/logo.svg`);
 const extension = resolve('dist');
 const context = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'roomtalk-')), {
   channel: 'chromium', locale: 'en-US', viewport: { width: 1280, height: 1500 }, deviceScaleFactor: 2, reducedMotion: 'reduce',
@@ -56,7 +57,7 @@ while (done.steps.at(-1)!.authors!.join() !== 'chatgpt,gemini,claude') done = co
 for (const answers of [0, 1, 2, 3]) await show(`compare-${answers}`, comparing(done, answers));
 await show('compare-done', done);
 const talk = discussed();
-for (const messages of [0, 1, 2, 3, 4]) await show(`discuss-${messages}`, discussing(talk, messages));
+for (const messages of [1, 2, 3]) await show(`discuss-${messages}`, discussing(talk, messages));
 await show('discuss-done', talk);
 // Wider, for the whole map of the steps.
 await page.setViewportSize({ width: 1560, height: 1500 });
