@@ -2,7 +2,7 @@ import { summarize } from '../core/summary.ts';
 import { heldChatbots } from '../core/held.ts';
 import { isActive, type Room } from '../core/room.ts';
 import { DAY_MAX, GAP_MS } from '#pace';
-import { usedToday } from '../core/pace.ts';
+import { skipsLimits, usedToday } from '../core/pace.ts';
 import { loadRooms, loadWarned } from '../core/store.ts';
 import { nameOf } from '../core/export.ts';
 import { roomTitle } from '../core/title.ts';
@@ -105,6 +105,7 @@ async function refresh(): Promise<void> {
   byId('search').hidden = rooms.length === 0;
   byId('archived-tool').hidden = !archived && !rooms.some((room) => room.archived);
   offerFile('file-summary', 'roomtalk-summary.json', JSON.stringify(summarize(rooms), null, 2));
+  byId<HTMLInputElement>('skip-limits').checked = await skipsLimits();
   const used = await usedToday();
   byId('used-today').textContent = t('carefulUsed', CHATBOTS.map(({ id, name }) => `${name} ${used[id] ?? 0}`).join(' · '));
   if (current) await drawRoom(current, held);
@@ -124,6 +125,9 @@ function setUpRowMenu(): void {
 }
 
 export function setUpRooms(): void {
+  byId('skip-limits').addEventListener('change', (event) => {
+    void chrome.runtime.sendMessage({ order: 'skip-limits', on: (event.target as HTMLInputElement).checked } satisfies RoomOrder);
+  });
   byId('careful-gap').textContent = t('carefulGap', String(GAP_MS / 1000));
   byId('careful-day').textContent = t('carefulDay', String(DAY_MAX));
   const askAgain = (): void => {

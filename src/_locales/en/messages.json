@@ -665,10 +665,10 @@
     "message": "How Roomtalk uses your accounts"
   },
   "carefulWhat": {
-    "message": "Roomtalk does by itself what you could do by hand: copy a question or an answer from one chat and paste it into another. It is made for occasional personal use, so it has limits that cannot be changed:"
+    "message": "Roomtalk only skips the tedious part: changing tabs, copying and pasting between chats. It is almost like doing it by hand, with your own accounts and in your own browser. It is not made for bulk use or for scripts, so it has limits by design:"
   },
   "carefulOne": {
-    "message": "Only one room sends at a time. The others wait."
+    "message": "Each chatbot answers one room at a time. Other rooms wait for it, and go on with the rest."
   },
   "carefulGap": {
     "message": "At least $N$ seconds between two messages to the same chatbot.",
@@ -690,7 +690,7 @@
     "message": "If a site shows a usage limit, a human check or a warning, Roomtalk stops. It never tries to get around them, and it does not pretend to be a person."
   },
   "carefulWhy": {
-    "message": "The limits are there by design: they keep the use casual and avoid loading the sites."
+    "message": "They keep the use casual and avoid loading the sites."
   },
   "carefulRisk": {
     "message": "Even so, the terms of some sites do not allow automatic use, also when it is light. They can limit or close an account, and for Gemini that may be your whole Google account. Use accounts that you could do without. If one is blocked, its site has a way to appeal."
@@ -705,5 +705,11 @@
   },
   "carefulMore": {
     "message": "How Roomtalk uses your accounts"
+  },
+  "carefulSkip": {
+    "message": "Skip the pause and the maximum of the day, at my own risk"
+  },
+  "carefulSee": {
+    "message": "See the limits"
   }
 }

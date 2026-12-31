@@ -5,6 +5,11 @@ import type { ChatbotId } from '../shared/chatbots.ts';
 const KEY = 'sent';
 const DAY_MS = 24 * 60 * 60_000;
 
+const SKIP_KEY = 'skipLimits';
+
+export const skipsLimits = async (): Promise<boolean> => (await chrome.storage.local.get(SKIP_KEY))[SKIP_KEY] === true;
+export const setSkip = (on: boolean): Promise<void> => chrome.storage.local.set({ [SKIP_KEY]: on });
+
 export type Sent = Partial<Record<ChatbotId, number[]>>;
 
 /** `wait`: a moment. A number: when the limit of the day lets the next message go. */
@@ -21,7 +26,7 @@ export async function takeTurn(chatbot: ChatbotId): Promise<'go' | 'wait' | numb
   const now = Date.now();
   const sent = await load();
   const times = (sent[chatbot] ?? []).filter((time) => time > now - DAY_MS);
-  const pace = paceOf(times, now);
+  const pace = (await skipsLimits()) ? 'go' : paceOf(times, now);
   if (pace === 'go') await chrome.storage.local.set({ [KEY]: { ...sent, [chatbot]: [...times, now] } });
   return pace;
 }

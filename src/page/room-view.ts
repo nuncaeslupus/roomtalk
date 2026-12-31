@@ -168,6 +168,8 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
 
   byId('pause').hidden = room.status !== 'paused' || isForUser(room);
   byId('pause-text').textContent = explainPause(room);
+  byId('see-limits').hidden = room.pauseReason !== 'day-limit';
+  byId('continue').hidden = room.pauseReason === 'day-limit';
   const step = problemStep(room);
   byId('open-tab').hidden = !step || room.tabs[step.chat] === undefined || room.pauseReason === 'closed';
   if (step) byId('open-tab').textContent = t('openTab', nameOf(step.chatbot));
