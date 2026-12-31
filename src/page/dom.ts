@@ -1,15 +1,26 @@
+import type { ToolId } from '../core/room.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 
 export const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
 /** The balloon of a chatbot, in its color. */
 export function bubble(id: ChatbotId): SVGSVGElement {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('class', 'bubble');
-  svg.setAttribute('aria-hidden', 'true');
+  const svg = shape('bubble', 'bubble');
   svg.style.color = CHATBOTS.find((item) => item.id === id)!.color;
+  return svg;
+}
+
+export const toolIcon = (tool: ToolId): SVGSVGElement => shape(`tool-${tool}`, 'icon');
+
+export const awayIcon = (): SVGSVGElement => shape('away', 'icon');
+
+/** One of the drawings at the start of the page. */
+function shape(id: string, className: string): SVGSVGElement {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', className);
+  svg.setAttribute('aria-hidden', 'true');
   svg.append(document.createElementNS('http://www.w3.org/2000/svg', 'use'));
-  svg.firstElementChild!.setAttribute('href', '#bubble');
+  svg.firstElementChild!.setAttribute('href', `#${id}`);
   return svg;
 }
 

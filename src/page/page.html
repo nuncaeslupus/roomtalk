@@ -14,6 +14,12 @@
         <circle cx="37" cy="44" r="6" fill="#16241f" /><circle cx="63" cy="44" r="6" fill="#16241f" />
         <path d="M36 60q14 12 28 0" fill="none" stroke="#16241f" stroke-width="5" stroke-linecap="round" />
       </symbol>
+      <symbol id="tool-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2" /><rect x="13.5" y="4" width="7.5" height="16" rx="2" /></symbol>
+      <symbol id="tool-conversation" viewBox="0 0 24 24"><path d="M15 11.5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9.5l3.5-3zM9 15v1.5a2 2 0 0 0 2 2h7.5l3.5 3V11a2 2 0 0 0-1.5-1.9" /></symbol>
+      <symbol id="tool-research" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" /><path d="M15.7 15.7 21 21" /></symbol>
+      <symbol id="gear" viewBox="0 0 24 24"><path d="M18.8 10.4L21.5 10.5L21.5 13.5L18.8 13.6L17.9 15.7L19.8 17.6L17.6 19.8L15.7 17.9L13.6 18.8L13.5 21.5L10.5 21.5L10.4 18.8L8.3 17.9L6.4 19.8L4.2 17.6L6.1 15.7L5.2 13.6L2.5 13.5L2.5 10.5L5.2 10.4L6.1 8.3L4.2 6.4L6.4 4.2L8.3 6.1L10.4 5.2L10.5 2.5L13.5 2.5L13.6 5.2L15.7 6.1L17.6 4.2L19.8 6.4L17.9 8.3z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="drive" viewBox="0 0 24 24"><path d="M8.5 3.500h7l6 10.5-3.5 6H6l-3.5-6zM8.5 3.5 15 14.500M15.5 3.5 6 20M2.8 14.500h18.4" /></symbol>
+      <symbol id="away" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></symbol>
     </svg>
 
     <nav id="side">
@@ -24,12 +30,12 @@
       <div id="room-list"></div>
       <label id="archived-tool" class="check hint"><input id="show-archived" type="checkbox" /><span data-i18n="listArchived"></span></label>
       <div id="drive-notice" hidden>
-        <p id="drive-notice-text" role="status"></p>
+        <p class="with-icon"><svg class="icon" aria-hidden="true"><use href="#drive" /></svg><span id="drive-notice-text" role="status"></span></p>
         <button id="drive-notice-connect" class="link" data-i18n="driveSaveThere"></button>
         <p class="drive-error" role="alert" hidden></p>
       </div>
-      <p id="drive-short" class="hint"></p>
-      <a id="show-settings" href="#settings" data-i18n="tabSettings"></a>
+      <p id="drive-line" class="hint with-icon"><svg class="icon" aria-hidden="true"><use href="#drive" /></svg><span id="drive-short"></span></p>
+      <a id="show-settings" class="with-icon" href="#settings"><svg class="icon" aria-hidden="true"><use href="#gear" /></svg><span data-i18n="tabSettings"></span></a>
     </nav>
     <div id="side-edge" role="separator" aria-orientation="vertical" tabindex="0" data-i18n-label="sideWidth"></div>
 
@@ -53,11 +59,11 @@
             <legend data-i18n="toolTitle"></legend>
             <div class="tools">
             <label><input class="unseen" name="tool" type="radio" value="compare" checked />
-              <strong data-i18n="toolCompare"></strong><span data-i18n="toolCompareHint"></span></label>
+              <svg class="icon" aria-hidden="true"><use href="#tool-compare" /></svg><strong data-i18n="toolCompare"></strong><span data-i18n="toolCompareHint"></span></label>
             <label><input class="unseen" name="tool" type="radio" value="conversation" />
-              <strong data-i18n="toolConversation"></strong><span data-i18n="toolConversationHint"></span></label>
+              <svg class="icon" aria-hidden="true"><use href="#tool-conversation" /></svg><strong data-i18n="toolConversation"></strong><span data-i18n="toolConversationHint"></span></label>
             <label class="later"><input class="unseen" name="tool" type="radio" value="research" disabled />
-              <strong data-i18n="toolResearch"></strong><span data-i18n="toolResearchHint"></span></label>
+              <svg class="icon" aria-hidden="true"><use href="#tool-research" /></svg><strong data-i18n="toolResearch"></strong><span data-i18n="toolResearchHint"></span></label>
             </div>
           </fieldset>
           <div class="halves">
@@ -122,7 +128,7 @@
       <section id="settings" hidden>
         <h1 data-i18n="tabSettings"></h1>
         <section class="card">
-          <h2 data-i18n="driveTitle"></h2>
+          <h2 class="with-icon"><svg class="icon" aria-hidden="true"><use href="#drive" /></svg><span data-i18n="driveTitle"></span></h2>
           <p id="drive-state" role="status"></p>
           <p id="drive-intro" data-i18n="driveIntro"></p>
           <div class="buttons">
@@ -135,7 +141,7 @@
         <section class="card">
           <h2 data-i18n="roomLanguage"></h2>
           <p data-i18n="roomLanguageHint"></p>
-          <select id="language" data-i18n-label="roomLanguage"><option value="en" lang="en"></option><option value="es" lang="es"></option></select>
+          <select id="language" data-i18n-label="roomLanguage"><option value="question"></option><option value="en" lang="en"></option><option value="es" lang="es"></option></select>
         </section>
         <section class="card">
           <h2 data-i18n="helpTitle"></h2>
@@ -149,7 +155,10 @@
               <li data-i18n="checkSends"></li>
             </ul>
             <p data-i18n="checkTerms"></p>
-            <button id="start" data-i18n="checkStart"></button>
+            <div class="buttons">
+              <select id="check-site" data-i18n-label="chatbotsTitle"></select>
+              <button id="start" data-i18n="checkStart"></button>
+            </div>
             <ol id="progress" aria-live="polite"></ol>
             <section id="result" hidden>
               <h2 data-i18n="resultTitle"></h2>

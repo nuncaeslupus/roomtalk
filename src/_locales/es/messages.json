@@ -12,16 +12,16 @@
     "message": "Comprobar las páginas de los chatbots"
   },
   "checkIntro": {
-    "message": "Úsalo cuando Roomtalk no reconozca una página de ChatGPT o Gemini. Envía una pregunta de prueba a cada uno, mira cómo cambia la página y crea un archivo que ayuda a arreglar Roomtalk. Tarda unos dos minutos."
+    "message": "Úsalo cuando Roomtalk no reconozca la página de un chatbot. Envía una pregunta de prueba, mira cómo cambia la página y crea un archivo que ayuda a arreglar Roomtalk. Tarda alrededor de un minuto."
   },
   "checkLogin": {
-    "message": "Antes, inicia sesión en ChatGPT y Gemini en este navegador."
+    "message": "Antes, inicia sesión en ese chatbot en este navegador."
   },
   "checkSends": {
-    "message": "Cada chat se abre en una pestaña al lado de esta y se cierra al terminar."
+    "message": "El chat se abre en una pestaña al lado de esta y se cierra al terminar."
   },
   "checkTerms": {
-    "message": "Las condiciones de estos sitios pueden restringir el uso automático, y una cuenta podría quedar limitada o bloqueada. Al pulsar el botón aceptas ese riesgo para estos dos mensajes."
+    "message": "Las condiciones de estos sitios pueden restringir el uso automático, y una cuenta podría quedar limitada o bloqueada. Al pulsar el botón aceptas ese riesgo para este mensaje."
   },
   "checkStart": {
     "message": "Empezar la comprobación"
@@ -489,5 +489,8 @@
   },
   "sideWidth": {
     "message": "Ancho del panel lateral"
+  },
+  "languageOfQuestion": {
+    "message": "Idioma de la pregunta"
   }
 }

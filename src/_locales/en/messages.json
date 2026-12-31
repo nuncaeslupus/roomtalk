@@ -12,16 +12,16 @@
     "message": "Check the pages of the chatbots"
   },
   "checkIntro": {
-    "message": "Use it when Roomtalk does not recognise a page of ChatGPT or Gemini. It sends a test question to each one, looks at how the page changes, and makes a file that helps to fix Roomtalk. It takes about two minutes."
+    "message": "Use it when Roomtalk does not recognise the page of a chatbot. It sends one test question, looks at how the page changes, and makes a file that helps to fix Roomtalk. It takes about a minute."
   },
   "checkLogin": {
-    "message": "Log in to ChatGPT and Gemini in this browser first."
+    "message": "Log in to that chatbot in this browser first."
   },
   "checkSends": {
-    "message": "Each chat opens in a tab next to this one, and closes when it finishes."
+    "message": "The chat opens in a tab next to this one, and closes when it finishes."
   },
   "checkTerms": {
-    "message": "The terms of these sites may restrict automatic use, and an account could be limited or blocked. By pressing start you accept that risk for these two messages."
+    "message": "The terms of these sites may restrict automatic use, and an account could be limited or blocked. By pressing start you accept that risk for this message."
   },
   "checkStart": {
     "message": "Start the check"
@@ -231,7 +231,7 @@
     "message": "Discuss"
   },
   "toolConversationHint": {
-    "message": "They reply to each other"
+    "message": "They reply in turns"
   },
   "roomEvaluator": {
     "message": "Judge the best answer with"
@@ -489,5 +489,8 @@
   },
   "sideWidth": {
     "message": "Width of the side panel"
+  },
+  "languageOfQuestion": {
+    "message": "Language of the question"
   }
 }

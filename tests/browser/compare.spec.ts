@@ -190,3 +190,40 @@ test('test_many_rooms_leave_the_settings_in_sight_and_the_side_can_be_wider', as
   expect((await home.locator('#side').boundingBox())!.width).toBe(560);
   await context.close();
 });
+
+test('test_three_chatbots_share_the_row_and_the_choice_is_remembered', async () => {
+  const { context, home } = await launch('dist-pretend', chatPage(GOOD));
+  await home.locator('[name=question]').fill('Which fruit is best?');
+  await expect(home.locator('[name=chatbot][value=claude]')).not.toBeChecked();
+  // The options of a tool never move what is above them.
+  const top = async () => (await home.locator('[name=question]').boundingBox())!.y;
+  const before = await top();
+  await home.locator('.tools label', { hasText: 'Discuss' }).click();
+  expect(await top()).toBe(before);
+  await home.setViewportSize({ width: 1600, height: 900 });
+  await home.locator('.tools label', { hasText: 'Compare' }).click();
+  await home.locator('[name=chatbot][value=claude]').check();
+  await home.locator('[name=terms]').check();
+  await home.locator('.end button').click();
+  await waitForStatus(home, 'done');
+  await expect(home.locator('#steps article')).toHaveCount(4);
+  const tops = await home.locator('#steps article:not(.yellow)').evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().top));
+  expect(new Set(tops).size).toBe(1);
+  await home.reload();
+  await expect(home.locator('[name=chatbot][value=claude]')).toBeChecked();
+  await context.close();
+});
+
+test('test_messages_are_in_the_language_of_the_question', async () => {
+  const { context, home } = await launch('dist-pretend', chatPage(GOOD));
+  await home.locator('[name=terms]').check();
+  for (const question of ['Dime cual es la mejor fruta para el desayuno de los hijos', 'Tell me which fruit is the best for the breakfast of a child']) {
+    await home.locator('#new').click();
+    await home.locator('[name=question]').fill(question);
+    await home.locator('.end button').click();
+    await expect(home.locator('#room-question')).toHaveText(question);
+  }
+  const rooms = (await readRooms(home)).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  expect(rooms.map((room) => room.language)).toEqual(['es', 'en']);
+  await context.close();
+});

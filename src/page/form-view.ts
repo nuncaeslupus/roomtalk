@@ -8,6 +8,8 @@ import { bubble, byId, element } from './dom.ts';
 import { roomLanguage } from './language.ts';
 
 const MAX_ROUNDS = 5;
+/** The chatbots of the last room. */
+const CHOSEN_KEY = 'chatbots';
 
 async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
   const data = new FormData(form);
@@ -18,7 +20,7 @@ async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
   return {
     tool,
     question: String(data.get('question')).trim(),
-    language: await roomLanguage(),
+    language: await roomLanguage(String(data.get('question'))),
     chatbots: isCompare ? chatbots : [first, ...chatbots.filter((id) => id !== first)],
     evaluator: data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
     rounds: isCompare ? 1 : Number(data.get('rounds')),
@@ -30,9 +32,10 @@ export function setUpForm(opened: (id: string) => void): void {
   const field = <T extends HTMLElement = HTMLSelectElement>(name: string): T => form.elements.namedItem(name) as unknown as T;
   const question = field<HTMLTextAreaElement>('question');
   const terms = field<HTMLInputElement>('terms');
+  const before = localStorage.getItem(CHOSEN_KEY)?.split(',') ?? ['chatgpt', 'gemini'];
   for (const { id } of PLUGINS) {
     const box = element('input');
-    Object.assign(box, { type: 'checkbox', name: 'chatbot', value: id, checked: true });
+    Object.assign(box, { type: 'checkbox', name: 'chatbot', value: id, checked: before.includes(id) });
     byId('chatbots').append(element('label', 'check', box, bubble(id), nameOf(id)));
     field('evaluator').add(new Option(nameOf(id), id));
   }
@@ -84,6 +87,7 @@ export function setUpForm(opened: (id: string) => void): void {
       return mark(terms, 'form-problem', t('termsMissing'));
     }
     void readRequest(form).then(async (request) => {
+      localStorage.setItem(CHOSEN_KEY, request.chatbots.join());
       question.value = '';
       byId('terms').hidden = true;
       await chrome.storage.local.set({ termsAccepted: true });

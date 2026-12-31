@@ -24,10 +24,11 @@ window.byHand = send;
 document.querySelector('button')?.addEventListener('click', send);
 </script>`;
 
-test('test_site_check_records_both_sites_without_private_text', async () => {
+test('test_site_check_records_the_site_without_private_text', async () => {
   const { context, home: page } = await launch('dist', chatPage(true));
   await page.locator('#show-settings').click();
   await page.locator('#check > summary').click();
+  await page.locator('#check-site').selectOption('claude');
   await page.locator('#start').click();
   await expect(page.locator('#result')).toBeVisible({ timeout: 80_000 });
 
@@ -36,12 +37,12 @@ test('test_site_check_records_both_sites_without_private_text', async () => {
   const text = readFileSync(await (await waiting).path(), 'utf8');
   const report = JSON.parse(text);
 
-  expect(report.sites.map((site: { id: string; error: unknown }) => [site.id, site.error])).toEqual([['chatgpt', null], ['gemini', null]]);
+  expect(report.sites.map((site: { id: string; error: unknown }) => [site.id, site.error])).toEqual([['claude', null]]);
   for (const site of report.sites) {
     expect(Object.keys(site.pages)).toEqual(['before', 'typed', 'writing', 'finished']);
     expect(site.pages.writing).toContain('aria-busy="true"');
     expect(site.pages.finished).toContain('RT-test-1-done');
-    expect(site.sendButton).toBe('[data-testid="send-button"]');
+    expect(site.sendButton).toBe('button[data-testid="send-button"]');
   }
   // Its tabs stay behind and close at the end.
   expect(context.pages().filter((item) => item.url().startsWith('https:'))).toHaveLength(0);
