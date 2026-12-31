@@ -8,7 +8,7 @@ import { sourceOf } from '../core/research/source.ts';
 import { isActive, isAnswered, type ResearchPart, type Room, type Step } from '../core/room.ts';
 import { allProblems, lastWork } from '../core/tools/research.ts';
 import { CHATBOTS, nameOf } from '../shared/chatbots.ts';
-import { t, type MessageKey } from '../shared/i18n.ts';
+import { languageTag, t, type MessageKey } from '../shared/i18n.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { awayIcon, bubble, byId, element, redraw } from './dom.ts';
 import { makeFoldable, stateLine } from './fold.ts';
@@ -88,7 +88,7 @@ function drawReport(room: Room, { known, parts, key }: Made): void {
   }
   const last = room.steps.findLast((step) => step.answer !== null && step.part !== 'chat' && step.part !== 'opinion' && step.part !== 'study' && step.part !== 'brief');
   const { number, day } = { number: known.findings.length, day: new Date(last?.endedAt ?? room.updatedAt) };
-  const when = new Intl.DateTimeFormat(chrome.i18n.getUILanguage(), { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(day);
+  const when = new Intl.DateTimeFormat(languageTag(), { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(day);
   const isFinal = room.status === 'done';
   redraw(byId('report-about'), [room.id, known.version, when, isFinal], () => [
     element('p', '', element('strong', '', t(isFinal ? 'reportFinalAbout' : number ? 'reportHas' : 'reportEmpty', String(number), String(number + Math.min(known.queue.length, Math.max(0, room.limits.rounds - number)))))),
@@ -239,7 +239,7 @@ function drawProposal(room: Room, known: Research): void {
   byId('proposal').hidden = !proposal;
   if (!proposal) return;
   const { chatbot, marks } = proposal;
-  const text = new Intl.ListFormat(chrome.i18n.getUILanguage()).format(marks.map((mark) => `${mark.toLocaleString(chrome.i18n.getUILanguage())}/5`));
+  const text = new Intl.ListFormat(languageTag()).format(marks.map((mark) => `${mark.toLocaleString(languageTag())}/5`));
   const isGoingOn = room.status === 'running' || room.status === 'waiting';
   redraw(byId('proposal'), [room.id, proposal, isGoingOn], () => {
     const decide = (change: GuestChange['change'], label: string, className: string): HTMLElement => {

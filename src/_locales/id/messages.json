@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "Chatbot AI saling berbicara di ruang yang Anda kendalikan."
+  },
+  "openRoomtalk": {
+    "message": "Buka Roomtalk"
+  },
+  "checkTitle": {
+    "message": "Periksa halaman chatbot"
+  },
+  "checkIntro": {
+    "message": "Gunakan ini saat Roomtalk tidak mengenali halaman suatu chatbot. Roomtalk mengirim satu pertanyaan uji, melihat bagaimana halaman berubah, dan membuat file yang membantu memperbaiki Roomtalk. Butuh sekitar satu menit."
+  },
+  "checkLogin": {
+    "message": "Masuk dulu ke chatbot itu di browser ini."
+  },
+  "checkSends": {
+    "message": "Chat terbuka di tab di sebelah tab ini, dan tertutup setelah selesai."
+  },
+  "checkTerms": {
+    "message": "Ketentuan situs-situs ini bisa membatasi pemakaian otomatis, dan akun bisa dibatasi atau diblokir. Dengan menekan mulai, Anda menerima risiko itu untuk pesan ini."
+  },
+  "checkStart": {
+    "message": "Mulai pemeriksaan"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: membuka chat baru",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: menulis pertanyaan",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: saya tidak bisa mengirim pertanyaan. Silakan kirim sendiri di tab yang sekarang terbuka. Jika kotaknya kosong, tulis apa saja yang memuat RT-test-1-done.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: menunggu jawaban",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: selesai",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: tidak bisa diselesaikan. File tetap membantu.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "File sudah siap"
+  },
+  "resultMasked": {
+    "message": "Isinya struktur halaman. Setiap kata diganti dengan x, kecuali kata-kata pertanyaan uji, dan alamat chat dihapus. Chat lama dan nama Anda tidak ada di dalamnya."
+  },
+  "resultDownload": {
+    "message": "Unduh file"
+  },
+  "roomTitle": {
+    "message": "Ruang baru"
+  },
+  "roomQuestion": {
+    "message": "Tulis pertanyaan Anda di sini"
+  },
+  "roomFirst": {
+    "message": "Yang memulai"
+  },
+  "roomLanguage": {
+    "message": "Bahasa pesan"
+  },
+  "roomTerms": {
+    "message": "Saya mengerti bahwa ketentuan situs-situs ini bisa membatasi pemakaian otomatis, dan bahwa akun bisa dibatasi atau diblokir."
+  },
+  "noticeTitle": {
+    "message": "Roomtalk hanya menghemat Anda dari menyalin dan menempel berulang kali"
+  },
+  "noticeWhat": {
+    "message": "Roomtalk tidak dibuat untuk mengotomatiskan pekerjaan besar atau menghabiskan banyak token."
+  },
+  "noticeLimits": {
+    "message": "Roomtalk punya batasnya sendiri agar paket Anda tidak disalahgunakan: $GAP$ detik antarpesan dan $MAX$ pesan dalam 24 jam untuk setiap chatbot.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "Anda mematikan jeda dan batas hariannya di Setelan, dengan risiko Anda sendiri."
+  },
+  "noticeRisk": {
+    "message": "Bahkan dengan pemakaian ringan, situs bisa membatasi atau menutup akun Anda."
+  },
+  "roomStart": {
+    "message": "Mulai"
+  },
+  "roomStop": {
+    "message": "Hentikan"
+  },
+  "roomContinue": {
+    "message": "Lanjutkan"
+  },
+  "roomVisible": {
+    "message": "Roomtalk berbicara dengan chatbot di tab lain di jendela ini. Biarkan terbuka: tab akan tertutup sendiri di akhir."
+  },
+  "roomRunning": {
+    "message": "Bekerja"
+  },
+  "roomDone": {
+    "message": "Selesai"
+  },
+  "roomStopped": {
+    "message": "Dihentikan"
+  },
+  "stepWaiting": {
+    "message": "Menjawab"
+  },
+  "pauseLogin": {
+    "message": "Silakan masuk ke $CHATBOT$, lalu lanjutkan.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "Anda mencapai batas penggunaan $CHATBOT$. Lanjutkan setelah batasnya direset.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ ingin memastikan bahwa Anda manusia. Jawab di tabnya, lalu lanjutkan.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ menampilkan peringatan. Baca di tabnya sebelum memutuskan untuk melanjutkan.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk tidak mengenali halaman $CHATBOT$. Lihat tabnya, lalu lanjutkan.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "Terlalu lama. Yang terakhir adalah $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "Jawaban $CHATBOT$ mungkin tidak lengkap, jadi tidak diteruskan. \"Lihat lagi\" memuat ulang tabnya. Anda juga bisa memakainya apa adanya.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ mengatakan tidak bisa menjawab. Lanjutkan akan meneruskan tanpanya.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "Tab $CHATBOT$ ditutup. Lanjutkan akan membuka chat lagi.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "Unduh laporan ruang"
+  },
+  "resultShow": {
+    "message": "Lihat isinya"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk membuat foldernya sendiri di Drive Anda, dan Anda bisa memindahkan atau mengganti namanya. Roomtalk tidak bisa melihat file Anda yang lain."
+  },
+  "driveCancelled": {
+    "message": "Google tidak memberi akses. Anda bisa mencoba lagi."
+  },
+  "driveChoose": {
+    "message": "Gunakan folder saya yang lain"
+  },
+  "toolTitle": {
+    "message": "Apa yang mereka lakukan"
+  },
+  "toolCompare": {
+    "message": "Bandingkan"
+  },
+  "toolCompareHint": {
+    "message": "Jawaban berdampingan"
+  },
+  "toolConversation": {
+    "message": "Diskusikan"
+  },
+  "toolConversationHint": {
+    "message": "Mereka menjawab bergiliran"
+  },
+  "roomEvaluator": {
+    "message": "Nilai jawaban terbaik dengan"
+  },
+  "roomRounds": {
+    "message": "Putaran maksimal"
+  },
+  "evaluatorTitle": {
+    "message": "Dinilai oleh $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "Cari ruang Anda"
+  },
+  "listArchived": {
+    "message": "Tampilkan juga yang diarsipkan"
+  },
+  "listEmpty": {
+    "message": "Tidak ada ruang di sini."
+  },
+  "roomWaiting": {
+    "message": "Menunggu giliran"
+  },
+  "roomPaused": {
+    "message": "Dijeda"
+  },
+  "roomArchive": {
+    "message": "Arsipkan"
+  },
+  "roomRestore": {
+    "message": "Keluarkan dari arsip"
+  },
+  "roomDelete": {
+    "message": "Hapus"
+  },
+  "deleteTitle": {
+    "message": "Hapus ruang ini?"
+  },
+  "deleteText": {
+    "message": "Ruang dihapus dari Roomtalk, dan foldernya masuk ke sampah Drive Anda jika disimpan di sana. Chat tetap ada di situs chatbot. Jika Anda membagikannya, tautannya berhenti berfungsi."
+  },
+  "deleteYes": {
+    "message": "Hapus"
+  },
+  "deleteNo": {
+    "message": "Simpan"
+  },
+  "stepNoAnswer": {
+    "message": "Belum ada jawaban"
+  },
+  "pauseUnsure": {
+    "message": "Chrome tertutup saat pesan sedang dikirim ke $CHATBOT$. Jika Anda tidak melihatnya di chat Anda di sana, Lanjutkan akan mengirimnya di chat baru.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ menampilkan peringatan, jadi tidak ada ruang yang mengirim ke sana. Baca dulu peringatan di situsnya.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "Gunakan $CHATBOT$ lagi",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Hubungkan ke Google Drive"
+  },
+  "driveDisconnect": {
+    "message": "Putuskan"
+  },
+  "driveOff": {
+    "message": "Tidak terhubung: ruang hanya ada di browser ini."
+  },
+  "driveOnChosen": {
+    "message": "Terhubung. Ruang disimpan di folder yang Anda pilih."
+  },
+  "driveOnOwn": {
+    "message": "Terhubung. Ruang disimpan di folder Roomtalk."
+  },
+  "driveSignIn": {
+    "message": "Google meminta Anda menghubungkan lagi. Sampai saat itu, ruang tetap ada di browser ini."
+  },
+  "driveFull": {
+    "message": "Drive Anda penuh, jadi beberapa ruang hanya ada di browser ini."
+  },
+  "driveProblem": {
+    "message": "Beberapa ruang tidak bisa disimpan. Roomtalk mencoba lagi sendiri."
+  },
+  "savedInDrive": {
+    "message": "Tersimpan di Drive"
+  },
+  "savingInDrive": {
+    "message": "Menyimpan ke Drive"
+  },
+  "savedNowhere": {
+    "message": "Hanya di browser ini"
+  },
+  "roomFetching": {
+    "message": "Membaca dari Drive"
+  },
+  "roomNotFetched": {
+    "message": "Tidak bisa dibaca dari Drive. Lihat Setelan."
+  },
+  "driveGone": {
+    "message": "Folder di Drive tidak ditemukan, jadi beberapa ruang hanya ada di browser ini. Hubungkan lagi."
+  },
+  "driveClosed": {
+    "message": "Google tidak mengizinkan Roomtalk menyimpan di folder itu. Sebagai gantinya, Anda bisa memindahkan folder Roomtalk ke dalamnya."
+  },
+  "tabSettings": {
+    "message": "Setelan"
+  },
+  "helpTitle": {
+    "message": "Jika ada yang gagal"
+  },
+  "roomSummaryHint": {
+    "message": "Laporan ini menyebutkan apa yang terjadi di setiap langkah dan berapa lama. Tidak ada pertanyaan atau jawaban Anda di dalamnya."
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ sudah menerima pertanyaan tetapi tidak menjawab. Lanjutkan akan menanyakannya lagi di chat baru.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "Menunggu: $CHATBOT$ membutuhkan Anda dulu. Lihat ruang yang dijeda.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "Apa yang ingin Anda tanyakan?"
+  },
+  "chatbotsTitle": {
+    "message": "Chatbot"
+  },
+  "optionsTitle": {
+    "message": "Opsi"
+  },
+  "toolResearch": {
+    "message": "Riset"
+  },
+  "toolResearchHint": {
+    "message": "Topik demi topik, mendalam"
+  },
+  "roomMinimum": {
+    "message": "Pilih setidaknya dua chatbot."
+  },
+  "roomLanguageHint": {
+    "message": "Bahasa dari apa yang ditambahkan Roomtalk ke pertanyaan Anda."
+  },
+  "roomMore": {
+    "message": "Tindakan lainnya"
+  },
+  "roomRound": {
+    "message": "Putaran $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "Buka chat"
+  },
+  "openTab": {
+    "message": "Buka tab $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "Membutuhkan Anda"
+  },
+  "groupActive": {
+    "message": "Bekerja"
+  },
+  "groupOlder": {
+    "message": "Sebelumnya"
+  },
+  "driveConnectShort": {
+    "message": "Hubungkan"
+  },
+  "driveOffShort": {
+    "message": "Sinkronkan ruang Anda dengan Drive"
+  },
+  "driveOffWhy": {
+    "message": "Sekarang ruang hanya disimpan di browser ini, dan Anda bisa kehilangannya."
+  },
+  "roomConclusion": {
+    "message": "Tulis kesimpulan dengan"
+  },
+  "conclusionTitle": {
+    "message": "Kesimpulan oleh $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "Lihat selengkapnya"
+  },
+  "seeLess": {
+    "message": "Lihat lebih sedikit"
+  },
+  "roomsInDrive": {
+    "message": "Ruang tersimpan di Drive"
+  },
+  "roomArchived": {
+    "message": "Diarsipkan"
+  },
+  "questionMissing": {
+    "message": "Tulis dulu pertanyaan Anda."
+  },
+  "termsMissing": {
+    "message": "Centang dulu kotak di atas."
+  },
+  "foldAnswer": {
+    "message": "Lipat"
+  },
+  "unfoldAnswer": {
+    "message": "Buka lipatan"
+  },
+  "foldAll": {
+    "message": "Lipat semua"
+  },
+  "unfoldAll": {
+    "message": "Buka semua lipatan"
+  },
+  "sideWidth": {
+    "message": "Lebar panel samping"
+  },
+  "languageOfQuestion": {
+    "message": "Bahasa pertanyaan"
+  },
+  "researchLead": {
+    "message": "Pimpin riset dengan"
+  },
+  "researchTopics": {
+    "message": "Topik maksimal"
+  },
+  "researchPlan": {
+    "message": "Rencana"
+  },
+  "researchBrief": {
+    "message": "Persiapan topik"
+  },
+  "researchOpinion": {
+    "message": "Riset independen"
+  },
+  "researchReview": {
+    "message": "Perbandingan dan keputusan"
+  },
+  "researchSynthesis": {
+    "message": "Kesimpulan"
+  },
+  "researchTopic": {
+    "message": "Topik $N$ dari $M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "Anda mencapai batas penggunaan $CHATBOT$. Roomtalk berlanjut sendiri ($WHEN$) jika Chrome terbuka.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ tidak menerima pesan yang sangat panjang ini. Lanjutkan akan mencoba lagi. Jika gagal lagi, gunakan chatbot lain sebagai pemimpin.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "Ada pertanyaan untuk Anda"
+  },
+  "researchYourTurn": {
+    "message": "Menunggu Anda"
+  },
+  "researchAsksFirst": {
+    "message": "Biarkan bertanya kepada saya sebelum mulai"
+  },
+  "researchLeadHint": {
+    "message": "Pemimpin membaca seluruh riset pada setiap topik. Gemini tanpa paket berbayar bisa melupakan sebagian riset yang panjang."
+  },
+  "researchStateDone": {
+    "message": "Selesai"
+  },
+  "researchStateNow": {
+    "message": "Berlangsung"
+  },
+  "researchStateLeft": {
+    "message": "Belum"
+  },
+  "researchIndex": {
+    "message": "Bagian riset"
+  },
+  "researchCheck": {
+    "message": "Koreksi"
+  },
+  "researchQuestions": {
+    "message": "Pertanyaan"
+  },
+  "researchDirections": {
+    "message": "Arahan Anda"
+  },
+  "researchTalk": {
+    "message": "Bicara dengan $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "Tanyakan hasilnya, koreksi, atau usulkan topik. Apa yang disepakati masuk ke riset saat dilanjutkan, begitu juga apa yang Anda tulis langsung di chatnya."
+  },
+  "researchTalkQuestions": {
+    "message": "Jawab di bawah, atau langsung di chatnya. Anda juga bisa mulai tanpa menjawab."
+  },
+  "researchYou": {
+    "message": "Anda"
+  },
+  "researchSend": {
+    "message": "Kirim"
+  },
+  "researchBegin": {
+    "message": "Mulai riset"
+  },
+  "researchGoOn": {
+    "message": "Lanjutkan riset"
+  },
+  "researchMoreTopics": {
+    "message": "Topik tambahan maksimal"
+  },
+  "researchProblems": {
+    "message": "Pemeriksaan otomatis masih menemukan ini:"
+  },
+  "researchUnread": {
+    "message": "Chat tidak bisa dibaca lagi, jadi yang Anda tulis di sana mungkin tidak ada."
+  },
+  "researchNoReport": {
+    "message": "Laporan dimulai saat rencana siap."
+  },
+  "researchPending": {
+    "message": "Dimulai saat topik sebelumnya selesai."
+  },
+  "researchAnswerYou": {
+    "message": "Jawaban untuk Anda"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk sudah mengirim jumlah maksimal satu hari ke $C$. Batas ini memang disengaja, agar akun Anda dipakai dengan hati-hati. Roomtalk berlanjut sendiri ($W$) jika Chrome terbuka.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Cara Roomtalk memakai akun Anda"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk hanya melewati bagian yang membosankan: berpindah tab, menyalin dan menempel antarchat. Ini hampir sama dengan melakukannya sendiri, dengan akun Anda dan di browser Anda. Roomtalk tidak dibuat untuk mengotomatiskan pekerjaan besar, menghabiskan banyak token, atau untuk skrip, jadi batas-batasnya memang disengaja:"
+  },
+  "carefulOne": {
+    "message": "Setiap chatbot menjawab satu ruang pada satu waktu. Ruang lain menunggunya, dan melanjutkan dengan yang lain."
+  },
+  "carefulGap": {
+    "message": "Setidaknya $N$ detik di antara dua pesan ke chatbot yang sama.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "Paling banyak $N$ pesan ke setiap chatbot dalam 24 jam, dihitung dari semua ruang.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "Jika situs menampilkan batas penggunaan, pemeriksaan manusia, atau peringatan, Roomtalk berhenti. Roomtalk tidak pernah mencoba mengakalinya, dan tidak berpura-pura menjadi manusia."
+  },
+  "carefulWhy": {
+    "message": "Batas ini menjaga pemakaian tetap santai dan tidak membebani situs."
+  },
+  "carefulRisk": {
+    "message": "Meski begitu, ketentuan beberapa situs tidak mengizinkan pemakaian otomatis, walaupun ringan. Mereka bisa membatasi atau menutup akun, dan untuk Gemini itu bisa berarti seluruh akun Google Anda. Gunakan akun yang Anda siap kehilangan. Jika diblokir, situsnya punya cara untuk mengajukan banding."
+  },
+  "carefulUsed": {
+    "message": "Dikirim dalam 24 jam terakhir: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Cara Roomtalk memakai akun Anda"
+  },
+  "carefulSkip": {
+    "message": "Lewati jeda dan batas harian, dengan risiko saya sendiri"
+  },
+  "carefulSee": {
+    "message": "Lihat batasnya"
+  },
+  "researchStudy": {
+    "message": "Riset independen"
+  },
+  "researchNow": {
+    "message": "Kemajuan riset"
+  },
+  "researchTopicList": {
+    "message": "Isi"
+  },
+  "researchStateHeld": {
+    "message": "Dijeda"
+  },
+  "researchJustNow": {
+    "message": "kurang dari 1 mnt"
+  },
+  "researchQueued": {
+    "message": "menunggu giliran"
+  },
+  "researchNobody": {
+    "message": "Menunggu chatbot yang sedang sibuk di ruang lain."
+  },
+  "researchMinutes": {
+    "message": "$N$ mnt",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "$N$ dari $M$ topik selesai",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini memakai Deep Research miliknya"
+  },
+  "researchDeepHint": {
+    "message": "Sumber lebih baik, tetapi bisa sampai satu jam per topik, dan memakai lebih banyak kuota paket Anda."
+  },
+  "doesIntake": {
+    "message": "Menanyakan apa yang perlu diketahuinya"
+  },
+  "doesPlan": {
+    "message": "Membagi pertanyaan Anda menjadi topik"
+  },
+  "doesBrief": {
+    "message": "Menyiapkan topik"
+  },
+  "doesTogether": {
+    "message": "Riset independen"
+  },
+  "doesReview": {
+    "message": "Membandingkan dan memutuskan"
+  },
+  "doesEnd": {
+    "message": "Menulis kesimpulan"
+  },
+  "nowIntake": {
+    "message": "$A$ mencari apa yang perlu ditanyakan kepada Anda sebelum mulai.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ membagi pertanyaan Anda menjadi topik.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ membaca lagi semua yang diketahui dan menulis petunjuk untuk semua.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "semua meriset topik pada saat yang sama, tanpa melihat jawaban yang lain."
+  },
+  "nowReview": {
+    "message": "$A$ membandingkan jawaban, memeriksa sumber, dan memutuskan apa yang masuk ke laporan.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ menulis kesimpulan dari semua topik.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "Belum selesai: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "Setelah ini, $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ sedang menjawab Anda.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ menambahkan apa yang Anda katakan ke riset.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "Anda tidak perlu melakukan apa pun. Riset berjalan sendiri selama komputer ini dan Chrome menyala."
+  },
+  "thinks": {
+    "message": "Berpikir"
+  },
+  "thinksBrief": {
+    "message": "Membaca apa yang diketahui"
+  },
+  "thinksTogether": {
+    "message": "Berpikir dan mencari sumber"
+  },
+  "thinksReview": {
+    "message": "Membandingkan jawaban"
+  },
+  "liveWrites": {
+    "message": "Menulis: $A$ kata",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "Tidak ada kabar dari tabnya selama $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "Tabnya dimuat ulang: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ jam",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "Persiapan"
+  },
+  "stageTopic": {
+    "message": "Topik $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "Topik $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "Klik untuk melihatnya"
+  },
+  "partPreflight": {
+    "message": "Membaca apa yang diketahui"
+  },
+  "partHypotheses": {
+    "message": "Menetapkan hipotesis"
+  },
+  "partBrief": {
+    "message": "Menulis petunjuk"
+  },
+  "partFinding": {
+    "message": "Memutuskan hasil"
+  },
+  "partSources": {
+    "message": "Memeriksa sumber"
+  },
+  "partOpinions": {
+    "message": "Menilai jawaban lain"
+  },
+  "partSections": {
+    "message": "Menulis bagian laporannya"
+  },
+  "partQueue": {
+    "message": "Meninjau topik berikutnya"
+  },
+  "researchFinished": {
+    "message": "Riset selesai"
+  },
+  "timeLeft": {
+    "message": "sekitar $A$ lagi",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "sisa waktu diketahui setelah topik pertama"
+  },
+  "mapTitle": {
+    "message": "Peta riset"
+  },
+  "mapNow": {
+    "message": "Ke langkah saat ini"
+  },
+  "mapAll": {
+    "message": "Buka semua lipatan"
+  },
+  "mapLess": {
+    "message": "Perkecil peta"
+  },
+  "mapMore": {
+    "message": "Perbesar peta"
+  },
+  "followLink": {
+    "message": "Ikuti dari ponsel Anda"
+  },
+  "followHint": {
+    "message": "Dokumen di Drive Anda yang berubah setelah setiap langkah."
+  },
+  "tabProgress": {
+    "message": "Kemajuan"
+  },
+  "reportSoFar": {
+    "message": "Laporan sejauh ini"
+  },
+  "reportFinal": {
+    "message": "Laporan akhir"
+  },
+  "reportHas": {
+    "message": "Yang diketahui sejauh ini, dengan $A$ dari $B$ topik sudah diriset.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "Laporan masih kosong: hanya ada rencana. Laporan bertambah saat masing-masing dari $B$ topik selesai.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "Hasil lengkap, dengan $A$ topik sudah diriset.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "Ditulis: $A$. Diperbarui sendiri saat setiap topik selesai. Versi $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "Ditulis: $A$. Versi $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "Yang diketahui"
+  },
+  "reportHow": {
+    "message": "Bagaimana ditemukan"
+  },
+  "reportProject": {
+    "message": "Proyek"
+  },
+  "aboutState": {
+    "message": "Apa yang ditemukan dan apa yang tersisa. VALIDATED: terbukti kuat. PROPOSED: mungkin, dengan sedikit sumber. REJECTED: disingkirkan."
+  },
+  "aboutSynthesis": {
+    "message": "Jawaban atas pertanyaan Anda, dari semua topik."
+  },
+  "aboutProject": {
+    "message": "Apa yang Anda minta, dan rencana yang lahir darinya."
+  },
+  "aboutQueue": {
+    "message": "Topik yang masih perlu diriset, yang terpenting lebih dulu."
+  },
+  "aboutTracker": {
+    "message": "Satu baris untuk setiap topik yang selesai."
+  },
+  "aboutRules": {
+    "message": "Pernyataan yang diterima sebagai sahih, dengan sumber pendukungnya."
+  },
+  "aboutDiscarded": {
+    "message": "Gagasan yang dipelajari dan ditolak, beserta alasannya."
+  },
+  "aboutNotes": {
+    "message": "Hasil kerja lengkap topik ini: hipotesis, sumber, dan evaluasi."
+  },
+  "aboutJourney": {
+    "message": "Bagaimana kesimpulan berubah dari topik ke topik."
+  },
+  "aboutReferences": {
+    "message": "Semua sumber yang dipakai."
+  },
+  "aboutChanges": {
+    "message": "Apa yang berubah di setiap versi laporan ini."
+  },
+  "topicsWhy": {
+    "message": "$A$ memilih topik dari pertanyaan Anda dan bisa mengubah topik berikutnya.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "Tidak diriset"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ mengusulkannya, tetapi melebihi jumlah maksimal topik Anda, jadi tidak diriset. Untuk merisetnya, naikkan jumlah maksimal di atas. Jika riset sudah selesai, lanjutkan dengan satu topik lagi.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "Ditulis saat topik terakhir selesai."
+  },
+  "yourQuestion": {
+    "message": "Pertanyaan Anda"
+  },
+  "lookAgain": {
+    "message": "Lihat lagi"
+  },
+  "lookAgainAbout": {
+    "message": "Memuat ulang tab chatbot dan membaca jawabannya dari awal. Tidak ada yang hilang."
+  },
+  "reloadTab": {
+    "message": "Muat ulang tabnya"
+  },
+  "useAsIs": {
+    "message": "Gunakan apa adanya"
+  },
+  "listKinds": {
+    "message": "Jenis ruang yang ditampilkan"
+  },
+  "talkAbout": {
+    "message": "Tanya $A$ tentang riset, koreksi, atau usulkan topik",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "Jawab $A$ di sini",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "Buka percakapan"
+  },
+  "talkClose": {
+    "message": "Tutup percakapan"
+  },
+  "topicEnd": {
+    "message": "Topik $A$ selesai",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "Riset berkelanjutan"
+  },
+  "goesOnHint": {
+    "message": "Berpindah dari satu topik ke topik berikutnya tanpa menunggu Anda."
+  },
+  "goesOnYes": {
+    "message": "Lanjut sendiri ke topik berikutnya"
+  },
+  "goesOnNo": {
+    "message": "Berhenti setelah setiap topik dan menunggu Anda"
+  },
+  "noMaximum": {
+    "message": "Tanpa batas"
+  },
+  "topicAdd": {
+    "message": "Tambahkan topik"
+  },
+  "topicAddWhat": {
+    "message": "Apa lagi yang perlu diriset"
+  },
+  "topicAddYes": {
+    "message": "Tambahkan"
+  },
+  "tabAnswers": {
+    "message": "Jawaban"
+  },
+  "notYet": {
+    "message": "Belum"
+  },
+  "openAnswer": {
+    "message": "Lihat di Jawaban"
+  },
+  "stageFold": {
+    "message": "Lipat langkah"
+  },
+  "stageUnfold": {
+    "message": "Buka lipatan langkah"
+  },
+  "mapFold": {
+    "message": "Lipat"
+  },
+  "reportTopics": {
+    "message": "Topik demi topik"
+  },
+  "waitEdit": {
+    "message": "Edit"
+  },
+  "waitDrop": {
+    "message": "Hapus"
+  },
+  "waitsShort": {
+    "message": "Menunggu dikirim"
+  },
+  "waitsGo": {
+    "message": "$A$ menerima pesan Anda saat Anda melanjutkan.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ menerima pesan Anda setelah selesai menjawab Anda.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ menerima pesan Anda di akhir topik $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ menerima pesan Anda di akhir persiapan.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ menerima pesan Anda di akhir kesimpulan.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "Pesan diperhitungkan, lalu riset menunggu Anda."
+  },
+  "waitsThenOn": {
+    "message": "Pesan diperhitungkan, lalu riset berlanjut sendiri."
+  },
+  "talkBusy": {
+    "message": "Tulis ke $A$. Pesan diterima setelah pekerjaannya selesai",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "Dijeda: $A$ butuh bantuan Anda",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "Berhenti di tengah jalan"
+  },
+  "timeLeftHours": {
+    "message": "sekitar $A$ lagi",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "Menunggu giliran"
+  },
+  "stepWillShow": {
+    "message": "Jawabannya akan muncul di sini saat ditulis."
+  },
+  "pendingAbout": {
+    "message": "Belum dimulai. Jawabannya akan ada di sini."
+  },
+  "stageDetail": {
+    "message": "Lihat rincian"
+  },
+  "freeDone": {
+    "message": "Anda bisa meriset lebih banyak topik."
+  },
+  "stoppedAbout": {
+    "message": "Yang kurang dibaca dari chatnya. Jika tidak ada di sana, ditanyakan lagi."
+  },
+  "freeStopped": {
+    "message": "Anda bisa melanjutkan dari posisi terakhir."
+  },
+  "freeQuestions": {
+    "message": "$A$ punya pertanyaan sebelum mulai. Jawab di bawah, atau langsung mulai.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "Rencana sudah siap. Lanjutkan kapan saja. Jika ingin mengubah sesuatu, beri tahu $A$ dulu di bawah.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "Topik $N$ selesai. Lanjutkan kapan saja. Jika ingin mengubah sesuatu, beri tahu $A$ dulu di bawah.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "Berikutnya · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ tidak bisa menjawab di topik $N$, jadi riset berlanjut tanpa pendapatnya.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "Tidak bisa menjawab"
+  },
+  "guestRemove": {
+    "message": "Keluarkan $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "Kembalikan $C$ di topik ini",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "Kembalikan $C$ di seluruh riset",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "Kembalikan"
+  },
+  "guestOut": {
+    "message": "Anda mengeluarkannya"
+  },
+  "guestOutAbout": {
+    "message": "Anda mengeluarkannya dari topik ini, jadi tidak ada pendapatnya di sini."
+  },
+  "guestMark": {
+    "message": "$M$/5 menurut $L$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "Keluarkan $C$?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "Yang sedang dikerjakan $C$ dibuang, dan $L$ berlanjut dengan jawaban lain. Anda bisa mengembalikannya di peta.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ menyimpan jawaban yang sudah diberikan $C$ di topik ini, dan tidak bertanya lagi kepadanya di topik berikutnya. Anda bisa mengembalikannya di peta.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "Tidak ada pendapat kedua lain yang tersisa: $L$ berlanjut sendiri.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "Hanya di topik $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "Di seluruh riset"
+  },
+  "removeNo": {
+    "message": "Batal"
+  },
+  "proposalTitle": {
+    "message": "$L$ mengusulkan untuk lanjut tanpa $C$.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "Dua jawaban terakhirnya mendapat $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "Keluarkan $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "Pertahankan"
+  },
+  "proposalMeanwhile": {
+    "message": "Riset berlanjut selagi Anda memutuskan."
+  },
+  "fileMdAbout": {
+    "message": "Markdown. Mudah dibaca dengan $1, gratis."
+  },
+  "fileHtmlAbout": {
+    "message": "Terbuka di browser apa pun."
+  },
+  "filePdfAbout": {
+    "message": "Di jendela cetak, pilih \"Simpan sebagai PDF\"."
+  },
+  "fileJsonAbout": {
+    "message": "Seluruh isi ruang, untuk program lain."
+  },
+  "fileArsenalAbout": {
+    "message": "$1 mengubah riset menjadi spesifikasi, rencana, dan tugas."
+  },
+  "fileBuddyAbout": {
+    "message": "Riset berlanjut di $1."
+  },
+  "share": {
+    "message": "Bagikan"
+  },
+  "shareTitle": {
+    "message": "Bagikan percakapan ini"
+  },
+  "shareLooking": {
+    "message": "Mencari di Drive Anda…"
+  },
+  "shareWorking": {
+    "message": "Membuat dokumen…"
+  },
+  "shareConnect": {
+    "message": "Percakapan yang dibagikan adalah dokumen Google di Drive Anda, jadi Roomtalk perlu akses ke sana dulu. Sejak itu ruang Anda juga disimpan di sana."
+  },
+  "shareWarning": {
+    "message": "Siapa pun yang punya tautannya bisa membaca pertanyaan Anda dan semua jawaban, tanpa masuk. Google bisa menampilkan nama Anda sebagai pemilik. Pastikan tidak ada hal pribadi di dalamnya."
+  },
+  "shareYes": {
+    "message": "Jadikan publik dan dapatkan tautan"
+  },
+  "shareIsPublic": {
+    "message": "Siapa pun yang punya tautan ini bisa membaca percakapan."
+  },
+  "shareIsOld": {
+    "message": "Siapa pun yang punya tautan ini bisa membaca percakapan. Jawaban yang datang kemudian tidak ada di dalamnya sampai Anda menambahkannya."
+  },
+  "shareUpdate": {
+    "message": "Tambahkan jawaban baru"
+  },
+  "shareAddress": {
+    "message": "Tautan ke percakapan"
+  },
+  "shareCopy": {
+    "message": "Salin"
+  },
+  "shareCopied": {
+    "message": "Tersalin"
+  },
+  "shareOpen": {
+    "message": "Buka"
+  },
+  "shareStop": {
+    "message": "Berhenti membagikan"
+  },
+  "shareStopped": {
+    "message": "Tautan tidak berfungsi lagi. Dokumen tetap ada di Drive Anda, hanya untuk Anda."
+  },
+  "shareCancel": {
+    "message": "Batal"
+  },
+  "shareClose": {
+    "message": "Tutup"
+  },
+  "shareNetwork": {
+    "message": "Drive tidak merespons saat ini. Coba lagi sebentar lagi."
+  },
+  "shareRefused": {
+    "message": "Google tidak mengizinkannya. Jika akun milik perusahaan atau sekolah, aturannya mungkin melarang tautan publik."
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk tidak bisa melihat apakah percakapan ini dibagikan."
+  },
+  "answerWord": {
+    "message": "Jawaban"
+  },
+  "download": {
+    "message": "Unduh"
+  },
+  "fileMd": {
+    "message": "Teks"
+  },
+  "fileHtml": {
+    "message": "Halaman web"
+  },
+  "filePdf": {
+    "message": "Dokumen untuk dicetak"
+  },
+  "fileJson": {
+    "message": "Data"
+  },
+  "fileArsenal": {
+    "message": "Proyek perangkat lunak"
+  },
+  "fileBuddy": {
+    "message": "Untuk melanjutkannya"
+  },
+  "pageLanguage": {
+    "message": "Bahasa Roomtalk"
+  },
+  "languageOfBrowser": {
+    "message": "Bahasa browser"
+  }
+}

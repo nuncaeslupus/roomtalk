@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "Чат-боти зі ШІ спілкуються між собою в кімнатах, якими керуєте ви."
+  },
+  "openRoomtalk": {
+    "message": "Відкрити Roomtalk"
+  },
+  "checkTitle": {
+    "message": "Перевірити сторінки чат-ботів"
+  },
+  "checkIntro": {
+    "message": "Скористайтеся цим, коли Roomtalk не розпізнає сторінку чат-бота. Він надсилає одне тестове запитання, дивиться, як змінюється сторінка, і створює файл, який допомагає виправити Roomtalk. Це триває приблизно хвилину."
+  },
+  "checkLogin": {
+    "message": "Спершу увійдіть до цього чат-бота в цьому браузері."
+  },
+  "checkSends": {
+    "message": "Чат відкривається у вкладці поруч із цією та закривається після завершення."
+  },
+  "checkTerms": {
+    "message": "Умови цих сайтів можуть обмежувати автоматичне використання, а обліковий запис може бути обмежено або заблоковано. Натискаючи кнопку початку, ви приймаєте цей ризик для цього повідомлення."
+  },
+  "checkStart": {
+    "message": "Почати перевірку"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: відкривається новий чат",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: пишеться запитання",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: не вдалося надіслати запитання. Надішліть його самі у вкладці, яка зараз відкрита. Якщо поле порожнє, напишіть будь-що, що містить RT-test-1-done.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: очікування відповіді",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: завершено",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: не вдалося завершити. Файл усе одно допоможе.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "Файл готовий"
+  },
+  "resultMasked": {
+    "message": "Він містить структуру сторінок. Кожне слово замінено на x, крім слів тестового запитання, а адреси чатів вилучено. Ваших старих чатів та імені в ньому немає."
+  },
+  "resultDownload": {
+    "message": "Завантажити файл"
+  },
+  "roomTitle": {
+    "message": "Нова кімната"
+  },
+  "roomQuestion": {
+    "message": "Напишіть тут своє запитання"
+  },
+  "roomFirst": {
+    "message": "Починає"
+  },
+  "roomLanguage": {
+    "message": "Мова повідомлень"
+  },
+  "roomTerms": {
+    "message": "Я розумію, що умови цих сайтів можуть обмежувати автоматичне використання і що обліковий запис може бути обмежено або заблоковано."
+  },
+  "noticeTitle": {
+    "message": "Roomtalk лише позбавляє вас постійного копіювання та вставляння"
+  },
+  "noticeWhat": {
+    "message": "Він не створений для автоматизації великих завдань чи витрачання багатьох токенів."
+  },
+  "noticeLimits": {
+    "message": "Він має власні обмеження, щоб не зловживати вашими планами. Для кожного чат-бота: $GAP$ с між повідомленнями, найбільше повідомлень за 24 години — $MAX$.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "Ви вимкнули паузу та денний максимум у Налаштуваннях на власний ризик."
+  },
+  "noticeRisk": {
+    "message": "Навіть за легкого використання сайт може обмежити або закрити ваш обліковий запис."
+  },
+  "roomStart": {
+    "message": "Почати"
+  },
+  "roomStop": {
+    "message": "Зупинити"
+  },
+  "roomContinue": {
+    "message": "Продовжити"
+  },
+  "roomVisible": {
+    "message": "Roomtalk спілкується з чат-ботами в інших вкладках цього вікна. Не закривайте їх: наприкінці вони закриються самі."
+  },
+  "roomRunning": {
+    "message": "Працює"
+  },
+  "roomDone": {
+    "message": "Завершено"
+  },
+  "roomStopped": {
+    "message": "Зупинено"
+  },
+  "stepWaiting": {
+    "message": "Відповідає"
+  },
+  "pauseLogin": {
+    "message": "Увійдіть до $CHATBOT$, а потім продовжте.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "Ви досягли ліміту використання $CHATBOT$. Продовжте, коли його буде оновлено.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ хоче перевірити, що ви людина. Дайте відповідь у його вкладці, а потім продовжте.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ показує попередження. Прочитайте його у вкладці, перш ніж вирішити, чи продовжувати.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk не розпізнає сторінку $CHATBOT$. Подивіться на вкладку, а потім продовжте.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "Це тривало надто довго. Останнім був $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "Відповідь $CHATBOT$ може бути неповною, тому її не передано далі. «Подивитися ще раз» перезавантажує вкладку. Можна також використати її як є.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ каже, що не може відповісти. «Продовжити» йде далі без нього.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "Вкладку $CHATBOT$ закрито. «Продовжити» знову відкриває чат.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "Завантажити звіт про кімнати"
+  },
+  "resultShow": {
+    "message": "Подивитися, що в ньому"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk створює власну папку на вашому Диску, яку можна перемістити чи перейменувати. Інших ваших файлів він не бачить."
+  },
+  "driveCancelled": {
+    "message": "Google не надав доступу. Можна спробувати ще раз."
+  },
+  "driveChoose": {
+    "message": "Використати іншу мою папку"
+  },
+  "toolTitle": {
+    "message": "Що вони з ним роблять"
+  },
+  "toolCompare": {
+    "message": "Порівняти"
+  },
+  "toolCompareHint": {
+    "message": "Відповіді поруч"
+  },
+  "toolConversation": {
+    "message": "Обговорити"
+  },
+  "toolConversationHint": {
+    "message": "Відповідають по черзі"
+  },
+  "roomEvaluator": {
+    "message": "Найкращу відповідь оцінює"
+  },
+  "roomRounds": {
+    "message": "Найбільше раундів"
+  },
+  "evaluatorTitle": {
+    "message": "Оцінює $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "Пошук у кімнатах"
+  },
+  "listArchived": {
+    "message": "Показати також архівовані"
+  },
+  "listEmpty": {
+    "message": "Тут немає кімнат."
+  },
+  "roomWaiting": {
+    "message": "Чекає своєї черги"
+  },
+  "roomPaused": {
+    "message": "Призупинено"
+  },
+  "roomArchive": {
+    "message": "Архівувати"
+  },
+  "roomRestore": {
+    "message": "Дістати з архіву"
+  },
+  "roomDelete": {
+    "message": "Видалити"
+  },
+  "deleteTitle": {
+    "message": "Видалити цю кімнату?"
+  },
+  "deleteText": {
+    "message": "Її буде вилучено з Roomtalk, а її папка потрапить до кошика вашого Диска, якщо була там збережена. Чати залишаться на сайтах чат-ботів. Якщо ви нею поділилися, посилання перестане працювати."
+  },
+  "deleteYes": {
+    "message": "Видалити"
+  },
+  "deleteNo": {
+    "message": "Залишити"
+  },
+  "stepNoAnswer": {
+    "message": "Відповіді ще немає"
+  },
+  "pauseUnsure": {
+    "message": "Chrome закрився, коли повідомлення надсилалося до $CHATBOT$. Якщо ви не бачите його там у своїх чатах, «Продовжити» надішле його в новому чаті.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ показав попередження, тому жодна кімната нічого йому не надсилає. Спершу прочитайте попередження на його сайті.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "Знову використовувати $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Підключити Google Диск"
+  },
+  "driveDisconnect": {
+    "message": "Відключити"
+  },
+  "driveOff": {
+    "message": "Не підключено: кімнати є лише в цьому браузері."
+  },
+  "driveOnChosen": {
+    "message": "Підключено. Кімнати зберігаються у вибраній вами папці."
+  },
+  "driveOnOwn": {
+    "message": "Підключено. Кімнати зберігаються в папці Roomtalk."
+  },
+  "driveSignIn": {
+    "message": "Google просить підключитися знову. До того часу кімнати залишаються в цьому браузері."
+  },
+  "driveFull": {
+    "message": "Ваш Диск заповнений, тому деякі кімнати є лише в цьому браузері."
+  },
+  "driveProblem": {
+    "message": "Деякі кімнати не вдалося зберегти. Roomtalk сам спробує ще раз."
+  },
+  "savedInDrive": {
+    "message": "Збережено на Диску"
+  },
+  "savingInDrive": {
+    "message": "Зберігається на Диск"
+  },
+  "savedNowhere": {
+    "message": "Лише в цьому браузері"
+  },
+  "roomFetching": {
+    "message": "Читається з Диска"
+  },
+  "roomNotFetched": {
+    "message": "Не вдалося прочитати з Диска. Перегляньте Налаштування."
+  },
+  "driveGone": {
+    "message": "Папку на Диску не знайдено, тому деякі кімнати є лише в цьому браузері. Підключіться знову."
+  },
+  "driveClosed": {
+    "message": "Google не дозволяє Roomtalk зберігати в цій папці. Натомість можна перемістити до неї папку Roomtalk."
+  },
+  "tabSettings": {
+    "message": "Налаштування"
+  },
+  "helpTitle": {
+    "message": "Якщо щось не працює"
+  },
+  "roomSummaryHint": {
+    "message": "Звіт показує, що відбулося на кожному кроці та скільки це тривало. У ньому немає ваших запитань чи відповідей."
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ має запитання, але не відповідає. «Продовжити» поставить його ще раз у новому чаті.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "Очікування: $CHATBOT$ спершу потребує вас. Подивіться на призупинену кімнату.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "Що ви хочете запитати?"
+  },
+  "chatbotsTitle": {
+    "message": "Чат-боти"
+  },
+  "optionsTitle": {
+    "message": "Параметри"
+  },
+  "toolResearch": {
+    "message": "Дослідити"
+  },
+  "toolResearchHint": {
+    "message": "Тема за темою, глибоко"
+  },
+  "roomMinimum": {
+    "message": "Виберіть щонайменше два чат-боти."
+  },
+  "roomLanguageHint": {
+    "message": "Мова того, що Roomtalk додає до ваших запитань."
+  },
+  "roomMore": {
+    "message": "Інші дії"
+  },
+  "roomRound": {
+    "message": "Раунд $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "Відкрити чат"
+  },
+  "openTab": {
+    "message": "Відкрити вкладку $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "Потребує вас"
+  },
+  "groupActive": {
+    "message": "Працює"
+  },
+  "groupOlder": {
+    "message": "Раніше"
+  },
+  "driveConnectShort": {
+    "message": "Підключити"
+  },
+  "driveOffShort": {
+    "message": "Синхронізуйте кімнати з Диском"
+  },
+  "driveOffWhy": {
+    "message": "Зараз вони збережені лише в цьому браузері, і їх можна втратити."
+  },
+  "roomConclusion": {
+    "message": "Висновок пише"
+  },
+  "conclusionTitle": {
+    "message": "Висновок від $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "Показати більше"
+  },
+  "seeLess": {
+    "message": "Показати менше"
+  },
+  "roomsInDrive": {
+    "message": "Кімнати збережено на Диску"
+  },
+  "roomArchived": {
+    "message": "Архівовано"
+  },
+  "questionMissing": {
+    "message": "Спершу напишіть запитання."
+  },
+  "termsMissing": {
+    "message": "Спершу поставте прапорець вище."
+  },
+  "foldAnswer": {
+    "message": "Згорнути"
+  },
+  "unfoldAnswer": {
+    "message": "Розгорнути"
+  },
+  "foldAll": {
+    "message": "Згорнути все"
+  },
+  "unfoldAll": {
+    "message": "Розгорнути все"
+  },
+  "sideWidth": {
+    "message": "Ширина бічної панелі"
+  },
+  "languageOfQuestion": {
+    "message": "Мова запитання"
+  },
+  "researchLead": {
+    "message": "Дослідженням керує"
+  },
+  "researchTopics": {
+    "message": "Найбільше тем"
+  },
+  "researchPlan": {
+    "message": "План"
+  },
+  "researchBrief": {
+    "message": "Підготовка теми"
+  },
+  "researchOpinion": {
+    "message": "Незалежне дослідження"
+  },
+  "researchReview": {
+    "message": "Порівняння та рішення"
+  },
+  "researchSynthesis": {
+    "message": "Висновки"
+  },
+  "researchTopic": {
+    "message": "Тема $N$ з $M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "Ви досягли ліміту використання $CHATBOT$. Roomtalk продовжить сам ($WHEN$), якщо Chrome буде відкрито.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ не прийняв повідомлення, бо воно дуже довге. «Продовжити» спробує ще раз. Якщо знову не вийде, виберіть іншого чат-бота керівником.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "Має до вас запитання"
+  },
+  "researchYourTurn": {
+    "message": "Чекає на вас"
+  },
+  "researchAsksFirst": {
+    "message": "Нехай запитає мене перед початком"
+  },
+  "researchLeadHint": {
+    "message": "Керівник читає все дослідження на кожній темі. Gemini без платного плану може забути частину довгого дослідження."
+  },
+  "researchStateDone": {
+    "message": "Готово"
+  },
+  "researchStateNow": {
+    "message": "Триває"
+  },
+  "researchStateLeft": {
+    "message": "Попереду"
+  },
+  "researchIndex": {
+    "message": "Частини дослідження"
+  },
+  "researchCheck": {
+    "message": "Виправлення"
+  },
+  "researchQuestions": {
+    "message": "Запитання"
+  },
+  "researchDirections": {
+    "message": "Ваші вказівки"
+  },
+  "researchTalk": {
+    "message": "Розмова з $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "Запитуйте про результати, виправляйте їх або пропонуйте теми. Те, про що ви домовитеся, увійде в дослідження, коли воно продовжиться, як і те, що ви напишете прямо в його чаті."
+  },
+  "researchTalkQuestions": {
+    "message": "Дайте відповідь нижче або прямо в його чаті. Можна також почати без відповіді."
+  },
+  "researchYou": {
+    "message": "Ви"
+  },
+  "researchSend": {
+    "message": "Надіслати"
+  },
+  "researchBegin": {
+    "message": "Почати дослідження"
+  },
+  "researchGoOn": {
+    "message": "Продовжити дослідження"
+  },
+  "researchMoreTopics": {
+    "message": "Найбільше додаткових тем"
+  },
+  "researchProblems": {
+    "message": "Автоматичні перевірки досі знаходять це:"
+  },
+  "researchUnread": {
+    "message": "Не вдалося ще раз прочитати чат, тому може бракувати того, що ви там написали."
+  },
+  "researchNoReport": {
+    "message": "Звіт почнеться, коли план буде готовий."
+  },
+  "researchPending": {
+    "message": "Почнеться, коли завершаться попередні теми."
+  },
+  "researchAnswerYou": {
+    "message": "Відповідь вам"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk надіслав до $C$ свій максимум на один день. Це обмеження встановлено навмисно, щоб обережно використовувати ваш обліковий запис. Він продовжить сам ($W$), якщо Chrome буде відкрито.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Як Roomtalk використовує ваші облікові записи"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk лише прибирає нудну частину: перемикання вкладок, копіювання та вставляння між чатами. Це майже те саме, що робити це вручну, з вашими обліковими записами й у вашому браузері. Він не створений для автоматизації великих завдань, витрачання багатьох токенів чи для скриптів, тому навмисно має обмеження:"
+  },
+  "carefulOne": {
+    "message": "Кожен чат-бот відповідає лише одній кімнаті за раз. Інші кімнати чекають на нього та продовжують з рештою."
+  },
+  "carefulGap": {
+    "message": "Щонайменше $N$ с між двома повідомленнями тому самому чат-боту.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "Найбільше повідомлень кожному чат-боту за 24 години з усіх кімнат: $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "Якщо сайт показує ліміт використання, перевірку на людину чи попередження, Roomtalk зупиняється. Він ніколи не намагається їх обійти й не вдає із себе людину."
+  },
+  "carefulWhy": {
+    "message": "Вони зберігають помірне використання та не перевантажують сайти."
+  },
+  "carefulRisk": {
+    "message": "Попри це, умови деяких сайтів не дозволяють автоматичного використання, навіть легкого. Вони можуть обмежити або закрити обліковий запис, а для Gemini це може бути весь ваш обліковий запис Google. Використовуйте облікові записи, без яких ви могли б обійтися. Якщо якийсь заблокують, на сайті є спосіб подати апеляцію."
+  },
+  "carefulUsed": {
+    "message": "Надіслано за останні 24 години: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Як Roomtalk використовує ваші облікові записи"
+  },
+  "carefulSkip": {
+    "message": "Пропускати паузу та денний максимум, на мій власний ризик"
+  },
+  "carefulSee": {
+    "message": "Переглянути обмеження"
+  },
+  "researchStudy": {
+    "message": "Незалежне дослідження"
+  },
+  "researchNow": {
+    "message": "Перебіг дослідження"
+  },
+  "researchTopicList": {
+    "message": "Зміст"
+  },
+  "researchStateHeld": {
+    "message": "Призупинено"
+  },
+  "researchJustNow": {
+    "message": "менше 1 хв"
+  },
+  "researchQueued": {
+    "message": "чекає своєї черги"
+  },
+  "researchNobody": {
+    "message": "Очікування чат-бота, який зайнятий в іншій кімнаті."
+  },
+  "researchMinutes": {
+    "message": "$N$ хв",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "Завершено тем: $N$ з $M$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini використовує свій Deep Research"
+  },
+  "researchDeepHint": {
+    "message": "Кращі джерела, але до години на кожну тему, і витрачає більше вашого плану."
+  },
+  "doesIntake": {
+    "message": "Запитує вас про те, що йому треба знати"
+  },
+  "doesPlan": {
+    "message": "Ділить ваше запитання на теми"
+  },
+  "doesBrief": {
+    "message": "Готує тему"
+  },
+  "doesTogether": {
+    "message": "Незалежне дослідження"
+  },
+  "doesReview": {
+    "message": "Порівнює та вирішує"
+  },
+  "doesEnd": {
+    "message": "Пише висновки"
+  },
+  "nowIntake": {
+    "message": "$A$ визначає, що треба запитати у вас перед початком.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ ділить ваше запитання на теми.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ перечитує все, що відомо, і пише вказівки для всіх.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "усі досліджують тему одночасно, не бачачи відповідей інших."
+  },
+  "nowReview": {
+    "message": "$A$ порівнює відповіді, перевіряє джерела та вирішує, що увійде до звіту.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ пише висновки з усіх тем.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "Ще не завершив: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "Після цього: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ відповідає вам.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ додає до дослідження те, що ви сказали.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "Вам не треба нічого робити. Усе триває само, поки цей комп’ютер і Chrome увімкнені."
+  },
+  "thinks": {
+    "message": "Думає"
+  },
+  "thinksBrief": {
+    "message": "Читає те, що відомо"
+  },
+  "thinksTogether": {
+    "message": "Думає та шукає джерела"
+  },
+  "thinksReview": {
+    "message": "Порівнює відповіді"
+  },
+  "liveWrites": {
+    "message": "Пише, слів: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "Немає новин із вкладки вже $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "Вкладку перезавантажено: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ год",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "Підготовка"
+  },
+  "stageTopic": {
+    "message": "Тема $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "Теми $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "Натисніть, щоб побачити їх"
+  },
+  "partPreflight": {
+    "message": "Прочитати те, що відомо"
+  },
+  "partHypotheses": {
+    "message": "Сформулювати гіпотези"
+  },
+  "partBrief": {
+    "message": "Написати вказівки"
+  },
+  "partFinding": {
+    "message": "Визначити результат"
+  },
+  "partSources": {
+    "message": "Перевірити джерела"
+  },
+  "partOpinions": {
+    "message": "Оцінити інші відповіді"
+  },
+  "partSections": {
+    "message": "Написати свою частину звіту"
+  },
+  "partQueue": {
+    "message": "Переглянути наступні теми"
+  },
+  "researchFinished": {
+    "message": "Дослідження завершено"
+  },
+  "timeLeft": {
+    "message": "залишилося близько $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "час, що залишився, буде відомий після першої теми"
+  },
+  "mapTitle": {
+    "message": "Карта дослідження"
+  },
+  "mapNow": {
+    "message": "До поточного кроку"
+  },
+  "mapAll": {
+    "message": "Розгорнути все"
+  },
+  "mapLess": {
+    "message": "Зменшити карту"
+  },
+  "mapMore": {
+    "message": "Збільшити карту"
+  },
+  "followLink": {
+    "message": "Стежте з телефона"
+  },
+  "followHint": {
+    "message": "Документ на вашому Диску, який змінюється після кожного кроку."
+  },
+  "tabProgress": {
+    "message": "Перебіг"
+  },
+  "reportSoFar": {
+    "message": "Звіт на цей час"
+  },
+  "reportFinal": {
+    "message": "Підсумковий звіт"
+  },
+  "reportHas": {
+    "message": "Що відомо на цей час. Досліджено тем: $A$ з $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "Звіт ще порожній: у ньому лише план. Він зростає після завершення кожної теми. Усього тем: $B$.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "Повний результат. Досліджено тем: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "Написано: $A$. Оновлюється сам після завершення кожної теми. Версія $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "Написано: $A$. Версія $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "Що відомо"
+  },
+  "reportHow": {
+    "message": "Як це з’ясували"
+  },
+  "reportProject": {
+    "message": "Проєкт"
+  },
+  "aboutState": {
+    "message": "Що знайдено і що залишилося. VALIDATED: добре доведено. PROPOSED: імовірно, мало джерел. REJECTED: відкинуто."
+  },
+  "aboutSynthesis": {
+    "message": "Відповідь на ваше запитання на основі всіх тем."
+  },
+  "aboutProject": {
+    "message": "Що ви попросили, і план, який із цього вийшов."
+  },
+  "aboutQueue": {
+    "message": "Теми, які ще треба дослідити, спершу найважливіша."
+  },
+  "aboutTracker": {
+    "message": "Один рядок для кожної завершеної теми."
+  },
+  "aboutRules": {
+    "message": "Твердження, прийняті як правильні, з джерелами, що їх підтверджують."
+  },
+  "aboutDiscarded": {
+    "message": "Ідеї, які вивчили та відхилили, і чому."
+  },
+  "aboutNotes": {
+    "message": "Повна робота над цією темою: гіпотези, джерела й оцінка."
+  },
+  "aboutJourney": {
+    "message": "Як висновки змінювалися від теми до теми."
+  },
+  "aboutReferences": {
+    "message": "Усі використані джерела."
+  },
+  "aboutChanges": {
+    "message": "Що змінилося в кожній версії цього звіту."
+  },
+  "topicsWhy": {
+    "message": "$A$ вибрав теми на основі вашого запитання і може змінити наступні.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "Не досліджено"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ запропонував її, але вона перевищує вашу найбільшу кількість тем, тому її не досліджено. Щоб дослідити її, збільште кількість вище. Якщо дослідження завершено, продовжте ще з однією темою.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "Їх буде написано після завершення останньої теми."
+  },
+  "yourQuestion": {
+    "message": "Ваше запитання"
+  },
+  "lookAgain": {
+    "message": "Подивитися ще раз"
+  },
+  "lookAgainAbout": {
+    "message": "Перезавантажує вкладку чат-бота та читає його відповідь із початку. Нічого не втрачається."
+  },
+  "reloadTab": {
+    "message": "Перезавантажити вкладку"
+  },
+  "useAsIs": {
+    "message": "Використати як є"
+  },
+  "listKinds": {
+    "message": "Показані види кімнат"
+  },
+  "talkAbout": {
+    "message": "Запитайте $A$ про дослідження, виправте його або запропонуйте тему",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "Дайте відповідь $A$ тут",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "Відкрити розмову"
+  },
+  "talkClose": {
+    "message": "Закрити розмову"
+  },
+  "topicEnd": {
+    "message": "Тему $A$ завершено",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "Безперервне дослідження"
+  },
+  "goesOnHint": {
+    "message": "Переходить від теми до теми, не чекаючи на вас."
+  },
+  "goesOnYes": {
+    "message": "Само переходить до наступної теми"
+  },
+  "goesOnNo": {
+    "message": "Зупиняється після кожної теми та чекає на вас"
+  },
+  "noMaximum": {
+    "message": "Без обмеження"
+  },
+  "topicAdd": {
+    "message": "Додати тему"
+  },
+  "topicAddWhat": {
+    "message": "Що ще треба дослідити"
+  },
+  "topicAddYes": {
+    "message": "Додати"
+  },
+  "tabAnswers": {
+    "message": "Відповіді"
+  },
+  "notYet": {
+    "message": "Попереду"
+  },
+  "openAnswer": {
+    "message": "Переглянути у «Відповідях»"
+  },
+  "stageFold": {
+    "message": "Згорнути кроки"
+  },
+  "stageUnfold": {
+    "message": "Розгорнути кроки"
+  },
+  "mapFold": {
+    "message": "Згорнути"
+  },
+  "reportTopics": {
+    "message": "Тема за темою"
+  },
+  "waitEdit": {
+    "message": "Змінити"
+  },
+  "waitDrop": {
+    "message": "Вилучити"
+  },
+  "waitsShort": {
+    "message": "Чекає на надсилання"
+  },
+  "waitsGo": {
+    "message": "$A$ отримає ваше повідомлення, коли ви продовжите.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ отримає ваше повідомлення, коли закінчить відповідати вам.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ отримає ваше повідомлення наприкінці теми $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ отримає ваше повідомлення наприкінці підготовки.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ отримає ваше повідомлення наприкінці висновків.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "Він це врахує, а потім чекатиме на вас."
+  },
+  "waitsThenOn": {
+    "message": "Він це врахує і продовжить сам."
+  },
+  "talkBusy": {
+    "message": "Напишіть до $A$. Він отримає повідомлення, коли закінчить те, що робить",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "Призупинено: $A$ потребує вашої допомоги",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "Зупинено на півдорозі"
+  },
+  "timeLeftHours": {
+    "message": "залишилося близько $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "Чекає своєї черги"
+  },
+  "stepWillShow": {
+    "message": "Відповідь з’являтиметься тут під час написання."
+  },
+  "pendingAbout": {
+    "message": "Ще не почалося. Відповідь буде тут."
+  },
+  "stageDetail": {
+    "message": "Докладніше"
+  },
+  "freeDone": {
+    "message": "Можна дослідити більше тем."
+  },
+  "stoppedAbout": {
+    "message": "Те, чого бракує, читається з його чату. Якщо там цього немає, запитання ставиться ще раз."
+  },
+  "freeStopped": {
+    "message": "Можна продовжити з того самого місця."
+  },
+  "freeQuestions": {
+    "message": "$A$ має запитання перед початком. Дайте відповідь нижче або починайте одразу.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "План готовий. Продовжте, коли захочете. Якщо хочете щось змінити, спершу скажіть про це нижче: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "Тему $N$ завершено. Продовжте, коли захочете. Якщо хочете щось змінити, спершу скажіть про це нижче: $A$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "Далі · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ не зміг відповісти в темі $N$, тому дослідження пішло далі без цієї думки.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "Не зміг відповісти"
+  },
+  "guestRemove": {
+    "message": "Прибрати $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "Повернути $C$ у цій темі",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "Повернути $C$ у всьому дослідженні",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "Повернути"
+  },
+  "guestOut": {
+    "message": "Ви його прибрали"
+  },
+  "guestOutAbout": {
+    "message": "Ви прибрали його з цієї теми, тому тут він не дає своєї думки."
+  },
+  "guestMark": {
+    "message": "$M$/5 за оцінкою $L$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "Прибрати $C$?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "Те, що робить $C$, буде відкинуто, а $L$ продовжить з іншими відповідями. Його можна повернути на карті.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ збереже відповідь, яку $C$ вже дав у цій темі, і не питатиме його в наступних. Його можна повернути на карті.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "Іншої другої думки не залишилося: $L$ продовжить сам.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "Лише в темі $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "У всьому дослідженні"
+  },
+  "removeNo": {
+    "message": "Скасувати"
+  },
+  "proposalTitle": {
+    "message": "$L$ пропонує продовжити без $C$.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "Його дві останні відповіді отримали $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "Прибрати $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "Залишити"
+  },
+  "proposalMeanwhile": {
+    "message": "Дослідження триває, поки ви вирішуєте."
+  },
+  "fileMdAbout": {
+    "message": "Markdown. Легко читати в $1, безкоштовно."
+  },
+  "fileHtmlAbout": {
+    "message": "Відкривається в будь-якому браузері."
+  },
+  "filePdfAbout": {
+    "message": "У вікні друку виберіть «Зберегти як PDF»."
+  },
+  "fileJsonAbout": {
+    "message": "Уся кімната, для інших програм."
+  },
+  "fileArsenalAbout": {
+    "message": "$1 перетворює дослідження на специфікацію, план і завдання."
+  },
+  "fileBuddyAbout": {
+    "message": "Дослідження продовжується в $1."
+  },
+  "share": {
+    "message": "Поділитися"
+  },
+  "shareTitle": {
+    "message": "Поділитися цією розмовою"
+  },
+  "shareLooking": {
+    "message": "Пошук на вашому Диску…"
+  },
+  "shareWorking": {
+    "message": "Створення документа…"
+  },
+  "shareConnect": {
+    "message": "Спільна розмова — це документ Google на вашому Диску, тому Roomtalk спершу потребує доступу до нього. Відтоді ваші кімнати також зберігатимуться там."
+  },
+  "shareWarning": {
+    "message": "Кожен, хто має посилання, зможе прочитати ваше запитання та всі відповіді без входу. Google може показати ваше ім’я як власника. Переконайтеся, що там немає нічого приватного."
+  },
+  "shareYes": {
+    "message": "Зробити загальнодоступною та отримати посилання"
+  },
+  "shareIsPublic": {
+    "message": "Кожен, хто має це посилання, може прочитати розмову."
+  },
+  "shareIsOld": {
+    "message": "Кожен, хто має це посилання, може прочитати розмову. Пізніших відповідей у ній немає, доки ви їх не додасте."
+  },
+  "shareUpdate": {
+    "message": "Додати нові відповіді"
+  },
+  "shareAddress": {
+    "message": "Посилання на розмову"
+  },
+  "shareCopy": {
+    "message": "Копіювати"
+  },
+  "shareCopied": {
+    "message": "Скопійовано"
+  },
+  "shareOpen": {
+    "message": "Відкрити"
+  },
+  "shareStop": {
+    "message": "Припинити доступ"
+  },
+  "shareStopped": {
+    "message": "Посилання більше не працює. Документ залишається на вашому Диску, лише для вас."
+  },
+  "shareCancel": {
+    "message": "Скасувати"
+  },
+  "shareClose": {
+    "message": "Закрити"
+  },
+  "shareNetwork": {
+    "message": "Диск зараз не відповідає. Спробуйте ще раз за мить."
+  },
+  "shareRefused": {
+    "message": "Google цього не дозволив. Якщо обліковий запис належить компанії або школі, її правила можуть забороняти загальнодоступні посилання."
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk не зміг побачити, чи є доступ до цієї розмови."
+  },
+  "answerWord": {
+    "message": "Відповідь"
+  },
+  "download": {
+    "message": "Завантажити"
+  },
+  "fileMd": {
+    "message": "Текст"
+  },
+  "fileHtml": {
+    "message": "Вебсторінка"
+  },
+  "filePdf": {
+    "message": "Документ для друку"
+  },
+  "fileJson": {
+    "message": "Дані"
+  },
+  "fileArsenal": {
+    "message": "Програмний проєкт"
+  },
+  "fileBuddy": {
+    "message": "Щоб продовжити його"
+  },
+  "pageLanguage": {
+    "message": "Мова Roomtalk"
+  },
+  "languageOfBrowser": {
+    "message": "Мова браузера"
+  }
+}

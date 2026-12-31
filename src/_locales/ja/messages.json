@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "あなたが管理するルームで、AI チャットボット同士が会話します。"
+  },
+  "openRoomtalk": {
+    "message": "Roomtalk を開く"
+  },
+  "checkTitle": {
+    "message": "チャットボットのページを確認"
+  },
+  "checkIntro": {
+    "message": "Roomtalk がチャットボットのページを認識しないときに使います。テスト用の質問を 1 つ送り、ページの変化を見て、Roomtalk の修正に役立つファイルを作ります。1 分ほどかかります。"
+  },
+  "checkLogin": {
+    "message": "先にこのブラウザでそのチャットボットにログインしてください。"
+  },
+  "checkSends": {
+    "message": "チャットはこのタブの隣に開き、終わると閉じます。"
+  },
+  "checkTerms": {
+    "message": "これらのサイトの規約は自動利用を制限している可能性があり、アカウントが制限またはブロックされる可能性があります。開始を押すと、このメッセージについてそのリスクを受け入れたことになります。"
+  },
+  "checkStart": {
+    "message": "確認を開始"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: 新しいチャットを開いています",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: 質問を入力しています",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: 質問を送信できませんでした。いま開いているタブで、ご自分で送信してください。入力欄が空の場合は、RT-test-1-done を含む文を何か入力してください。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: 回答を待っています",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: 完了",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: 完了できませんでした。それでもファイルは役に立ちます。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "ファイルの準備ができました"
+  },
+  "resultMasked": {
+    "message": "ページの構造が入っています。テスト用の質問の単語を除き、すべての単語は x に置き換えられ、チャットのアドレスは削除されています。以前のチャットやあなたの名前は入っていません。"
+  },
+  "resultDownload": {
+    "message": "ファイルをダウンロード"
+  },
+  "roomTitle": {
+    "message": "新しいルーム"
+  },
+  "roomQuestion": {
+    "message": "ここに質問を入力"
+  },
+  "roomFirst": {
+    "message": "最初に話す"
+  },
+  "roomLanguage": {
+    "message": "メッセージの言語"
+  },
+  "roomTerms": {
+    "message": "これらのサイトの規約が自動利用を制限している可能性があること、アカウントが制限またはブロックされる可能性があることを理解しました。"
+  },
+  "noticeTitle": {
+    "message": "Roomtalk は、何度もコピーして貼り付ける手間を省くだけのものです"
+  },
+  "noticeWhat": {
+    "message": "大きな作業の自動化や、大量のトークンの消費のために作られたものではありません。"
+  },
+  "noticeLimits": {
+    "message": "プランを乱用しないよう、独自の制限があります。チャットボットごとに、メッセージの間隔は $GAP$ 秒、24 時間で $MAX$ 件までです。",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "設定で間隔と 1 日の上限をオフにしています。リスクは自己責任です。"
+  },
+  "noticeRisk": {
+    "message": "軽い利用でも、サイトがあなたのアカウントを制限または停止することがあります。"
+  },
+  "roomStart": {
+    "message": "開始"
+  },
+  "roomStop": {
+    "message": "停止"
+  },
+  "roomContinue": {
+    "message": "続ける"
+  },
+  "roomVisible": {
+    "message": "Roomtalk はこのウィンドウの別のタブでチャットボットと話します。開いたままにしてください。最後に自動で閉じます。"
+  },
+  "roomRunning": {
+    "message": "作業中"
+  },
+  "roomDone": {
+    "message": "完了"
+  },
+  "roomStopped": {
+    "message": "停止済み"
+  },
+  "stepWaiting": {
+    "message": "回答中"
+  },
+  "pauseLogin": {
+    "message": "$CHATBOT$ にログインしてから、続けてください。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "$CHATBOT$ の利用上限に達しました。リセットされたら続けてください。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ があなたが人間かどうかを確認しようとしています。タブで答えてから、続けてください。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ が警告を表示しています。続けるか決める前に、タブで読んでください。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk が $CHATBOT$ のページを認識できません。タブを確認してから、続けてください。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "時間がかかりすぎました。最後は $CHATBOT$ でした。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "$CHATBOT$ の回答は不完全な可能性があるため、他へ渡していません。「もう一度見る」でタブを再読み込みします。そのまま使うこともできます。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ は回答できないと言っています。「続ける」を押すと、このチャットボットなしで進みます。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "$CHATBOT$ のタブが閉じられました。「続ける」を押すと、チャットをもう一度開きます。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "ルームのレポートをダウンロード"
+  },
+  "resultShow": {
+    "message": "中身を見る"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk はあなたのドライブに専用のフォルダを作ります。移動や名前の変更もできます。ほかのファイルは見えません。"
+  },
+  "driveCancelled": {
+    "message": "Google がアクセスを許可しませんでした。もう一度試せます。"
+  },
+  "driveChoose": {
+    "message": "自分の別のフォルダを使う"
+  },
+  "toolTitle": {
+    "message": "チャットボットがすること"
+  },
+  "toolCompare": {
+    "message": "比較"
+  },
+  "toolCompareHint": {
+    "message": "回答を並べて表示"
+  },
+  "toolConversation": {
+    "message": "議論"
+  },
+  "toolConversationHint": {
+    "message": "順番に返答し合う"
+  },
+  "roomEvaluator": {
+    "message": "最良の回答を判定"
+  },
+  "roomRounds": {
+    "message": "最大ラウンド数"
+  },
+  "evaluatorTitle": {
+    "message": "$CHATBOT$ による判定",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "ルームを検索"
+  },
+  "listArchived": {
+    "message": "アーカイブ済みも表示"
+  },
+  "listEmpty": {
+    "message": "ここにルームはありません。"
+  },
+  "roomWaiting": {
+    "message": "順番を待っています"
+  },
+  "roomPaused": {
+    "message": "一時停止中"
+  },
+  "roomArchive": {
+    "message": "アーカイブ"
+  },
+  "roomRestore": {
+    "message": "アーカイブから戻す"
+  },
+  "roomDelete": {
+    "message": "削除"
+  },
+  "deleteTitle": {
+    "message": "このルームを削除しますか?"
+  },
+  "deleteText": {
+    "message": "Roomtalk から削除されます。ドライブに保存されていた場合、フォルダはドライブのゴミ箱に移ります。チャットは各チャットボットのサイトに残ります。共有していた場合、リンクは使えなくなります。"
+  },
+  "deleteYes": {
+    "message": "削除"
+  },
+  "deleteNo": {
+    "message": "残す"
+  },
+  "stepNoAnswer": {
+    "message": "まだ回答がありません"
+  },
+  "pauseUnsure": {
+    "message": "$CHATBOT$ へメッセージを送っている途中で Chrome が閉じました。そこのチャットに見当たらない場合は、「続ける」を押すと新しいチャットで送ります。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ が警告を表示したため、どのルームも送信していません。先にサイトで警告を読んでください。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "$CHATBOT$ をもう一度使う",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Google ドライブに接続"
+  },
+  "driveDisconnect": {
+    "message": "接続を解除"
+  },
+  "driveOff": {
+    "message": "未接続: ルームはこのブラウザにだけあります。"
+  },
+  "driveOnChosen": {
+    "message": "接続済み。ルームは選んだフォルダに保存されます。"
+  },
+  "driveOnOwn": {
+    "message": "接続済み。ルームは Roomtalk フォルダに保存されます。"
+  },
+  "driveSignIn": {
+    "message": "Google が再接続を求めています。それまでルームはこのブラウザに残ります。"
+  },
+  "driveFull": {
+    "message": "ドライブがいっぱいのため、一部のルームはこのブラウザにだけあります。"
+  },
+  "driveProblem": {
+    "message": "一部のルームを保存できませんでした。Roomtalk が自動で再試行します。"
+  },
+  "savedInDrive": {
+    "message": "ドライブに保存済み"
+  },
+  "savingInDrive": {
+    "message": "ドライブに保存中"
+  },
+  "savedNowhere": {
+    "message": "このブラウザのみ"
+  },
+  "roomFetching": {
+    "message": "ドライブから読み込み中"
+  },
+  "roomNotFetched": {
+    "message": "ドライブから読み込めませんでした。設定を確認してください。"
+  },
+  "driveGone": {
+    "message": "ドライブのフォルダが見つからないため、一部のルームはこのブラウザにだけあります。もう一度接続してください。"
+  },
+  "driveClosed": {
+    "message": "Google はそのフォルダへの Roomtalk の保存を許可していません。代わりに Roomtalk フォルダをその中へ移動できます。"
+  },
+  "tabSettings": {
+    "message": "設定"
+  },
+  "helpTitle": {
+    "message": "うまくいかないとき"
+  },
+  "roomSummaryHint": {
+    "message": "レポートには、各ステップで何が起き、どれくらいかかったかが書かれています。あなたの質問や回答は含まれません。"
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ は質問を受け取りましたが、回答しません。「続ける」を押すと、新しいチャットでもう一度質問します。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "待機中: 先に $CHATBOT$ があなたの対応を必要としています。一時停止中のルームを確認してください。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "何を質問しますか?"
+  },
+  "chatbotsTitle": {
+    "message": "チャットボット"
+  },
+  "optionsTitle": {
+    "message": "オプション"
+  },
+  "toolResearch": {
+    "message": "リサーチ"
+  },
+  "toolResearchHint": {
+    "message": "テーマごとに深く調べる"
+  },
+  "roomMinimum": {
+    "message": "チャットボットを 2 つ以上選んでください。"
+  },
+  "roomLanguageHint": {
+    "message": "Roomtalk があなたの質問に付け加える文の言語です。"
+  },
+  "roomMore": {
+    "message": "その他の操作"
+  },
+  "roomRound": {
+    "message": "ラウンド $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "チャットを開く"
+  },
+  "openTab": {
+    "message": "$CHATBOT$ のタブを開く",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "対応が必要"
+  },
+  "groupActive": {
+    "message": "作業中"
+  },
+  "groupOlder": {
+    "message": "以前"
+  },
+  "driveConnectShort": {
+    "message": "接続"
+  },
+  "driveOffShort": {
+    "message": "ルームをドライブと同期"
+  },
+  "driveOffWhy": {
+    "message": "いまはこのブラウザにだけ保存されていて、失われる可能性があります。"
+  },
+  "roomConclusion": {
+    "message": "結論を書く"
+  },
+  "conclusionTitle": {
+    "message": "$CHATBOT$ による結論",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "もっと見る"
+  },
+  "seeLess": {
+    "message": "表示を減らす"
+  },
+  "roomsInDrive": {
+    "message": "ルームはドライブに保存済み"
+  },
+  "roomArchived": {
+    "message": "アーカイブ済み"
+  },
+  "questionMissing": {
+    "message": "先に質問を入力してください。"
+  },
+  "termsMissing": {
+    "message": "先に上のチェックボックスをオンにしてください。"
+  },
+  "foldAnswer": {
+    "message": "折りたたむ"
+  },
+  "unfoldAnswer": {
+    "message": "開く"
+  },
+  "foldAll": {
+    "message": "すべて折りたたむ"
+  },
+  "unfoldAll": {
+    "message": "すべて開く"
+  },
+  "sideWidth": {
+    "message": "サイドパネルの幅"
+  },
+  "languageOfQuestion": {
+    "message": "質問の言語"
+  },
+  "researchLead": {
+    "message": "リサーチを主導"
+  },
+  "researchTopics": {
+    "message": "最大テーマ数"
+  },
+  "researchPlan": {
+    "message": "計画"
+  },
+  "researchBrief": {
+    "message": "テーマの準備"
+  },
+  "researchOpinion": {
+    "message": "独立したリサーチ"
+  },
+  "researchReview": {
+    "message": "比較と決定"
+  },
+  "researchSynthesis": {
+    "message": "結論"
+  },
+  "researchTopic": {
+    "message": "テーマ $N$/$M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "$CHATBOT$ の利用上限に達しました。Chrome が開いていれば、Roomtalk は自動で再開します($WHEN$)。",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ はとても長いメッセージを受け付けませんでした。「続ける」でもう一度試します。また失敗する場合は、別のチャットボットを主導役にしてください。",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "あなたへの質問があります"
+  },
+  "researchYourTurn": {
+    "message": "あなたを待っています"
+  },
+  "researchAsksFirst": {
+    "message": "開始前に私に質問させる"
+  },
+  "researchLeadHint": {
+    "message": "主導役はテーマごとにリサーチ全体を読みます。有料プランのない Gemini は、長いリサーチの一部を忘れることがあります。"
+  },
+  "researchStateDone": {
+    "message": "完了"
+  },
+  "researchStateNow": {
+    "message": "進行中"
+  },
+  "researchStateLeft": {
+    "message": "未着手"
+  },
+  "researchIndex": {
+    "message": "リサーチの各部分"
+  },
+  "researchCheck": {
+    "message": "修正"
+  },
+  "researchQuestions": {
+    "message": "質問"
+  },
+  "researchDirections": {
+    "message": "あなたの指示"
+  },
+  "researchTalk": {
+    "message": "$C$ と話す",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "結果について質問したり、訂正したり、テーマを提案したりできます。合意した内容は、リサーチの再開時に反映されます。チャットに直接書いた内容も同じです。"
+  },
+  "researchTalkQuestions": {
+    "message": "下で、またはチャットで直接答えてください。答えずに開始することもできます。"
+  },
+  "researchYou": {
+    "message": "あなた"
+  },
+  "researchSend": {
+    "message": "送信"
+  },
+  "researchBegin": {
+    "message": "リサーチを開始"
+  },
+  "researchGoOn": {
+    "message": "リサーチを続ける"
+  },
+  "researchMoreTopics": {
+    "message": "追加の最大テーマ数"
+  },
+  "researchProblems": {
+    "message": "自動チェックでまだ次の点が見つかっています:"
+  },
+  "researchUnread": {
+    "message": "チャットをもう一度読めなかったため、そこに書いた内容が抜けている可能性があります。"
+  },
+  "researchNoReport": {
+    "message": "レポートは計画ができると始まります。"
+  },
+  "researchPending": {
+    "message": "前のテーマが終わると始まります。"
+  },
+  "researchAnswerYou": {
+    "message": "あなたへの回答"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk は $C$ への 1 日の上限まで送信しました。この制限は、アカウントを慎重に使うために意図的に設けたものです。Chrome が開いていれば、自動で再開します($W$)。",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Roomtalk によるアカウントの使い方"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk が省くのは、タブを切り替え、チャット間でコピーして貼り付けるという面倒な部分だけです。自分のアカウントと自分のブラウザで、手作業で行うのとほとんど同じです。大きな作業の自動化、大量のトークンの消費、スクリプトのために作られたものではないため、意図的に制限を設けています:"
+  },
+  "carefulOne": {
+    "message": "各チャットボットが回答するルームは一度に 1 つです。ほかのルームはそのチャットボットを待ち、残りを進めます。"
+  },
+  "carefulGap": {
+    "message": "同じチャットボットへのメッセージの間隔は $N$ 秒以上です。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "各チャットボットへのメッセージは、全ルーム合計で 24 時間に $N$ 件までです。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "サイトが利用上限、人間かどうかの確認、警告を表示すると、Roomtalk は停止します。それらを回避しようとすることはなく、人間のふりもしません。"
+  },
+  "carefulWhy": {
+    "message": "これらの制限は、利用を控えめに保ち、サイトに負荷をかけないためのものです。"
+  },
+  "carefulRisk": {
+    "message": "それでも、一部のサイトの規約は、軽い利用であっても自動利用を認めていません。アカウントが制限または停止されることがあり、Gemini の場合は Google アカウント全体が対象になる可能性があります。なくなっても困らないアカウントを使ってください。ブロックされた場合は、そのサイトに異議を申し立てる方法があります。"
+  },
+  "carefulUsed": {
+    "message": "過去 24 時間の送信数: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Roomtalk によるアカウントの使い方"
+  },
+  "carefulSkip": {
+    "message": "自己責任で、間隔と 1 日の上限を無効にする"
+  },
+  "carefulSee": {
+    "message": "制限を見る"
+  },
+  "researchStudy": {
+    "message": "独立したリサーチ"
+  },
+  "researchNow": {
+    "message": "リサーチの進み具合"
+  },
+  "researchTopicList": {
+    "message": "目次"
+  },
+  "researchStateHeld": {
+    "message": "一時停止中"
+  },
+  "researchJustNow": {
+    "message": "1 分未満"
+  },
+  "researchQueued": {
+    "message": "順番を待っています"
+  },
+  "researchNobody": {
+    "message": "別のルームで使用中のチャットボットを待っています。"
+  },
+  "researchMinutes": {
+    "message": "$N$ 分",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "$M$ テーマ中 $N$ テーマ完了",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini の Deep Research を使う"
+  },
+  "researchDeepHint": {
+    "message": "より良い情報源が得られますが、テーマごとに最大 1 時間かかり、プランの使用量も増えます。"
+  },
+  "doesIntake": {
+    "message": "知る必要があることをあなたに質問"
+  },
+  "doesPlan": {
+    "message": "質問をテーマに分割"
+  },
+  "doesBrief": {
+    "message": "テーマを準備"
+  },
+  "doesTogether": {
+    "message": "独立したリサーチ"
+  },
+  "doesReview": {
+    "message": "比較して決定"
+  },
+  "doesEnd": {
+    "message": "結論を執筆"
+  },
+  "nowIntake": {
+    "message": "$A$ が、開始前にあなたに聞くべきことを考えています。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ があなたの質問をテーマに分けています。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ がこれまでに分かっていることを読み直し、全員への指示を書いています。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "全員が同時に、ほかの回答を見ずにテーマを調べています。"
+  },
+  "nowReview": {
+    "message": "$A$ が回答を比べ、情報源を確認し、レポートに入れる内容を決めています。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ が全テーマの結論を書いています。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "まだ終わっていません: $A$。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "このあと: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ があなたに回答しています。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ があなたの発言をリサーチに加えています。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "何もする必要はありません。このパソコンと Chrome が動いている間、自動で進みます。"
+  },
+  "thinks": {
+    "message": "考えています"
+  },
+  "thinksBrief": {
+    "message": "分かっていることを読んでいます"
+  },
+  "thinksTogether": {
+    "message": "考えながら情報源を探しています"
+  },
+  "thinksReview": {
+    "message": "回答を比べています"
+  },
+  "liveWrites": {
+    "message": "執筆中: $A$ 語",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "タブからの反応がない時間: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "タブを再読み込みしました: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ 時間",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "準備"
+  },
+  "stageTopic": {
+    "message": "テーマ $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "テーマ $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "クリックして表示"
+  },
+  "partPreflight": {
+    "message": "分かっていることを読む"
+  },
+  "partHypotheses": {
+    "message": "仮説を立てる"
+  },
+  "partBrief": {
+    "message": "指示を書く"
+  },
+  "partFinding": {
+    "message": "結果を決める"
+  },
+  "partSources": {
+    "message": "情報源を確認する"
+  },
+  "partOpinions": {
+    "message": "ほかの回答を採点する"
+  },
+  "partSections": {
+    "message": "レポートの担当部分を書く"
+  },
+  "partQueue": {
+    "message": "次のテーマを見直す"
+  },
+  "researchFinished": {
+    "message": "リサーチが完了しました"
+  },
+  "timeLeft": {
+    "message": "残り約 $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "残り時間は最初のテーマのあとに分かります"
+  },
+  "mapTitle": {
+    "message": "リサーチの地図"
+  },
+  "mapNow": {
+    "message": "現在のステップへ"
+  },
+  "mapAll": {
+    "message": "すべて開く"
+  },
+  "mapLess": {
+    "message": "地図を縮小"
+  },
+  "mapMore": {
+    "message": "地図を拡大"
+  },
+  "followLink": {
+    "message": "スマートフォンで見る"
+  },
+  "followHint": {
+    "message": "ドライブにあるドキュメントで、ステップごとに更新されます。"
+  },
+  "tabProgress": {
+    "message": "進み具合"
+  },
+  "reportSoFar": {
+    "message": "途中のレポート"
+  },
+  "reportFinal": {
+    "message": "最終レポート"
+  },
+  "reportHas": {
+    "message": "$B$ テーマ中 $A$ テーマを調べた時点で分かっていることです。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "レポートはまだ計画だけです。全 $B$ テーマが 1 つ終わるごとに増えていきます。",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "$A$ テーマを調べた完全な結果です。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "作成: $A$。テーマが終わるごとに自動で更新されます。バージョン $B$。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "作成: $A$。バージョン $B$。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "分かっていること"
+  },
+  "reportHow": {
+    "message": "どう分かったか"
+  },
+  "reportProject": {
+    "message": "プロジェクト"
+  },
+  "aboutState": {
+    "message": "分かったことと残っていること。VALIDATED: 十分に裏付けあり。PROPOSED: 可能性が高いが情報源が少ない。REJECTED: 除外。"
+  },
+  "aboutSynthesis": {
+    "message": "全テーマから導いた、あなたの質問への回答。"
+  },
+  "aboutProject": {
+    "message": "あなたの依頼と、そこから生まれた計画。"
+  },
+  "aboutQueue": {
+    "message": "まだ調べるテーマ。重要な順です。"
+  },
+  "aboutTracker": {
+    "message": "完了したテーマごとに 1 行。"
+  },
+  "aboutRules": {
+    "message": "正しいと認めた記述と、その根拠となる情報源。"
+  },
+  "aboutDiscarded": {
+    "message": "検討して却下した案と、その理由。"
+  },
+  "aboutNotes": {
+    "message": "このテーマの全作業: 仮説、情報源、評価。"
+  },
+  "aboutJourney": {
+    "message": "テーマごとに結論がどう変わったか。"
+  },
+  "aboutReferences": {
+    "message": "使用したすべての情報源。"
+  },
+  "aboutChanges": {
+    "message": "このレポートの各バージョンでの変更点。"
+  },
+  "topicsWhy": {
+    "message": "$A$ があなたの質問からテーマを選びました。今後のテーマは変わることがあります。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "未調査"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ が提案しましたが、最大テーマ数を超えるため調べていません。調べるには、上の最大数を増やしてください。リサーチが完了している場合は、テーマを 1 つ追加して続けてください。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "最後のテーマが終わると書かれます。"
+  },
+  "yourQuestion": {
+    "message": "あなたの質問"
+  },
+  "lookAgain": {
+    "message": "もう一度見る"
+  },
+  "lookAgainAbout": {
+    "message": "チャットボットのタブを再読み込みし、回答を最初から読みます。何も失われません。"
+  },
+  "reloadTab": {
+    "message": "タブを再読み込み"
+  },
+  "useAsIs": {
+    "message": "そのまま使う"
+  },
+  "listKinds": {
+    "message": "表示するルームの種類"
+  },
+  "talkAbout": {
+    "message": "$A$ にリサーチについて質問、訂正、テーマの提案をする",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "ここで $A$ に答える",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "会話を開く"
+  },
+  "talkClose": {
+    "message": "会話を閉じる"
+  },
+  "topicEnd": {
+    "message": "テーマ $A$ 完了",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "連続リサーチ"
+  },
+  "goesOnHint": {
+    "message": "あなたを待たずに次のテーマへ進みます。"
+  },
+  "goesOnYes": {
+    "message": "自動で次のテーマに進みます"
+  },
+  "goesOnNo": {
+    "message": "テーマごとに止まり、あなたを待ちます"
+  },
+  "noMaximum": {
+    "message": "上限なし"
+  },
+  "topicAdd": {
+    "message": "テーマを追加"
+  },
+  "topicAddWhat": {
+    "message": "ほかに調べるべきこと"
+  },
+  "topicAddYes": {
+    "message": "追加"
+  },
+  "tabAnswers": {
+    "message": "回答"
+  },
+  "notYet": {
+    "message": "未着手"
+  },
+  "openAnswer": {
+    "message": "「回答」で見る"
+  },
+  "stageFold": {
+    "message": "ステップを折りたたむ"
+  },
+  "stageUnfold": {
+    "message": "ステップを開く"
+  },
+  "mapFold": {
+    "message": "折りたたむ"
+  },
+  "reportTopics": {
+    "message": "テーマごと"
+  },
+  "waitEdit": {
+    "message": "編集"
+  },
+  "waitDrop": {
+    "message": "取り消す"
+  },
+  "waitsShort": {
+    "message": "送信待ち"
+  },
+  "waitsGo": {
+    "message": "あなたが続けると、$A$ にメッセージが届きます。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ があなたへの回答を終えると、メッセージが届きます。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ には、テーマ $B$ の終わりにメッセージが届きます。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ には、準備の終わりにメッセージが届きます。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ には、結論の終わりにメッセージが届きます。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "内容を反映してから、あなたを待ちます。"
+  },
+  "waitsThenOn": {
+    "message": "内容を反映して、自動で進みます。"
+  },
+  "talkBusy": {
+    "message": "$A$ に書く。いまの作業が終わると届きます",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "一時停止中: $A$ があなたの助けを必要としています",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "途中で停止"
+  },
+  "timeLeftHours": {
+    "message": "残り約 $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "順番を待っています"
+  },
+  "stepWillShow": {
+    "message": "書いている間、回答がここに表示されます。"
+  },
+  "pendingAbout": {
+    "message": "まだ始まっていません。回答はここに表示されます。"
+  },
+  "stageDetail": {
+    "message": "詳細を見る"
+  },
+  "freeDone": {
+    "message": "さらにテーマを調べられます。"
+  },
+  "stoppedAbout": {
+    "message": "足りない部分はチャットから読み取ります。そこにない場合は、もう一度質問します。"
+  },
+  "freeStopped": {
+    "message": "止まったところから続けられます。"
+  },
+  "freeQuestions": {
+    "message": "$A$ から開始前の質問があります。下で答えるか、そのまま開始してください。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "計画ができました。いつでも続けられます。変えたいことがあれば、先に下で $A$ に伝えてください。",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "テーマ $N$ が完了しました。いつでも続けられます。変えたいことがあれば、先に下で $A$ に伝えてください。",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "次 · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ はテーマ $N$ で回答できなかったため、その意見なしで進みました。",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "回答できませんでした"
+  },
+  "guestRemove": {
+    "message": "$C$ を外す",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "このテーマに $C$ を戻す",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "リサーチ全体に $C$ を戻す",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "戻す"
+  },
+  "guestOut": {
+    "message": "あなたが外しました"
+  },
+  "guestOutAbout": {
+    "message": "あなたがこのテーマから外したため、ここでは意見を出しません。"
+  },
+  "guestMark": {
+    "message": "$L$ の評価: $M$/5",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "$C$ を外しますか?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "$C$ の作業は破棄され、$L$ はほかの回答で進みます。地図から戻せます。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ は、$C$ がこのテーマですでに出した回答を残し、次のテーマからは質問しません。地図から戻せます。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "ほかにセカンドオピニオンは残りません。$L$ だけで進みます。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "テーマ $N$ のみ",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "リサーチ全体"
+  },
+  "removeNo": {
+    "message": "キャンセル"
+  },
+  "proposalTitle": {
+    "message": "$L$ が、$C$ なしで続けることを提案しています。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "直近 2 回の回答の評価: $M$。",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "$C$ を外す",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "残す"
+  },
+  "proposalMeanwhile": {
+    "message": "あなたが決める間も、リサーチは進みます。"
+  },
+  "fileMdAbout": {
+    "message": "Markdown。$1 で読みやすく表示できます(無料)。"
+  },
+  "fileHtmlAbout": {
+    "message": "どのブラウザでも開けます。"
+  },
+  "filePdfAbout": {
+    "message": "印刷画面で「PDF に保存」を選んでください。"
+  },
+  "fileJsonAbout": {
+    "message": "ルームの全内容。ほかのプログラム向けです。"
+  },
+  "fileArsenalAbout": {
+    "message": "$1 がリサーチを仕様、計画、タスクに変えます。"
+  },
+  "fileBuddyAbout": {
+    "message": "リサーチを $1 で続けられます。"
+  },
+  "share": {
+    "message": "共有"
+  },
+  "shareTitle": {
+    "message": "この会話を共有"
+  },
+  "shareLooking": {
+    "message": "ドライブを確認しています…"
+  },
+  "shareWorking": {
+    "message": "ドキュメントを作成しています…"
+  },
+  "shareConnect": {
+    "message": "共有する会話はあなたのドライブの Google ドキュメントになるため、先に Roomtalk からのアクセスが必要です。その後はルームもそこに保存されます。"
+  },
+  "shareWarning": {
+    "message": "リンクを知っている人は誰でも、ログインせずにあなたの質問とすべての回答を読めます。Google がオーナーとしてあなたの名前を表示することがあります。個人的な内容がないか確認してください。"
+  },
+  "shareYes": {
+    "message": "公開してリンクを取得"
+  },
+  "shareIsPublic": {
+    "message": "このリンクを知っている人は誰でも会話を読めます。"
+  },
+  "shareIsOld": {
+    "message": "このリンクを知っている人は誰でも会話を読めます。あとから届いた回答は、追加するまで含まれません。"
+  },
+  "shareUpdate": {
+    "message": "新しい回答を追加"
+  },
+  "shareAddress": {
+    "message": "会話へのリンク"
+  },
+  "shareCopy": {
+    "message": "コピー"
+  },
+  "shareCopied": {
+    "message": "コピーしました"
+  },
+  "shareOpen": {
+    "message": "開く"
+  },
+  "shareStop": {
+    "message": "共有を停止"
+  },
+  "shareStopped": {
+    "message": "リンクは使えなくなりました。ドキュメントはドライブに残り、あなただけが見られます。"
+  },
+  "shareCancel": {
+    "message": "キャンセル"
+  },
+  "shareClose": {
+    "message": "閉じる"
+  },
+  "shareNetwork": {
+    "message": "ドライブが応答していません。少し待ってからもう一度お試しください。"
+  },
+  "shareRefused": {
+    "message": "Google が許可しませんでした。会社や学校のアカウントの場合、公開リンクが規則で禁止されていることがあります。"
+  },
+  "shareNotKnown": {
+    "message": "この会話が共有されているか確認できませんでした。"
+  },
+  "answerWord": {
+    "message": "回答"
+  },
+  "download": {
+    "message": "ダウンロード"
+  },
+  "fileMd": {
+    "message": "テキスト"
+  },
+  "fileHtml": {
+    "message": "ウェブページ"
+  },
+  "filePdf": {
+    "message": "印刷用ドキュメント"
+  },
+  "fileJson": {
+    "message": "データ"
+  },
+  "fileArsenal": {
+    "message": "ソフトウェアプロジェクト"
+  },
+  "fileBuddy": {
+    "message": "続きのリサーチ用"
+  },
+  "pageLanguage": {
+    "message": "Roomtalk の言語"
+  },
+  "languageOfBrowser": {
+    "message": "ブラウザの言語"
+  }
+}

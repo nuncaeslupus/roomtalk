@@ -1,8 +1,9 @@
+import { ROOM_TEXTS, type RoomLanguage } from './languages/index.ts';
+
 /** The visible code that closes every answer: `RT-<room>-<turn>-<status>`. */
 
 export const STATUSES = ['done', 'more', 'repeating', 'blocked'] as const;
 export type CodeStatus = (typeof STATUSES)[number];
-export type RoomLanguage = 'en' | 'es';
 
 const ROOM_LETTERS = 'abcdefghijklmnopqrstuvwxyz23456789';
 
@@ -11,26 +12,13 @@ export function newRoomId(): string {
   return Array.from(bytes, (byte) => ROOM_LETTERS[byte % ROOM_LETTERS.length]).join('');
 }
 
-const REQUEST: Record<RoomLanguage, { start: string } & Record<CodeStatus, string>> = {
-  en: {
-    start: 'When your answer is complete, end it with a last line that contains only one of these codes, exactly as written:',
-    done: 'if nothing important is left to discuss', more: 'if another round would add something useful',
-    repeating: 'if the discussion is going round in circles', blocked: 'if you cannot answer',
-  },
-  es: {
-    start: 'Cuando tu respuesta esté completa, termínala con una última línea que contenga solo uno de estos códigos, tal como está escrito:',
-    done: 'si no queda nada importante por tratar', more: 'si otra ronda aportaría algo útil',
-    repeating: 'si la conversación da vueltas sobre lo mismo', blocked: 'si no puedes responder',
-  },
-};
-const ANSWERED: Record<RoomLanguage, string> = { en: 'if you have answered', es: 'si has respondido' };
-
 /** Only a discussion can need another round: anybody else just says whether they could answer. */
 export function withCodeRequest(text: string, room: string, turn: number, language: RoomLanguage, isDiscussion: boolean): string {
-  const { start, ...codes } = REQUEST[language];
+  const say = ROOM_TEXTS[language];
+  const codes: Record<CodeStatus, string> = { done: isDiscussion ? say.codeDone : say.codeAnswered, more: say.codeMore, repeating: say.codeRepeating, blocked: say.codeBlocked };
   const offered = STATUSES.filter((status) => isDiscussion || status === 'done' || status === 'blocked');
-  const lines = offered.map((status) => `RT-${room}-${turn}-${status} ${status === 'done' && !isDiscussion ? ANSWERED[language] : codes[status]}`);
-  return [`${text}\n\n${start}`, ...lines].join('\n');
+  const lines = offered.map((status) => `RT-${room}-${turn}-${status} ${codes[status]}`);
+  return [`${text}\n\n${say.codeStart}`, ...lines].join('\n');
 }
 
 /**

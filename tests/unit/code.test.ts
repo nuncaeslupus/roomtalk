@@ -1,3 +1,4 @@
+import { ROOM_LANGUAGES } from '../../src/core/languages/index.ts';
 import { describe, expect, test } from 'vitest';
 import { newRoomId, STATUSES, takeCode, withoutCode, withCodeRequest } from '../../src/core/code.ts';
 
@@ -27,7 +28,7 @@ describe('completion code', () => {
     expect(take('RT-7k2m-1-blocked')).toEqual({ status: 'blocked', text: '' });
   });
 
-  test.each(['en', 'es'] as const)('test_request_names_every_status_and_is_not_itself_an_answer: %s', (language) => {
+  test.each(ROOM_LANGUAGES)('test_request_names_every_status_and_is_not_itself_an_answer: %s', (language) => {
     const message = withCodeRequest('Question?', '7k2m', 1, language, true);
     for (const status of STATUSES) expect(message).toContain(`RT-7k2m-1-${status}`);
     expect(message.startsWith('Question?')).toBe(true);

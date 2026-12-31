@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "AI चैटबॉट आपके नियंत्रण वाले कमरों में एक-दूसरे से बात करते हैं।"
+  },
+  "openRoomtalk": {
+    "message": "Roomtalk खोलें"
+  },
+  "checkTitle": {
+    "message": "चैटबॉट के पेज जाँचें"
+  },
+  "checkIntro": {
+    "message": "जब Roomtalk किसी चैटबॉट का पेज न पहचाने, तब इसका उपयोग करें। यह एक परीक्षण सवाल भेजता है, देखता है कि पेज कैसे बदलता है, और एक फ़ाइल बनाता है जो Roomtalk को ठीक करने में मदद करती है। इसमें लगभग एक मिनट लगता है।"
+  },
+  "checkLogin": {
+    "message": "पहले इस ब्राउज़र में उस चैटबॉट में लॉग इन करें।"
+  },
+  "checkSends": {
+    "message": "चैट इस टैब के बगल वाले टैब में खुलती है और पूरा होने पर बंद हो जाती है।"
+  },
+  "checkTerms": {
+    "message": "इन साइटों की शर्तें स्वचालित उपयोग पर रोक लगा सकती हैं, और किसी खाते को सीमित या ब्लॉक किया जा सकता है। शुरू करें दबाकर आप इस संदेश के लिए यह जोखिम स्वीकार करते हैं।"
+  },
+  "checkStart": {
+    "message": "जाँच शुरू करें"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: नई चैट खुल रही है",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: सवाल लिखा जा रहा है",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: मैं सवाल नहीं भेज सका। कृपया अभी खुले टैब में इसे ख़ुद भेजें। अगर बॉक्स खाली है, तो कुछ भी लिखें जिसमें RT-test-1-done हो।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: जवाब का इंतज़ार",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: पूरा हुआ",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: पूरा नहीं हो सका। फ़ाइल फिर भी काम आएगी।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "फ़ाइल तैयार है"
+  },
+  "resultMasked": {
+    "message": "इसमें पेजों की संरचना है। परीक्षण सवाल के शब्दों को छोड़कर हर शब्द की जगह x है, और चैट के पते हटा दिए गए हैं। इसमें आपकी पुरानी चैट और आपका नाम नहीं है।"
+  },
+  "resultDownload": {
+    "message": "फ़ाइल डाउनलोड करें"
+  },
+  "roomTitle": {
+    "message": "नया कमरा"
+  },
+  "roomQuestion": {
+    "message": "अपना सवाल यहाँ लिखें"
+  },
+  "roomFirst": {
+    "message": "शुरुआत करेगा"
+  },
+  "roomLanguage": {
+    "message": "संदेशों की भाषा"
+  },
+  "roomTerms": {
+    "message": "मैं समझता/समझती हूँ कि इन साइटों की शर्तें स्वचालित उपयोग पर रोक लगा सकती हैं, और किसी खाते को सीमित या ब्लॉक किया जा सकता है।"
+  },
+  "noticeTitle": {
+    "message": "Roomtalk आपको सिर्फ़ बार-बार कॉपी-पेस्ट करने से बचाता है"
+  },
+  "noticeWhat": {
+    "message": "यह बड़े कामों को स्वचालित करने या बहुत सारे टोकन खर्च करने के लिए नहीं बना है।"
+  },
+  "noticeLimits": {
+    "message": "इसकी अपनी सीमाएँ हैं ताकि आपके प्लान का दुरुपयोग न हो: हर चैटबॉट के लिए संदेशों के बीच $GAP$ सेकंड और 24 घंटे में $MAX$ संदेश।",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "आपने सेटिंग में इसका विराम और दैनिक अधिकतम बंद कर दिया है, अपने जोखिम पर।"
+  },
+  "noticeRisk": {
+    "message": "हल्के उपयोग में भी कोई साइट आपके खाते को सीमित या बंद कर सकती है।"
+  },
+  "roomStart": {
+    "message": "शुरू करें"
+  },
+  "roomStop": {
+    "message": "रोकें"
+  },
+  "roomContinue": {
+    "message": "जारी रखें"
+  },
+  "roomVisible": {
+    "message": "Roomtalk इस विंडो के दूसरे टैब में चैटबॉट से बात करता है। उन्हें खुला रहने दें: अंत में वे अपने आप बंद हो जाते हैं।"
+  },
+  "roomRunning": {
+    "message": "काम जारी"
+  },
+  "roomDone": {
+    "message": "पूरा हुआ"
+  },
+  "roomStopped": {
+    "message": "रुका हुआ"
+  },
+  "stepWaiting": {
+    "message": "जवाब दे रहा है"
+  },
+  "pauseLogin": {
+    "message": "कृपया $CHATBOT$ में लॉग इन करें, फिर जारी रखें।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "आप $CHATBOT$ की उपयोग सीमा तक पहुँच गए हैं। सीमा रीसेट होने पर जारी रखें।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ जाँचना चाहता है कि आप इंसान हैं। उसके टैब में जवाब दें, फिर जारी रखें।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ एक चेतावनी दिखा रहा है। जारी रखने का फ़ैसला करने से पहले उसे टैब में पढ़ें।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk $CHATBOT$ का पेज नहीं पहचान रहा है। उसका टैब देखें, फिर जारी रखें।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "इसमें बहुत समय लग गया। आख़िरी $CHATBOT$ था।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "$CHATBOT$ का जवाब अधूरा हो सकता है, इसलिए उसे आगे नहीं भेजा गया। \"फिर से देखें\" उसका टैब दोबारा लोड करता है। आप इसे ऐसे ही भी इस्तेमाल कर सकते हैं।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ कहता है कि वह जवाब नहीं दे सकता। \"जारी रखें\" उसके बिना आगे बढ़ता है।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "$CHATBOT$ का टैब बंद हो गया। \"जारी रखें\" चैट को फिर से खोलता है।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "कमरों की रिपोर्ट डाउनलोड करें"
+  },
+  "resultShow": {
+    "message": "देखें कि इसमें क्या है"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk आपके Drive में अपना फ़ोल्डर बनाता है, जिसे आप कहीं और ले जा सकते हैं या उसका नाम बदल सकते हैं। यह आपकी दूसरी फ़ाइलें नहीं देख सकता।"
+  },
+  "driveCancelled": {
+    "message": "Google ने ऐक्सेस नहीं दिया। आप फिर से कोशिश कर सकते हैं।"
+  },
+  "driveChoose": {
+    "message": "मेरा कोई दूसरा फ़ोल्डर इस्तेमाल करें"
+  },
+  "toolTitle": {
+    "message": "वे इसके साथ क्या करें"
+  },
+  "toolCompare": {
+    "message": "तुलना"
+  },
+  "toolCompareHint": {
+    "message": "जवाब साथ-साथ"
+  },
+  "toolConversation": {
+    "message": "चर्चा"
+  },
+  "toolConversationHint": {
+    "message": "वे बारी-बारी से जवाब देते हैं"
+  },
+  "roomEvaluator": {
+    "message": "सबसे अच्छे जवाब का निर्णायक"
+  },
+  "roomRounds": {
+    "message": "अधिकतम दौर"
+  },
+  "evaluatorTitle": {
+    "message": "निर्णायक: $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "अपने कमरे खोजें"
+  },
+  "listArchived": {
+    "message": "संग्रहित कमरे भी दिखाएँ"
+  },
+  "listEmpty": {
+    "message": "यहाँ कोई कमरा नहीं है।"
+  },
+  "roomWaiting": {
+    "message": "अपनी बारी का इंतज़ार"
+  },
+  "roomPaused": {
+    "message": "रुका है"
+  },
+  "roomArchive": {
+    "message": "संग्रहित करें"
+  },
+  "roomRestore": {
+    "message": "संग्रह से निकालें"
+  },
+  "roomDelete": {
+    "message": "हटाएँ"
+  },
+  "deleteTitle": {
+    "message": "यह कमरा हटाएँ?"
+  },
+  "deleteText": {
+    "message": "इसे Roomtalk से हटा दिया जाता है, और अगर यह आपके Drive में सेव था तो इसका फ़ोल्डर वहाँ के ट्रैश में चला जाता है। चैट चैटबॉट की अपनी साइटों पर बनी रहती हैं। अगर आपने इसे शेयर किया था, तो इसका लिंक काम करना बंद कर देता है।"
+  },
+  "deleteYes": {
+    "message": "हटाएँ"
+  },
+  "deleteNo": {
+    "message": "रहने दें"
+  },
+  "stepNoAnswer": {
+    "message": "अभी कोई जवाब नहीं"
+  },
+  "pauseUnsure": {
+    "message": "$CHATBOT$ को संदेश जाते समय Chrome बंद हो गया। अगर वह वहाँ आपकी चैट में नहीं दिखता, तो \"जारी रखें\" उसे नई चैट में भेजता है।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ ने चेतावनी दिखाई, इसलिए कोई कमरा उसे कुछ नहीं भेज रहा है। पहले उसकी साइट पर चेतावनी पढ़ें।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "$CHATBOT$ का फिर से उपयोग करें",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Google Drive से जोड़ें"
+  },
+  "driveDisconnect": {
+    "message": "डिसकनेक्ट करें"
+  },
+  "driveOff": {
+    "message": "जुड़ा नहीं है: कमरे सिर्फ़ इस ब्राउज़र में हैं।"
+  },
+  "driveOnChosen": {
+    "message": "जुड़ा है। कमरे आपके चुने हुए फ़ोल्डर में सेव होते हैं।"
+  },
+  "driveOnOwn": {
+    "message": "जुड़ा है। कमरे Roomtalk फ़ोल्डर में सेव होते हैं।"
+  },
+  "driveSignIn": {
+    "message": "Google आपसे फिर से जुड़ने के लिए कह रहा है। तब तक कमरे इसी ब्राउज़र में रहेंगे।"
+  },
+  "driveFull": {
+    "message": "आपका Drive भर गया है, इसलिए कुछ कमरे सिर्फ़ इस ब्राउज़र में हैं।"
+  },
+  "driveProblem": {
+    "message": "कुछ कमरे सेव नहीं हो सके। Roomtalk अपने आप फिर से कोशिश करेगा।"
+  },
+  "savedInDrive": {
+    "message": "Drive में सेव है"
+  },
+  "savingInDrive": {
+    "message": "Drive में सेव हो रहा है"
+  },
+  "savedNowhere": {
+    "message": "सिर्फ़ इस ब्राउज़र में"
+  },
+  "roomFetching": {
+    "message": "Drive से पढ़ा जा रहा है"
+  },
+  "roomNotFetched": {
+    "message": "इसे Drive से नहीं पढ़ा जा सका। सेटिंग देखें।"
+  },
+  "driveGone": {
+    "message": "Drive में फ़ोल्डर नहीं मिल रहा है, इसलिए कुछ कमरे सिर्फ़ इस ब्राउज़र में हैं। फिर से जोड़ें।"
+  },
+  "driveClosed": {
+    "message": "Google, Roomtalk को उस फ़ोल्डर में सेव नहीं करने देता। इसके बजाय आप Roomtalk फ़ोल्डर को उसके अंदर ले जा सकते हैं।"
+  },
+  "tabSettings": {
+    "message": "सेटिंग"
+  },
+  "helpTitle": {
+    "message": "अगर कुछ काम न करे"
+  },
+  "roomSummaryHint": {
+    "message": "रिपोर्ट बताती है कि हर चरण में क्या हुआ और कितना समय लगा। इसमें आपका कोई सवाल या जवाब नहीं है।"
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ के पास सवाल है लेकिन वह जवाब नहीं दे रहा है। \"जारी रखें\" उसे नई चैट में फिर से पूछता है।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "इंतज़ार: $CHATBOT$ को पहले आपकी ज़रूरत है। रुका हुआ कमरा देखें।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "आप क्या पूछना चाहते हैं?"
+  },
+  "chatbotsTitle": {
+    "message": "चैटबॉट"
+  },
+  "optionsTitle": {
+    "message": "विकल्प"
+  },
+  "toolResearch": {
+    "message": "शोध"
+  },
+  "toolResearchHint": {
+    "message": "एक-एक विषय, गहराई से"
+  },
+  "roomMinimum": {
+    "message": "कम से कम दो चैटबॉट चुनें।"
+  },
+  "roomLanguageHint": {
+    "message": "Roomtalk आपके सवालों में जो जोड़ता है, उसकी भाषा।"
+  },
+  "roomMore": {
+    "message": "और कार्रवाइयाँ"
+  },
+  "roomRound": {
+    "message": "दौर $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "चैट खोलें"
+  },
+  "openTab": {
+    "message": "$CHATBOT$ का टैब खोलें",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "आपकी ज़रूरत है"
+  },
+  "groupActive": {
+    "message": "काम जारी"
+  },
+  "groupOlder": {
+    "message": "पहले के"
+  },
+  "driveConnectShort": {
+    "message": "जोड़ें"
+  },
+  "driveOffShort": {
+    "message": "अपने कमरे Drive से सिंक करें"
+  },
+  "driveOffWhy": {
+    "message": "अभी वे सिर्फ़ इस ब्राउज़र में सेव हैं, और आप उन्हें खो सकते हैं।"
+  },
+  "roomConclusion": {
+    "message": "निष्कर्ष कौन लिखेगा"
+  },
+  "conclusionTitle": {
+    "message": "$CHATBOT$ का निष्कर्ष",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "और देखें"
+  },
+  "seeLess": {
+    "message": "कम देखें"
+  },
+  "roomsInDrive": {
+    "message": "कमरे Drive में सेव हैं"
+  },
+  "roomArchived": {
+    "message": "संग्रहित"
+  },
+  "questionMissing": {
+    "message": "पहले अपना सवाल लिखें।"
+  },
+  "termsMissing": {
+    "message": "पहले ऊपर दिए बॉक्स पर निशान लगाएँ।"
+  },
+  "foldAnswer": {
+    "message": "समेटें"
+  },
+  "unfoldAnswer": {
+    "message": "फैलाएँ"
+  },
+  "foldAll": {
+    "message": "सब समेटें"
+  },
+  "unfoldAll": {
+    "message": "सब फैलाएँ"
+  },
+  "sideWidth": {
+    "message": "साइड पैनल की चौड़ाई"
+  },
+  "languageOfQuestion": {
+    "message": "सवाल की भाषा"
+  },
+  "researchLead": {
+    "message": "शोध का नेतृत्व"
+  },
+  "researchTopics": {
+    "message": "अधिकतम विषय"
+  },
+  "researchPlan": {
+    "message": "योजना"
+  },
+  "researchBrief": {
+    "message": "विषय की तैयारी"
+  },
+  "researchOpinion": {
+    "message": "स्वतंत्र शोध"
+  },
+  "researchReview": {
+    "message": "तुलना और निर्णय"
+  },
+  "researchSynthesis": {
+    "message": "निष्कर्ष"
+  },
+  "researchTopic": {
+    "message": "विषय $N$/$M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "आप $CHATBOT$ की उपयोग सीमा तक पहुँच गए हैं। अगर Chrome खुला है, तो Roomtalk अपने आप आगे बढ़ेगा ($WHEN$)।",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ ने संदेश नहीं लिया, जो बहुत लंबा है। \"जारी रखें\" फिर से कोशिश करता है। अगर फिर भी न हो, तो नेतृत्व के लिए कोई दूसरा चैटबॉट चुनें।",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "उसके पास आपके लिए सवाल हैं"
+  },
+  "researchYourTurn": {
+    "message": "आपका इंतज़ार"
+  },
+  "researchAsksFirst": {
+    "message": "शुरू करने से पहले मुझसे पूछने दें"
+  },
+  "researchLeadHint": {
+    "message": "नेतृत्व करने वाला हर विषय पर पूरा शोध पढ़ता है। बिना सशुल्क प्लान वाला Gemini लंबे शोध का कुछ हिस्सा भूल सकता है।"
+  },
+  "researchStateDone": {
+    "message": "पूरा"
+  },
+  "researchStateNow": {
+    "message": "जारी"
+  },
+  "researchStateLeft": {
+    "message": "बाकी"
+  },
+  "researchIndex": {
+    "message": "शोध के भाग"
+  },
+  "researchCheck": {
+    "message": "सुधार"
+  },
+  "researchQuestions": {
+    "message": "सवाल"
+  },
+  "researchDirections": {
+    "message": "आपके निर्देश"
+  },
+  "researchTalk": {
+    "message": "$C$ से बात करें",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "नतीजों के बारे में पूछें, उन्हें सुधारें या विषय सुझाएँ। जिस पर आप सहमत होंगे, वह शोध जारी रहने पर उसमें जुड़ेगा, और वह भी जो आप सीधे उसकी चैट में लिखेंगे।"
+  },
+  "researchTalkQuestions": {
+    "message": "नीचे या सीधे उसकी चैट में जवाब दें। आप बिना जवाब दिए भी शुरू कर सकते हैं।"
+  },
+  "researchYou": {
+    "message": "आप"
+  },
+  "researchSend": {
+    "message": "भेजें"
+  },
+  "researchBegin": {
+    "message": "शोध शुरू करें"
+  },
+  "researchGoOn": {
+    "message": "शोध जारी रखें"
+  },
+  "researchMoreTopics": {
+    "message": "अधिकतम और विषय"
+  },
+  "researchProblems": {
+    "message": "स्वचालित जाँच में अब भी यह मिलता है:"
+  },
+  "researchUnread": {
+    "message": "चैट को दोबारा नहीं पढ़ा जा सका, इसलिए आपने वहाँ जो लिखा वह छूट सकता है।"
+  },
+  "researchNoReport": {
+    "message": "योजना तैयार होने पर रिपोर्ट शुरू होती है।"
+  },
+  "researchPending": {
+    "message": "यह पिछले विषय पूरे होने पर शुरू होता है।"
+  },
+  "researchAnswerYou": {
+    "message": "आपको जवाब"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk ने $C$ को एक दिन का अपना अधिकतम भेज दिया है। यह सीमा जानबूझकर है, ताकि आपके खाते का सावधानी से उपयोग हो। अगर Chrome खुला है, तो यह अपने आप आगे बढ़ेगा ($W$)।",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Roomtalk आपके खातों का उपयोग कैसे करता है"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk सिर्फ़ उबाऊ हिस्सा हटाता है: टैब बदलना, चैट के बीच कॉपी-पेस्ट करना। यह लगभग हाथ से करने जैसा है, आपके अपने खातों से और आपके अपने ब्राउज़र में। यह बड़े कामों को स्वचालित करने, बहुत सारे टोकन खर्च करने या स्क्रिप्ट के लिए नहीं बना है, इसलिए इसमें जानबूझकर सीमाएँ हैं:"
+  },
+  "carefulOne": {
+    "message": "हर चैटबॉट एक समय में एक ही कमरे को जवाब देता है। दूसरे कमरे उसका इंतज़ार करते हैं और बाकी के साथ आगे बढ़ते हैं।"
+  },
+  "carefulGap": {
+    "message": "एक ही चैटबॉट को दो संदेशों के बीच कम से कम $N$ सेकंड।",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "सभी कमरे मिलाकर, 24 घंटे में हर चैटबॉट को अधिकतम $N$ संदेश।",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "अगर कोई साइट उपयोग सीमा, इंसान होने की जाँच या चेतावनी दिखाती है, तो Roomtalk रुक जाता है। यह कभी उनसे बचने की कोशिश नहीं करता, और इंसान होने का दिखावा नहीं करता।"
+  },
+  "carefulWhy": {
+    "message": "ये उपयोग को सामान्य रखती हैं और साइटों पर बोझ नहीं डालतीं।"
+  },
+  "carefulRisk": {
+    "message": "फिर भी, कुछ साइटों की शर्तें स्वचालित उपयोग की अनुमति नहीं देतीं, चाहे वह हल्का ही हो। वे खाते को सीमित या बंद कर सकती हैं, और Gemini के मामले में यह आपका पूरा Google खाता हो सकता है। ऐसे खाते इस्तेमाल करें जिनके बिना आपका काम चल सके। अगर कोई खाता ब्लॉक हो जाए, तो उसकी साइट पर अपील करने का तरीका है।"
+  },
+  "carefulUsed": {
+    "message": "पिछले 24 घंटों में भेजे गए: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Roomtalk आपके खातों का उपयोग कैसे करता है"
+  },
+  "carefulSkip": {
+    "message": "विराम और दिन का अधिकतम छोड़ें, मेरे अपने जोखिम पर"
+  },
+  "carefulSee": {
+    "message": "सीमाएँ देखें"
+  },
+  "researchStudy": {
+    "message": "स्वतंत्र शोध"
+  },
+  "researchNow": {
+    "message": "शोध की प्रगति"
+  },
+  "researchTopicList": {
+    "message": "सामग्री"
+  },
+  "researchStateHeld": {
+    "message": "रुका है"
+  },
+  "researchJustNow": {
+    "message": "1 मिनट से कम"
+  },
+  "researchQueued": {
+    "message": "अपनी बारी का इंतज़ार"
+  },
+  "researchNobody": {
+    "message": "ऐसे चैटबॉट का इंतज़ार जो दूसरे कमरे में व्यस्त है।"
+  },
+  "researchMinutes": {
+    "message": "$N$ मिनट",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "$M$ में से $N$ विषय पूरे",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini अपने Deep Research का उपयोग करता है"
+  },
+  "researchDeepHint": {
+    "message": "बेहतर स्रोत, लेकिन हर विषय में एक घंटे तक लग सकता है, और आपका प्लान ज़्यादा खर्च होता है।"
+  },
+  "doesIntake": {
+    "message": "आपसे वह पूछता है जो उसे जानना है"
+  },
+  "doesPlan": {
+    "message": "आपके सवाल को विषयों में बाँटता है"
+  },
+  "doesBrief": {
+    "message": "विषय तैयार करता है"
+  },
+  "doesTogether": {
+    "message": "स्वतंत्र शोध"
+  },
+  "doesReview": {
+    "message": "तुलना करके निर्णय लेता है"
+  },
+  "doesEnd": {
+    "message": "निष्कर्ष लिखता है"
+  },
+  "nowIntake": {
+    "message": "$A$ देख रहा है कि शुरू करने से पहले आपसे क्या पूछना चाहिए।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ आपके सवाल को विषयों में बाँट रहा है।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ अब तक की सारी जानकारी फिर से पढ़कर सबके लिए निर्देश लिख रहा है।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "सभी एक साथ विषय पर शोध कर रहे हैं, दूसरों के जवाब देखे बिना।"
+  },
+  "nowReview": {
+    "message": "$A$ जवाबों की तुलना कर रहा है, स्रोत जाँच रहा है और तय कर रहा है कि रिपोर्ट में क्या जाएगा।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ सभी विषयों के निष्कर्ष लिख रहा है।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "इनका काम बाकी है: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "इसके बाद: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ आपको जवाब दे रहा है।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ आपकी कही बात शोध में जोड़ रहा है।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "आपको कुछ नहीं करना है। जब तक यह कंप्यूटर और Chrome चालू हैं, काम अपने आप चलता रहेगा।"
+  },
+  "thinks": {
+    "message": "सोच रहा है"
+  },
+  "thinksBrief": {
+    "message": "अब तक की जानकारी पढ़ रहा है"
+  },
+  "thinksTogether": {
+    "message": "सोच रहा है और स्रोत खोज रहा है"
+  },
+  "thinksReview": {
+    "message": "जवाबों की तुलना कर रहा है"
+  },
+  "liveWrites": {
+    "message": "लिख रहा है: $A$ शब्द",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "उसके टैब से कोई ख़बर नहीं: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "उसका टैब दोबारा लोड हुआ: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ घंटे",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "तैयारी"
+  },
+  "stageTopic": {
+    "message": "विषय $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "विषय $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "देखने के लिए क्लिक करें"
+  },
+  "partPreflight": {
+    "message": "अब तक की जानकारी पढ़ना"
+  },
+  "partHypotheses": {
+    "message": "परिकल्पनाएँ तय करना"
+  },
+  "partBrief": {
+    "message": "निर्देश लिखना"
+  },
+  "partFinding": {
+    "message": "नतीजा तय करना"
+  },
+  "partSources": {
+    "message": "स्रोत जाँचना"
+  },
+  "partOpinions": {
+    "message": "दूसरे जवाबों को अंक देना"
+  },
+  "partSections": {
+    "message": "रिपोर्ट का अपना भाग लिखना"
+  },
+  "partQueue": {
+    "message": "अगले विषयों की समीक्षा"
+  },
+  "researchFinished": {
+    "message": "शोध पूरा हुआ"
+  },
+  "timeLeft": {
+    "message": "लगभग $A$ बाकी",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "बाकी समय पहले विषय के बाद पता चलेगा"
+  },
+  "mapTitle": {
+    "message": "शोध का नक्शा"
+  },
+  "mapNow": {
+    "message": "मौजूदा चरण पर जाएँ"
+  },
+  "mapAll": {
+    "message": "सब फैलाएँ"
+  },
+  "mapLess": {
+    "message": "नक्शा छोटा करें"
+  },
+  "mapMore": {
+    "message": "नक्शा बड़ा करें"
+  },
+  "followLink": {
+    "message": "इसे अपने फ़ोन से देखें"
+  },
+  "followHint": {
+    "message": "आपके Drive में एक दस्तावेज़ जो हर चरण के बाद बदलता है।"
+  },
+  "tabProgress": {
+    "message": "प्रगति"
+  },
+  "reportSoFar": {
+    "message": "अब तक की रिपोर्ट"
+  },
+  "reportFinal": {
+    "message": "अंतिम रिपोर्ट"
+  },
+  "reportHas": {
+    "message": "अब तक जो पता है: $B$ में से $A$ विषयों पर शोध हुआ।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "रिपोर्ट अभी खाली है: इसमें सिर्फ़ योजना है। $B$ विषयों में से हर एक के पूरा होने पर यह बढ़ती है।",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "पूरा नतीजा, $A$ विषयों पर शोध के साथ।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "लिखी गई: $A$. हर विषय पूरा होने पर यह अपने आप अपडेट होती है। संस्करण $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "लिखी गई: $A$. संस्करण $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "क्या पता है"
+  },
+  "reportHow": {
+    "message": "यह कैसे पता चला"
+  },
+  "reportProject": {
+    "message": "परियोजना"
+  },
+  "aboutState": {
+    "message": "क्या मिला और क्या बाकी है। VALIDATED: अच्छी तरह सिद्ध। PROPOSED: संभावित, कम स्रोतों के साथ। REJECTED: ख़ारिज।"
+  },
+  "aboutSynthesis": {
+    "message": "सभी विषयों से आपके सवाल का जवाब।"
+  },
+  "aboutProject": {
+    "message": "आपने क्या माँगा, और उससे बनी योजना।"
+  },
+  "aboutQueue": {
+    "message": "जिन विषयों पर शोध बाकी है, सबसे ज़रूरी पहले।"
+  },
+  "aboutTracker": {
+    "message": "पूरे हुए हर विषय के लिए एक पंक्ति।"
+  },
+  "aboutRules": {
+    "message": "सही माने गए कथन, उनके पीछे के स्रोतों के साथ।"
+  },
+  "aboutDiscarded": {
+    "message": "जिन विचारों की जाँच करके उन्हें ख़ारिज किया गया, और क्यों।"
+  },
+  "aboutNotes": {
+    "message": "इस विषय का पूरा काम: परिकल्पनाएँ, स्रोत और मूल्यांकन।"
+  },
+  "aboutJourney": {
+    "message": "विषय-दर-विषय निष्कर्ष कैसे बदले।"
+  },
+  "aboutReferences": {
+    "message": "इस्तेमाल किया गया हर स्रोत।"
+  },
+  "aboutChanges": {
+    "message": "इस रिपोर्ट के हर संस्करण में क्या बदला।"
+  },
+  "topicsWhy": {
+    "message": "$A$ ने आपके सवाल से विषय चुने और आने वाले विषय बदल सकता है।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "शोध नहीं हुआ"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ ने यह सुझाया, लेकिन यह आपके अधिकतम विषयों से ज़्यादा है, इसलिए इस पर शोध नहीं हुआ। इस पर शोध के लिए ऊपर अधिकतम संख्या बढ़ाएँ। अगर शोध पूरा हो चुका है, तो एक और विषय के साथ आगे बढ़ें।",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "ये आख़िरी विषय पूरा होने पर लिखे जाते हैं।"
+  },
+  "yourQuestion": {
+    "message": "आपका सवाल"
+  },
+  "lookAgain": {
+    "message": "फिर से देखें"
+  },
+  "lookAgainAbout": {
+    "message": "चैटबॉट का टैब दोबारा लोड करता है और उसका जवाब शुरू से पढ़ता है। कुछ नहीं खोता।"
+  },
+  "reloadTab": {
+    "message": "उसका टैब दोबारा लोड करें"
+  },
+  "useAsIs": {
+    "message": "ऐसे ही इस्तेमाल करें"
+  },
+  "listKinds": {
+    "message": "दिखाए गए कमरों के प्रकार"
+  },
+  "talkAbout": {
+    "message": "$A$ से शोध के बारे में पूछें, उसे सुधारें या विषय सुझाएँ",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "$A$ को यहाँ जवाब दें",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "बातचीत खोलें"
+  },
+  "talkClose": {
+    "message": "बातचीत बंद करें"
+  },
+  "topicEnd": {
+    "message": "विषय $A$ पूरा हुआ",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "लगातार शोध"
+  },
+  "goesOnHint": {
+    "message": "यह आपका इंतज़ार किए बिना एक विषय से अगले पर जाता है।"
+  },
+  "goesOnYes": {
+    "message": "अपने आप अगले विषय पर जाता है"
+  },
+  "goesOnNo": {
+    "message": "हर विषय के बाद रुककर आपका इंतज़ार करता है"
+  },
+  "noMaximum": {
+    "message": "कोई सीमा नहीं"
+  },
+  "topicAdd": {
+    "message": "विषय जोड़ें"
+  },
+  "topicAddWhat": {
+    "message": "और किस पर शोध होना चाहिए"
+  },
+  "topicAddYes": {
+    "message": "जोड़ें"
+  },
+  "tabAnswers": {
+    "message": "जवाब"
+  },
+  "notYet": {
+    "message": "बाकी"
+  },
+  "openAnswer": {
+    "message": "इसे जवाब में देखें"
+  },
+  "stageFold": {
+    "message": "चरण समेटें"
+  },
+  "stageUnfold": {
+    "message": "चरण फैलाएँ"
+  },
+  "mapFold": {
+    "message": "समेटें"
+  },
+  "reportTopics": {
+    "message": "विषय-दर-विषय"
+  },
+  "waitEdit": {
+    "message": "बदलें"
+  },
+  "waitDrop": {
+    "message": "हटाएँ"
+  },
+  "waitsShort": {
+    "message": "भेजे जाने का इंतज़ार"
+  },
+  "waitsGo": {
+    "message": "जब आप आगे बढ़ेंगे, तब $A$ को आपका संदेश मिलेगा।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "आपको जवाब देना पूरा करने पर $A$ को आपका संदेश मिलेगा।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ को आपका संदेश विषय $B$ के अंत में मिलेगा।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ को आपका संदेश तैयारी के अंत में मिलेगा।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ को आपका संदेश निष्कर्ष के अंत में मिलेगा।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "वह इसे ध्यान में रखेगा और फिर आपका इंतज़ार करेगा।"
+  },
+  "waitsThenOn": {
+    "message": "वह इसे ध्यान में रखेगा और अपने आप आगे बढ़ेगा।"
+  },
+  "talkBusy": {
+    "message": "$A$ को लिखें। मौजूदा काम पूरा होने पर उसे मिलेगा",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "रुका है: $A$ को आपकी मदद चाहिए",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "बीच में रुका"
+  },
+  "timeLeftHours": {
+    "message": "लगभग $A$ बाकी",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "अपनी बारी का इंतज़ार"
+  },
+  "stepWillShow": {
+    "message": "लिखते समय उसका जवाब यहाँ दिखेगा।"
+  },
+  "pendingAbout": {
+    "message": "अभी शुरू नहीं हुआ। उसका जवाब यहाँ होगा।"
+  },
+  "stageDetail": {
+    "message": "विवरण देखें"
+  },
+  "freeDone": {
+    "message": "आप और विषयों पर शोध कर सकते हैं।"
+  },
+  "stoppedAbout": {
+    "message": "जो छूटा है, वह उसकी चैट से पढ़ा जाता है। अगर वहाँ नहीं है, तो फिर से पूछा जाता है।"
+  },
+  "freeStopped": {
+    "message": "आप वहीं से आगे बढ़ सकते हैं।"
+  },
+  "freeQuestions": {
+    "message": "शुरू करने से पहले $A$ के कुछ सवाल हैं। नीचे जवाब दें, या अभी शुरू करें।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "योजना तैयार है। जब चाहें आगे बढ़ें। अगर कुछ बदलना है, तो पहले नीचे $A$ को बताएँ।",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "विषय $N$ पूरा हुआ। जब चाहें आगे बढ़ें। अगर कुछ बदलना है, तो पहले नीचे $A$ को बताएँ।",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "अगला · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ विषय $N$ में जवाब नहीं दे सका, इसलिए शोध उस राय के बिना आगे बढ़ा।",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "जवाब नहीं दे सका"
+  },
+  "guestRemove": {
+    "message": "$C$ को हटाएँ",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "$C$ को इस विषय में वापस लाएँ",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "$C$ को पूरे शोध में वापस लाएँ",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "वापस लाएँ"
+  },
+  "guestOut": {
+    "message": "आपने इसे हटाया"
+  },
+  "guestOutAbout": {
+    "message": "आपने इसे इस विषय से हटाया, इसलिए यह यहाँ राय नहीं देता।"
+  },
+  "guestMark": {
+    "message": "$L$ के अनुसार $M$/5",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "$C$ को हटाएँ?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "$C$ जो कर रहा है उसे छोड़ दिया जाएगा, और $L$ बाकी जवाबों के साथ आगे बढ़ेगा। आप इसे नक्शे में वापस ला सकते हैं।",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ इस विषय में $C$ का दिया जवाब रखेगा और अगले विषयों में उससे नहीं पूछेगा। आप इसे नक्शे में वापस ला सकते हैं।",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "कोई और दूसरी राय नहीं बची: $L$ अकेले आगे बढ़ेगा।",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "सिर्फ़ विषय $N$ में",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "पूरे शोध में"
+  },
+  "removeNo": {
+    "message": "रद्द करें"
+  },
+  "proposalTitle": {
+    "message": "$L$ का सुझाव है कि $C$ के बिना आगे बढ़ें।",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "उसके पिछले दो जवाबों को $M$ मिले।",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "$C$ को हटाएँ",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "रहने दें"
+  },
+  "proposalMeanwhile": {
+    "message": "आपके फ़ैसला करने तक शोध चलता रहेगा।"
+  },
+  "fileMdAbout": {
+    "message": "Markdown. $1 में पढ़ना आसान, मुफ़्त।"
+  },
+  "fileHtmlAbout": {
+    "message": "किसी भी ब्राउज़र में खुलता है।"
+  },
+  "filePdfAbout": {
+    "message": "प्रिंट विंडो में \"PDF के रूप में सेव करें\" चुनें।"
+  },
+  "fileJsonAbout": {
+    "message": "पूरा कमरा, दूसरे प्रोग्रामों के लिए।"
+  },
+  "fileArsenalAbout": {
+    "message": "$1 शोध को विनिर्देश, योजना और कार्यों में बदलता है।"
+  },
+  "fileBuddyAbout": {
+    "message": "शोध $1 में आगे बढ़ता है।"
+  },
+  "share": {
+    "message": "शेयर करें"
+  },
+  "shareTitle": {
+    "message": "यह बातचीत शेयर करें"
+  },
+  "shareLooking": {
+    "message": "आपके Drive में देखा जा रहा है…"
+  },
+  "shareWorking": {
+    "message": "दस्तावेज़ बनाया जा रहा है…"
+  },
+  "shareConnect": {
+    "message": "शेयर की गई बातचीत आपके Drive में एक Google दस्तावेज़ है, इसलिए Roomtalk को पहले उसका ऐक्सेस चाहिए। उसके बाद आपके कमरे भी वहाँ सेव होंगे।"
+  },
+  "shareWarning": {
+    "message": "जिसके पास भी लिंक होगा, वह बिना साइन इन किए आपका सवाल और सारे जवाब पढ़ सकेगा। Google उन्हें मालिक के रूप में आपका नाम दिखा सकता है। देख लें कि इसमें कुछ निजी न हो।"
+  },
+  "shareYes": {
+    "message": "सार्वजनिक करें और लिंक पाएँ"
+  },
+  "shareIsPublic": {
+    "message": "जिसके पास भी यह लिंक है, वह बातचीत पढ़ सकता है।"
+  },
+  "shareIsOld": {
+    "message": "जिसके पास भी यह लिंक है, वह बातचीत पढ़ सकता है। बाद में आए जवाब तब तक इसमें नहीं होंगे जब तक आप उन्हें न जोड़ें।"
+  },
+  "shareUpdate": {
+    "message": "नए जवाब जोड़ें"
+  },
+  "shareAddress": {
+    "message": "बातचीत का लिंक"
+  },
+  "shareCopy": {
+    "message": "कॉपी करें"
+  },
+  "shareCopied": {
+    "message": "कॉपी हो गया"
+  },
+  "shareOpen": {
+    "message": "खोलें"
+  },
+  "shareStop": {
+    "message": "शेयर करना बंद करें"
+  },
+  "shareStopped": {
+    "message": "लिंक अब काम नहीं करता। दस्तावेज़ आपके Drive में रहता है, सिर्फ़ आपके लिए।"
+  },
+  "shareCancel": {
+    "message": "रद्द करें"
+  },
+  "shareClose": {
+    "message": "बंद करें"
+  },
+  "shareNetwork": {
+    "message": "Drive अभी जवाब नहीं दे रहा है। थोड़ी देर में फिर कोशिश करें।"
+  },
+  "shareRefused": {
+    "message": "Google ने इसकी अनुमति नहीं दी। अगर खाता किसी कंपनी या स्कूल का है, तो उसके नियम सार्वजनिक लिंक पर रोक लगा सकते हैं।"
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk नहीं देख सका कि यह बातचीत शेयर की गई है या नहीं।"
+  },
+  "answerWord": {
+    "message": "जवाब"
+  },
+  "download": {
+    "message": "डाउनलोड करें"
+  },
+  "fileMd": {
+    "message": "टेक्स्ट"
+  },
+  "fileHtml": {
+    "message": "वेब पेज"
+  },
+  "filePdf": {
+    "message": "प्रिंट के लिए दस्तावेज़"
+  },
+  "fileJson": {
+    "message": "डेटा"
+  },
+  "fileArsenal": {
+    "message": "सॉफ़्टवेयर परियोजना"
+  },
+  "fileBuddy": {
+    "message": "इसे आगे बढ़ाने के लिए"
+  },
+  "pageLanguage": {
+    "message": "Roomtalk की भाषा"
+  },
+  "languageOfBrowser": {
+    "message": "ब्राउज़र की भाषा"
+  }
+}

@@ -3,7 +3,7 @@ import type { PauseReason, Room, Step, ToolId } from '../core/room.ts';
 import { nameOf } from '../core/export.ts';
 import { leadOf, startedTopics, topicOfStep } from '../core/research/research.ts';
 import type { ChatbotId } from '../shared/chatbots.ts';
-import { t, type MessageKey } from '../shared/i18n.ts';
+import { languageTag, t, type MessageKey } from '../shared/i18n.ts';
 
 const PAUSE_TEXT: Record<PauseReason, MessageKey> = {
   login: 'pauseLogin',
@@ -58,7 +58,7 @@ function missedTexts(room: Room, topic?: number): string[] {
     number: index + 1, names: room.steps.filter((step) => step.part === 'opinion' && step.code === 'blocked' && topicOfStep(step) === id).map(({ chatbot }) => nameOf(chatbot)),
   }));
   return missed.filter(({ number, names }) => names.length && (!topic || number === topic))
-    .map(({ number, names }) => t('missedOpinion', new Intl.ListFormat(chrome.i18n.getUILanguage()).format(names), String(number)));
+    .map(({ number, names }) => t('missedOpinion', new Intl.ListFormat(languageTag()).format(names), String(number)));
 }
 
 /** Why a research with nothing wrong does not go on by itself. */
@@ -74,7 +74,7 @@ export function freeText(room: Room): string {
 export function explainPause(room: Room): string {
   const step = problemStep(room);
   if ((room.pauseReason === 'limit' || room.pauseReason === 'day-limit') && room.resumeAt && step) {
-    const when = new Intl.DateTimeFormat(chrome.i18n.getUILanguage(), { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(room.resumeAt);
+    const when = new Intl.DateTimeFormat(languageTag(), { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(room.resumeAt);
     return t(room.pauseReason === 'limit' ? 'pauseLimitUntil' : 'pauseDayLimit', nameOf(step.chatbot), when);
   }
   return room.pauseReason ? t(PAUSE_TEXT[room.pauseReason], step ? nameOf(step.chatbot) : '') : '';

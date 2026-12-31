@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "I chatbot di IA parlano tra loro in stanze che controlli tu."
+  },
+  "openRoomtalk": {
+    "message": "Apri Roomtalk"
+  },
+  "checkTitle": {
+    "message": "Controlla le pagine dei chatbot"
+  },
+  "checkIntro": {
+    "message": "Usalo quando Roomtalk non riconosce la pagina di un chatbot. Invia una domanda di prova, guarda come cambia la pagina e crea un file che aiuta a correggere Roomtalk. Richiede circa un minuto."
+  },
+  "checkLogin": {
+    "message": "Prima accedi a quel chatbot in questo browser."
+  },
+  "checkSends": {
+    "message": "La chat si apre in una scheda accanto a questa e si chiude quando ha finito."
+  },
+  "checkTerms": {
+    "message": "I termini di questi siti possono limitare l'uso automatico, e un account potrebbe essere limitato o bloccato. Premendo avvia accetti questo rischio per questo messaggio."
+  },
+  "checkStart": {
+    "message": "Avvia il controllo"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: apertura di una nuova chat",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: scrittura della domanda",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: non sono riuscito a inviare la domanda. Inviala tu nella scheda che ora è aperta. Se il riquadro è vuoto, scrivi qualsiasi cosa che contenga RT-test-1-done.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: in attesa della risposta",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: finito",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: non è riuscito a finire. Il file aiuta comunque.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "Il file è pronto"
+  },
+  "resultMasked": {
+    "message": "Contiene la struttura delle pagine. Ogni parola è sostituita da una x, tranne quelle della domanda di prova, e gli indirizzi delle chat sono rimossi. Non ci sono né le tue vecchie chat né il tuo nome."
+  },
+  "resultDownload": {
+    "message": "Scarica il file"
+  },
+  "roomTitle": {
+    "message": "Nuova stanza"
+  },
+  "roomQuestion": {
+    "message": "Scrivi qui la tua domanda"
+  },
+  "roomFirst": {
+    "message": "Comincia"
+  },
+  "roomLanguage": {
+    "message": "Lingua dei messaggi"
+  },
+  "roomTerms": {
+    "message": "Capisco che i termini di questi siti possono limitare l'uso automatico, e che un account potrebbe essere limitato o bloccato."
+  },
+  "noticeTitle": {
+    "message": "Roomtalk ti evita solo di copiare e incollare in continuazione"
+  },
+  "noticeWhat": {
+    "message": "Non è fatto per automatizzare grandi lavori né per consumare molti token."
+  },
+  "noticeLimits": {
+    "message": "Ha i propri limiti per non abusare dei tuoi piani: $GAP$ secondi tra i messaggi e $MAX$ messaggi in 24 ore per ogni chatbot.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "Hai disattivato la sua pausa e il suo massimo giornaliero nelle Impostazioni, a tuo rischio."
+  },
+  "noticeRisk": {
+    "message": "Anche con un uso leggero, un sito può limitare o chiudere il tuo account."
+  },
+  "roomStart": {
+    "message": "Avvia"
+  },
+  "roomStop": {
+    "message": "Ferma"
+  },
+  "roomContinue": {
+    "message": "Continua"
+  },
+  "roomVisible": {
+    "message": "Roomtalk parla con i chatbot in altre schede di questa finestra. Lasciale aperte: alla fine si chiudono da sole."
+  },
+  "roomRunning": {
+    "message": "Al lavoro"
+  },
+  "roomDone": {
+    "message": "Finita"
+  },
+  "roomStopped": {
+    "message": "Fermata"
+  },
+  "stepWaiting": {
+    "message": "Sta rispondendo"
+  },
+  "pauseLogin": {
+    "message": "Accedi a $CHATBOT$, poi continua.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "Hai raggiunto il limite di utilizzo di $CHATBOT$. Continua quando si azzera.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ vuole verificare che tu sia una persona. Rispondi nella sua scheda, poi continua.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ mostra un avviso. Leggilo nella sua scheda prima di decidere se continuare.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk non riconosce la pagina di $CHATBOT$. Guarda la sua scheda, poi continua.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "Ci è voluto troppo tempo. L'ultimo era $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "La risposta di $CHATBOT$ potrebbe essere incompleta, quindi non è stata passata agli altri. «Guarda di nuovo» ricarica la sua scheda. Puoi anche usarla così com'è.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ dice che non può rispondere. Continua prosegue senza.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "La scheda di $CHATBOT$ è stata chiusa. Continua riapre la chat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "Scarica un rapporto sulle stanze"
+  },
+  "resultShow": {
+    "message": "Guarda cosa contiene"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk crea la propria cartella nel tuo Drive, e puoi spostarla o rinominarla. Non può vedere gli altri tuoi file."
+  },
+  "driveCancelled": {
+    "message": "Google non ha dato l'accesso. Puoi riprovare."
+  },
+  "driveChoose": {
+    "message": "Usa un'altra mia cartella"
+  },
+  "toolTitle": {
+    "message": "Che cosa ne fanno"
+  },
+  "toolCompare": {
+    "message": "Confronta"
+  },
+  "toolCompareHint": {
+    "message": "Risposte affiancate"
+  },
+  "toolConversation": {
+    "message": "Discuti"
+  },
+  "toolConversationHint": {
+    "message": "Si rispondono a turno"
+  },
+  "roomEvaluator": {
+    "message": "Giudica la risposta migliore con"
+  },
+  "roomRounds": {
+    "message": "Turni al massimo"
+  },
+  "evaluatorTitle": {
+    "message": "Giudicato da $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "Cerca nelle tue stanze"
+  },
+  "listArchived": {
+    "message": "Mostra anche quelle archiviate"
+  },
+  "listEmpty": {
+    "message": "Qui non ci sono stanze."
+  },
+  "roomWaiting": {
+    "message": "Attende il suo turno"
+  },
+  "roomPaused": {
+    "message": "In pausa"
+  },
+  "roomArchive": {
+    "message": "Archivia"
+  },
+  "roomRestore": {
+    "message": "Togli dall'archivio"
+  },
+  "roomDelete": {
+    "message": "Elimina"
+  },
+  "deleteTitle": {
+    "message": "Eliminare questa stanza?"
+  },
+  "deleteText": {
+    "message": "Viene rimossa da Roomtalk, e la sua cartella va nel cestino del tuo Drive se era salvata lì. Le chat restano nei siti dei chatbot. Se l'avevi condivisa, il link smette di funzionare."
+  },
+  "deleteYes": {
+    "message": "Elimina"
+  },
+  "deleteNo": {
+    "message": "Tienila"
+  },
+  "stepNoAnswer": {
+    "message": "Ancora nessuna risposta"
+  },
+  "pauseUnsure": {
+    "message": "Chrome si è chiuso mentre il messaggio andava a $CHATBOT$. Se non lo vedi lì tra le tue chat, Continua lo invia in una nuova chat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ ha mostrato un avviso, quindi nessuna stanza gli invia messaggi. Prima leggi l'avviso nel suo sito.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "Usa di nuovo $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Collega Google Drive"
+  },
+  "driveDisconnect": {
+    "message": "Scollega"
+  },
+  "driveOff": {
+    "message": "Non collegato: le stanze sono solo in questo browser."
+  },
+  "driveOnChosen": {
+    "message": "Collegato. Le stanze si salvano nella cartella che hai scelto."
+  },
+  "driveOnOwn": {
+    "message": "Collegato. Le stanze si salvano nella cartella Roomtalk."
+  },
+  "driveSignIn": {
+    "message": "Google ti chiede di collegarti di nuovo. Fino ad allora, le stanze restano in questo browser."
+  },
+  "driveFull": {
+    "message": "Il tuo Drive è pieno, quindi alcune stanze sono solo in questo browser."
+  },
+  "driveProblem": {
+    "message": "Alcune stanze non si sono potute salvare. Roomtalk riprova da solo."
+  },
+  "savedInDrive": {
+    "message": "Salvata in Drive"
+  },
+  "savingInDrive": {
+    "message": "Salvataggio in Drive"
+  },
+  "savedNowhere": {
+    "message": "Solo in questo browser"
+  },
+  "roomFetching": {
+    "message": "Lettura da Drive"
+  },
+  "roomNotFetched": {
+    "message": "Non è stato possibile leggerla da Drive. Guarda le Impostazioni."
+  },
+  "driveGone": {
+    "message": "La cartella in Drive non si trova, quindi alcune stanze sono solo in questo browser. Collegati di nuovo."
+  },
+  "driveClosed": {
+    "message": "Google non permette a Roomtalk di salvare in quella cartella. Puoi invece spostarci dentro la cartella Roomtalk."
+  },
+  "tabSettings": {
+    "message": "Impostazioni"
+  },
+  "helpTitle": {
+    "message": "Se qualcosa non funziona"
+  },
+  "roomSummaryHint": {
+    "message": "Il rapporto dice che cosa è successo in ogni passaggio e quanto è durato. Non contiene nessuna delle tue domande o risposte."
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ ha la domanda ma non risponde. Continua la ripete in una nuova chat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "In attesa: $CHATBOT$ ha prima bisogno di te. Guarda la stanza in pausa.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "Che cosa vuoi chiedere?"
+  },
+  "chatbotsTitle": {
+    "message": "Chatbot"
+  },
+  "optionsTitle": {
+    "message": "Opzioni"
+  },
+  "toolResearch": {
+    "message": "Ricerca"
+  },
+  "toolResearchHint": {
+    "message": "Argomento per argomento, a fondo"
+  },
+  "roomMinimum": {
+    "message": "Scegli almeno due chatbot."
+  },
+  "roomLanguageHint": {
+    "message": "La lingua di ciò che Roomtalk aggiunge alle tue domande."
+  },
+  "roomMore": {
+    "message": "Altre azioni"
+  },
+  "roomRound": {
+    "message": "Turno $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "Apri la chat"
+  },
+  "openTab": {
+    "message": "Apri la scheda di $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "Ha bisogno di te"
+  },
+  "groupActive": {
+    "message": "Al lavoro"
+  },
+  "groupOlder": {
+    "message": "Precedenti"
+  },
+  "driveConnectShort": {
+    "message": "Collega"
+  },
+  "driveOffShort": {
+    "message": "Sincronizza le tue stanze con Drive"
+  },
+  "driveOffWhy": {
+    "message": "Ora sono salvate solo in questo browser, e potresti perderle."
+  },
+  "roomConclusion": {
+    "message": "Scrivi la conclusione con"
+  },
+  "conclusionTitle": {
+    "message": "Conclusione di $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "Mostra di più"
+  },
+  "seeLess": {
+    "message": "Mostra di meno"
+  },
+  "roomsInDrive": {
+    "message": "Stanze salvate in Drive"
+  },
+  "roomArchived": {
+    "message": "Archiviata"
+  },
+  "questionMissing": {
+    "message": "Prima scrivi la tua domanda."
+  },
+  "termsMissing": {
+    "message": "Prima spunta la casella qui sopra."
+  },
+  "foldAnswer": {
+    "message": "Comprimi"
+  },
+  "unfoldAnswer": {
+    "message": "Espandi"
+  },
+  "foldAll": {
+    "message": "Comprimi tutto"
+  },
+  "unfoldAll": {
+    "message": "Espandi tutto"
+  },
+  "sideWidth": {
+    "message": "Larghezza del pannello laterale"
+  },
+  "languageOfQuestion": {
+    "message": "Lingua della domanda"
+  },
+  "researchLead": {
+    "message": "Guida la ricerca con"
+  },
+  "researchTopics": {
+    "message": "Argomenti al massimo"
+  },
+  "researchPlan": {
+    "message": "Piano"
+  },
+  "researchBrief": {
+    "message": "Preparazione dell'argomento"
+  },
+  "researchOpinion": {
+    "message": "Ricerca indipendente"
+  },
+  "researchReview": {
+    "message": "Confronto e decisione"
+  },
+  "researchSynthesis": {
+    "message": "Conclusioni"
+  },
+  "researchTopic": {
+    "message": "Argomento $N$ di $M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "Hai raggiunto il limite di utilizzo di $CHATBOT$. Roomtalk prosegue da solo ($WHEN$) se Chrome è aperto.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ non ha accettato il messaggio, che è molto lungo. Continua riprova. Se fallisce ancora, usa un altro chatbot come guida.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "Ha delle domande per te"
+  },
+  "researchYourTurn": {
+    "message": "In attesa di te"
+  },
+  "researchAsksFirst": {
+    "message": "Lascia che mi faccia domande prima di iniziare"
+  },
+  "researchLeadHint": {
+    "message": "La guida legge tutta la ricerca a ogni argomento. Gemini senza un piano a pagamento può dimenticare parte di una ricerca lunga."
+  },
+  "researchStateDone": {
+    "message": "Fatto"
+  },
+  "researchStateNow": {
+    "message": "In corso"
+  },
+  "researchStateLeft": {
+    "message": "Da fare"
+  },
+  "researchIndex": {
+    "message": "Parti della ricerca"
+  },
+  "researchCheck": {
+    "message": "Correzioni"
+  },
+  "researchQuestions": {
+    "message": "Domande"
+  },
+  "researchDirections": {
+    "message": "Le tue indicazioni"
+  },
+  "researchTalk": {
+    "message": "Parla con $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "Chiedi dei risultati, correggili o proponi argomenti. Ciò che concordate entra nella ricerca quando prosegue, e anche ciò che scrivi direttamente nella sua chat."
+  },
+  "researchTalkQuestions": {
+    "message": "Rispondi qui sotto o direttamente nella sua chat. Puoi anche iniziare senza rispondere."
+  },
+  "researchYou": {
+    "message": "Tu"
+  },
+  "researchSend": {
+    "message": "Invia"
+  },
+  "researchBegin": {
+    "message": "Avvia la ricerca"
+  },
+  "researchGoOn": {
+    "message": "Continua la ricerca"
+  },
+  "researchMoreTopics": {
+    "message": "Altri argomenti al massimo"
+  },
+  "researchProblems": {
+    "message": "I controlli automatici trovano ancora questo:"
+  },
+  "researchUnread": {
+    "message": "Non è stato possibile rileggere la chat, quindi potrebbe mancare ciò che hai scritto lì."
+  },
+  "researchNoReport": {
+    "message": "Il rapporto inizia quando il piano è pronto."
+  },
+  "researchPending": {
+    "message": "Inizia quando finiscono gli argomenti precedenti."
+  },
+  "researchAnswerYou": {
+    "message": "Risposta per te"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk ha inviato a $C$ il suo massimo per un giorno. Questo limite c'è di proposito, per usare il tuo account con cura. Prosegue da solo ($W$) se Chrome è aperto.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Come Roomtalk usa i tuoi account"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk evita solo la parte noiosa: cambiare scheda, copiare e incollare tra le chat. È quasi come farlo a mano, con i tuoi account e nel tuo browser. Non è fatto per automatizzare grandi lavori, per consumare molti token o per gli script, quindi ha dei limiti voluti:"
+  },
+  "carefulOne": {
+    "message": "Ogni chatbot risponde a una stanza alla volta. Le altre stanze lo aspettano e proseguono con il resto."
+  },
+  "carefulGap": {
+    "message": "Almeno $N$ secondi tra due messaggi allo stesso chatbot.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "Al massimo $N$ messaggi a ogni chatbot in 24 ore, contando tutte le stanze.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "Se un sito mostra un limite di utilizzo, una verifica umana o un avviso, Roomtalk si ferma. Non cerca mai di aggirarli e non finge di essere una persona."
+  },
+  "carefulWhy": {
+    "message": "Mantengono l'uso occasionale ed evitano di sovraccaricare i siti."
+  },
+  "carefulRisk": {
+    "message": "Nonostante questo, i termini di alcuni siti non permettono l'uso automatico, nemmeno se leggero. Possono limitare o chiudere un account, e per Gemini può essere tutto il tuo account Google. Usa account di cui potresti fare a meno. Se uno viene bloccato, il suo sito ha un modo per fare ricorso."
+  },
+  "carefulUsed": {
+    "message": "Inviati nelle ultime 24 ore: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Come Roomtalk usa i tuoi account"
+  },
+  "carefulSkip": {
+    "message": "Salta la pausa e il massimo del giorno, a mio rischio"
+  },
+  "carefulSee": {
+    "message": "Vedi i limiti"
+  },
+  "researchStudy": {
+    "message": "Ricerca indipendente"
+  },
+  "researchNow": {
+    "message": "Avanzamento della ricerca"
+  },
+  "researchTopicList": {
+    "message": "Contenuti"
+  },
+  "researchStateHeld": {
+    "message": "In pausa"
+  },
+  "researchJustNow": {
+    "message": "meno di 1 min"
+  },
+  "researchQueued": {
+    "message": "attende il suo turno"
+  },
+  "researchNobody": {
+    "message": "In attesa di un chatbot occupato in un'altra stanza."
+  },
+  "researchMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "$N$ di $M$ argomenti finiti",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini usa la sua Deep Research"
+  },
+  "researchDeepHint": {
+    "message": "Fonti migliori, ma fino a un'ora per argomento, e consuma di più del tuo piano."
+  },
+  "doesIntake": {
+    "message": "Ti chiede ciò che deve sapere"
+  },
+  "doesPlan": {
+    "message": "Divide la tua domanda in argomenti"
+  },
+  "doesBrief": {
+    "message": "Prepara l'argomento"
+  },
+  "doesTogether": {
+    "message": "Ricerca indipendente"
+  },
+  "doesReview": {
+    "message": "Confronta e decide"
+  },
+  "doesEnd": {
+    "message": "Scrive le conclusioni"
+  },
+  "nowIntake": {
+    "message": "$A$ valuta che cosa dovrebbe chiederti prima di iniziare.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ divide la tua domanda in argomenti.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ rilegge tutto ciò che si sa e scrive le istruzioni per tutti.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "tutti ricercano l'argomento allo stesso tempo, senza vedere le risposte degli altri."
+  },
+  "nowReview": {
+    "message": "$A$ confronta le risposte, verifica le fonti e decide che cosa va nel rapporto.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ scrive le conclusioni di tutti gli argomenti.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "Deve ancora finire: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "Dopo, $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ ti sta rispondendo.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ aggiunge alla ricerca ciò che hai detto.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "Non devi fare niente. Prosegue da sola finché questo computer e Chrome sono accesi."
+  },
+  "thinks": {
+    "message": "Sta pensando"
+  },
+  "thinksBrief": {
+    "message": "Legge ciò che si sa"
+  },
+  "thinksTogether": {
+    "message": "Pensa e cerca fonti"
+  },
+  "thinksReview": {
+    "message": "Confronta le risposte"
+  },
+  "liveWrites": {
+    "message": "Scrive: $A$ parole",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "Nessuna novità dalla sua scheda da $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "La sua scheda è stata ricaricata: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ h",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "Preparazione"
+  },
+  "stageTopic": {
+    "message": "Argomento $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "Argomenti $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "Fai clic per vederli"
+  },
+  "partPreflight": {
+    "message": "Leggere ciò che si sa"
+  },
+  "partHypotheses": {
+    "message": "Formulare le ipotesi"
+  },
+  "partBrief": {
+    "message": "Scrivere le istruzioni"
+  },
+  "partFinding": {
+    "message": "Decidere il risultato"
+  },
+  "partSources": {
+    "message": "Verificare le fonti"
+  },
+  "partOpinions": {
+    "message": "Valutare le altre risposte"
+  },
+  "partSections": {
+    "message": "Scrivere la sua parte del rapporto"
+  },
+  "partQueue": {
+    "message": "Rivedere i prossimi argomenti"
+  },
+  "researchFinished": {
+    "message": "La ricerca è finita"
+  },
+  "timeLeft": {
+    "message": "mancano circa $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "il tempo rimanente si sa dopo il primo argomento"
+  },
+  "mapTitle": {
+    "message": "Mappa della ricerca"
+  },
+  "mapNow": {
+    "message": "Vai al passaggio attuale"
+  },
+  "mapAll": {
+    "message": "Espandi tutto"
+  },
+  "mapLess": {
+    "message": "Rimpicciolisci la mappa"
+  },
+  "mapMore": {
+    "message": "Ingrandisci la mappa"
+  },
+  "followLink": {
+    "message": "Seguila dal telefono"
+  },
+  "followHint": {
+    "message": "Un documento nel tuo Drive che cambia dopo ogni passaggio."
+  },
+  "tabProgress": {
+    "message": "Avanzamento"
+  },
+  "reportSoFar": {
+    "message": "Rapporto finora"
+  },
+  "reportFinal": {
+    "message": "Rapporto finale"
+  },
+  "reportHas": {
+    "message": "Ciò che si sa finora, con $A$ di $B$ argomenti studiati.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "Il rapporto è ancora vuoto: c'è solo il piano. Cresce quando finisce ciascuno dei $B$ argomenti.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "Il risultato completo, con $A$ argomenti studiati.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "Scritto: $A$. Si aggiorna da solo quando finisce ogni argomento. Versione $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "Scritto: $A$. Versione $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "Che cosa si sa"
+  },
+  "reportHow": {
+    "message": "Come si è trovato"
+  },
+  "reportProject": {
+    "message": "Il progetto"
+  },
+  "aboutState": {
+    "message": "Che cosa si è trovato e che cosa manca. VALIDATED: ben dimostrato. PROPOSED: probabile, con poche fonti. REJECTED: escluso."
+  },
+  "aboutSynthesis": {
+    "message": "La risposta alla tua domanda, da tutti gli argomenti."
+  },
+  "aboutProject": {
+    "message": "Ciò che hai chiesto e il piano che ne è nato."
+  },
+  "aboutQueue": {
+    "message": "Argomenti ancora da studiare, prima il più importante."
+  },
+  "aboutTracker": {
+    "message": "Una riga per ogni argomento finito."
+  },
+  "aboutRules": {
+    "message": "Affermazioni accettate come valide, con le fonti che le sostengono."
+  },
+  "aboutDiscarded": {
+    "message": "Idee studiate e respinte, e perché."
+  },
+  "aboutNotes": {
+    "message": "Il lavoro completo su questo argomento: ipotesi, fonti e valutazione."
+  },
+  "aboutJourney": {
+    "message": "Come sono cambiate le conclusioni da un argomento all'altro."
+  },
+  "aboutReferences": {
+    "message": "Tutte le fonti usate."
+  },
+  "aboutChanges": {
+    "message": "Che cosa è cambiato in ogni versione di questo rapporto."
+  },
+  "topicsWhy": {
+    "message": "$A$ ha scelto gli argomenti dalla tua domanda e può cambiare quelli futuri.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "Non studiato"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ l'ha proposto, ma supera il tuo massimo di argomenti, quindi non è stato studiato. Per studiarlo, alza il massimo qui sopra. Se la ricerca è finita, prosegui con un argomento in più.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "Si scrivono quando finisce l'ultimo argomento."
+  },
+  "yourQuestion": {
+    "message": "La tua domanda"
+  },
+  "lookAgain": {
+    "message": "Guarda di nuovo"
+  },
+  "lookAgainAbout": {
+    "message": "Ricarica la scheda del chatbot e legge la sua risposta dall'inizio. Non si perde niente."
+  },
+  "reloadTab": {
+    "message": "Ricarica la sua scheda"
+  },
+  "useAsIs": {
+    "message": "Usala così com'è"
+  },
+  "listKinds": {
+    "message": "Tipi di stanza mostrati"
+  },
+  "talkAbout": {
+    "message": "Chiedi a $A$ della ricerca, correggila o proponi un argomento",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "Rispondi a $A$ qui",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "Apri la conversazione"
+  },
+  "talkClose": {
+    "message": "Chiudi la conversazione"
+  },
+  "topicEnd": {
+    "message": "Argomento $A$ finito",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "Ricerca continua"
+  },
+  "goesOnHint": {
+    "message": "Passa da un argomento al successivo senza aspettarti."
+  },
+  "goesOnYes": {
+    "message": "Passa da sola all'argomento successivo"
+  },
+  "goesOnNo": {
+    "message": "Si ferma dopo ogni argomento e ti aspetta"
+  },
+  "noMaximum": {
+    "message": "Nessun massimo"
+  },
+  "topicAdd": {
+    "message": "Aggiungi un argomento"
+  },
+  "topicAddWhat": {
+    "message": "Che cos'altro si dovrebbe studiare"
+  },
+  "topicAddYes": {
+    "message": "Aggiungi"
+  },
+  "tabAnswers": {
+    "message": "Risposte"
+  },
+  "notYet": {
+    "message": "Da fare"
+  },
+  "openAnswer": {
+    "message": "Vedila in Risposte"
+  },
+  "stageFold": {
+    "message": "Comprimi i passaggi"
+  },
+  "stageUnfold": {
+    "message": "Espandi i passaggi"
+  },
+  "mapFold": {
+    "message": "Comprimi"
+  },
+  "reportTopics": {
+    "message": "Argomento per argomento"
+  },
+  "waitEdit": {
+    "message": "Modifica"
+  },
+  "waitDrop": {
+    "message": "Rimuovi"
+  },
+  "waitsShort": {
+    "message": "In attesa di invio"
+  },
+  "waitsGo": {
+    "message": "$A$ riceve il tuo messaggio quando prosegui.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ riceve il tuo messaggio quando finisce di risponderti.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ riceve il tuo messaggio alla fine dell'argomento $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ riceve il tuo messaggio alla fine della preparazione.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ riceve il tuo messaggio alla fine delle conclusioni.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "Ne tiene conto e poi ti aspetta."
+  },
+  "waitsThenOn": {
+    "message": "Ne tiene conto e prosegue da solo."
+  },
+  "talkBusy": {
+    "message": "Scrivi a $A$. Lo riceve quando finisce ciò che sta facendo",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "In pausa: $A$ ha bisogno del tuo aiuto",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "Fermata a metà"
+  },
+  "timeLeftHours": {
+    "message": "mancano circa $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "Attende il suo turno"
+  },
+  "stepWillShow": {
+    "message": "La sua risposta apparirà qui mentre la scrive."
+  },
+  "pendingAbout": {
+    "message": "Non è ancora iniziato. La sua risposta sarà qui."
+  },
+  "stageDetail": {
+    "message": "Vedi i dettagli"
+  },
+  "freeDone": {
+    "message": "Puoi studiare altri argomenti."
+  },
+  "stoppedAbout": {
+    "message": "Ciò che manca si legge dalla sua chat. Se non è lì, si chiede di nuovo."
+  },
+  "freeStopped": {
+    "message": "Puoi proseguire da dov'era."
+  },
+  "freeQuestions": {
+    "message": "$A$ ha delle domande prima di iniziare. Rispondi qui sotto, oppure inizia subito.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "Il piano è pronto. Prosegui quando vuoi. Se vuoi cambiare qualcosa, dillo prima a $A$ qui sotto.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "L'argomento $N$ è finito. Prosegui quando vuoi. Se vuoi cambiare qualcosa, dillo prima a $A$ qui sotto.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "Prossimo · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ non ha potuto rispondere nell'argomento $N$, quindi si è proseguito senza quel parere.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "Non ha potuto rispondere"
+  },
+  "guestRemove": {
+    "message": "Rimuovi $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "Riporta $C$ in questo argomento",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "Riporta $C$ in tutta la ricerca",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "Riporta"
+  },
+  "guestOut": {
+    "message": "L'hai rimosso"
+  },
+  "guestOutAbout": {
+    "message": "L'hai rimosso da questo argomento, quindi qui non dà pareri."
+  },
+  "guestMark": {
+    "message": "$M$/5 secondo $L$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "Rimuovere $C$?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "Ciò che sta facendo $C$ si scarta, e $L$ prosegue con le altre risposte. Puoi riportarlo dalla mappa.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ tiene la risposta che $C$ ha già dato in questo argomento, e non glielo chiede nei successivi. Puoi riportarlo dalla mappa.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "Non resta nessun altro secondo parere: $L$ prosegue da solo.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "Solo nell'argomento $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "In tutta la ricerca"
+  },
+  "removeNo": {
+    "message": "Annulla"
+  },
+  "proposalTitle": {
+    "message": "$L$ propone di proseguire senza $C$.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "Le sue ultime due risposte hanno ottenuto $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "Rimuovi $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "Tienilo"
+  },
+  "proposalMeanwhile": {
+    "message": "La ricerca prosegue mentre decidi."
+  },
+  "fileMdAbout": {
+    "message": "Markdown. Facile da leggere con $1, gratis."
+  },
+  "fileHtmlAbout": {
+    "message": "Si apre in qualsiasi browser."
+  },
+  "filePdfAbout": {
+    "message": "Nella finestra di stampa, scegli «Salva come PDF»."
+  },
+  "fileJsonAbout": {
+    "message": "Tutta la stanza, per altri programmi."
+  },
+  "fileArsenalAbout": {
+    "message": "$1 trasforma la ricerca in una specifica, un piano e attività."
+  },
+  "fileBuddyAbout": {
+    "message": "La ricerca prosegue in $1."
+  },
+  "share": {
+    "message": "Condividi"
+  },
+  "shareTitle": {
+    "message": "Condividi questa conversazione"
+  },
+  "shareLooking": {
+    "message": "Ricerca nel tuo Drive…"
+  },
+  "shareWorking": {
+    "message": "Creazione del documento…"
+  },
+  "shareConnect": {
+    "message": "La conversazione condivisa è un documento Google nel tuo Drive, quindi Roomtalk ha prima bisogno di accedervi. Da quel momento anche le tue stanze si salvano lì."
+  },
+  "shareWarning": {
+    "message": "Chiunque abbia il link potrà leggere la tua domanda e tutte le risposte, senza accedere. Google può mostrare il tuo nome come proprietario. Controlla che non ci sia niente di privato."
+  },
+  "shareYes": {
+    "message": "Rendila pubblica e ottieni il link"
+  },
+  "shareIsPublic": {
+    "message": "Chiunque abbia questo link può leggere la conversazione."
+  },
+  "shareIsOld": {
+    "message": "Chiunque abbia questo link può leggere la conversazione. Le risposte arrivate dopo non ci sono finché non le aggiungi."
+  },
+  "shareUpdate": {
+    "message": "Aggiungi le nuove risposte"
+  },
+  "shareAddress": {
+    "message": "Link alla conversazione"
+  },
+  "shareCopy": {
+    "message": "Copia"
+  },
+  "shareCopied": {
+    "message": "Copiato"
+  },
+  "shareOpen": {
+    "message": "Apri"
+  },
+  "shareStop": {
+    "message": "Smetti di condividere"
+  },
+  "shareStopped": {
+    "message": "Il link non funziona più. Il documento resta nel tuo Drive, solo per te."
+  },
+  "shareCancel": {
+    "message": "Annulla"
+  },
+  "shareClose": {
+    "message": "Chiudi"
+  },
+  "shareNetwork": {
+    "message": "Drive ora non risponde. Riprova tra un momento."
+  },
+  "shareRefused": {
+    "message": "Google non l'ha permesso. Se l'account è di un'azienda o di una scuola, le sue regole possono vietare i link pubblici."
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk non è riuscito a vedere se questa conversazione è condivisa."
+  },
+  "answerWord": {
+    "message": "Risposta"
+  },
+  "download": {
+    "message": "Scarica"
+  },
+  "fileMd": {
+    "message": "Testo"
+  },
+  "fileHtml": {
+    "message": "Pagina web"
+  },
+  "filePdf": {
+    "message": "Documento da stampare"
+  },
+  "fileJson": {
+    "message": "Dati"
+  },
+  "fileArsenal": {
+    "message": "Progetto software"
+  },
+  "fileBuddy": {
+    "message": "Per proseguirla"
+  },
+  "pageLanguage": {
+    "message": "Lingua di Roomtalk"
+  },
+  "languageOfBrowser": {
+    "message": "Lingua del browser"
+  }
+}

@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "AI-chatbots praten met elkaar in kamers die jij beheert."
+  },
+  "openRoomtalk": {
+    "message": "Roomtalk openen"
+  },
+  "checkTitle": {
+    "message": "De pagina's van de chatbots controleren"
+  },
+  "checkIntro": {
+    "message": "Gebruik dit als Roomtalk de pagina van een chatbot niet herkent. Het stuurt één testvraag, kijkt hoe de pagina verandert en maakt een bestand dat helpt om Roomtalk te repareren. Het duurt ongeveer een minuut."
+  },
+  "checkLogin": {
+    "message": "Log eerst in deze browser in bij die chatbot."
+  },
+  "checkSends": {
+    "message": "De chat opent in een tabblad naast dit en sluit als hij klaar is."
+  },
+  "checkTerms": {
+    "message": "De voorwaarden van deze sites kunnen automatisch gebruik beperken, en een account kan beperkt of geblokkeerd worden. Door op starten te drukken aanvaard je dat risico voor dit bericht."
+  },
+  "checkStart": {
+    "message": "Controle starten"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: nieuwe chat openen",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: de vraag schrijven",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: ik kon de vraag niet versturen. Verstuur hem zelf in het tabblad dat nu open is. Als het vak leeg is, schrijf dan iets waar RT-test-1-done in staat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: wachten op het antwoord",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: klaar",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: het kon niet worden afgemaakt. Het bestand helpt toch.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "Het bestand is klaar"
+  },
+  "resultMasked": {
+    "message": "Het bevat de structuur van de pagina's. Elk woord is vervangen door een x, behalve die van de testvraag, en chatadressen zijn verwijderd. Je oude chats en je naam staan er niet in."
+  },
+  "resultDownload": {
+    "message": "Bestand downloaden"
+  },
+  "roomTitle": {
+    "message": "Nieuwe kamer"
+  },
+  "roomQuestion": {
+    "message": "Schrijf hier je vraag"
+  },
+  "roomFirst": {
+    "message": "Begint"
+  },
+  "roomLanguage": {
+    "message": "Taal van de berichten"
+  },
+  "roomTerms": {
+    "message": "Ik begrijp dat de voorwaarden van deze sites automatisch gebruik kunnen beperken, en dat een account beperkt of geblokkeerd kan worden."
+  },
+  "noticeTitle": {
+    "message": "Roomtalk bespaart je alleen het steeds weer kopiëren en plakken"
+  },
+  "noticeWhat": {
+    "message": "Het is niet gemaakt om grote klussen te automatiseren of veel tokens te verbruiken."
+  },
+  "noticeLimits": {
+    "message": "Het heeft eigen limieten zodat je abonnementen niet worden misbruikt: $GAP$ seconden tussen berichten en $MAX$ berichten in 24 uur per chatbot.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "Je hebt de pauze en het dagmaximum uitgezet bij Instellingen, op eigen risico."
+  },
+  "noticeRisk": {
+    "message": "Ook bij licht gebruik kan een site je account beperken of sluiten."
+  },
+  "roomStart": {
+    "message": "Starten"
+  },
+  "roomStop": {
+    "message": "Stoppen"
+  },
+  "roomContinue": {
+    "message": "Doorgaan"
+  },
+  "roomVisible": {
+    "message": "Roomtalk praat met de chatbots in andere tabbladen van dit venster. Laat ze open: ze sluiten aan het eind vanzelf."
+  },
+  "roomRunning": {
+    "message": "Bezig"
+  },
+  "roomDone": {
+    "message": "Klaar"
+  },
+  "roomStopped": {
+    "message": "Gestopt"
+  },
+  "stepWaiting": {
+    "message": "Antwoordt"
+  },
+  "pauseLogin": {
+    "message": "Log in bij $CHATBOT$ en ga dan door.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "Je hebt de gebruikslimiet van $CHATBOT$ bereikt. Ga door als die is gereset.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ wil controleren of je een mens bent. Beantwoord dat in het tabblad en ga dan door.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ toont een waarschuwing. Lees die in het tabblad voordat je besluit door te gaan.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk herkent de pagina van $CHATBOT$ niet. Bekijk het tabblad en ga dan door.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "Het duurde te lang. De laatste was $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "Het antwoord van $CHATBOT$ is misschien onvolledig en is daarom niet doorgegeven. \"Opnieuw kijken\" laadt het tabblad opnieuw. Je kunt het ook gebruiken zoals het is.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ zegt dat het niet kan antwoorden. Doorgaan gaat zonder verder.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "Het tabblad van $CHATBOT$ is gesloten. Doorgaan opent de chat weer.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "Rapport van de kamers downloaden"
+  },
+  "resultShow": {
+    "message": "Bekijk wat erin staat"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk maakt een eigen map in je Drive, die je kunt verplaatsen of hernoemen. Het kan je andere bestanden niet zien."
+  },
+  "driveCancelled": {
+    "message": "Google heeft geen toegang gegeven. Je kunt het opnieuw proberen."
+  },
+  "driveChoose": {
+    "message": "Een andere map van mij gebruiken"
+  },
+  "toolTitle": {
+    "message": "Wat ze ermee doen"
+  },
+  "toolCompare": {
+    "message": "Vergelijken"
+  },
+  "toolCompareHint": {
+    "message": "Antwoorden naast elkaar"
+  },
+  "toolConversation": {
+    "message": "Bespreken"
+  },
+  "toolConversationHint": {
+    "message": "Ze antwoorden om de beurt"
+  },
+  "roomEvaluator": {
+    "message": "Beste antwoord beoordelen met"
+  },
+  "roomRounds": {
+    "message": "Rondes maximaal"
+  },
+  "evaluatorTitle": {
+    "message": "Beoordeeld door $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "Zoek in je kamers"
+  },
+  "listArchived": {
+    "message": "Ook de gearchiveerde tonen"
+  },
+  "listEmpty": {
+    "message": "Er zijn hier geen kamers."
+  },
+  "roomWaiting": {
+    "message": "Wacht op zijn beurt"
+  },
+  "roomPaused": {
+    "message": "Gepauzeerd"
+  },
+  "roomArchive": {
+    "message": "Archiveren"
+  },
+  "roomRestore": {
+    "message": "Uit het archief halen"
+  },
+  "roomDelete": {
+    "message": "Verwijderen"
+  },
+  "deleteTitle": {
+    "message": "Deze kamer verwijderen?"
+  },
+  "deleteText": {
+    "message": "De kamer wordt uit Roomtalk verwijderd en de map gaat naar de prullenbak van je Drive als die daar was opgeslagen. De chats blijven op de sites van de chatbots. Als je de kamer had gedeeld, werkt de link niet meer."
+  },
+  "deleteYes": {
+    "message": "Verwijderen"
+  },
+  "deleteNo": {
+    "message": "Behouden"
+  },
+  "stepNoAnswer": {
+    "message": "Nog geen antwoord"
+  },
+  "pauseUnsure": {
+    "message": "Chrome sloot terwijl het bericht naar $CHATBOT$ ging. Als je het daar niet in je chats ziet, verstuurt Doorgaan het in een nieuwe chat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ toonde een waarschuwing, dus geen enkele kamer stuurt er iets naartoe. Lees eerst de waarschuwing op de site.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "$CHATBOT$ weer gebruiken",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Verbinden met Google Drive"
+  },
+  "driveDisconnect": {
+    "message": "Verbinding verbreken"
+  },
+  "driveOff": {
+    "message": "Niet verbonden: de kamers staan alleen in deze browser."
+  },
+  "driveOnChosen": {
+    "message": "Verbonden. De kamers worden opgeslagen in de map die je hebt gekozen."
+  },
+  "driveOnOwn": {
+    "message": "Verbonden. De kamers worden opgeslagen in de map Roomtalk."
+  },
+  "driveSignIn": {
+    "message": "Google vraagt je om opnieuw te verbinden. Tot dan blijven de kamers in deze browser."
+  },
+  "driveFull": {
+    "message": "Je Drive is vol, dus sommige kamers staan alleen in deze browser."
+  },
+  "driveProblem": {
+    "message": "Sommige kamers konden niet worden opgeslagen. Roomtalk probeert het vanzelf opnieuw."
+  },
+  "savedInDrive": {
+    "message": "Opgeslagen in Drive"
+  },
+  "savingInDrive": {
+    "message": "Opslaan in Drive"
+  },
+  "savedNowhere": {
+    "message": "Alleen in deze browser"
+  },
+  "roomFetching": {
+    "message": "Lezen uit Drive"
+  },
+  "roomNotFetched": {
+    "message": "Kon niet uit Drive worden gelezen. Kijk bij Instellingen."
+  },
+  "driveGone": {
+    "message": "De map in Drive is niet te vinden, dus sommige kamers staan alleen in deze browser. Verbind opnieuw."
+  },
+  "driveClosed": {
+    "message": "Google laat Roomtalk niet opslaan in die map. Je kunt in plaats daarvan de map Roomtalk erin zetten."
+  },
+  "tabSettings": {
+    "message": "Instellingen"
+  },
+  "helpTitle": {
+    "message": "Als iets niet lukt"
+  },
+  "roomSummaryHint": {
+    "message": "Het rapport vertelt wat er bij elke stap gebeurde en hoelang het duurde. Er staan geen vragen of antwoorden van je in."
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ heeft de vraag maar antwoordt niet. Doorgaan stelt hem opnieuw in een nieuwe chat.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "Wacht: $CHATBOT$ heeft jou eerst nodig. Bekijk de gepauzeerde kamer.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "Wat wil je vragen?"
+  },
+  "chatbotsTitle": {
+    "message": "Chatbots"
+  },
+  "optionsTitle": {
+    "message": "Opties"
+  },
+  "toolResearch": {
+    "message": "Onderzoeken"
+  },
+  "toolResearchHint": {
+    "message": "Onderwerp voor onderwerp, grondig"
+  },
+  "roomMinimum": {
+    "message": "Kies minstens twee chatbots."
+  },
+  "roomLanguageHint": {
+    "message": "De taal van wat Roomtalk aan je vragen toevoegt."
+  },
+  "roomMore": {
+    "message": "Meer acties"
+  },
+  "roomRound": {
+    "message": "Ronde $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "De chat openen"
+  },
+  "openTab": {
+    "message": "Het tabblad van $CHATBOT$ openen",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "Heeft jou nodig"
+  },
+  "groupActive": {
+    "message": "Bezig"
+  },
+  "groupOlder": {
+    "message": "Eerder"
+  },
+  "driveConnectShort": {
+    "message": "Verbinden"
+  },
+  "driveOffShort": {
+    "message": "Synchroniseer je kamers met Drive"
+  },
+  "driveOffWhy": {
+    "message": "Nu staan ze alleen in deze browser, en je zou ze kunnen kwijtraken."
+  },
+  "roomConclusion": {
+    "message": "Conclusie schrijven met"
+  },
+  "conclusionTitle": {
+    "message": "Conclusie van $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "Meer tonen"
+  },
+  "seeLess": {
+    "message": "Minder tonen"
+  },
+  "roomsInDrive": {
+    "message": "Kamers opgeslagen in Drive"
+  },
+  "roomArchived": {
+    "message": "Gearchiveerd"
+  },
+  "questionMissing": {
+    "message": "Schrijf eerst je vraag."
+  },
+  "termsMissing": {
+    "message": "Vink eerst het vakje hierboven aan."
+  },
+  "foldAnswer": {
+    "message": "Inklappen"
+  },
+  "unfoldAnswer": {
+    "message": "Uitklappen"
+  },
+  "foldAll": {
+    "message": "Alles inklappen"
+  },
+  "unfoldAll": {
+    "message": "Alles uitklappen"
+  },
+  "sideWidth": {
+    "message": "Breedte van het zijpaneel"
+  },
+  "languageOfQuestion": {
+    "message": "Taal van de vraag"
+  },
+  "researchLead": {
+    "message": "Onderzoek leiden met"
+  },
+  "researchTopics": {
+    "message": "Onderwerpen maximaal"
+  },
+  "researchPlan": {
+    "message": "Plan"
+  },
+  "researchBrief": {
+    "message": "Voorbereiding van het onderwerp"
+  },
+  "researchOpinion": {
+    "message": "Onafhankelijk onderzoek"
+  },
+  "researchReview": {
+    "message": "Vergelijking en beslissing"
+  },
+  "researchSynthesis": {
+    "message": "Conclusies"
+  },
+  "researchTopic": {
+    "message": "Onderwerp $N$ van $M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "Je hebt de gebruikslimiet van $CHATBOT$ bereikt. Roomtalk gaat vanzelf verder ($WHEN$) als Chrome open is.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ nam het bericht niet aan, dat erg lang is. Doorgaan probeert het opnieuw. Als het weer mislukt, gebruik dan een andere chatbot als leider.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "Heeft vragen voor je"
+  },
+  "researchYourTurn": {
+    "message": "Wacht op jou"
+  },
+  "researchAsksFirst": {
+    "message": "Laat het mij eerst vragen stellen"
+  },
+  "researchLeadHint": {
+    "message": "De leider leest bij elk onderwerp het hele onderzoek. Gemini zonder betaald abonnement kan een deel van een lang onderzoek vergeten."
+  },
+  "researchStateDone": {
+    "message": "Klaar"
+  },
+  "researchStateNow": {
+    "message": "Bezig"
+  },
+  "researchStateLeft": {
+    "message": "Te doen"
+  },
+  "researchIndex": {
+    "message": "Onderdelen van het onderzoek"
+  },
+  "researchCheck": {
+    "message": "Correcties"
+  },
+  "researchQuestions": {
+    "message": "Vragen"
+  },
+  "researchDirections": {
+    "message": "Jouw aanwijzingen"
+  },
+  "researchTalk": {
+    "message": "Praten met $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "Vraag naar de resultaten, corrigeer ze of stel onderwerpen voor. Wat jullie afspreken komt in het onderzoek als het verdergaat, en ook wat je direct in de chat schrijft."
+  },
+  "researchTalkQuestions": {
+    "message": "Antwoord hieronder of direct in de chat. Je kunt ook starten zonder te antwoorden."
+  },
+  "researchYou": {
+    "message": "Jij"
+  },
+  "researchSend": {
+    "message": "Versturen"
+  },
+  "researchBegin": {
+    "message": "Onderzoek starten"
+  },
+  "researchGoOn": {
+    "message": "Verder met het onderzoek"
+  },
+  "researchMoreTopics": {
+    "message": "Extra onderwerpen maximaal"
+  },
+  "researchProblems": {
+    "message": "De automatische controles vinden dit nog:"
+  },
+  "researchUnread": {
+    "message": "De chat kon niet opnieuw worden gelezen, dus wat je daar schreef ontbreekt misschien."
+  },
+  "researchNoReport": {
+    "message": "Het rapport begint als het plan klaar is."
+  },
+  "researchPending": {
+    "message": "Begint als de onderwerpen ervoor klaar zijn."
+  },
+  "researchAnswerYou": {
+    "message": "Antwoord aan jou"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk heeft zijn maximum voor één dag naar $C$ gestuurd. Deze limiet is er met opzet, om zorgvuldig met je account om te gaan. Het gaat vanzelf verder ($W$) als Chrome open is.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Hoe Roomtalk je accounts gebruikt"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk neemt je alleen het vervelende deel uit handen: van tabblad wisselen, kopiëren en plakken tussen chats. Het is bijna alsof je het met de hand doet, met je eigen accounts en in je eigen browser. Het is niet gemaakt om grote klussen te automatiseren, veel tokens te verbruiken of voor scripts, en heeft daarom bewust limieten:"
+  },
+  "carefulOne": {
+    "message": "Elke chatbot antwoordt aan één kamer tegelijk. Andere kamers wachten erop en gaan verder met de rest."
+  },
+  "carefulGap": {
+    "message": "Minstens $N$ seconden tussen twee berichten aan dezelfde chatbot.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "Maximaal $N$ berichten aan elke chatbot in 24 uur, alle kamers meegeteld.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "Als een site een gebruikslimiet, een menscontrole of een waarschuwing toont, stopt Roomtalk. Het probeert die nooit te omzeilen en doet zich niet voor als een mens."
+  },
+  "carefulWhy": {
+    "message": "Ze houden het gebruik beperkt en voorkomen dat de sites worden belast."
+  },
+  "carefulRisk": {
+    "message": "Toch staan de voorwaarden van sommige sites geen automatisch gebruik toe, ook niet als het licht is. Ze kunnen een account beperken of sluiten, en bij Gemini kan dat je hele Google-account zijn. Gebruik accounts die je zou kunnen missen. Als er een wordt geblokkeerd, heeft de site een manier om bezwaar te maken."
+  },
+  "carefulUsed": {
+    "message": "Verstuurd in de laatste 24 uur: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Hoe Roomtalk je accounts gebruikt"
+  },
+  "carefulSkip": {
+    "message": "De pauze en het dagmaximum overslaan, op eigen risico"
+  },
+  "carefulSee": {
+    "message": "Limieten bekijken"
+  },
+  "researchStudy": {
+    "message": "Onafhankelijk onderzoek"
+  },
+  "researchNow": {
+    "message": "Voortgang van het onderzoek"
+  },
+  "researchTopicList": {
+    "message": "Inhoud"
+  },
+  "researchStateHeld": {
+    "message": "Gepauzeerd"
+  },
+  "researchJustNow": {
+    "message": "minder dan 1 min"
+  },
+  "researchQueued": {
+    "message": "wacht op zijn beurt"
+  },
+  "researchNobody": {
+    "message": "Wacht op een chatbot die bezig is in een andere kamer."
+  },
+  "researchMinutes": {
+    "message": "$N$ min",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "$N$ van $M$ onderwerpen klaar",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini gebruikt zijn Deep Research"
+  },
+  "researchDeepHint": {
+    "message": "Betere bronnen, maar tot een uur per onderwerp, en het verbruikt meer van je abonnement."
+  },
+  "doesIntake": {
+    "message": "Vraagt je wat het moet weten"
+  },
+  "doesPlan": {
+    "message": "Verdeelt je vraag in onderwerpen"
+  },
+  "doesBrief": {
+    "message": "Bereidt het onderwerp voor"
+  },
+  "doesTogether": {
+    "message": "Onafhankelijk onderzoek"
+  },
+  "doesReview": {
+    "message": "Vergelijkt en beslist"
+  },
+  "doesEnd": {
+    "message": "Schrijft de conclusies"
+  },
+  "nowIntake": {
+    "message": "$A$ zoekt uit wat het je voor de start moet vragen.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ verdeelt je vraag in onderwerpen.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ leest alles wat bekend is opnieuw en schrijft de instructies voor iedereen.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "iedereen onderzoekt het onderwerp tegelijk, zonder de antwoorden van de anderen te zien."
+  },
+  "nowReview": {
+    "message": "$A$ vergelijkt de antwoorden, controleert de bronnen en beslist wat er in het rapport komt.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ schrijft de conclusies van alle onderwerpen.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "Nog niet klaar: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "Hierna: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ geeft je antwoord.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ voegt wat je zei toe aan het onderzoek.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "Je hoeft niets te doen. Het gaat vanzelf verder zolang deze computer en Chrome aan staan."
+  },
+  "thinks": {
+    "message": "Denkt na"
+  },
+  "thinksBrief": {
+    "message": "Leest wat bekend is"
+  },
+  "thinksTogether": {
+    "message": "Denkt na en zoekt bronnen"
+  },
+  "thinksReview": {
+    "message": "Vergelijkt de antwoorden"
+  },
+  "liveWrites": {
+    "message": "Schrijft: $A$ woorden",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "Geen nieuws van het tabblad sinds $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "Het tabblad is opnieuw geladen: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ u",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "Voorbereiding"
+  },
+  "stageTopic": {
+    "message": "Onderwerp $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "Onderwerpen $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "Klik om ze te zien"
+  },
+  "partPreflight": {
+    "message": "Lezen wat bekend is"
+  },
+  "partHypotheses": {
+    "message": "Hypothesen opstellen"
+  },
+  "partBrief": {
+    "message": "Instructies schrijven"
+  },
+  "partFinding": {
+    "message": "Resultaat bepalen"
+  },
+  "partSources": {
+    "message": "Bronnen controleren"
+  },
+  "partOpinions": {
+    "message": "Andere antwoorden beoordelen"
+  },
+  "partSections": {
+    "message": "Eigen deel van het rapport schrijven"
+  },
+  "partQueue": {
+    "message": "Volgende onderwerpen nalopen"
+  },
+  "researchFinished": {
+    "message": "Het onderzoek is klaar"
+  },
+  "timeLeft": {
+    "message": "nog ongeveer $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "de resterende tijd is bekend na het eerste onderwerp"
+  },
+  "mapTitle": {
+    "message": "Kaart van het onderzoek"
+  },
+  "mapNow": {
+    "message": "Naar de huidige stap"
+  },
+  "mapAll": {
+    "message": "Alles uitklappen"
+  },
+  "mapLess": {
+    "message": "Kaart kleiner maken"
+  },
+  "mapMore": {
+    "message": "Kaart groter maken"
+  },
+  "followLink": {
+    "message": "Volg het op je telefoon"
+  },
+  "followHint": {
+    "message": "Een document in je Drive dat na elke stap verandert."
+  },
+  "tabProgress": {
+    "message": "Voortgang"
+  },
+  "reportSoFar": {
+    "message": "Rapport tot nu toe"
+  },
+  "reportFinal": {
+    "message": "Eindrapport"
+  },
+  "reportHas": {
+    "message": "Wat tot nu toe bekend is, met $A$ van $B$ onderwerpen onderzocht.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "Het rapport is nog leeg: alleen het plan staat erin. Het groeit als elk van de $B$ onderwerpen klaar is.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "Het volledige resultaat, met $A$ onderwerpen onderzocht.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "Geschreven: $A$. Het wordt vanzelf bijgewerkt als een onderwerp klaar is. Versie $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "Geschreven: $A$. Versie $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "Wat bekend is"
+  },
+  "reportHow": {
+    "message": "Hoe het is gevonden"
+  },
+  "reportProject": {
+    "message": "Het project"
+  },
+  "aboutState": {
+    "message": "Wat er is gevonden en wat er nog ontbreekt. VALIDATED: goed bewezen. PROPOSED: waarschijnlijk, met weinig bronnen. REJECTED: uitgesloten."
+  },
+  "aboutSynthesis": {
+    "message": "Het antwoord op je vraag, uit alle onderwerpen."
+  },
+  "aboutProject": {
+    "message": "Wat je vroeg, en het plan dat eruit voortkwam."
+  },
+  "aboutQueue": {
+    "message": "Onderwerpen die nog onderzocht moeten worden, het belangrijkste eerst."
+  },
+  "aboutTracker": {
+    "message": "Eén regel voor elk onderwerp dat klaar is."
+  },
+  "aboutRules": {
+    "message": "Beweringen die als geldig zijn aanvaard, met de bronnen erachter."
+  },
+  "aboutDiscarded": {
+    "message": "Ideeën die zijn bestudeerd en afgewezen, en waarom."
+  },
+  "aboutNotes": {
+    "message": "Het volledige werk aan dit onderwerp: hypothesen, bronnen en beoordeling."
+  },
+  "aboutJourney": {
+    "message": "Hoe de conclusies van onderwerp tot onderwerp veranderden."
+  },
+  "aboutReferences": {
+    "message": "Alle gebruikte bronnen."
+  },
+  "aboutChanges": {
+    "message": "Wat er in elke versie van dit rapport veranderde."
+  },
+  "topicsWhy": {
+    "message": "$A$ koos de onderwerpen uit je vraag en kan de volgende nog veranderen.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "Niet onderzocht"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ stelde het voor, maar het gaat over je maximum aan onderwerpen en is daarom niet onderzocht. Verhoog hierboven het maximum om het te onderzoeken. Als het onderzoek klaar is, ga dan verder met nog een onderwerp.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "Ze worden geschreven als het laatste onderwerp klaar is."
+  },
+  "yourQuestion": {
+    "message": "Jouw vraag"
+  },
+  "lookAgain": {
+    "message": "Opnieuw kijken"
+  },
+  "lookAgainAbout": {
+    "message": "Laadt het tabblad van de chatbot opnieuw en leest het antwoord vanaf het begin. Er gaat niets verloren."
+  },
+  "reloadTab": {
+    "message": "Tabblad opnieuw laden"
+  },
+  "useAsIs": {
+    "message": "Gebruiken zoals het is"
+  },
+  "listKinds": {
+    "message": "Getoonde soorten kamers"
+  },
+  "talkAbout": {
+    "message": "Vraag $A$ iets over het onderzoek, corrigeer het of stel een onderwerp voor",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "Antwoord $A$ hier",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "Het gesprek openen"
+  },
+  "talkClose": {
+    "message": "Het gesprek sluiten"
+  },
+  "topicEnd": {
+    "message": "Onderwerp $A$ klaar",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "Doorlopend onderzoek"
+  },
+  "goesOnHint": {
+    "message": "Het gaat van het ene onderwerp naar het volgende zonder op je te wachten."
+  },
+  "goesOnYes": {
+    "message": "Gaat vanzelf door naar het volgende onderwerp"
+  },
+  "goesOnNo": {
+    "message": "Stopt na elk onderwerp en wacht op jou"
+  },
+  "noMaximum": {
+    "message": "Geen maximum"
+  },
+  "topicAdd": {
+    "message": "Onderwerp toevoegen"
+  },
+  "topicAddWhat": {
+    "message": "Wat er nog meer onderzocht moet worden"
+  },
+  "topicAddYes": {
+    "message": "Toevoegen"
+  },
+  "tabAnswers": {
+    "message": "Antwoorden"
+  },
+  "notYet": {
+    "message": "Te doen"
+  },
+  "openAnswer": {
+    "message": "Bekijken bij Antwoorden"
+  },
+  "stageFold": {
+    "message": "Stappen inklappen"
+  },
+  "stageUnfold": {
+    "message": "Stappen uitklappen"
+  },
+  "mapFold": {
+    "message": "Inklappen"
+  },
+  "reportTopics": {
+    "message": "Onderwerp voor onderwerp"
+  },
+  "waitEdit": {
+    "message": "Bewerken"
+  },
+  "waitDrop": {
+    "message": "Verwijderen"
+  },
+  "waitsShort": {
+    "message": "Wacht op verzending"
+  },
+  "waitsGo": {
+    "message": "$A$ krijgt je bericht als je doorgaat.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ krijgt je bericht als het klaar is met jou antwoorden.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ krijgt je bericht aan het eind van onderwerp $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ krijgt je bericht aan het eind van de voorbereiding.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ krijgt je bericht aan het eind van de conclusies.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "Het houdt er rekening mee en wacht dan op jou."
+  },
+  "waitsThenOn": {
+    "message": "Het houdt er rekening mee en gaat vanzelf verder."
+  },
+  "talkBusy": {
+    "message": "Schrijf aan $A$. Het krijgt je bericht als het klaar is met wat het doet",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "Gepauzeerd: $A$ heeft je hulp nodig",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "Halverwege gestopt"
+  },
+  "timeLeftHours": {
+    "message": "nog ongeveer $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "Wacht op zijn beurt"
+  },
+  "stepWillShow": {
+    "message": "Het antwoord verschijnt hier terwijl het wordt geschreven."
+  },
+  "pendingAbout": {
+    "message": "Nog niet begonnen. Het antwoord komt hier."
+  },
+  "stageDetail": {
+    "message": "Details bekijken"
+  },
+  "freeDone": {
+    "message": "Je kunt meer onderwerpen onderzoeken."
+  },
+  "stoppedAbout": {
+    "message": "Wat ontbreekt wordt uit de chat gelezen. Als het daar niet staat, wordt het opnieuw gevraagd."
+  },
+  "freeStopped": {
+    "message": "Je kunt verdergaan waar het was."
+  },
+  "freeQuestions": {
+    "message": "$A$ heeft vragen voor de start. Beantwoord ze hieronder of start meteen.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "Het plan is klaar. Ga verder wanneer je wilt. Als je iets wilt veranderen, zeg het dan eerst hieronder tegen $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "Onderwerp $N$ is klaar. Ga verder wanneer je wilt. Als je iets wilt veranderen, zeg het dan eerst hieronder tegen $A$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "Volgende · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ kon bij onderwerp $N$ niet antwoorden, dus het ging verder zonder die mening.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "Kon niet antwoorden"
+  },
+  "guestRemove": {
+    "message": "$C$ weghalen",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "$C$ terughalen bij dit onderwerp",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "$C$ terughalen voor het hele onderzoek",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "Terughalen"
+  },
+  "guestOut": {
+    "message": "Door jou weggehaald"
+  },
+  "guestOutAbout": {
+    "message": "Je hebt het weggehaald bij dit onderwerp, dus het geeft hier geen mening."
+  },
+  "guestMark": {
+    "message": "$M$/5 volgens $L$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "$C$ weghalen?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "Wat $C$ aan het doen is vervalt, en $L$ gaat verder met de andere antwoorden. Je kunt het op de kaart terughalen.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$ houdt het antwoord dat $C$ al gaf bij dit onderwerp en vraagt het niet meer bij de volgende. Je kunt het op de kaart terughalen.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "Er is geen andere tweede mening meer: $L$ gaat alleen verder.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "Alleen bij onderwerp $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "In het hele onderzoek"
+  },
+  "removeNo": {
+    "message": "Annuleren"
+  },
+  "proposalTitle": {
+    "message": "$L$ stelt voor om zonder $C$ verder te gaan.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "De laatste twee antwoorden kregen $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "$C$ weghalen",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "Behouden"
+  },
+  "proposalMeanwhile": {
+    "message": "Het onderzoek gaat door terwijl jij beslist."
+  },
+  "fileMdAbout": {
+    "message": "Markdown. Makkelijk te lezen met $1, gratis."
+  },
+  "fileHtmlAbout": {
+    "message": "Opent in elke browser."
+  },
+  "filePdfAbout": {
+    "message": "Kies in het afdrukvenster \"Opslaan als pdf\"."
+  },
+  "fileJsonAbout": {
+    "message": "De hele kamer, voor andere programma's."
+  },
+  "fileArsenalAbout": {
+    "message": "$1 maakt van het onderzoek een specificatie, een plan en taken."
+  },
+  "fileBuddyAbout": {
+    "message": "Het onderzoek gaat verder in $1."
+  },
+  "share": {
+    "message": "Delen"
+  },
+  "shareTitle": {
+    "message": "Dit gesprek delen"
+  },
+  "shareLooking": {
+    "message": "Zoeken in je Drive…"
+  },
+  "shareWorking": {
+    "message": "Document maken…"
+  },
+  "shareConnect": {
+    "message": "Het gedeelde gesprek is een Google-document in je Drive, dus Roomtalk heeft daar eerst toegang toe nodig. Vanaf dan worden je kamers daar ook opgeslagen."
+  },
+  "shareWarning": {
+    "message": "Iedereen met de link kan je vraag en alle antwoorden lezen, zonder in te loggen. Google kan daarbij je naam als eigenaar tonen. Controleer dat er niets privés in staat."
+  },
+  "shareYes": {
+    "message": "Openbaar maken en link krijgen"
+  },
+  "shareIsPublic": {
+    "message": "Iedereen met deze link kan het gesprek lezen."
+  },
+  "shareIsOld": {
+    "message": "Iedereen met deze link kan het gesprek lezen. Latere antwoorden staan er pas in als je ze toevoegt."
+  },
+  "shareUpdate": {
+    "message": "Nieuwe antwoorden toevoegen"
+  },
+  "shareAddress": {
+    "message": "Link naar het gesprek"
+  },
+  "shareCopy": {
+    "message": "Kopiëren"
+  },
+  "shareCopied": {
+    "message": "Gekopieerd"
+  },
+  "shareOpen": {
+    "message": "Openen"
+  },
+  "shareStop": {
+    "message": "Stoppen met delen"
+  },
+  "shareStopped": {
+    "message": "De link werkt niet meer. Het document blijft in je Drive, alleen voor jou."
+  },
+  "shareCancel": {
+    "message": "Annuleren"
+  },
+  "shareClose": {
+    "message": "Sluiten"
+  },
+  "shareNetwork": {
+    "message": "Drive reageert nu niet. Probeer het zo nog eens."
+  },
+  "shareRefused": {
+    "message": "Google stond het niet toe. Als het account van een bedrijf of school is, verbieden de regels misschien openbare links."
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk kon niet zien of dit gesprek is gedeeld."
+  },
+  "answerWord": {
+    "message": "Antwoord"
+  },
+  "download": {
+    "message": "Downloaden"
+  },
+  "fileMd": {
+    "message": "Tekst"
+  },
+  "fileHtml": {
+    "message": "Webpagina"
+  },
+  "filePdf": {
+    "message": "Document om af te drukken"
+  },
+  "fileJson": {
+    "message": "Gegevens"
+  },
+  "fileArsenal": {
+    "message": "Softwareproject"
+  },
+  "fileBuddy": {
+    "message": "Om ermee verder te gaan"
+  },
+  "pageLanguage": {
+    "message": "Taal van Roomtalk"
+  },
+  "languageOfBrowser": {
+    "message": "Taal van de browser"
+  }
+}

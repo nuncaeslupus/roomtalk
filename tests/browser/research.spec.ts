@@ -1,22 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { BRIEF, DIRECT, INTAKE, PLAN, reviewOf, STUDY } from '../unit/research-room.ts';
 import { chatPage, launch, readRoom, sentMessages, start, waitForStatus } from './extension.ts';
-
-/** A text inside the script of the page. */
-const asCode = (text: string): string => JSON.stringify(text).replaceAll('<', '\\u003c');
-
-/** Every message of a research says what it is for. */
-const research = (before = ''): string => `${before}
-  const text = question.includes('(This is the user') ? 'Figs are sweeter.'
-    : question.includes('## RT-QUESTIONS') ? ${asCode(INTAKE)}
-    : question.includes('## RT-PROJECT') ? ${asCode(PLAN)}
-    : question.includes('## RT-PREFLIGHT') ? ${asCode(BRIEF)}
-    : question.includes('## RT-RESEARCH') ? ${asCode(STUDY)}
-    : question.includes('## RT-OPINIONS') ? ${asCode(reviewOf(1).replaceAll('Gemini-1', 'ChatGPT-1, Gemini-1'))}
-    : question.includes('## RT-REPLY') ? ${asCode(DIRECT)}
-    : question.includes('## RT-SYNTHESIS') ? '## RT-SYNTHESIS\\nEat fruit (Q-001).' : 'An opinion.';
-  return text + '\\nRT-' + room + '-' + turn + '-done';`;
+import { research } from './research-page.ts';
 
 test('test_research_asks_stops_talks_and_goes_on', async () => {
   test.setTimeout(150_000);

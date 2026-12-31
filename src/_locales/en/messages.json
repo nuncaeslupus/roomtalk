@@ -1571,5 +1571,7 @@
   },
   "fileBuddy": {
     "message": "To go on with it"
-  }
+  },
+  "pageLanguage": { "message": "Language of Roomtalk" },
+  "languageOfBrowser": { "message": "Language of the browser" }
 }

@@ -1,0 +1,1581 @@
+{
+  "extensionName": {
+    "message": "Roomtalk"
+  },
+  "extensionDescription": {
+    "message": "Yapay zekâ sohbet botları, senin yönettiğin odalarda birbiriyle konuşur."
+  },
+  "openRoomtalk": {
+    "message": "Roomtalk'u aç"
+  },
+  "checkTitle": {
+    "message": "Sohbet botlarının sayfalarını denetle"
+  },
+  "checkIntro": {
+    "message": "Roomtalk bir sohbet botunun sayfasını tanımadığında kullan. Bir deneme sorusu gönderir, sayfanın nasıl değiştiğine bakar ve Roomtalk'u düzeltmeye yardımcı olan bir dosya oluşturur. Yaklaşık bir dakika sürer."
+  },
+  "checkLogin": {
+    "message": "Önce bu tarayıcıda o sohbet botunda oturum aç."
+  },
+  "checkSends": {
+    "message": "Sohbet, bunun yanındaki bir sekmede açılır ve bitince kapanır."
+  },
+  "checkTerms": {
+    "message": "Bu sitelerin koşulları otomatik kullanımı kısıtlayabilir ve bir hesap kısıtlanabilir veya engellenebilir. Başlat'a basarak bu mesaj için bu riski kabul edersin."
+  },
+  "checkStart": {
+    "message": "Denetimi başlat"
+  },
+  "stepOpening": {
+    "message": "$CHATBOT$: yeni sohbet açılıyor",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepTyping": {
+    "message": "$CHATBOT$: soru yazılıyor",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepByHand": {
+    "message": "$CHATBOT$: soruyu gönderemedim. Lütfen şu anda açık olan sekmede kendin gönder. Kutu boşsa, içinde RT-test-1-done geçen herhangi bir şey yaz.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepAnswering": {
+    "message": "$CHATBOT$: yanıt bekleniyor",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFinished": {
+    "message": "$CHATBOT$: bitti",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepFailed": {
+    "message": "$CHATBOT$: bitirilemedi. Dosya yine de işe yarar.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "resultTitle": {
+    "message": "Dosya hazır"
+  },
+  "resultMasked": {
+    "message": "Sayfaların yapısını içerir. Deneme sorusundakiler dışında her sözcük x ile değiştirilir ve sohbet adresleri çıkarılır. Eski sohbetlerin ve adın içinde yoktur."
+  },
+  "resultDownload": {
+    "message": "Dosyayı indir"
+  },
+  "roomTitle": {
+    "message": "Yeni oda"
+  },
+  "roomQuestion": {
+    "message": "Sorunu buraya yaz"
+  },
+  "roomFirst": {
+    "message": "Başlayan"
+  },
+  "roomLanguage": {
+    "message": "Mesajların dili"
+  },
+  "roomTerms": {
+    "message": "Bu sitelerin koşullarının otomatik kullanımı kısıtlayabileceğini ve bir hesabın kısıtlanabileceğini veya engellenebileceğini anlıyorum."
+  },
+  "noticeTitle": {
+    "message": "Roomtalk seni yalnızca tekrar tekrar kopyalayıp yapıştırmaktan kurtarır"
+  },
+  "noticeWhat": {
+    "message": "Büyük işleri otomatikleştirmek veya çok sayıda token harcamak için yapılmadı."
+  },
+  "noticeLimits": {
+    "message": "Planların kötüye kullanılmasın diye kendi sınırları vardır: her sohbet botu için mesajlar arasında $GAP$ saniye ve 24 saatte $MAX$ mesaj.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "Ayarlar'da duraklamayı ve günlük üst sınırı kapattın; risk sana ait."
+  },
+  "noticeRisk": {
+    "message": "Hafif kullanımda bile bir site hesabını kısıtlayabilir veya kapatabilir."
+  },
+  "roomStart": {
+    "message": "Başlat"
+  },
+  "roomStop": {
+    "message": "Durdur"
+  },
+  "roomContinue": {
+    "message": "Devam et"
+  },
+  "roomVisible": {
+    "message": "Roomtalk, sohbet botlarıyla bu pencerenin diğer sekmelerinde konuşur. Onları açık bırak: sonunda kendiliğinden kapanırlar."
+  },
+  "roomRunning": {
+    "message": "Çalışıyor"
+  },
+  "roomDone": {
+    "message": "Bitti"
+  },
+  "roomStopped": {
+    "message": "Durduruldu"
+  },
+  "stepWaiting": {
+    "message": "Yanıtlıyor"
+  },
+  "pauseLogin": {
+    "message": "Lütfen oturum aç ($CHATBOT$), sonra devam et.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseLimit": {
+    "message": "$CHATBOT$ kullanım sınırına ulaştın. Sınır sıfırlanınca devam et.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseHuman": {
+    "message": "$CHATBOT$ insan olduğunu doğrulamak istiyor. Sekmesinde yanıtla, sonra devam et.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseWarning": {
+    "message": "$CHATBOT$ bir uyarı gösteriyor. Devam etmeye karar vermeden önce sekmesinde oku.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseUnknown": {
+    "message": "Roomtalk şu sayfayı tanımıyor: $CHATBOT$. Sekmesine bak, sonra devam et.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseTimeout": {
+    "message": "Çok uzun sürdü. Sonuncusu: $CHATBOT$.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseNoCode": {
+    "message": "$CHATBOT$ yanıtı eksik olabilir, bu yüzden diğerlerine iletilmedi. \"Yeniden bak\" sekmesini yeniden yükler. Olduğu gibi de kullanabilirsin.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseBlocked": {
+    "message": "$CHATBOT$ yanıt veremeyeceğini söylüyor. \"Devam et\" onsuz sürdürür.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "pauseClosed": {
+    "message": "$CHATBOT$ sekmesi kapatıldı. \"Devam et\" sohbeti yeniden açar.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomSummary": {
+    "message": "Odaların raporunu indir"
+  },
+  "resultShow": {
+    "message": "İçinde ne olduğunu gör"
+  },
+  "driveTitle": {
+    "message": "Google Drive"
+  },
+  "driveIntro": {
+    "message": "Roomtalk, Drive'ında kendi klasörünü oluşturur; onu taşıyabilir veya adını değiştirebilirsin. Diğer dosyalarını göremez."
+  },
+  "driveCancelled": {
+    "message": "Google erişim vermedi. Yeniden deneyebilirsin."
+  },
+  "driveChoose": {
+    "message": "Başka bir klasörümü kullan"
+  },
+  "toolTitle": {
+    "message": "Bununla ne yapsınlar"
+  },
+  "toolCompare": {
+    "message": "Karşılaştır"
+  },
+  "toolCompareHint": {
+    "message": "Yanıtlar yan yana"
+  },
+  "toolConversation": {
+    "message": "Tartış"
+  },
+  "toolConversationHint": {
+    "message": "Sırayla yanıt verirler"
+  },
+  "roomEvaluator": {
+    "message": "En iyi yanıtı değerlendiren"
+  },
+  "roomRounds": {
+    "message": "En çok tur"
+  },
+  "evaluatorTitle": {
+    "message": "Değerlendiren: $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "listSearch": {
+    "message": "Odalarında ara"
+  },
+  "listArchived": {
+    "message": "Arşivlenenleri de göster"
+  },
+  "listEmpty": {
+    "message": "Burada oda yok."
+  },
+  "roomWaiting": {
+    "message": "Sırasını bekliyor"
+  },
+  "roomPaused": {
+    "message": "Duraklatıldı"
+  },
+  "roomArchive": {
+    "message": "Arşivle"
+  },
+  "roomRestore": {
+    "message": "Arşivden çıkar"
+  },
+  "roomDelete": {
+    "message": "Sil"
+  },
+  "deleteTitle": {
+    "message": "Bu oda silinsin mi?"
+  },
+  "deleteText": {
+    "message": "Oda Roomtalk'tan kaldırılır; Drive'a kaydedildiyse klasörü oradaki çöp kutusuna gider. Sohbetler, botların kendi sitelerinde kalır. Paylaştıysan bağlantısı artık çalışmaz."
+  },
+  "deleteYes": {
+    "message": "Sil"
+  },
+  "deleteNo": {
+    "message": "Sakla"
+  },
+  "stepNoAnswer": {
+    "message": "Henüz yanıt yok"
+  },
+  "pauseUnsure": {
+    "message": "Mesaj giderken Chrome kapandı ($CHATBOT$). Oradaki sohbetlerinde görmüyorsan \"Devam et\" onu yeni bir sohbette gönderir.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "siteWarned": {
+    "message": "$CHATBOT$ bir uyarı gösterdi, bu yüzden hiçbir oda ona mesaj göndermiyor. Önce sitesindeki uyarıyı oku.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "allowAgain": {
+    "message": "$CHATBOT$ yeniden kullanılsın",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "driveConnect": {
+    "message": "Google Drive'a bağlan"
+  },
+  "driveDisconnect": {
+    "message": "Bağlantıyı kes"
+  },
+  "driveOff": {
+    "message": "Bağlı değil: odalar yalnızca bu tarayıcıda."
+  },
+  "driveOnChosen": {
+    "message": "Bağlı. Odalar seçtiğin klasöre kaydediliyor."
+  },
+  "driveOnOwn": {
+    "message": "Bağlı. Odalar Roomtalk klasörüne kaydediliyor."
+  },
+  "driveSignIn": {
+    "message": "Google yeniden bağlanmanı istiyor. O zamana kadar odalar bu tarayıcıda kalır."
+  },
+  "driveFull": {
+    "message": "Drive'ın dolu, bu yüzden bazı odalar yalnızca bu tarayıcıda."
+  },
+  "driveProblem": {
+    "message": "Bazı odalar kaydedilemedi. Roomtalk kendiliğinden yeniden dener."
+  },
+  "savedInDrive": {
+    "message": "Drive'a kaydedildi"
+  },
+  "savingInDrive": {
+    "message": "Drive'a kaydediliyor"
+  },
+  "savedNowhere": {
+    "message": "Yalnızca bu tarayıcıda"
+  },
+  "roomFetching": {
+    "message": "Drive'dan okunuyor"
+  },
+  "roomNotFetched": {
+    "message": "Drive'dan okunamadı. Ayarlar'a bak."
+  },
+  "driveGone": {
+    "message": "Drive'daki klasör bulunamıyor, bu yüzden bazı odalar yalnızca bu tarayıcıda. Yeniden bağlan."
+  },
+  "driveClosed": {
+    "message": "Google, Roomtalk'un o klasöre kaydetmesine izin vermiyor. Bunun yerine Roomtalk klasörünü onun içine taşıyabilirsin."
+  },
+  "tabSettings": {
+    "message": "Ayarlar"
+  },
+  "helpTitle": {
+    "message": "Bir şey ters giderse"
+  },
+  "roomSummaryHint": {
+    "message": "Rapor, her adımda ne olduğunu ve ne kadar sürdüğünü söyler. İçinde soruların veya yanıtların yoktur."
+  },
+  "pauseNoAnswer": {
+    "message": "$CHATBOT$ soruyu aldı ama yanıtlamıyor. \"Devam et\" onu yeni bir sohbette yeniden sorar.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHeld": {
+    "message": "Bekliyor: $CHATBOT$ önce sana ihtiyaç duyuyor. Duraklatılan odaya bak.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "askTitle": {
+    "message": "Ne sormak istiyorsun?"
+  },
+  "chatbotsTitle": {
+    "message": "Sohbet botları"
+  },
+  "optionsTitle": {
+    "message": "Seçenekler"
+  },
+  "toolResearch": {
+    "message": "Araştır"
+  },
+  "toolResearchHint": {
+    "message": "Konu konu, derinlemesine"
+  },
+  "roomMinimum": {
+    "message": "En az iki sohbet botu seç."
+  },
+  "roomLanguageHint": {
+    "message": "Roomtalk'un sorularına eklediklerinin dili."
+  },
+  "roomMore": {
+    "message": "Diğer işlemler"
+  },
+  "roomRound": {
+    "message": "Tur $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "openChat": {
+    "message": "Sohbeti aç"
+  },
+  "openTab": {
+    "message": "$CHATBOT$ sekmesini aç",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupPaused": {
+    "message": "Sana ihtiyacı var"
+  },
+  "groupActive": {
+    "message": "Çalışıyor"
+  },
+  "groupOlder": {
+    "message": "Daha önce"
+  },
+  "driveConnectShort": {
+    "message": "Bağlan"
+  },
+  "driveOffShort": {
+    "message": "Odalarını Drive ile eşitle"
+  },
+  "driveOffWhy": {
+    "message": "Şu anda yalnızca bu tarayıcıda kayıtlılar ve onları kaybedebilirsin."
+  },
+  "roomConclusion": {
+    "message": "Sonucu yazan"
+  },
+  "conclusionTitle": {
+    "message": "Sonucu yazan: $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "seeMore": {
+    "message": "Daha fazla göster"
+  },
+  "seeLess": {
+    "message": "Daha az göster"
+  },
+  "roomsInDrive": {
+    "message": "Odalar Drive'a kaydedildi"
+  },
+  "roomArchived": {
+    "message": "Arşivlendi"
+  },
+  "questionMissing": {
+    "message": "Önce sorunu yaz."
+  },
+  "termsMissing": {
+    "message": "Önce yukarıdaki kutuyu işaretle."
+  },
+  "foldAnswer": {
+    "message": "Daralt"
+  },
+  "unfoldAnswer": {
+    "message": "Genişlet"
+  },
+  "foldAll": {
+    "message": "Tümünü daralt"
+  },
+  "unfoldAll": {
+    "message": "Tümünü genişlet"
+  },
+  "sideWidth": {
+    "message": "Yan panelin genişliği"
+  },
+  "languageOfQuestion": {
+    "message": "Sorunun dili"
+  },
+  "researchLead": {
+    "message": "Araştırmayı yürüten"
+  },
+  "researchTopics": {
+    "message": "En çok konu"
+  },
+  "researchPlan": {
+    "message": "Plan"
+  },
+  "researchBrief": {
+    "message": "Konunun hazırlığı"
+  },
+  "researchOpinion": {
+    "message": "Bağımsız araştırma"
+  },
+  "researchReview": {
+    "message": "Karşılaştırma ve karar"
+  },
+  "researchSynthesis": {
+    "message": "Sonuçlar"
+  },
+  "researchTopic": {
+    "message": "Konu $N$ / $M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "pauseLimitUntil": {
+    "message": "$CHATBOT$ kullanım sınırına ulaştın. Chrome açıksa Roomtalk kendiliğinden devam eder ($WHEN$).",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
+  },
+  "pauseTooLong": {
+    "message": "$C$ çok uzun olan mesajı kabul etmedi. \"Devam et\" yeniden dener. Yine olmazsa yürütücü olarak başka bir sohbet botu kullan.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "Sana soruları var"
+  },
+  "researchYourTurn": {
+    "message": "Seni bekliyor"
+  },
+  "researchAsksFirst": {
+    "message": "Başlamadan önce bana soru sorsun"
+  },
+  "researchLeadHint": {
+    "message": "Yürütücü her konuda araştırmanın tamamını okur. Ücretli planı olmayan Gemini, uzun bir araştırmanın bir bölümünü unutabilir."
+  },
+  "researchStateDone": {
+    "message": "Bitti"
+  },
+  "researchStateNow": {
+    "message": "Sürüyor"
+  },
+  "researchStateLeft": {
+    "message": "Yapılacak"
+  },
+  "researchIndex": {
+    "message": "Araştırmanın bölümleri"
+  },
+  "researchCheck": {
+    "message": "Düzeltmeler"
+  },
+  "researchQuestions": {
+    "message": "Sorular"
+  },
+  "researchDirections": {
+    "message": "Yönlendirmelerin"
+  },
+  "researchTalk": {
+    "message": "Konuş: $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkHint": {
+    "message": "Sonuçları sor, düzelt veya konu öner. Üzerinde anlaştıklarınız, araştırma devam ettiğinde ona eklenir; doğrudan sohbetine yazdıkların da öyle."
+  },
+  "researchTalkQuestions": {
+    "message": "Aşağıda veya doğrudan sohbetinde yanıtla. Yanıtlamadan da başlayabilirsin."
+  },
+  "researchYou": {
+    "message": "Sen"
+  },
+  "researchSend": {
+    "message": "Gönder"
+  },
+  "researchBegin": {
+    "message": "Araştırmayı başlat"
+  },
+  "researchGoOn": {
+    "message": "Araştırmaya devam et"
+  },
+  "researchMoreTopics": {
+    "message": "En çok ek konu"
+  },
+  "researchProblems": {
+    "message": "Otomatik denetimler hâlâ şunu buluyor:"
+  },
+  "researchUnread": {
+    "message": "Sohbet yeniden okunamadı, bu yüzden oraya yazdıkların eksik olabilir."
+  },
+  "researchNoReport": {
+    "message": "Rapor, plan hazır olunca başlar."
+  },
+  "researchPending": {
+    "message": "Önceki konular bitince başlar."
+  },
+  "researchAnswerYou": {
+    "message": "Sana yanıt"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk bir günlük üst sınırına ulaştı: $C$. Bu sınır, hesabını özenle kullanmak için bilerek konmuştur. Chrome açıksa kendiliğinden devam eder ($W$).",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Roomtalk hesaplarını nasıl kullanır"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk yalnızca sıkıcı kısmı atlar: sekme değiştirmek, sohbetler arasında kopyalayıp yapıştırmak. Bu, kendi hesaplarınla ve kendi tarayıcında elle yapmakla neredeyse aynıdır. Büyük işleri otomatikleştirmek, çok sayıda token harcamak veya betikler için yapılmadı; bu yüzden bilerek konmuş sınırları vardır:"
+  },
+  "carefulOne": {
+    "message": "Her sohbet botu aynı anda tek bir odaya yanıt verir. Diğer odalar onu bekler ve geri kalanlarla devam eder."
+  },
+  "carefulGap": {
+    "message": "Aynı sohbet botuna giden iki mesaj arasında en az $N$ saniye.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "Tüm odalar sayılarak her sohbet botuna 24 saatte en çok $N$ mesaj.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "Bir site kullanım sınırı, insan doğrulaması veya uyarı gösterirse Roomtalk durur. Bunları asla aşmaya çalışmaz ve insan gibi davranmaz."
+  },
+  "carefulWhy": {
+    "message": "Bunlar kullanımı ölçülü tutar ve sitelere yük bindirmez."
+  },
+  "carefulRisk": {
+    "message": "Buna rağmen bazı sitelerin koşulları, hafif olsa bile otomatik kullanıma izin vermez. Bir hesabı kısıtlayabilir veya kapatabilirler; Gemini için bu, Google hesabının tamamı olabilir. Vazgeçebileceğin hesapları kullan. Biri engellenirse sitesinde itiraz yolu vardır."
+  },
+  "carefulUsed": {
+    "message": "Son 24 saatte gönderilenler: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Roomtalk hesaplarını nasıl kullanır"
+  },
+  "carefulSkip": {
+    "message": "Duraklamayı ve günlük üst sınırı atla, risk bana ait"
+  },
+  "carefulSee": {
+    "message": "Sınırları gör"
+  },
+  "researchStudy": {
+    "message": "Bağımsız araştırma"
+  },
+  "researchNow": {
+    "message": "Araştırmanın ilerleyişi"
+  },
+  "researchTopicList": {
+    "message": "İçindekiler"
+  },
+  "researchStateHeld": {
+    "message": "Duraklatıldı"
+  },
+  "researchJustNow": {
+    "message": "1 dk.dan az"
+  },
+  "researchQueued": {
+    "message": "sırasını bekliyor"
+  },
+  "researchNobody": {
+    "message": "Başka bir odada meşgul olan bir sohbet botu bekleniyor."
+  },
+  "researchMinutes": {
+    "message": "$N$ dk",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchDone": {
+    "message": "Biten konular: $N$ / $M$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      }
+    }
+  },
+  "researchDeep": {
+    "message": "Gemini kendi Deep Research özelliğini kullanır"
+  },
+  "researchDeepHint": {
+    "message": "Daha iyi kaynaklar, ama her konu bir saate kadar sürebilir ve planından daha çok harcar."
+  },
+  "doesIntake": {
+    "message": "Bilmesi gerekenleri sana sorar"
+  },
+  "doesPlan": {
+    "message": "Sorunu konulara böler"
+  },
+  "doesBrief": {
+    "message": "Konuyu hazırlar"
+  },
+  "doesTogether": {
+    "message": "Bağımsız araştırma"
+  },
+  "doesReview": {
+    "message": "Karşılaştırır ve karar verir"
+  },
+  "doesEnd": {
+    "message": "Sonuçları yazar"
+  },
+  "nowIntake": {
+    "message": "$A$ başlamadan önce sana ne sorması gerektiğine bakıyor.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowPlan": {
+    "message": "$A$ sorunu konulara bölüyor.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowBrief": {
+    "message": "$A$ bilinen her şeyi yeniden okuyor ve herkes için yönergeleri yazıyor.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTogether": {
+    "message": "herkes, diğerlerinin yanıtlarını görmeden konuyu aynı anda araştırıyor."
+  },
+  "nowReview": {
+    "message": "$A$ yanıtları karşılaştırıyor, kaynakları denetliyor ve rapora ne gireceğine karar veriyor.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowEnd": {
+    "message": "$A$ tüm konuların sonuçlarını yazıyor.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowMissing": {
+    "message": "Henüz bitirmeyen: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowNext": {
+    "message": "Bundan sonra: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowTalks": {
+    "message": "$A$ sana yanıt veriyor.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "nowDirect": {
+    "message": "$A$ söylediklerini araştırmaya ekliyor.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "youWait": {
+    "message": "Bir şey yapman gerekmiyor. Bu bilgisayar ve Chrome açık olduğu sürece kendiliğinden devam eder."
+  },
+  "thinks": {
+    "message": "Düşünüyor"
+  },
+  "thinksBrief": {
+    "message": "Bilinenleri okuyor"
+  },
+  "thinksTogether": {
+    "message": "Düşünüyor ve kaynak arıyor"
+  },
+  "thinksReview": {
+    "message": "Yanıtları karşılaştırıyor"
+  },
+  "liveWrites": {
+    "message": "Yazıyor: $A$ sözcük",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveSilent": {
+    "message": "Sekmesinden haber alınamayan süre: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "liveRefreshed": {
+    "message": "Sekmesi yeniden yüklendi: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchHours": {
+    "message": "$A$ sa",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stagePlan": {
+    "message": "Hazırlık"
+  },
+  "stageTopic": {
+    "message": "Konu $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stageTopics": {
+    "message": "Konular $A$–$B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "stageOpen": {
+    "message": "Görmek için tıkla"
+  },
+  "partPreflight": {
+    "message": "Bilinenleri oku"
+  },
+  "partHypotheses": {
+    "message": "Varsayımları belirle"
+  },
+  "partBrief": {
+    "message": "Yönergeleri yaz"
+  },
+  "partFinding": {
+    "message": "Sonuca karar ver"
+  },
+  "partSources": {
+    "message": "Kaynakları denetle"
+  },
+  "partOpinions": {
+    "message": "Diğer yanıtlara not ver"
+  },
+  "partSections": {
+    "message": "Raporun kendi bölümünü yaz"
+  },
+  "partQueue": {
+    "message": "Sonraki konuları gözden geçir"
+  },
+  "researchFinished": {
+    "message": "Araştırma bitti"
+  },
+  "timeLeft": {
+    "message": "yaklaşık $A$ kaldı",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "timeUnknown": {
+    "message": "kalan süre ilk konudan sonra belli olur"
+  },
+  "mapTitle": {
+    "message": "Araştırma haritası"
+  },
+  "mapNow": {
+    "message": "Şimdiki adıma git"
+  },
+  "mapAll": {
+    "message": "Tümünü genişlet"
+  },
+  "mapLess": {
+    "message": "Haritayı küçült"
+  },
+  "mapMore": {
+    "message": "Haritayı büyüt"
+  },
+  "followLink": {
+    "message": "Telefonundan izle"
+  },
+  "followHint": {
+    "message": "Drive'ında her adımdan sonra değişen bir belge."
+  },
+  "tabProgress": {
+    "message": "İlerleme"
+  },
+  "reportSoFar": {
+    "message": "Şimdiye kadarki rapor"
+  },
+  "reportFinal": {
+    "message": "Son rapor"
+  },
+  "reportHas": {
+    "message": "Şimdiye kadar bilinenler. Araştırılan konular: $A$ / $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportEmpty": {
+    "message": "Rapor henüz boş: içinde yalnızca plan var. Her konu bitince büyür. Konu sayısı: $B$.",
+    "placeholders": {
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportFinalAbout": {
+    "message": "Eksiksiz sonuç. Araştırılan konu sayısı: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reportWhen": {
+    "message": "Yazıldı: $A$. Her konu bitince kendiliğinden güncellenir. Sürüm $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportWhenFinal": {
+    "message": "Yazıldı: $A$. Sürüm $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "reportKnown": {
+    "message": "Bilinenler"
+  },
+  "reportHow": {
+    "message": "Nasıl bulundu"
+  },
+  "reportProject": {
+    "message": "Proje"
+  },
+  "aboutState": {
+    "message": "Ne bulunduğu ve ne kaldığı. VALIDATED: iyi kanıtlanmış. PROPOSED: olası, az kaynaklı. REJECTED: elenmiş."
+  },
+  "aboutSynthesis": {
+    "message": "Tüm konulardan yola çıkarak sorunun yanıtı."
+  },
+  "aboutProject": {
+    "message": "Ne istediğin ve bundan çıkan plan."
+  },
+  "aboutQueue": {
+    "message": "Araştırılacak kalan konular, en önemlisi önce."
+  },
+  "aboutTracker": {
+    "message": "Biten her konu için bir satır."
+  },
+  "aboutRules": {
+    "message": "Geçerli kabul edilen ifadeler ve arkasındaki kaynaklar."
+  },
+  "aboutDiscarded": {
+    "message": "İncelenip reddedilen fikirler ve nedenleri."
+  },
+  "aboutNotes": {
+    "message": "Bu konudaki çalışmanın tamamı: varsayımlar, kaynaklar ve değerlendirme."
+  },
+  "aboutJourney": {
+    "message": "Sonuçların konudan konuya nasıl değiştiği."
+  },
+  "aboutReferences": {
+    "message": "Kullanılan tüm kaynaklar."
+  },
+  "aboutChanges": {
+    "message": "Bu raporun her sürümünde ne değişti."
+  },
+  "topicsWhy": {
+    "message": "$A$ konuları sorundan yola çıkarak seçti ve sonrakileri değiştirebilir.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "topicExtra": {
+    "message": "Araştırılmadı"
+  },
+  "topicExtraAbout": {
+    "message": "$L$ önerdi, ama en çok konu sayını aştığı için araştırılmadı. Araştırmak için yukarıdaki sayıyı artır. Araştırma bittiyse bir konu daha ekleyerek devam et.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "endPending": {
+    "message": "Son konu bitince yazılır."
+  },
+  "yourQuestion": {
+    "message": "Sorun"
+  },
+  "lookAgain": {
+    "message": "Yeniden bak"
+  },
+  "lookAgainAbout": {
+    "message": "Sohbet botunun sekmesini yeniden yükler ve yanıtını baştan okur. Hiçbir şey kaybolmaz."
+  },
+  "reloadTab": {
+    "message": "Sekmesini yeniden yükle"
+  },
+  "useAsIs": {
+    "message": "Olduğu gibi kullan"
+  },
+  "listKinds": {
+    "message": "Gösterilen oda türleri"
+  },
+  "talkAbout": {
+    "message": "Araştırmayı sor, düzelt veya konu öner: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkAnswer": {
+    "message": "Buradan yanıtla: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "talkOpen": {
+    "message": "Konuşmayı aç"
+  },
+  "talkClose": {
+    "message": "Konuşmayı kapat"
+  },
+  "topicEnd": {
+    "message": "Konu $A$ bitti",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "goesOn": {
+    "message": "Kesintisiz araştırma"
+  },
+  "goesOnHint": {
+    "message": "Seni beklemeden bir konudan diğerine geçer."
+  },
+  "goesOnYes": {
+    "message": "Sonraki konuya kendiliğinden geçer"
+  },
+  "goesOnNo": {
+    "message": "Her konudan sonra durur ve seni bekler"
+  },
+  "noMaximum": {
+    "message": "Sınırsız"
+  },
+  "topicAdd": {
+    "message": "Konu ekle"
+  },
+  "topicAddWhat": {
+    "message": "Başka ne araştırılmalı"
+  },
+  "topicAddYes": {
+    "message": "Ekle"
+  },
+  "tabAnswers": {
+    "message": "Yanıtlar"
+  },
+  "notYet": {
+    "message": "Yapılacak"
+  },
+  "openAnswer": {
+    "message": "Yanıtlar'da gör"
+  },
+  "stageFold": {
+    "message": "Adımları daralt"
+  },
+  "stageUnfold": {
+    "message": "Adımları genişlet"
+  },
+  "mapFold": {
+    "message": "Daralt"
+  },
+  "reportTopics": {
+    "message": "Konu konu"
+  },
+  "waitEdit": {
+    "message": "Düzenle"
+  },
+  "waitDrop": {
+    "message": "Kaldır"
+  },
+  "waitsShort": {
+    "message": "Gönderilmeyi bekliyor"
+  },
+  "waitsGo": {
+    "message": "$A$ mesajını sen devam edince alır.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsAnswer": {
+    "message": "$A$ mesajını sana yanıt vermeyi bitirince alır.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsTopic": {
+    "message": "$A$ mesajını şu konunun sonunda alır: $B$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "waitsPlan": {
+    "message": "$A$ mesajını hazırlığın sonunda alır.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsEnd": {
+    "message": "$A$ mesajını sonuçların sonunda alır.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "waitsThenYou": {
+    "message": "Bunu dikkate alır, sonra seni bekler."
+  },
+  "waitsThenOn": {
+    "message": "Bunu dikkate alır ve kendiliğinden devam eder."
+  },
+  "talkBusy": {
+    "message": "Yaz: $A$. Yaptığı işi bitirince mesajını alır",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomPausedBy": {
+    "message": "Duraklatıldı: $A$ yardımını bekliyor",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomHalf": {
+    "message": "Yarıda durduruldu"
+  },
+  "timeLeftHours": {
+    "message": "yaklaşık $A$ kaldı",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "stepQueued": {
+    "message": "Sırasını bekliyor"
+  },
+  "stepWillShow": {
+    "message": "Yanıtı yazılırken burada görünecek."
+  },
+  "pendingAbout": {
+    "message": "Henüz başlamadı. Yanıtı burada olacak."
+  },
+  "stageDetail": {
+    "message": "Ayrıntıyı gör"
+  },
+  "freeDone": {
+    "message": "Daha fazla konu araştırabilirsin."
+  },
+  "stoppedAbout": {
+    "message": "Eksik olan, sohbetinden okunur. Orada yoksa yeniden sorulur."
+  },
+  "freeStopped": {
+    "message": "Kaldığı yerden devam edebilirsin."
+  },
+  "freeQuestions": {
+    "message": "$A$ başlamadan önce sorular soruyor. Aşağıda yanıtla veya hemen başlat.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "Plan hazır. İstediğin zaman devam et. Bir şeyi değiştirmek istersen önce aşağıdan söyle: $A$.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "Konu $N$ bitti. İstediğin zaman devam et. Bir şeyi değiştirmek istersen önce aşağıdan söyle: $A$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "Sıradaki · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ yanıt veremedi (konu $N$), bu yüzden o görüş olmadan devam edildi.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "Yanıt veremedi"
+  },
+  "guestRemove": {
+    "message": "Çıkar: $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBring": {
+    "message": "Bu konuda geri getir: $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBringAll": {
+    "message": "Tüm araştırmada geri getir: $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "guestBack": {
+    "message": "Geri getir"
+  },
+  "guestOut": {
+    "message": "Sen çıkardın"
+  },
+  "guestOutAbout": {
+    "message": "Onu bu konudan çıkardın, bu yüzden burada görüş bildirmiyor."
+  },
+  "guestMark": {
+    "message": "$M$/5, değerlendiren: $L$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      },
+      "l": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeTitle": {
+    "message": "$C$ çıkarılsın mı?",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeText": {
+    "message": "$C$ ne yapıyorsa bırakılır, $L$ diğer yanıtlarla devam eder. Onu haritadan geri getirebilirsin.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAnswered": {
+    "message": "$L$, $C$ tarafından bu konuda verilmiş yanıtı saklar ve sonraki konularda ona sormaz. Onu haritadan geri getirebilirsin.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "removeAlone": {
+    "message": "Başka ikinci görüş kalmıyor: $L$ tek başına devam eder.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeTopic": {
+    "message": "Yalnızca konu $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAll": {
+    "message": "Tüm araştırmada"
+  },
+  "removeNo": {
+    "message": "İptal"
+  },
+  "proposalTitle": {
+    "message": "$L$ şunu çıkarıp devam etmeyi öneriyor: $C$.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      },
+      "c": {
+        "content": "$2"
+      }
+    }
+  },
+  "proposalText": {
+    "message": "Son iki yanıtının notu: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalYes": {
+    "message": "Çıkar: $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "proposalNo": {
+    "message": "Kalsın"
+  },
+  "proposalMeanwhile": {
+    "message": "Sen karar verirken araştırma sürer."
+  },
+  "fileMdAbout": {
+    "message": "Markdown. $1 ile kolayca okunur, ücretsiz."
+  },
+  "fileHtmlAbout": {
+    "message": "Her tarayıcıda açılır."
+  },
+  "filePdfAbout": {
+    "message": "Yazdırma penceresinde \"PDF olarak kaydet\" seçeneğini seç."
+  },
+  "fileJsonAbout": {
+    "message": "Odanın tamamı, diğer programlar için."
+  },
+  "fileArsenalAbout": {
+    "message": "$1 araştırmayı bir belirtime, plana ve görevlere dönüştürür."
+  },
+  "fileBuddyAbout": {
+    "message": "Araştırma şurada devam eder: $1."
+  },
+  "share": {
+    "message": "Paylaş"
+  },
+  "shareTitle": {
+    "message": "Bu konuşmayı paylaş"
+  },
+  "shareLooking": {
+    "message": "Drive'ına bakılıyor…"
+  },
+  "shareWorking": {
+    "message": "Belge oluşturuluyor…"
+  },
+  "shareConnect": {
+    "message": "Paylaşılan konuşma, Drive'ında bir Google belgesidir; bu yüzden Roomtalk'un önce ona erişmesi gerekir. Bundan sonra odaların da oraya kaydedilir."
+  },
+  "shareWarning": {
+    "message": "Bağlantıya sahip olan herkes, oturum açmadan sorunu ve tüm yanıtları okuyabilir. Google onlara adını belgenin sahibi olarak gösterebilir. İçinde özel bir şey olmadığını kontrol et."
+  },
+  "shareYes": {
+    "message": "Herkese açık yap ve bağlantıyı al"
+  },
+  "shareIsPublic": {
+    "message": "Bu bağlantıya sahip olan herkes konuşmayı okuyabilir."
+  },
+  "shareIsOld": {
+    "message": "Bu bağlantıya sahip olan herkes konuşmayı okuyabilir. Sonradan gelen yanıtlar, sen ekleyene kadar içinde olmaz."
+  },
+  "shareUpdate": {
+    "message": "Yeni yanıtları ekle"
+  },
+  "shareAddress": {
+    "message": "Konuşmanın bağlantısı"
+  },
+  "shareCopy": {
+    "message": "Kopyala"
+  },
+  "shareCopied": {
+    "message": "Kopyalandı"
+  },
+  "shareOpen": {
+    "message": "Aç"
+  },
+  "shareStop": {
+    "message": "Paylaşımı durdur"
+  },
+  "shareStopped": {
+    "message": "Bağlantı artık çalışmıyor. Belge, yalnızca sana açık olarak Drive'ında kalır."
+  },
+  "shareCancel": {
+    "message": "İptal"
+  },
+  "shareClose": {
+    "message": "Kapat"
+  },
+  "shareNetwork": {
+    "message": "Drive şu anda yanıt vermiyor. Biraz sonra yeniden dene."
+  },
+  "shareRefused": {
+    "message": "Google buna izin vermedi. Hesap bir şirkete veya okula aitse kuralları herkese açık bağlantıları yasaklıyor olabilir."
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk bu konuşmanın paylaşılıp paylaşılmadığını göremedi."
+  },
+  "answerWord": {
+    "message": "Yanıt"
+  },
+  "download": {
+    "message": "İndir"
+  },
+  "fileMd": {
+    "message": "Metin"
+  },
+  "fileHtml": {
+    "message": "Web sayfası"
+  },
+  "filePdf": {
+    "message": "Yazdırılacak belge"
+  },
+  "fileJson": {
+    "message": "Veri"
+  },
+  "fileArsenal": {
+    "message": "Yazılım projesi"
+  },
+  "fileBuddy": {
+    "message": "Araştırmayı sürdürmek için"
+  },
+  "pageLanguage": {
+    "message": "Roomtalk'un dili"
+  },
+  "languageOfBrowser": {
+    "message": "Tarayıcının dili"
+  }
+}
