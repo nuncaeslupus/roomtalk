@@ -198,7 +198,8 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('restore').hidden = !room.archived;
   const hasAnswers = room.steps.some((step) => step.answer !== null);
   byId('file-text').hidden = byId('file-data').hidden = !hasAnswers;
-  byId('file-source').hidden = !hasAnswers || !isResearch;
+  byId('file-arsenal').title = t('researchArsenalAbout');
+  byId('file-source').hidden = byId('file-arsenal').hidden = !hasAnswers || !isResearch;
   byId('more').hidden = isActive(room) && !hasAnswers;
   if (hasAnswers) {
     // A research offers its report instead.

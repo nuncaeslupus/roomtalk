@@ -134,7 +134,9 @@ export function reportParts(research: Research, source: string, language: RoomLa
   // The conclusions first, once there are some.
   const end = drawn.filter(({ name }) => name === 'Deliverable Synthesis');
   if (research.synthesis) parts.push(...end.map(({ part }) => part));
-  return [...parts, ...drawn.filter((item) => !end.includes(item)).map(({ part }) => part)];
+  // A section that nobody filled says nothing to who reads the end result.
+  const isEmpty = ({ name }: { name: string }): boolean => Boolean(research.synthesis) && research.sections.some((item) => item.name === name && !item.texts.length);
+  return [...parts, ...drawn.filter((item) => !end.includes(item) && !isEmpty(item)).map(({ part }) => part)];
 }
 
 /** The notes of each topic by themselves: together they are the longest part by far. */

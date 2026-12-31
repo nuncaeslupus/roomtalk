@@ -205,11 +205,14 @@ export function readProject(text: string | undefined): Project {
   return project;
 }
 
-/** "#### Name" and its text, for the sections of the result. */
+/** "#### Name" and its text, for the sections of the result. The page of a chatbot can lower its headings, so the highest ones are the names. */
 function readAdditions(text: string | undefined): [string, string][] {
   const found: [string, string[]][] = [];
-  for (const line of textOf(text).split('\n')) {
-    const name = /^#{2,4}\s+(.+?)\s*$/.exec(line)?.[1]?.replace(/\*\*/g, '');
+  const lines = textOf(text).split('\n');
+  const highest = Math.min(...lines.map((line) => /^(#{2,6})\s/.exec(line)?.[1]!.length ?? 9));
+  for (const line of lines) {
+    const [, marks, title] = /^(#{2,6})\s+(.+?)\s*$/.exec(line) ?? [];
+    const name = marks?.length === highest ? title!.replace(/\*\*/g, '') : undefined;
     if (name) found.push([name, []]);
     else found.at(-1)?.[1].push(line);
   }
