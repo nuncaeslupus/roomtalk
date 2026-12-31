@@ -247,6 +247,12 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-38 | Claude is the third chatbot, so Roomtalk may also work in claude.ai. Approved by the owner | agreed | 2026-12-31 |
 | D-39 | The texts of finished rooms that were read stay in the memory of the browser until it closes, never on its disk | agreed | 2026-12-31 |
 | D-40 | What Roomtalk adds to a question is in the language of the question, unless the user picks one in the settings | agreed | 2026-12-31 |
+| D-41 | Research keeps research-buddy's method and texts, which the user cannot change for now. The extension does the rest: names, versions, moving topics, history and checks that nothing is lost | agreed | 2026-12-31 |
+| D-42 | The lead gets the whole document in each topic, up to 60 000 characters; beyond that the oldest notes stay out and their findings stay in. Replaces the index with files on request, and with it the limit on how much the lead's message grows | agreed | 2026-12-31 |
+| D-43 | A room that meets a usage limit tries again by itself when the site says that it ends, or each hour if it does not say | agreed | 2026-12-31 |
+| D-44 | No skills of the chatbots: each one has its own system, the user would have to install them, and the method fits in one message | proposed | 2026-12-31 |
+| D-45 | A stopped research can go on, also on another computer through the storage, and a finished one can take more topics | proposed | 2026-12-31 |
+| D-46 | Reading and writing the files of research-buddy: not built yet | open | 2026-12-31 |
 
 ---
 

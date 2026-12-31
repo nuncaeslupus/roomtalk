@@ -49,7 +49,7 @@ async function problem(answer: Response): Promise<StorageError> {
 
 function withText(data: object, name: string, text: string): RequestInit {
   const mark = `roomtalk-${crypto.randomUUID()}`;
-  const type = name.endsWith('.md') ? 'text/markdown' : 'application/json';
+  const type = name.endsWith('.md') ? 'text/markdown' : name.endsWith('.html') ? 'text/html' : 'application/json';
   return {
     headers: { 'Content-Type': `multipart/related; boundary=${mark}` },
     body: [

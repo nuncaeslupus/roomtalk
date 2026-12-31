@@ -3,6 +3,7 @@ import type { ChatbotPlugin, Message, PageState } from '../plugins/types.ts';
 import { maskElement } from '../site-check/mask.ts';
 import type { ChatEvent, ChatOrder, Settled } from '../shared/messages.ts';
 import { takeCode, withoutCode } from './code.ts';
+import { findLimit } from './limit.ts';
 
 const POLL_MS = 500;
 const ALIVE_MS = 20_000;
@@ -15,7 +16,6 @@ const PROBLEM_MS = 5_000;
 const UNKNOWN_MS = 20_000;
 /** Waiting for the user is better than waiting for an answer that does not come. */
 const NO_ANSWER_MS = 60_000;
-const ANSWER_MS = 10 * 60_000;
 const MAX_SHAPE = 40_000;
 
 type Emit = (event: ChatEvent) => Promise<unknown>;
@@ -25,6 +25,7 @@ type Delivery = Extract<ChatOrder, { chat: 'deliver' }>;
 interface Patience {
   empty: 'unsure' | 'no-answer';
   emptyMs: number;
+  mostMs: number;
   quietNeeded?: () => number;
 }
 
@@ -74,6 +75,10 @@ export class ChatPage {
         const timer = setInterval(tellId, POLL_MS);
         result = await this.watch(order, active).finally(() => clearInterval(timer));
       }
+      if (['unknown', 'no-answer', 'unsure', 'no-code', 'limit'].includes(result.outcome)) {
+        const limit = findLimit(this.doc, this.plugin.read(this.doc).map((item) => item.markdown), new Date());
+        if (limit) result = { outcome: 'limit', ends: limit.ends };
+      }
       if (result.outcome !== 'answered' && result.outcome !== 'timeout') result = { ...result, shape: this.shape() };
       // The background may be restarting: insist until it takes the result.
       while (active()) {
@@ -100,13 +105,28 @@ export class ChatPage {
     // Gemini forgets a chat that was closed during its first answer, and shows a new one in its place.
     const isLost = (): boolean =>
       order.startedChat !== null && !order.askCode && this.plugin.chatIdFrom(this.doc.location.href) !== order.startedChat;
-    const problem = await this.settle(active, (state) => isThere() || (state === 'ready' && loaded()), { empty: 'unsure', emptyMs: UNKNOWN_MS });
-    if (problem || !active() || isThere()) return problem;
+    const problem = await this.settle(active, (state) => isThere() || (state === 'ready' && loaded()), { empty: 'unsure', emptyMs: UNKNOWN_MS, mostMs: order.minutes * 60_000 });
+    if (problem || !active()) return problem;
+    if (isThere()) return this.askAnswer(order, active);
 
     if (!(await this.maySend(order, active))) return null;
     await this.plugin.send(this.doc, order.askCode ?? order.text);
     for (let waited = 0; waited < UNKNOWN_MS && active(); waited += POLL_MS) {
       if (isThere()) return null;
+      await sleep(POLL_MS);
+    }
+    return { outcome: 'unknown' };
+  }
+
+  /** After a usage limit the message can be in the chat with nothing below it. */
+  private async askAnswer(order: Delivery, active: () => boolean): Promise<Settled | null> {
+    const messages = (): Message[] => this.plugin.read(this.doc);
+    const before = messages().length;
+    if (!order.askAnswer || this.plugin.state(this.doc) !== 'ready' || messages().at(-1)?.role !== 'user') return null;
+    if (!(await this.maySend(order, active))) return null;
+    await this.plugin.send(this.doc, order.askAnswer);
+    for (let waited = 0; waited < UNKNOWN_MS && active(); waited += POLL_MS) {
+      if (messages().length > before) return null;
       await sleep(POLL_MS);
     }
     return { outcome: 'unknown' };
@@ -138,6 +158,7 @@ export class ChatPage {
     }, {
       empty: 'no-answer',
       emptyMs: NO_ANSWER_MS,
+      mostMs: order.minutes * 60_000,
       quietNeeded: () => (takeCode(join(answers), order.room, order.turn) ? QUIET_MS : NO_CODE_QUIET_MS),
     });
     if (problem) return problem;
@@ -195,7 +216,7 @@ export class ChatPage {
       if (!isGood && state !== 'writing' && state !== 'ready' && quiet >= (state === 'unknown' ? UNKNOWN_MS : PROBLEM_MS)) {
         return { outcome: state };
       }
-      if (now - start > ANSWER_MS) return { outcome: 'timeout' };
+      if (now - start > options.mostMs) return { outcome: 'timeout' };
       await sleep(POLL_MS);
     }
     return null;

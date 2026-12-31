@@ -5,6 +5,7 @@ interface Prompts {
   first(question: string, answer: string): string;
   reply(answer: string): string;
   codeAgain(code: string): string;
+  answerAgain(code: string): string;
   evaluate(question: string, answers: string[]): string;
   conclude(question: string, answers: string[]): string;
 }
@@ -31,6 +32,7 @@ ${answer}
 ${LINE}
 Accept what convinces you, defend what does not, and give your improved answer.`,
     codeAgain: (code) => `Your last answer did not end with the code. If that answer was complete, reply only with ${code}`,
+    answerAgain: (code) => `Please answer my last message now. End the answer with a last line that contains only ${code}`,
     evaluate: (question, answers) => `Several AI chatbots were asked this question:
 
 ${question}
@@ -68,6 +70,7 @@ ${answer}
 ${LINE}
 Acepta lo que te convenza, defiende lo que no, y da tu respuesta mejorada.`,
     codeAgain: (code) => `Tu última respuesta no terminaba con el código. Si esa respuesta estaba completa, contesta solo con ${code}`,
+    answerAgain: (code) => `Contesta ahora a mi último mensaje, por favor. Termina la respuesta con una última línea que contenga solo ${code}`,
     evaluate: (question, answers) => `A varios chatbots de IA les hicieron esta pregunta:
 
 ${question}

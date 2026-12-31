@@ -2,7 +2,9 @@
 import MarkdownIt from 'markdown-it';
 import { CHATBOTS } from '../shared/chatbots.ts';
 
-const markdown = new MarkdownIt({ html: false, breaks: true });
+const markdown = new MarkdownIt({ html: false, breaks: true, linkify: true });
+// Only whole addresses: "room.md" is not one.
+markdown.linkify.set({ fuzzyLink: false, fuzzyEmail: false });
 const PICTURE_HOSTS = new Set(CHATBOTS.flatMap(({ pictureHosts }) => pictureHosts));
 
 /** A picture tells its site that the user is reading. The chatbot already loaded its own, so those tell nothing new; any other is a link. */

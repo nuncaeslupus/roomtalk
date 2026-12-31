@@ -393,7 +393,7 @@
     "message": "Investigar"
   },
   "toolResearchHint": {
-    "message": "Más adelante"
+    "message": "Tema a tema, a fondo"
   },
   "roomMinimum": {
     "message": "Elige al menos dos chatbots."
@@ -492,5 +492,73 @@
   },
   "languageOfQuestion": {
     "message": "Idioma de la pregunta"
+  },
+  "researchLead": {
+    "message": "Dirigir la investigación con"
+  },
+  "researchTopics": {
+    "message": "Temas como máximo"
+  },
+  "researchPlan": {
+    "message": "Plan"
+  },
+  "researchBrief": {
+    "message": "Encargo y primera respuesta"
+  },
+  "researchOpinion": {
+    "message": "Respuesta"
+  },
+  "researchReview": {
+    "message": "Revisión"
+  },
+  "researchSynthesis": {
+    "message": "Conclusiones"
+  },
+  "researchDocument": {
+    "message": "La investigación hasta ahora, versión $V$",
+    "placeholders": {
+      "v": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchPlanning": {
+    "message": "Decidiendo los temas"
+  },
+  "researchTopic": {
+    "message": "Tema $N$ de $M$: $TOPIC$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "m": {
+        "content": "$2"
+      },
+      "topic": {
+        "content": "$3"
+      }
+    }
+  },
+  "researchMore": {
+    "message": "Investigar $N$ temas más",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchPage": {
+    "message": "Descargar como página web (HTML)"
+  },
+  "pauseLimitUntil": {
+    "message": "Has llegado al límite de uso de $CHATBOT$. Roomtalk sigue solo el $WHEN$, si Chrome está abierto.",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      },
+      "when": {
+        "content": "$2"
+      }
+    }
   }
 }

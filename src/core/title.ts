@@ -13,5 +13,7 @@ export function titleOf(question: string): string {
   return `${(space > MAX / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, '')}…`;
 }
 
+export const roomTitle = (room: { title?: string | null; question: string }): string => room.title || titleOf(room.question);
+
 /** The title already says everything. */
 export const isWhole = (question: string): boolean => titleOf(question) === question.trim();

@@ -8,7 +8,7 @@ import { roomOf } from './rooms.ts';
 
 const TEXT = 'RT-abcd-1-done';
 const ORDER: ChatOrder = {
-  chat: 'deliver', room: 'abcd', turn: 1, text: TEXT, hasHistory: true, startedChat: 'old', askCode: null, acceptAsIs: false,
+  chat: 'deliver', room: 'abcd', turn: 1, text: TEXT, hasHistory: true, startedChat: 'old', askCode: null, askAnswer: null, minutes: 10, acceptAsIs: false,
 };
 
 /** Delivers in a page that is ready and never changes, and returns what it told the background. */
