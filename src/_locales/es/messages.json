@@ -462,5 +462,13 @@
   },
   "roomWholeQuestion": {
     "message": "Ver la pregunta completa"
+  },
+  "answerLetter": {
+    "message": "Respuesta $LETTER$",
+    "placeholders": {
+      "letter": {
+        "content": "$1"
+      }
+    }
   }
 }

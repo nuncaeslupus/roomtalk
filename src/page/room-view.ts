@@ -1,4 +1,4 @@
-import { authorsOf, nameOf, roomToMarkdown } from '../core/export.ts';
+import { authorsOf, LETTERS, nameOf, roomToMarkdown } from '../core/export.ts';
 import { isActive, type Room, type Step } from '../core/room.ts';
 import { isSafe, storageState, wholeRoom } from '../core/saver.ts';
 import { isWhole, titleOf } from '../core/title.ts';
@@ -12,6 +12,9 @@ import { explainPause, problemStep, shortStatus, toolName } from './status.ts';
 function drawStep(room: Room, step: Step): HTMLElement {
   const title = element('h2', '', bubble(step.chatbot), step.authors ? t(room.tool === 'compare' ? 'evaluatorTitle' : 'conclusionTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
   if (room.tool === 'conversation' && !step.authors) title.append(element('span', 'hint', t('roomRound', String(step.round))));
+  // The judge speaks of answers A and B: say here which one this is.
+  const letter = room.tool === 'compare' && !step.authors ? room.steps.find((item) => item.authors)?.authors?.indexOf(step.chatbot) ?? -1 : -1;
+  if (letter >= 0) title.append(element('span', 'hint', t('answerLetter', LETTERS[letter]!)));
   if (step.chatId && step.answer !== null) {
     const link = element('a', '', t('openChat'));
     link.href = CHATBOTS.find((item) => item.id === step.chatbot)!.chatUrl(step.chatId);
