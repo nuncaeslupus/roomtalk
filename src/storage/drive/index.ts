@@ -7,6 +7,7 @@ const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
 const FOLDER_TYPE = 'application/vnd.google-apps.folder';
 const DOCUMENT_TYPE = 'application/vnd.google-apps.document';
 const SETTINGS_KEY = 'drive';
+const CALL_MS = 2 * 60_000;
 
 export interface DriveSettings {
   folder: string;
@@ -24,7 +25,8 @@ export async function call(url: string, init: RequestInit = {}, interactive = fa
   const account = (await driveSettings())?.account ?? null;
   for (let attempt = 1; ; attempt++) {
     const headers = { ...(init.headers as Record<string, string>), Authorization: `Bearer ${await access(account, interactive)}` };
-    const answer = await fetch(url, { ...init, headers }).catch(() => {
+    // Without an end, a call that hangs would keep every later save waiting.
+    const answer = await fetch(url, { ...init, headers, signal: AbortSignal.timeout(CALL_MS) }).catch(() => {
       throw new StorageError('network');
     });
     if (answer.ok) return answer;
