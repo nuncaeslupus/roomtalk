@@ -4,6 +4,7 @@
  */
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, ChatOrder, ReadReply, RoomOrder } from '../shared/messages.ts';
+import { LOAD_MS, SILENT_MS } from '#pace';
 import { withCodeRequest } from './code.ts';
 import { busyChatbots, heldBy, heldChatbots } from './held.ts';
 import { PROMPTS } from './prompts.ts';
@@ -18,7 +19,6 @@ import { TOOLS } from './tools/index.ts';
 import { takesWords } from './tools/research.ts';
 
 const WAKE_ALARM = 'wake';
-const LOAD_MS = 45_000;
 /** What loading the page again can solve: sites sometimes draw nothing in a tab that nobody sees. */
 const STUCK: PauseReason[] = ['unknown', 'no-answer', 'too-long', 'unsure'];
 /** The time at which the tab is also shown for a moment. */
@@ -249,7 +249,7 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
     }
     current = await openChat(current, step);
   }
-  const tab = current.tabs[step.chat];
+  let tab = current.tabs[step.chat];
   if (tab === undefined) return 'closed';
 
   const order: ChatOrder = {
@@ -264,12 +264,20 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
     wasSent: step.phase === 'sent',
     wasStuck: Boolean(step.refreshed),
   };
+  let isSilent = false;
   for (const isLast of [false, true]) {
     for (const end = Date.now() + LOAD_MS; Date.now() < end && !stopRequested.has(room.id); await sleep(500)) {
-      if (await tell(tab, order).then(() => true, () => false)) return current;
+      const problem: unknown = await tell(tab, order).then(() => null, (error: unknown) => error);
+      if (!problem) return current;
+      isSilent = problem instanceof Silent;
       if (!(await chrome.tabs.get(tab).catch(() => null))) return 'closed';
     }
-    if (!isLast && !stopRequested.has(room.id)) await refresh(current, step);
+    if (isLast || stopRequested.has(room.id)) continue;
+    if (isSilent && step.chatId) {
+      current = await openAgain(current, step);
+      tab = current.tabs[step.chat];
+      if (tab === undefined) return 'closed';
+    } else await refresh(current, step);
   }
   return stopRequested.has(room.id) ? current : 'unknown';
 }
@@ -295,7 +303,20 @@ async function refresh(room: Room, step: Step): Promise<void> {
   if ((await chrome.tabs.get(tab.id).catch(() => null))?.active) await chrome.tabs.update(before.id, { active: true }).catch(() => {});
 }
 
-const tell = (tab: number, order: ChatOrder): Promise<unknown> => chrome.tabs.sendMessage(tab, order);
+class Silent extends Error {}
+
+/** A page that hangs never answers, and everything else would wait for it. */
+const inTime = <T>(work: Promise<T>): Promise<T> =>
+  Promise.race([work, sleep(SILENT_MS).then((): never => { throw new Silent(); })]);
+
+const tell = (tab: number, order: ChatOrder): Promise<unknown> => inTime(chrome.tabs.sendMessage(tab, order));
+
+/** A page that hangs does not load again either: its chat goes to a new tab. */
+async function openAgain(room: Room, step: Step): Promise<Room> {
+  const { [step.chat]: old, ...tabs } = room.tabs;
+  await inTime(chrome.tabs.remove(old!)).catch(() => {});
+  return openChat({ ...room, tabs }, step);
+}
 
 /** A tab next to our page. Both chatbots also write and answer in a tab that nobody sees. */
 async function openChat(room: Room, step: Step): Promise<Room> {

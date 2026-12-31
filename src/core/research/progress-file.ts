@@ -14,7 +14,7 @@ const TEXTS = {
   },
   es: {
     topic: (n: number, all: number) => `Tema ${n} de ${all}`, start: 'Preparación', end: 'Conclusiones', done: 'Terminada', stopped: 'Parada', paused: 'En pausa: abre Roomtalk en tu ordenador',
-    yours: 'Espera tu respuesta en Roomtalk', updated: 'Último paso', left: (time: string) => `Quedan unos ${time}`, found: 'Resultado', extra: 'Propuestos, por encima de tu máximo de temas',
+    yours: 'Espera tu respuesta en Roomtalk', updated: 'Último paso', left: (time: string) => `Quedan ${time.endsWith('h') ? 'unas' : 'unos'} ${time}`, found: 'Resultado', extra: 'Propuestos, por encima de tu máximo de temas',
     note: 'Roomtalk vuelve a escribir este documento en cada paso. Lo que cambies aquí se pierde.',
     phases: { intake: 'te hace sus preguntas', plan: 'elige los temas', brief: 'prepara el tema', together: 'investigan a la vez', review: 'compara y decide', end: 'escribe las conclusiones' },
   },

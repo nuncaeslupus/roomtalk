@@ -1103,7 +1103,7 @@
     "message": "Usarla como está"
   },
   "listKinds": {
-    "message": "Mostrar solo estos tipos de sala"
+    "message": "Tipos de sala que se muestran"
   },
   "talkAbout": {
     "message": "Pregunta a $A$ por la investigación, corrígela o propón un tema",
@@ -1163,7 +1163,7 @@
     "message": "Respuestas"
   },
   "notYet": {
-    "message": "Todavía no toca"
+    "message": "Pendiente"
   },
   "openAnswer": {
     "message": "Ver en Respuestas"
@@ -1256,5 +1256,13 @@
   },
   "roomHalf": {
     "message": "Parado a medias"
+  },
+  "timeLeftHours": {
+    "message": "quedan unas $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
   }
 }

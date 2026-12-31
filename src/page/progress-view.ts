@@ -182,7 +182,7 @@ export function drawProgress(room: Room, known: Research, pick: Pick): Progress 
   drawLive(room);
   redraw(byId('now-count'), [total, done, percent, minutesLeft, room.status], () => [
     Object.assign(element('progress'), { max: 100, value: percent }),
-    element('p', 'count', [`${percent} %`, ...(total ? [t('researchDone', String(done), String(total))] : []), ...(isActive(room) ? [minutesLeft === null ? t('timeUnknown') : t('timeLeft', spanText(minutesLeft))] : [])].join(' · ')),
+    element('p', 'count', [`${percent} %`, ...(total ? [t('researchDone', String(done), String(total))] : []), ...(isActive(room) ? [minutesLeft === null ? t('timeUnknown') : t(minutesLeft < 90 ? 'timeLeft' : 'timeLeftHours', spanText(minutesLeft))] : [])].join(' · ')),
   ]);
   return progress;
 }

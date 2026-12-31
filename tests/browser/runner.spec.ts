@@ -142,6 +142,17 @@ test('test_runner_page_that_goes_blank_after_sending_is_loaded_again', async () 
   await context.close();
 });
 
+test('test_runner_page_that_hangs_is_opened_again_and_holds_nobody', async () => {
+  test.setTimeout(150_000);
+  // As Claude did with a long answer: the page does nothing any more, not even load again.
+  const { context, home, chats } = await open(`if (turn === 1) setTimeout(() => { for (const end = Date.now() + 100_000; Date.now() < end;); }, 1_500); ${GOOD}`);
+  await start(home, { rounds: 1 });
+  const room = await waitForStatus(home, 'done', { timeout: 90_000 });
+  expect(room.pauses).toEqual([]);
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2']);
+  await context.close();
+});
+
 test('test_runner_a_busy_chatbot_makes_only_its_messages_wait', async () => {
   // This ChatGPT writes and never ends.
   const { context, home, chats } = await open(`if (location.host === 'chatgpt.com') {
