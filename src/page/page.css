@@ -164,11 +164,11 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #actions > .buttons { justify-content: flex-end; }
 #file-about { font-size: 0.9rem; text-align: right; }
 #file-about a { color: var(--yellow); }
-#download { display: flex; position: relative; }
+#file { display: flex; position: relative; }
 #file-text { border-radius: 0.75rem 0 0 0.75rem; }
 #file-format { width: 2.75rem; padding: 0; border: 1px solid var(--edge); border-left: 0; border-radius: 0 0.75rem 0.75rem 0; background: none; color: transparent; }
 #file-format option { color: var(--ink); background: #fff; }
-#download::after { content: ''; position: absolute; right: 1rem; top: calc(50% - 4px); width: 12px; height: 8px; background: currentColor; mask: url('icons/arrow.svg') center / contain no-repeat; pointer-events: none; }
+#file::after { content: ''; position: absolute; right: 1rem; top: calc(50% - 4px); width: 12px; height: 8px; background: currentColor; mask: url('icons/arrow.svg') center / contain no-repeat; pointer-events: none; }
 #pause { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 #proposal { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 #proposal > p { flex: 1 1 20rem; }

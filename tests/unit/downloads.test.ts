@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { downloadOf, formatsOf } from '../../src/core/downloads.ts';
 import { fullRun } from './research-room.ts';
@@ -27,4 +28,9 @@ test('test_downloads_of_a_research_have_a_name_and_a_text_for_each_format', () =
   for (const { text } of files) expect(text).toContain('Long answer 1');
   // The one to read has nothing of the machinery of research-buddy.
   expect(files[2]!.text).not.toContain('<!-- @');
+});
+
+test('test_page_has_no_id_twice', () => {
+  const ids = [...readFileSync('src/page/page.html', 'utf8').matchAll(/ id="([^"]+)"/g)].map(([, id]) => id);
+  expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
 });

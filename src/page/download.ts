@@ -28,7 +28,7 @@ function chosenFor(room: Room): Format {
 }
 
 export function drawDownload(room: Room, isReady: boolean): void {
-  byId('download').hidden = byId('file-about').hidden = !isReady;
+  byId('file').hidden = byId('file-about').hidden = !isReady;
   if (!isReady) return;
   const formats = formatsOf(room);
   const chosen = chosenFor(room);
