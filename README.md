@@ -6,7 +6,10 @@
   <img src="docs/hero.png" width="100%" alt="Roomtalk: one question goes to several AI chatbots, which can compare their answers with one of them as judge, discuss it by replying in turns, or research it topic by topic into a report with its sources">
 </p>
 
+[![CI](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Stats](https://img.shields.io/badge/stats-daily-2c7a5a.svg)](https://nuncaeslupus.github.io/roomtalk/stats/)
+[![Built with claude-arsenal](https://img.shields.io/badge/built%20with-claude--arsenal-d97756)](https://github.com/nuncaeslupus/claude-arsenal)
 
 One chatbot gives you one opinion. To get a second one, you copy the question to another
 tab, copy the answer back, ask what it thinks, and do it again. Roomtalk is a browser
@@ -88,6 +91,7 @@ terms permit, and can limit or close an account even if you keep all of them on.
 Roomtalk has no server and no analytics, and its author receives nothing. Your questions and
 answers go only to the chatbots you choose, and to your own Google Drive if you connect it.
 Pictures inside an answer load from the site that has them.
+The [privacy policy](https://nuncaeslupus.github.io/roomtalk/privacy.html) has the detail.
 
 - **The six chatbot sites**: to write the messages and read the answers.
 - `storage`: to keep the rooms and the settings in your browser.
@@ -106,6 +110,7 @@ Pictures inside an answer load from the site that has them.
 - [Specification](status/specification.md), with the decisions and the reasons for them
 - [Ideas](status/ideas.md)
 - [Security](SECURITY.md)
+- [Privacy policy](https://nuncaeslupus.github.io/roomtalk/privacy.html) and [stats](https://nuncaeslupus.github.io/roomtalk/stats/)
 
 ## Development
 

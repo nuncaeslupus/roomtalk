@@ -1,0 +1,51 @@
+name: pages
+
+# Puts the web page (site/) and the statistics (scripts/stats.mjs) in gh-pages, which GitHub Pages serves.
+# The visits need STATS_TRAFFIC_TOKEN: a token for this repository only, with "Administration: read".
+# Without it the page says that they are not available.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'docs/*.png', 'src/icons/logo.svg', 'scripts/stats.mjs', '.github/workflows/pages.yml']
+  schedule:
+    # Several times a day, since GitHub delays or skips some. A second run on a day replaces its row.
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: gh-pages
+
+permissions: {}
+
+jobs:
+  pages:
+    # Not in copies of the repository, and not while it is private.
+    if: github.repository == 'nuncaeslupus/roomtalk' && !github.event.repository.private
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TRAFFIC_TOKEN: ${{ secrets.STATS_TRAFFIC_TOKEN }}
+        run: |
+          if git fetch --depth 1 origin gh-pages; then
+            git worktree add pages FETCH_HEAD
+            git -C pages switch -c gh-pages
+          else
+            git worktree add --orphan -b gh-pages pages
+          fi
+          cp -r site/. docs/hero.png docs/compare.png docs/research.png src/icons/logo.svg pages/
+          node scripts/stats.mjs pages/stats
+          # GitHub Pages serves the files as they are.
+          touch pages/.nojekyll
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -m "pages: $(date +%F)" && git push origin gh-pages; }
