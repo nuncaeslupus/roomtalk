@@ -13,15 +13,15 @@ function withoutNames(answer: string, question: string): string {
   );
 }
 
-function shuffled<T>(items: T[]): T[] {
+export function shuffled<T>(items: T[]): T[] {
   return items.map((item) => ({ item, place: Math.random() })).sort((a, b) => a.place - b.place).map(({ item }) => item);
 }
 
 export const hasFinalWord = (room: Room): boolean => room.steps.some((step) => step.chat === EVALUATOR);
 
-/** The last message of a room, to a new chat that does not know who wrote what. */
+/** The last message of a room, to a new chat that does not know who wrote what. Its letters follow the order of `steps`. */
 export function finalWord(room: Room, steps: Step[], write: (question: string, answers: string[]) => string): NextMessage[] {
-  const answers = shuffled(steps.filter((step) => step.answer));
+  const answers = steps.filter((step) => step.answer);
   if (!room.evaluator || hasFinalWord(room) || answers.length < 2) return [];
   return [
     {

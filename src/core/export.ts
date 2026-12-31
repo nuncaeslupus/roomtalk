@@ -12,10 +12,11 @@ export const LETTERS = 'ABCDEFGH';
 export const authorsOf = (step: Step): string =>
   (step.authors ?? []).map((author, index) => `${LETTERS[index]} = ${nameOf(author)}`).join(', ');
 
-/** The letter that the judge gave to an answer, once there is a judge. */
+/** The letter of an answer for the judge: before its message is written, the one that it will have. */
 export function letterOf(room: Room, step: Step): string | null {
   if (room.tool !== 'compare' || step.authors) return null;
-  const place = room.steps.find((item) => item.authors)?.authors?.indexOf(step.chatbot) ?? -1;
+  const authors = room.steps.find((item) => item.authors)?.authors ?? (room.evaluator ? room.steps.map((item) => item.chatbot) : []);
+  const place = authors.indexOf(step.chatbot);
   return LETTERS[place] ?? null;
 }
 
