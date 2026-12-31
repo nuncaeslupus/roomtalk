@@ -41,9 +41,21 @@ export function redraw(box: HTMLElement, content: unknown, draw: () => Node[]): 
 export function offerFile(id: string, name: string, text: string): void {
   const link = byId<HTMLAnchorElement>(id);
   if (link.href) URL.revokeObjectURL(link.href);
-  link.href = URL.createObjectURL(new Blob([text], { type: name.endsWith('.md') ? 'text/markdown' : name.endsWith('.html') ? 'text/html' : 'application/json' }));
+  link.href = addressOf(name, text);
   link.download = name;
 }
+
+/** The same, for a file that is made only when the user asks for it. */
+export function saveFile(name: string, text: string): void {
+  const link = document.createElement('a');
+  link.href = addressOf(name, text);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+}
+
+const addressOf = (name: string, text: string): string =>
+  URL.createObjectURL(new Blob([text], { type: name.endsWith('.md') ? 'text/markdown' : name.endsWith('.html') ? 'text/html' : 'application/json' }));
 
 export function element<K extends keyof HTMLElementTagNameMap>(
   tag: K, className = '', ...children: (Node | string)[]

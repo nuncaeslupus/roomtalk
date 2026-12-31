@@ -30,6 +30,19 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   const download = home.waitForEvent('download');
   await home.locator('#file-text').click();
   expect(readFileSync(await (await download).path(), 'utf8')).toContain('# Which fruit is best?');
+
+  // The select box changes the button, its explanation and the file, and the choice stays.
+  await expect(home.locator('#file-about a')).toHaveAttribute('href', 'https://nuncaeslupus.github.io/nacho-viewer/');
+  await home.locator('#file-format').selectOption('json');
+  await expect(home.locator('#file-text')).toHaveText('Download JSON');
+  const data = home.waitForEvent('download');
+  await home.locator('#file-text').click();
+  expect((await data).suggestedFilename()).toMatch(/\.json$/);
+  await home.reload();
+  await expect(home.locator('#file-text')).toHaveText('Download JSON');
+  await home.locator('#file-format').selectOption('pdf');
+  await home.locator('#file-text').click();
+  await expect(home.frameLocator('#print').locator('h1')).toHaveText('Which fruit is best?');
   await context.close();
 });
 
