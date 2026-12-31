@@ -274,7 +274,8 @@ test('test_file_for_claude_arsenal_has_the_guide_and_all_of_the_research', () =>
   const known = knownOf(fullRun());
   const text = arsenalOf(known, sourceOf(known, 'en'));
   expect(arsenalName(known)).toMatch(/-claude-arsenal\.md$/);
-  expect(text).toContain('explore-idea');
+  expect(text).toContain(`/explore-idea import docs/research/${arsenalName(known)}`);
+  expect(text).toContain('claude-arsenal 5.75');
   expect(text).toContain('Long answer 1');
   expect(text).not.toContain('<!-- @');
 });

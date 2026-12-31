@@ -7,7 +7,7 @@ const out = pretend ? 'dist-pretend' : 'dist';
 
 rmSync(out, { recursive: true, force: true });
 await build({
-  entryPoints: { background: 'src/background.ts', content: 'src/content.ts', page: 'src/page/page.ts' },
+  entryPoints: { background: 'src/background.ts', content: 'src/content.ts', draw: 'src/draw.ts', page: 'src/page/page.ts' },
   outdir: out,
   bundle: true,
   format: 'iife',

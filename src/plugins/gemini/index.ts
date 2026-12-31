@@ -1,4 +1,5 @@
 /** Gemini, as seen on 2026-12-26. Every selector of the site is in this file. */
+import { sleep } from '../../shared/sleep.ts';
 import { plainCode, toMarkdown } from '../markdown.ts';
 import type { ChatbotPlugin, Message, PageState } from '../types.ts';
 import { writeAndSend } from '../write.ts';
@@ -63,7 +64,6 @@ function read(doc: Document): Message[] {
   );
 }
 
-const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 const isTool = (item: Element): boolean => /deep research/i.test(item.textContent);
 
 async function turnOn(doc: Document): Promise<void> {
