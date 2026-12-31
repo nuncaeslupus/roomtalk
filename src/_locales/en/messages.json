@@ -460,9 +460,6 @@
       }
     }
   },
-  "roomWholeQuestion": {
-    "message": "See the whole question"
-  },
   "answerLetter": {
     "message": "Answer $LETTER$",
     "placeholders": {
@@ -470,5 +467,11 @@
         "content": "$1"
       }
     }
+  },
+  "seeMore": {
+    "message": "See more"
+  },
+  "seeLess": {
+    "message": "See less"
   }
 }

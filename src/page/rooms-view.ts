@@ -9,7 +9,7 @@ import type { ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { byId, element, offerFile, redraw } from './dom.ts';
 import { setUpForm } from './form-view.ts';
-import { drawRoom, setUpRoom } from './room-view.ts';
+import { drawRoom, foldQuestion, setUpRoom } from './room-view.ts';
 import { shortStatus, toolName } from './status.ts';
 
 const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -96,7 +96,7 @@ export function setUpRooms(): void {
   setUpForm(open);
   setUpRoom(openId, close);
   addEventListener('hashchange', () => {
-    byId<HTMLDetailsElement>('whole-question').open = false;
+    foldQuestion(true);
     void refresh().then(askAgain);
   });
   byId('new').addEventListener('click', askAgain);
