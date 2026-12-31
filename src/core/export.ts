@@ -10,15 +10,26 @@ export const LETTERS = 'ABCDEFGH';
 export const authorsOf = (step: Step): string =>
   (step.authors ?? []).map((author, index) => `${LETTERS[index]} = ${nameOf(author)}`).join(', ');
 
+/** The letter that the judge gave to an answer, once there is a judge. */
+export function letterOf(room: Room, step: Step): string | null {
+  if (room.tool !== 'compare' || step.authors) return null;
+  const place = room.steps.find((item) => item.authors)?.authors?.indexOf(step.chatbot) ?? -1;
+  return LETTERS[place] ?? null;
+}
+
+/** In the order in which they are read: A, B, C. */
+export const orderedSteps = (room: Room): Step[] =>
+  room.steps.toSorted((a, b) => (letterOf(room, a) ?? 'Z').localeCompare(letterOf(room, b) ?? 'Z'));
+
 /** The title, and the whole question when the title is only its start. */
 export const heading = (room: Room): string =>
   isWhole(room.question) ? `# ${titleOf(room.question)}` : `# ${titleOf(room.question)}\n\n${room.question.trim()}`;
 
 export function roomToMarkdown(room: Room): string {
-  const answers = room.steps.filter((step) => step.answer !== null);
+  const answers = orderedSteps(room).filter((step) => step.answer !== null);
   const parts = answers.map((step) => {
     const authors = step.authors ? ` (${authorsOf(step)})` : '';
-    return `## ${step.turn}. ${nameOf(step.chatbot)}${authors}\n\n${step.answer}`;
+    return `## ${letterOf(room, step) ?? step.turn}. ${nameOf(step.chatbot)}${authors}\n\n${step.answer}`;
   });
   return [heading(room), ...parts].join('\n\n') + '\n';
 }

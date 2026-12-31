@@ -241,6 +241,9 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-32 | One screen: the rooms at the side, and beside them a new room, a room or the settings. The user picks the chatbots of a room; the judge is optional and only for Compare | agreed | 2026-12-31 |
 | D-33 | A discussion can end with a conclusion by a chatbot that the user picks. Research will have a lead that the user picks in the same way | agreed | 2026-12-31 |
 | D-34 | A room is named after the first sentence of its question. Under it, up to three lines of a longer question, and the rest on demand | agreed | 2026-12-31 |
+| D-35 | Connecting a storage puts in the list the rooms that are already in its folder | agreed | 2026-12-31 |
+| D-36 | Answers show the pictures of the chatbot's own site, and any other picture as a link. Other chatbots get only the names of the pictures | agreed | 2026-12-31 |
+| D-37 | The archived rooms are listed with the others, and look different. Each room of the list has its own menu | agreed | 2026-12-31 |
 
 ---
 

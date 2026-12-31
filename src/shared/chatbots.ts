@@ -6,6 +6,8 @@ export interface Chatbot {
   name: string;
   /** Of its balloon. */
   color: string;
+  /** Where the pictures of its answers are. The page of Roomtalk loads pictures from nowhere else. */
+  pictureHosts: string[];
   newChatUrl: string;
   chatUrl(id: string): string;
   /** Closing a chat before its first answer is complete deletes it, so its message can go again. */
@@ -13,6 +15,6 @@ export interface Chatbot {
 }
 
 export const CHATBOTS: readonly Chatbot[] = [
-  { id: 'chatgpt', name: 'ChatGPT', color: '#3fbf95', newChatUrl: 'https://chatgpt.com/', chatUrl: (id) => `https://chatgpt.com/c/${id}`, forgetsUnanswered: false },
-  { id: 'gemini', name: 'Gemini', color: '#7b93ff', newChatUrl: 'https://gemini.google.com/app', chatUrl: (id) => `https://gemini.google.com/app/${id}`, forgetsUnanswered: true },
+  { id: 'chatgpt', name: 'ChatGPT', color: '#3fbf95', pictureHosts: ['images.openai.com'], newChatUrl: 'https://chatgpt.com/', chatUrl: (id) => `https://chatgpt.com/c/${id}`, forgetsUnanswered: false },
+  { id: 'gemini', name: 'Gemini', color: '#7b93ff', pictureHosts: [], newChatUrl: 'https://gemini.google.com/app', chatUrl: (id) => `https://gemini.google.com/app/${id}`, forgetsUnanswered: true },
 ];

@@ -1,4 +1,4 @@
-import { authorsOf, LETTERS, nameOf, roomToMarkdown } from '../core/export.ts';
+import { authorsOf, letterOf, nameOf, orderedSteps, roomToMarkdown } from '../core/export.ts';
 import { isActive, type Room, type Step } from '../core/room.ts';
 import { isSafe, storageState, wholeRoom } from '../core/saver.ts';
 import { isWhole, titleOf } from '../core/title.ts';
@@ -13,8 +13,8 @@ function drawStep(room: Room, step: Step): HTMLElement {
   const title = element('h2', '', bubble(step.chatbot), step.authors ? t(room.tool === 'compare' ? 'evaluatorTitle' : 'conclusionTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
   if (room.tool === 'conversation' && !step.authors) title.append(element('span', 'hint', t('roomRound', String(step.round))));
   // The judge speaks of answers A and B: say here which one this is.
-  const letter = room.tool === 'compare' && !step.authors ? room.steps.find((item) => item.authors)?.authors?.indexOf(step.chatbot) ?? -1 : -1;
-  if (letter >= 0) title.append(element('span', 'hint', t('answerLetter', LETTERS[letter]!)));
+  const letter = letterOf(room, step);
+  if (letter) title.append(element('span', 'hint', t('answerLetter', letter)));
   if (step.chatId && step.answer !== null) {
     const link = element('a', '', t('openChat'));
     link.href = CHATBOTS.find((item) => item.id === step.chatbot)!.chatUrl(step.chatId);
@@ -43,6 +43,16 @@ let tabToOpen: number | undefined;
 /** Only the last drawing counts: another may have started while this one was reading. */
 let drawing = 0;
 
+/** The open room, while its last word is not there yet. */
+let waitsFor: string | null = null;
+
+/** When the judge or the conclusion arrives, the page goes up to it. */
+function showFinalWord(room: Room): void {
+  const isThere = room.steps.some((step) => step.authors && step.answer !== null);
+  if (isThere && waitsFor === room.id) document.querySelector('#steps .yellow')!.scrollIntoView();
+  waitsFor = isThere ? null : room.id;
+}
+
 export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void> {
   const mine = ++drawing;
   let room = entry;
@@ -65,7 +75,8 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('room-hint').hidden = room.status !== 'running';
   const steps = byId('steps');
   steps.className = room.tool;
-  redraw(steps, [room.id, room.status, room.steps.map((step) => [step.turn, step.answer, step.chatId])], () => room.steps.map((step) => drawStep(room, step)));
+  redraw(steps, [room.id, room.status, room.steps.map((step) => [step.turn, step.answer, step.chatId])], () => orderedSteps(room).map((step) => drawStep(room, step)));
+  showFinalWord(room);
 
   byId('pause').hidden = room.status !== 'paused';
   byId('pause-text').textContent = explainPause(room);
@@ -86,6 +97,12 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   }
 }
 
+export function askDelete(id: string): void {
+  const dialog = byId<HTMLDialogElement>('delete-dialog');
+  dialog.dataset.room = id;
+  dialog.showModal();
+}
+
 /** Shows three lines of a long question, or all of it. */
 export function foldQuestion(fold: boolean): void {
   const more = byId('question-more');
@@ -95,18 +112,22 @@ export function foldQuestion(fold: boolean): void {
 }
 
 export function setUpRoom(openId: () => string | null, close: () => void): void {
-  const send = (order: 'stop' | 'continue' | 'archive' | 'restore' | 'delete'): void => {
+  const send = (order: 'stop' | 'continue' | 'archive' | 'restore'): void => {
     const id = openId();
     if (id) void chrome.runtime.sendMessage({ order, id } satisfies RoomOrder);
   };
   for (const order of ['stop', 'continue', 'archive', 'restore'] as const) byId(order).addEventListener('click', () => send(order));
 
   const dialog = byId<HTMLDialogElement>('delete-dialog');
-  byId('delete').addEventListener('click', () => dialog.showModal());
+  byId('delete').addEventListener('click', () => {
+    const id = openId();
+    if (id) askDelete(id);
+  });
   dialog.addEventListener('close', () => {
     if (dialog.returnValue === 'delete') {
-      send('delete');
-      close();
+      const id = dialog.dataset.room!;
+      void chrome.runtime.sendMessage({ order: 'delete', id } satisfies RoomOrder);
+      if (id === openId()) close();
     }
     dialog.returnValue = '';
   });

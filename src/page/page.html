@@ -28,32 +28,45 @@
         <button id="drive-notice-connect" class="link" data-i18n="driveSaveThere"></button>
         <p class="drive-error" role="alert" hidden></p>
       </div>
-      <a id="show-settings" href="#settings"><span data-i18n="tabSettings"></span><span id="drive-short" class="hint"></span></a>
+      <p id="drive-short" class="hint"></p>
+      <a id="show-settings" href="#settings" data-i18n="tabSettings"></a>
     </nav>
+
+    <div id="row-menu" class="choices" popover>
+      <button id="row-archive" data-i18n="roomArchive"></button>
+      <button id="row-restore" data-i18n="roomRestore"></button>
+      <button id="row-delete" data-i18n="roomDelete"></button>
+    </div>
 
     <main>
       <div id="warnings" aria-live="polite"></div>
 
-      <form id="new-room">
+      <form id="new-room" novalidate>
         <h1 data-i18n="askTitle"></h1>
         <div class="card">
-          <textarea name="question" rows="4" required data-i18n-label="roomQuestion"></textarea>
-          <fieldset class="tools">
-            <legend class="unseen" data-i18n="toolTitle"></legend>
+          <div>
+            <textarea name="question" rows="4" data-i18n-label="roomQuestion" aria-describedby="question-problem"></textarea>
+            <p id="question-problem" class="problem" role="alert"></p>
+          </div>
+          <fieldset>
+            <legend data-i18n="toolTitle"></legend>
+            <div class="tools">
             <label><input class="unseen" name="tool" type="radio" value="compare" checked />
               <strong data-i18n="toolCompare"></strong><span data-i18n="toolCompareHint"></span></label>
             <label><input class="unseen" name="tool" type="radio" value="conversation" />
               <strong data-i18n="toolConversation"></strong><span data-i18n="toolConversationHint"></span></label>
             <label class="later"><input class="unseen" name="tool" type="radio" value="research" disabled />
               <strong data-i18n="toolResearch"></strong><span data-i18n="toolResearchHint"></span></label>
+            </div>
           </fieldset>
           <div class="halves">
             <fieldset>
               <legend data-i18n="chatbotsTitle"></legend>
-              <div id="chatbots"></div>
+              <div id="chatbots" class="block"></div>
             </fieldset>
             <fieldset>
               <legend data-i18n="optionsTitle"></legend>
+              <div class="block">
               <label data-tool="conversation" class="option"><span data-i18n="roomFirst"></span><select name="first"></select></label>
               <label data-tool="conversation" class="option"><span data-i18n="roomRounds"></span><select name="rounds"></select></label>
               <div class="option">
@@ -61,10 +74,11 @@
                   <span id="final-word"><span data-tool="compare" data-i18n="roomEvaluator"></span><span data-tool="conversation" data-i18n="roomConclusion"></span></span></label>
                 <select name="evaluator" aria-labelledby="final-word"></select>
               </div>
+              </div>
             </fieldset>
           </div>
-          <label id="terms" class="check"><input name="terms" type="checkbox" required /><span data-i18n="roomTerms"></span></label>
-          <div class="end"><p id="form-problem" role="alert"></p><button data-i18n="roomStart"></button></div>
+          <label id="terms" class="check"><input name="terms" type="checkbox" /><span data-i18n="roomTerms"></span></label>
+          <div class="end"><p id="form-problem" class="problem" role="alert"></p><button data-i18n="roomStart"></button></div>
         </div>
       </form>
 
@@ -79,7 +93,7 @@
             <a id="file-text" class="button ghost" data-i18n="roomDownload"></a>
             <details id="more" class="menu">
               <summary class="button ghost" data-i18n-label="roomMore"><span class="dots" aria-hidden="true"></span></summary>
-              <div>
+              <div class="choices">
                 <a id="file-data" data-i18n="roomDownloadData"></a>
                 <button id="archive" data-i18n="roomArchive"></button>
                 <button id="restore" data-i18n="roomRestore"></button>
@@ -101,16 +115,6 @@
         </div>
         <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
         <div id="steps"></div>
-        <dialog id="delete-dialog">
-          <form method="dialog">
-            <h2 data-i18n="deleteTitle"></h2>
-            <p data-i18n="deleteText"></p>
-            <div class="buttons">
-              <button value="delete" data-i18n="deleteYes"></button>
-              <button value="" class="quiet" data-i18n="deleteNo" autofocus></button>
-            </div>
-          </form>
-        </dialog>
       </section>
 
       <section id="settings" hidden>
@@ -141,7 +145,6 @@
             <ul>
               <li data-i18n="checkLogin"></li>
               <li data-i18n="checkSends"></li>
-              <li data-i18n="checkWindows"></li>
             </ul>
             <p data-i18n="checkTerms"></p>
             <button id="start" data-i18n="checkStart"></button>
@@ -159,6 +162,16 @@
         </section>
       </section>
     </main>
+    <dialog id="delete-dialog">
+      <form method="dialog">
+        <h2 data-i18n="deleteTitle"></h2>
+        <p data-i18n="deleteText"></p>
+        <div class="buttons">
+          <button value="delete" data-i18n="deleteYes"></button>
+          <button value="" class="quiet" data-i18n="deleteNo" autofocus></button>
+        </div>
+      </form>
+    </dialog>
     <script src="page.js"></script>
   </body>
 </html>

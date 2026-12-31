@@ -1,6 +1,7 @@
 import { PROMPTS } from '../prompts.ts';
 import { roundIsOver, shouldStop } from '../stop.ts';
 import { finalWord, hasFinalWord } from './final-word.ts';
+import { withoutPictures } from './pictures.ts';
 import type { Tool } from './types.ts';
 
 /** The chatbots answer in turns, each one reading what the other said. Then one of them can write the conclusion. */
@@ -11,7 +12,7 @@ export const conversation: Tool = {
     if (roundIsOver(room) && shouldStop(room)) return finalWord(room, room.steps.slice(-room.chatbots.length), PROMPTS[room.language].conclude);
     const count = room.steps.length;
     const chatbot = room.chatbots[count % room.chatbots.length]!;
-    const before = room.steps.at(-1)?.answer ?? '';
+    const before = withoutPictures(room.steps.at(-1)?.answer ?? '');
     const prompts = PROMPTS[room.language];
     const text =
       count === 0 ? room.question

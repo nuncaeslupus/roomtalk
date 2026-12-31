@@ -8,7 +8,6 @@ const STEP_TEXT: Record<Step, MessageKey> = {
   typing: 'stepTyping',
   byHand: 'stepByHand',
   answering: 'stepAnswering',
-  covered: 'stepCovered',
   finished: 'stepFinished',
   failed: 'stepFailed',
 };

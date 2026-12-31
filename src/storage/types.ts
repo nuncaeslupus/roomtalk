@@ -8,9 +8,18 @@ export interface StoragePlugin {
   /** IDs for files that do not exist yet: saving twice with the same ID never makes two files. */
   newIds(count: number): Promise<string[]>;
   save(file: StoredFile): Promise<void>;
+  /** Where the rooms go now: changes when the user picks another folder or account. */
+  place(): Promise<string | null>;
+  /** The folders of rooms that are there already, with the ID of each of their files. */
+  list(): Promise<StoredRoom[]>;
   read(id: string): Promise<string>;
   /** Moves it to the trash of the storage. A folder goes with all that is in it. */
   trash(id: string): Promise<void>;
+}
+
+export interface StoredRoom {
+  folder: string;
+  files: Record<string, string>;
 }
 
 export interface StoredFile {
