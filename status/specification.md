@@ -239,6 +239,8 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-30 | The chats open as tabs next to Roomtalk, not as windows | agreed | 2026-12-30 |
 | D-31 | The tabs stay in the background and close when the room finishes. Each answer links to its chat | agreed | 2026-12-31 |
 | D-32 | One screen: the rooms at the side, and beside them a new room, a room or the settings. The user picks the chatbots of a room; the judge is optional and only for Compare | agreed | 2026-12-31 |
+| D-33 | A discussion can end with a conclusion by a chatbot that the user picks. Research will have a lead that the user picks in the same way | agreed | 2026-12-31 |
+| D-34 | A room is named after the first sentence of its question. The whole question opens on demand | agreed | 2026-12-31 |
 
 ---
 

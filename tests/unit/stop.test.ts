@@ -22,3 +22,13 @@ test('test_time_counts_only_while_the_room_runs', () => {
   expect(isOverTime(room, 60_000)).toBe(true);
   expect(isOverTime({ ...room, runningSince: null }, 9_999_999)).toBe(false);
 });
+
+test('test_conclusion_closes_the_discussion_with_the_last_answer_of_each_one', () => {
+  const room = play(roomOf({ rounds: 2, evaluator: 'chatgpt' }), (turn) => `Gemini agrees, ${turn}.`, () => 'more');
+  expect(room.steps.map((step) => [step.chat, step.round])).toEqual([['chatgpt', 1], ['gemini', 1], ['chatgpt', 2], ['gemini', 2], ['evaluator', 3]]);
+  const { sent, authors } = room.steps[4]!;
+  expect(sent).toContain('agrees, 3.');
+  expect(sent).toContain('agrees, 4.');
+  expect(sent).not.toMatch(/agrees, [12]|chatgpt|gemini/i);
+  expect(authors!.toSorted()).toEqual(['chatgpt', 'gemini']);
+});

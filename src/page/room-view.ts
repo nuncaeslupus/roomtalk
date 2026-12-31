@@ -1,6 +1,7 @@
 import { authorsOf, nameOf, roomToMarkdown } from '../core/export.ts';
 import { isActive, type Room, type Step } from '../core/room.ts';
 import { isSafe, storageState, wholeRoom } from '../core/saver.ts';
+import { isWhole, titleOf } from '../core/title.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
@@ -9,8 +10,8 @@ import { drawMarkdown } from './markdown.ts';
 import { explainPause, problemStep, shortStatus, toolName } from './status.ts';
 
 function drawStep(room: Room, step: Step): HTMLElement {
-  const title = element('h2', '', bubble(step.chatbot), step.authors ? t('evaluatorTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
-  if (room.tool === 'conversation') title.append(element('span', 'hint', t('roomRound', String(step.round))));
+  const title = element('h2', '', bubble(step.chatbot), step.authors ? t(room.tool === 'compare' ? 'evaluatorTitle' : 'conclusionTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
+  if (room.tool === 'conversation' && !step.authors) title.append(element('span', 'hint', t('roomRound', String(step.round))));
   if (step.chatId && step.answer !== null) {
     const link = element('a', '', t('openChat'));
     link.href = CHATBOTS.find((item) => item.id === step.chatbot)!.chatUrl(step.chatId);
@@ -54,8 +55,9 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   if (mine !== drawing) return;
   byId('room-saved').hidden = !saved;
   if (saved) byId('room-saved').textContent = t(saved);
-  byId('room-question').textContent = room.question;
-  byId('room-question').classList.toggle('long', room.question.length > 160);
+  byId('room-question').textContent = titleOf(room.question);
+  byId('whole-question').hidden = isWhole(room.question);
+  byId('question-text').textContent = room.question;
   byId('room-status').textContent = failed ? t('roomNotFetched') : `${toolName(room)} · ${shortStatus(room, held)}`;
   byId('room-hint').hidden = room.status !== 'running';
   const steps = byId('steps');

@@ -104,11 +104,13 @@ legend { padding: 0; margin-bottom: 0.25rem; font-weight: 700; }
 #current header { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; }
 #current header > div:first-child { flex: 1 1 24rem; min-width: 0; }
 #current header p { margin-top: 0.5rem; color: #d5e4dc; }
-#room-question { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 14rem; overflow-y: auto; }
-#room-question.long { font: 600 1.15rem/1.45 Figtree, sans-serif; }
+#room-question { overflow-wrap: anywhere; }
+#whole-question summary { cursor: pointer; font-weight: 600; }
+#question-text { margin-top: 0.75rem; max-width: 75ch; max-height: 24rem; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dots { width: 1.25rem; height: 0.3rem; background: radial-gradient(circle, currentColor 0.14rem, transparent 0.16rem) 0 / 33.4% 100%; }
 #room-saved::before { content: ' · '; }
 .menu { position: relative; }
-.menu summary { list-style: none; }
+.menu summary { list-style: none; padding: 0 0.9rem; }
 .menu > div { position: absolute; right: 0; top: 3.1rem; z-index: 1; min-width: 13rem; padding: 0.4rem; border-radius: 0.9rem; background: #fff; box-shadow: 0 8px 28px #0006; }
 .menu > div > * { box-sizing: border-box; width: 100%; min-height: 2.75rem; display: flex; align-items: center; justify-content: flex-start; padding: 0 0.8rem; border-radius: 0.6rem; background: none; color: var(--ink); font-weight: 500; text-decoration: none; }
 .menu > div > :hover { background: var(--mint); }

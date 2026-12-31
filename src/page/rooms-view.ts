@@ -3,6 +3,7 @@ import { heldChatbots } from '../core/held.ts';
 import type { Room } from '../core/room.ts';
 import { loadRooms, loadWarned } from '../core/store.ts';
 import { nameOf } from '../core/export.ts';
+import { titleOf } from '../core/title.ts';
 import { t } from '../shared/i18n.ts';
 import type { ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
@@ -45,9 +46,9 @@ const close = (): void => void (location.hash = '');
 
 function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
   const state = room.status === 'waiting' || room.status === 'stopped' ? [shortStatus(room, held)] : [];
-  const link = element('a', room.status, element('span', '', room.question), element('small', '', [toolName(room), ...state].join(' · ')));
+  const link = element('a', room.status, element('span', '', titleOf(room.question)), element('small', '', [toolName(room), ...state].join(' · ')));
   link.href = `#room-${room.id}`;
-  link.title = room.question;
+  link.title = titleOf(room.question);
   if (room.id === openId()) link.setAttribute('aria-current', 'page');
   return link;
 }
@@ -94,7 +95,10 @@ export function setUpRooms(): void {
   };
   setUpForm(open);
   setUpRoom(openId, close);
-  addEventListener('hashchange', () => void refresh().then(askAgain));
+  addEventListener('hashchange', () => {
+    byId<HTMLDetailsElement>('whole-question').open = false;
+    void refresh().then(askAgain);
+  });
   byId('new').addEventListener('click', askAgain);
   byId('search').addEventListener('input', () => void refresh());
   byId('show-archived').addEventListener('change', () => void refresh());
