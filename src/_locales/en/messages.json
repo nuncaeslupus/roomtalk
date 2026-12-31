@@ -98,6 +98,29 @@
   "roomTerms": {
     "message": "I understand that the terms of these sites may restrict automatic use, and that an account could be limited or blocked."
   },
+  "noticeTitle": {
+    "message": "Roomtalk only saves you from copying and pasting again and again"
+  },
+  "noticeWhat": {
+    "message": "It is not made to automate big jobs or to spend a lot of tokens."
+  },
+  "noticeLimits": {
+    "message": "It has its own limits so that your plans are not abused: $GAP$ seconds between messages and $MAX$ messages in 24 hours for each chatbot.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "You turned off its pause and its daily maximum in Settings, at your own risk."
+  },
+  "noticeRisk": {
+    "message": "Even with light use, a site can limit or close your account."
+  },
   "roomStart": {
     "message": "Start"
   },
@@ -628,7 +651,7 @@
     "message": "How Roomtalk uses your accounts"
   },
   "carefulWhat": {
-    "message": "Roomtalk only skips the tedious part: changing tabs, copying and pasting between chats. It is almost like doing it by hand, with your own accounts and in your own browser. It is not made for bulk use or for scripts, so it has limits by design:"
+    "message": "Roomtalk only skips the tedious part: changing tabs, copying and pasting between chats. It is almost like doing it by hand, with your own accounts and in your own browser. It is not made to automate big jobs, to spend a lot of tokens or for scripts, so it has limits by design:"
   },
   "carefulOne": {
     "message": "Each chatbot answers one room at a time. Other rooms wait for it, and go on with the rest."

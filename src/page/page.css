@@ -10,7 +10,7 @@
 /* Chrome gives extension pages a font and a small size of its own. */
 body {
   margin: 0; font: inherit; background: var(--ground); color: var(--paper);
-  display: grid; grid-template-columns: var(--side-width, 19rem) minmax(0, 1fr); height: 100vh; position: relative;
+  display: grid; grid-template: minmax(0, 1fr) auto / var(--side-width, 19rem) minmax(0, 1fr); height: 100vh; position: relative;
 }
 [hidden] { display: none !important; }
 #shapes { position: absolute; width: 0; height: 0; }
@@ -52,7 +52,7 @@ select:disabled { opacity: 0.45; cursor: default; }
 .bubble { flex: none; width: 2rem; height: 2rem; }
 
 /* The side: what you can start, and every room. */
-#side { background: var(--side); padding: 1.25rem 0.9rem; display: flex; flex-direction: column; gap: 0.9rem; min-height: 0; overflow: hidden; }
+#side { grid-row: 1 / 3; background: var(--side); padding: 1.25rem 0.9rem; display: flex; flex-direction: column; gap: 0.9rem; min-height: 0; overflow: hidden; }
 #side > * { flex: none; }
 #side-edge { position: absolute; top: 0; bottom: 0; left: calc(var(--side-width, 19rem) - 4px); width: 8px; cursor: col-resize; touch-action: none; }
 #side-edge:hover, #side-edge:focus-visible { background: #7fa59466; outline: none; }
@@ -107,7 +107,7 @@ select:disabled { opacity: 0.45; cursor: default; }
 #side .with-icon .icon { flex: none; width: 1.1rem; height: 1.1rem; }
 @keyframes beat { 50% { opacity: 0.25; } }
 
-main { background: radial-gradient(70rem 32rem at 75% -12rem, #2f6853, transparent) no-repeat; scroll-behavior: smooth; overflow-y: auto; padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
+main { container-type: size; scrollbar-gutter: stable; background: radial-gradient(70rem 32rem at 75% -12rem, #2f6853, transparent) no-repeat; scroll-behavior: smooth; overflow-y: auto; padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
 .card { background: var(--paper); color: var(--ink); border-radius: 1.25rem; padding: 1.25rem 1.5rem; box-shadow: var(--rise); }
 .card.yellow { background: var(--yellow); }
 .card .hint { color: #56625b; }
@@ -136,14 +136,17 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 /* On the same three columns as the tools. */
 .halves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 0.6rem; }
 .halves fieldset { display: flex; flex-direction: column; }
-.halves fieldset + fieldset { grid-column: span 2; }
-@media (max-width: 62rem) { .halves { display: block; } .halves fieldset + fieldset { margin-top: 1.1rem; } }
+.right { grid-column: span 2; display: flex; flex-direction: column; gap: 1.1rem; }
+.right > fieldset { flex: 1; }
+@media (max-width: 62rem) { .halves { display: block; } .right { margin-top: 1.1rem; } }
 .block { flex: 1; border: 2px solid var(--line); border-radius: 1rem; padding: 0.6rem 0.9rem; display: grid; gap: 0.5rem; align-content: start; }
 .block label { min-height: 2.75rem; }
 #chatbots:has(label:nth-of-type(4)) { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); column-gap: 0.75rem; }
 /* Every select box starts and ends at the same place. */
 .option { display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem; align-items: center; gap: 0.75rem; }
+#notice { display: grid; gap: 0.4rem; padding: 0.8rem 1rem; border-radius: 1rem; background: var(--butter); border: 2px solid var(--yellow); }
 #terms { align-items: start; border-top: 1px solid var(--line); padding-top: 1rem; }
+#notice a { color: inherit; }
 .end { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; }
 .end button { min-height: 3rem; padding: 0 1.9rem; }
 
@@ -197,12 +200,8 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 /* Two answers take half of the width each. */
 #steps { display: flex; flex-wrap: wrap; gap: 1rem; align-items: start; }
 #steps > * { box-sizing: border-box; min-width: 0; flex: 1 1 20rem; }
-/* From three answers on, the room is wider, and an answer that would be too narrow starts another line. Four go two and two. */
-#current:has(#steps.compare > :nth-child(3 of :not(.yellow))) { max-width: 88rem; }
+/* Every kind of room has the same width. Three answers do not fit in a line, so they go two by two. */
 #steps.compare:has(> :nth-child(3 of :not(.yellow))) > * { flex-basis: min(100%, 26rem); }
-#steps.compare:has(> :nth-child(4 of :not(.yellow))):not(:has(> :nth-child(5 of :not(.yellow)))) > * { flex-basis: min(100%, max(26rem, 40%)); }
-#steps.compare > .yellow > .text { max-width: 65rem; }
-#current:has(#steps.conversation) { max-width: 54rem; }
 #steps.conversation > * { flex-basis: 100%; }
 #steps.research > * { flex-basis: 100%; }
 #steps.research :is(.answer, .pending) { scroll-margin-top: 1rem; }
@@ -289,7 +288,7 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #split:has(> #topics:not([hidden])) { grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr); }
 @media (max-width: 68rem) { #split:has(> #topics:not([hidden])) { grid-template-columns: minmax(0, 1fr); } #split > #topics { position: static; max-height: 17rem; } }
 /* It stays in sight, and moves by itself with fifty topics. */
-#topics { box-sizing: border-box; position: sticky; top: 0; max-height: calc(100vh - 11rem); padding: 0.75rem; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+#topics { box-sizing: border-box; position: sticky; top: 0; max-height: calc(100cqh - 5rem); padding: 0.75rem; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
 #topics .hint { padding: 0.25rem 0.6rem 0.5rem; }
 #topics h3 { margin: 0.9rem 0 0.35rem; padding: 0 0.6rem 0.35rem; border-bottom: 2px solid var(--ground); font: 800 1.05rem/1.2 Bricolage, sans-serif; }
 #topics h3:first-child { margin-top: 0.3rem; }
@@ -397,10 +396,10 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #room-list .paused small { color: var(--yellow); }
 .typing i:nth-child(2) { animation-delay: 0.2s; }
 .typing i:nth-child(3) { animation-delay: 0.4s; }
-/* The talk with the lead stays at the bottom, as in any chat. */
-/* Nothing shows under it. */
-main:has(#talk:not([hidden])) { padding-bottom: 0; }
-#talk { position: sticky; bottom: 1rem; margin-bottom: 1rem; z-index: 2; padding: 0.7rem 0.9rem; border: 2px solid var(--yellow); box-shadow: 0 -0.5rem 1.5rem #0004, 0 1.5rem 0 0.5rem var(--ground); }
+/* The talk with the lead stays at the bottom, as in any chat. What scrolls ends above it, so it never covers anything. */
+#talk-place { grid-column: 2; overflow: hidden; scrollbar-gutter: stable; padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1rem; }
+#talk-place:has(> [hidden]), body:has(#current[hidden]) > #talk-place { display: none; }
+#talk { box-sizing: border-box; max-width: 68rem; margin: 0 auto; padding: 0.7rem 0.9rem; border: 2px solid var(--yellow); box-shadow: none; }
 #talk-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; padding: 0.4rem 0.4rem 0.7rem; }
 .talk-line { display: flex; align-items: center; gap: 0.6rem; }
 .talk-line textarea { flex: 1; width: auto; min-width: 0; padding: 0.5rem 0.9rem; resize: none; field-sizing: content; max-height: 9rem; }
@@ -452,7 +451,6 @@ dialog::backdrop { background: #0009; }
 #settings { width: 100%; max-width: 47.5rem; margin: 0 auto; display: grid; gap: 1rem; }
 #settings .card { display: grid; gap: 0.75rem; justify-items: start; }
 #settings ul { margin: 0; padding-left: 1.25rem; }
-#terms a { color: inherit; }
 #check { width: 100%; }
 #check > summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
 #check > *:not(summary) { margin-block: 0.75rem; }
@@ -465,7 +463,7 @@ dialog::backdrop { background: #0009; }
   body { display: block; height: auto; }
   #side-edge { display: none; }
   #side > #room-list { flex: none; max-height: 14rem; min-height: 0; }
-  main { overflow: visible; }
+  main { container-type: normal; overflow: visible; }
   #actions { position: relative; }
   #actions .menu { position: static; }
   #actions .choices { left: 0; right: auto; max-width: calc(100vw - 2.5rem); }

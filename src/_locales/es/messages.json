@@ -98,6 +98,29 @@
   "roomTerms": {
     "message": "Entiendo que las condiciones de estos sitios pueden restringir el uso automático, y que una cuenta podría quedar limitada o bloqueada."
   },
+  "noticeTitle": {
+    "message": "Roomtalk solo te ahorra copiar y pegar una y otra vez"
+  },
+  "noticeWhat": {
+    "message": "No está pensado para automatizar grandes procesos ni para gastar muchos tokens."
+  },
+  "noticeLimits": {
+    "message": "Tiene límites propios para no abusar de tus planes: $GAP$ segundos entre mensajes y $MAX$ mensajes en 24 horas para cada chatbot.",
+    "placeholders": {
+      "gap": {
+        "content": "$1"
+      },
+      "max": {
+        "content": "$2"
+      }
+    }
+  },
+  "noticeSkipped": {
+    "message": "Has desactivado su pausa y su máximo diario en Ajustes, bajo tu responsabilidad."
+  },
+  "noticeRisk": {
+    "message": "Aunque lo uses poco, un sitio puede limitar o cerrar tu cuenta."
+  },
   "roomStart": {
     "message": "Empezar"
   },
@@ -628,7 +651,7 @@
     "message": "Cómo usa Roomtalk tus cuentas"
   },
   "carefulWhat": {
-    "message": "Roomtalk solo ahorra la parte pesada: cambiar de pestaña, copiar y pegar entre chats. Es casi como hacerlo a mano, con tus propias cuentas y en tu propio navegador. No está pensado para un uso masivo ni para scripts, así que tiene límites por diseño:"
+    "message": "Roomtalk solo ahorra la parte pesada: cambiar de pestaña, copiar y pegar entre chats. Es casi como hacerlo a mano, con tus propias cuentas y en tu propio navegador. No está pensado para automatizar grandes procesos, gastar muchos tokens ni para scripts, así que tiene límites por diseño:"
   },
   "carefulOne": {
     "message": "Cada chatbot responde a una sala a la vez. Las demás salas lo esperan, y siguen con el resto."

@@ -127,7 +127,9 @@ async function refresh(): Promise<void> {
   byId('show-archived').setAttribute('aria-pressed', String(showsArchived));
   byId('show-archived').title = t('listArchived');
   offerFile('file-summary', 'roomtalk-summary.json', JSON.stringify(summarize(rooms), null, 2));
-  byId<HTMLInputElement>('skip-limits').checked = await skipsLimits();
+  const skips = await skipsLimits();
+  byId<HTMLInputElement>('skip-limits').checked = skips;
+  byId('notice-limits').textContent = skips ? t('noticeSkipped') : t('noticeLimits', String(GAP_MS / 1000), String(DAY_MAX));
   const used = await usedToday();
   byId('used-today').textContent = t('carefulUsed', CHATBOTS.map(({ id, name }) => `${name} ${used[id] ?? 0}`).join(' · '));
   if (current) await drawRoom(current, held);

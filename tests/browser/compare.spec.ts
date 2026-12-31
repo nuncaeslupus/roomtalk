@@ -143,6 +143,13 @@ test('test_new_room_needs_two_chatbots_and_the_judge_is_optional', async () => {
   await expect.poll(async () => (await readRooms(home)).map((room) => room.evaluator)).toEqual([null]);
   await home.locator('#new').click();
   await expect(home.locator('[name=terms]')).toBeHidden();
+  // The notice stays when its box is gone, and says the truth about the limits.
+  await expect(home.locator('#notice')).toContainText('not made to automate big jobs');
+  await expect(home.locator('#notice-limits')).toContainText('messages in 24 hours');
+  await home.locator('#show-settings').click();
+  await home.locator('#skip-limits').check();
+  await home.locator('#new').click();
+  await expect(home.locator('#notice-limits')).toContainText('You turned off');
   await context.close();
 });
 
@@ -229,7 +236,7 @@ test('test_many_rooms_leave_the_settings_in_sight_and_the_side_can_be_wider', as
   await context.close();
 });
 
-test('test_three_chatbots_share_the_row_and_the_choice_is_remembered', async () => {
+test('test_three_chatbots_go_two_by_two_and_the_choice_is_remembered', async () => {
   const { context, home } = await launch('dist-pretend', chatPage(GOOD));
   await home.locator('[name=question]').fill('Which fruit is best?');
   await expect(home.locator('[name=chatbot][value=claude]')).not.toBeChecked();
@@ -246,7 +253,14 @@ test('test_three_chatbots_share_the_row_and_the_choice_is_remembered', async () 
   await waitForStatus(home, 'done');
   await expect(home.locator('#steps article')).toHaveCount(4);
   const tops = await home.locator('#steps article:not(.yellow)').evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().top));
-  expect(new Set(tops).size).toBe(1);
+  expect(new Set(tops).size).toBe(2);
+  // Every kind of room has the same width, however many answers it has.
+  const widths = await home.locator('#steps').evaluate((steps) => ['compare', 'conversation', 'research'].map((kind) => {
+    steps.setAttribute('class', kind);
+    return document.getElementById('current')!.getBoundingClientRect().width;
+  }));
+  expect(widths).toEqual([1088, 1088, 1088]);
+  await home.locator('#steps').evaluate((steps) => { steps.setAttribute('class', 'compare'); });
   // In a narrower page they take more lines, and no title is wider than its card.
   for (const width of [1890, 1500, 1100, 400]) {
     await home.setViewportSize({ width, height: 900 });
