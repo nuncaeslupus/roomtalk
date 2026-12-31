@@ -304,7 +304,7 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
 
 /** Without the address of its chat, a message that was sent would be lost. */
 const canRefresh = (room: Room, step: Step, problem: PauseReason): boolean =>
-  (STUCK.includes(problem) || (problem === 'no-code' && !step.codeAskedAgain && (room.tool === 'research' ? (step.refreshed ?? 0) < LOOKS : Boolean(step.refreshed))))
+  (STUCK.includes(problem) || (problem === 'no-code' && !step.codeAskedAgain && (step.refreshed ?? 0) < (room.tool === 'research' ? LOOKS : 1)))
   && (step.chatId !== null || step.phase === 'planned' || CHATBOTS.find((item) => item.id === step.chatbot)!.forgetsUnanswered) && (step.refreshed ?? 0) < mostRefreshes(room);
 
 async function refresh(room: Room, step: Step): Promise<void> {

@@ -2,6 +2,7 @@
 import type { ChatbotPlugin, Message, PageState } from '../plugins/types.ts';
 import { maskElement } from '../site-check/mask.ts';
 import type { ChatEvent, ChatOrder, ReadReply, Settled } from '../shared/messages.ts';
+import { sleep } from '../shared/sleep.ts';
 import { STALLED_MS, STUCK_QUIET_MS } from '#pace';
 import { takeCode, withoutCode } from './code.ts';
 import { findLimit } from './limit.ts';
@@ -39,7 +40,8 @@ interface Patience {
   isHalf?: () => boolean;
 }
 
-const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+/** Between two requests for frames in a tab that nobody sees. */
+const DRAW_MS = 100;
 
 const join = (messages: Message[]): string => messages.map((item) => item.markdown).join('\n\n');
 
@@ -91,6 +93,7 @@ export class ChatPage {
       void this.emit({ ...about, event: 'alive', says: said }).catch(() => {});
     };
     tellAlive();
+    void this.draw(active);
     const alive = setInterval(tellAlive, ALIVE_MS);
     const activity = setInterval(() => {
       if ((this.plugin.activity?.(this.doc) ?? null) !== said) tellAlive();
@@ -126,6 +129,11 @@ export class ChatPage {
       clearInterval(activity);
       if (active()) this.current = '';
     }
+  }
+
+  /** `draw.ts` gives frames to a hidden page only while we wait for it. */
+  private async draw(active: () => boolean): Promise<void> {
+    for (; active(); await sleep(DRAW_MS)) this.doc.dispatchEvent(new this.doc.defaultView!.Event('roomtalk-frames'));
   }
 
   /** Returns null once the message is in the chat, or the problem that prevented it. */

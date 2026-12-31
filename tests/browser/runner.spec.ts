@@ -54,6 +54,18 @@ test('test_runner_missing_code_is_asked_for_once', async () => {
   await context.close();
 });
 
+test('test_runner_reads_again_a_page_that_showed_half_of_an_answer', async () => {
+  // The page stops in the middle, and its chat has all of the answer: seen in Grok on 2026-12-31.
+  const page = chatPage(GOOD).replace('p.textContent += parts.splice(0, step).join(\'\');', `p.textContent += parts.splice(0, step).join('');
+    if (parts.length < 2) { p.textContent = 'Pe'; parts.length = 0; }`);
+  const { context, home, chats } = await launch('dist-pretend', page);
+  await start(home);
+  const room = await waitForStatus(home, 'done');
+  expect(room.steps[0]).toMatchObject({ answer: 'Apple number 1 is best.', refreshed: 1, codeAskedAgain: false });
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2', '3', '4']);
+  await context.close();
+});
+
 test('test_runner_answer_without_code_is_never_passed_on', async () => {
   const { context, home, chats } = await open("return 'Half an answ';");
   await start(home);
