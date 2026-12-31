@@ -474,5 +474,20 @@
   },
   "termsMissing": {
     "message": "Marca antes la casilla de arriba."
+  },
+  "foldAnswer": {
+    "message": "Plegar"
+  },
+  "unfoldAnswer": {
+    "message": "Desplegar"
+  },
+  "foldAll": {
+    "message": "Plegar todas"
+  },
+  "unfoldAll": {
+    "message": "Desplegar todas"
+  },
+  "sideWidth": {
+    "message": "Ancho del panel lateral"
   }
 }

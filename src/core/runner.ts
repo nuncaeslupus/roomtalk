@@ -8,7 +8,7 @@ import { withCodeRequest } from './code.ts';
 import { heldBy, heldChatbots } from './held.ts';
 import { PROMPTS } from './prompts.ts';
 import { putAwayTexts, trashSaved } from './saver.ts';
-import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type Step } from './room.ts';
+import { changeStep, createRoom, isActive, isAnswered, type PauseReason, type Room, type RoomRequest, type Step } from './room.ts';
 import { isOverTime, usedMs } from './stop.ts';
 import { loadRoom, loadRooms, loadWarned, moveOldRoom, removeRoom, saveRoom, saveWarned } from './store.ts';
 import { TOOLS } from './tools/index.ts';
@@ -161,14 +161,19 @@ async function openTab(url: string, position: number): Promise<number | undefine
   return tab?.id ?? (await chrome.windows.create({ url }))?.tabs?.[0]?.id;
 }
 
+/** The page shows the room at once: opening its chats takes some seconds, and other rooms may be at it. */
+async function begin(request: RoomRequest): Promise<string> {
+  const room = await saveRoom(createRoom(request));
+  // If Chrome stops this code before the room starts, the alarm starts it.
+  await chrome.alarms.create(WAKE_ALARM, { periodInMinutes: 0.5 });
+  void inOrder(startWaiting);
+  return room.id;
+}
+
 export function handleOrder(order: RoomOrder): Promise<string | null> {
   if (order.order === 'stop' || order.order === 'delete') stopRequested.add(order.id);
+  if (order.order === 'start') return begin(order.request);
   return inOrder(async () => {
-    if (order.order === 'start') {
-      const room = await saveRoom(createRoom(order.request));
-      await startWaiting();
-      return room.id;
-    }
     if (order.order === 'allow') {
       await saveWarned((await loadWarned()).filter((id) => id !== order.chatbot));
       await startWaiting();
@@ -222,7 +227,8 @@ async function goOn(room: Room): Promise<void> {
 
 /** Returns true when the event was taken, so the chat page can stop repeating it. */
 export function handleEvent(event: ChatEvent, tabId: number | undefined): Promise<boolean> {
-  if (event.event === 'alive') return Promise.resolve(true);
+  // The page draws what is growing by itself.
+  if (event.event === 'alive' || event.event === 'growing') return Promise.resolve(true);
   return inOrder(async () => {
     const room = await loadRoom(event.room);
     const step = room?.steps.find((item) => item.turn === event.turn);

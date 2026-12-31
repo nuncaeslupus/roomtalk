@@ -42,3 +42,6 @@ export function takeCode(answer: string, room: string, turn: number): { status: 
   const status = STATUSES.find((item) => line === `RT-${room}-${turn}-${item}`);
   return status ? { status, text: text.slice(0, start).trimEnd() } : null;
 }
+
+/** An answer that is still being written, without the code or the part of it that is already there. */
+export const withoutCode = (text: string): string => text.replace(/(^|\s)[\s`*]*RT-[\w\\-]*[`*]*\s*$/, '').trimEnd();

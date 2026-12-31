@@ -58,6 +58,8 @@ test('test_text_is_removed_only_after_drive_confirms', async () => {
   await home.evaluate(() => chrome.storage.session.set({ driveToken: { value: 'pretend', expires: Date.now() + 3_600_000 } }));
   await home.route('https://www.googleapis.com/**', (route) =>
     route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }, body: files[new URL(route.request().url()).pathname.split('/').at(-1)!] ?? '' }));
+  // The page asks for the texts when it opens.
+  await home.reload();
   await openRoom(home);
   await expect(home.locator('#steps .answer')).toHaveCount(steps.length);
   await expect(home.locator('#steps')).toContainText('Apple number 1 is best.');

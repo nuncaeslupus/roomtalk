@@ -68,3 +68,9 @@ test('test_gemini_chat_id_comes_from_the_address', () => {
   expect(gemini.chatIdFrom('https://gemini.google.com/app/00aa11bb22cc33dd')).toBe('00aa11bb22cc33dd');
   expect(gemini.chatIdFrom('https://gemini.google.com/app')).toBeNull();
 });
+
+test('test_gemini_pictures_from_the_web_are_kept', () => {
+  const picture = '<div class="attachment-container search-images"><response-element><single-image><button class="image-button"><img alt="A bay horse" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=x"></button><div class="caption">A bay horse<span>Getty</span></div></single-image></response-element></div>';
+  document.body.innerHTML = `<model-response><message-content><div class="markdown"><p>Bay:</p>${picture}<h3>Roan</h3></div></message-content></model-response>`;
+  expect(gemini.read(document)[0]!.markdown).toBe('Bay:\n\n![A bay horse](https://encrypted-tbn0.gstatic.com/licensed-image?q=x)\n\n### Roan');
+});

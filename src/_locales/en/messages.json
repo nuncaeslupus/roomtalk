@@ -474,5 +474,20 @@
   },
   "termsMissing": {
     "message": "Tick the box above first."
+  },
+  "foldAnswer": {
+    "message": "Fold"
+  },
+  "unfoldAnswer": {
+    "message": "Unfold"
+  },
+  "foldAll": {
+    "message": "Fold all"
+  },
+  "unfoldAll": {
+    "message": "Unfold all"
+  },
+  "sideWidth": {
+    "message": "Width of the side panel"
   }
 }

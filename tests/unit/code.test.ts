@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { newRoomId, STATUSES, takeCode, withCodeRequest } from '../../src/core/code.ts';
+import { newRoomId, STATUSES, takeCode, withoutCode, withCodeRequest } from '../../src/core/code.ts';
 
 const take = (answer: string) => takeCode(answer, '7k2m', 1);
 
@@ -37,4 +37,9 @@ describe('completion code', () => {
   test('test_room_id_has_four_plain_characters', () => {
     for (let i = 0; i < 200; i++) expect(newRoomId()).toMatch(/^[a-z2-9]{4}$/);
   });
+});
+
+test('test_growing_answer_never_shows_the_code', () => {
+  for (const end of ['RT-', 'RT-7k2m-1', '`RT-7k2m-1-done`', '**RT-7k2m-1-more**']) expect(withoutCode(`Pear.\n\n${end}`)).toBe('Pear.');
+  expect(withoutCode('ART-deco is best')).toBe('ART-deco is best');
 });
