@@ -28,7 +28,8 @@ const RESUME_ALARM = 'resume';
 const LIMIT_MS = 60 * 60_000;
 const LIMIT_LEAST_MS = 10 * 60_000;
 /** How long an answer can take. A research can think and search for long. */
-const answerMinutes = (room: Room): number => (room.tool === 'research' ? 40 : 10);
+const answerMinutes = (room: Room, step: Step): number => (isDeep(room, step) ? 90 : room.tool === 'research' ? 40 : 10);
+const isDeep = (room: Room, step: Step): boolean => room.deep === true && step.part === 'opinion' && step.chatbot === 'gemini';
 /** Present while Chrome stays open: the numbers of its tabs mean nothing after that. */
 const SESSION_KEY = 'session';
 const MAX_SHAPES = 3;
@@ -142,7 +143,9 @@ async function plan(room: Room): Promise<void> {
     sent: withCodeRequest(text, current.id, first + index, current.language, current.tool === 'conversation' && !authors),
     answer: null, code: null, startedAt: new Date().toISOString(), endedAt: null,
   }));
-  await rest(await saveRoom({ ...current, steps: [...current.steps, ...steps] }));
+  // The clock of a research counts each phase, because all of it can take days.
+  const clock = current.tool === 'research' ? { usedMs: 0, runningSince: Date.now() } : {};
+  await rest(await saveRoom({ ...current, ...clock, steps: [...current.steps, ...steps] }));
 }
 
 /** Gives each message to its chat, if its chatbot is free. With all of them busy, the room waits and its clock stops. */
@@ -251,7 +254,8 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
     startedChat: isFirstOfChat(room, step) ? step.chatId : null,
     askCode: step.codeAskedAgain ? PROMPTS[room.language].codeAgain(`RT-${room.id}-${turn}-done`) : null,
     askAnswer: step.unanswered ? PROMPTS[room.language].answerAgain(`RT-${room.id}-${turn}-done`) : null,
-    minutes: answerMinutes(room),
+    minutes: answerMinutes(room, step),
+    deep: isDeep(room, step),
     acceptAsIs: step.acceptAsIs,
     wasStuck: Boolean(step.refreshed),
   };
@@ -268,7 +272,7 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
 /** Without the address of its chat, a message that was sent would be lost. */
 const canRefresh = (room: Room, step: Step, problem: PauseReason): boolean =>
   (STUCK.includes(problem) || (problem === 'no-code' && Boolean(step.refreshed) && !step.codeAskedAgain))
-  && (step.chatId !== null || step.phase === 'planned') && (step.refreshed ?? 0) < mostRefreshes(room);
+  && (step.chatId !== null || step.phase === 'planned' || CHATBOTS.find((item) => item.id === step.chatbot)!.forgetsUnanswered) && (step.refreshed ?? 0) < mostRefreshes(room);
 
 async function refresh(room: Room, step: Step): Promise<void> {
   const { newChatUrl, chatUrl } = CHATBOTS.find((item) => item.id === step.chatbot)!;
@@ -450,7 +454,11 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
       // Already waiting for the user, who will find this problem too when going on.
       if (result.outcome === 'warning') await warn(step.chatbot);
     } else if (canRefresh(room, { ...step, chatId }, result.outcome)) {
-      const next = await saveRoom(changeStep(room, step.turn, { chatId, refreshed: (step.refreshed ?? 0) + 1 }));
+      const next = await saveRoom(changeStep(room, step.turn, {
+        chatId, refreshed: (step.refreshed ?? 0) + 1,
+        // Gemini can go back to an empty page and lose the message.
+        ...(chatId === null && { phase: 'planned' }),
+      }));
       await refresh(next, next.steps.find((item) => item.turn === step.turn)!);
       await give(next, step.turn);
     } else if (result.outcome === 'no-code' && !step.codeAskedAgain) {

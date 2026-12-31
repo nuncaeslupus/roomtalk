@@ -26,7 +26,7 @@ async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
     chatbots: isCompare ? chatbots : [first, ...chatbots.filter((id) => id !== first)],
     evaluator: tool !== 'research' && data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
     rounds: isCompare ? 1 : Number(data.get(tool === 'research' ? 'topics' : 'rounds')),
-    ...(tool === 'research' && { asksFirst: data.has('asks-first'), stopsEach: data.has('stops-each') }),
+    ...(tool === 'research' && { asksFirst: data.has('asks-first'), stopsEach: data.has('stops-each'), deep: data.has('deep') && first !== 'gemini' && chatbots.includes('gemini') }),
   };
 }
 
@@ -58,6 +58,7 @@ export function setUpForm(opened: (id: string) => void): void {
       select.replaceChildren(...chosen.map((id) => new Option(nameOf(id), id, false, id === before)));
     }
     byId('lead-hint').hidden = data.get('tool') !== 'research' || field('lead').value !== 'gemini';
+    byId('deep').hidden = data.get('tool') !== 'research' || field('lead').value === 'gemini' || !chosen.includes('gemini');
     byId('form-problem').textContent = chosen.length < 2 ? t('roomMinimum') : '';
   };
   form.addEventListener('change', (event) => {

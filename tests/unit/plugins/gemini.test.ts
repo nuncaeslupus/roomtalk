@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { takeCode } from '../../../src/core/code.ts';
 import { gemini } from '../../../src/plugins/gemini/index.ts';
 
@@ -73,4 +73,45 @@ test('test_gemini_pictures_from_the_web_are_kept', () => {
   const picture = '<div class="attachment-container search-images"><response-element><single-image><button class="image-button"><img alt="A bay horse" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=x"></button><div class="caption">A bay horse<span>Getty</span></div></single-image></response-element></div>';
   document.body.innerHTML = `<model-response><message-content><div class="markdown"><p>Bay:</p>${picture}<h3>Roan</h3></div></message-content></model-response>`;
   expect(gemini.read(document)[0]!.markdown).toBe('Bay:\n\n![A bay horse](https://encrypted-tbn0.gstatic.com/licensed-image?q=x)\n\n### Roan');
+});
+
+test('test_gemini_deep_research_is_found_inside_of_another_menu', async () => {
+  vi.useFakeTimers();
+  document.body.innerHTML = `<simplified-input-menu><button aria-haspopup="menu"></button></simplified-input-menu><div class="cdk-overlay-container"></div>`;
+  const box = document.querySelector('.cdk-overlay-container')!;
+  const clicked: string[] = [];
+  const add = (name: string, more = ''): void => {
+    box.insertAdjacentHTML('beforeend', `<gem-menu-item role="menuitem" ${more}>${name}</gem-menu-item>`);
+    box.lastElementChild!.addEventListener('click', () => {
+      clicked.push(name);
+      if (name === 'Más herramientas') add('Deep Research');
+    });
+  };
+  document.querySelector('button')!.addEventListener('click', () => {
+    add('Buscar', 'aria-haspopup="false"');
+    add('Más herramientas', 'aria-haspopup="menu"');
+  });
+  const done = gemini.deep!.turnOn(document);
+  await vi.advanceTimersByTimeAsync(5_000);
+  await done;
+  vi.useRealTimers();
+  expect(clicked).toEqual(['Más herramientas', 'Deep Research']);
+});
+
+test('test_gemini_deep_research_accepts_the_plan_once_and_reads_the_report', () => {
+  const answer = (inside: string): string => `<model-response><message-content><div class="markdown"><p>I'm on it.</p>${inside}</div></message-content></model-response>`;
+  const box = '<rich-textarea><div contenteditable="true"></div></rich-textarea>';
+  const plan = answer('<deep-research-confirmation-widget><gem-button data-test-id="confirm-button"><button>Start</button></gem-button></deep-research-confirmation-widget>');
+  document.body.innerHTML = box + plan;
+  let clicks = 0;
+  document.querySelector('button')!.addEventListener('click', () => clicks++);
+  expect([gemini.deep!.advance(document), gemini.deep!.advance(document), clicks]).toEqual(['working', 'working', 1]);
+
+  const card = (state: string): string => answer(`<immersive-entry-chip><gem-processing-card class="${state}"></gem-processing-card></immersive-entry-chip>`);
+  document.body.innerHTML = box + plan + card('processing');
+  expect([gemini.state(document), gemini.deep!.advance(document)]).toEqual(['writing', 'working']);
+  document.body.innerHTML = `${box}${plan}${card('')}<deep-research-immersive-panel><message-content><div class="markdown"><h1>Report</h1></div></message-content></deep-research-immersive-panel>`;
+  expect([gemini.state(document), gemini.deep!.advance(document), gemini.read(document).at(-1)!.markdown]).toEqual(['ready', 'report', '# Report']);
+  document.body.innerHTML = box + answer('');
+  expect(gemini.deep!.advance(document)).toBe('none');
 });

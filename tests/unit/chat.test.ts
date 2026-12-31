@@ -55,6 +55,21 @@ test('test_chat_without_an_answer_asks_the_user', async () => {
   expect(outcomes(events)).toEqual(['no-answer']);
 });
 
+test('test_chat_report_of_a_research_mode_needs_no_code', async () => {
+  vi.stubGlobal('Element', new JSDOM().window.Element);
+  const { document } = new JSDOM('<main></main>', { url: 'https://chat.example/c/old' }).window;
+  const events: ChatEvent[] = [];
+  let looks = 0;
+  const plugin: ChatbotPlugin = {
+    id: 'gemini', origin: '', newChatUrl: '', state: () => 'ready', stop: () => {}, chatIdFrom: () => 'old', send: async () => {},
+    read: () => [{ role: 'user', markdown: TEXT }, { role: 'assistant', markdown: looks > 30 ? 'The report' : 'A plan' }],
+    deep: { turnOn: async () => {}, advance: () => (++looks > 30 ? 'report' : 'working') },
+  };
+  new ChatPage(document, plugin, async (event) => events.push(event)).handle({ ...ORDER, deep: true });
+  await vi.advanceTimersByTimeAsync(40_000);
+  expect(events.at(-1)).toMatchObject({ event: 'settled', result: { outcome: 'answered', code: 'done', text: 'The report' } });
+});
+
 test('test_waiting_room_says_which_chatbot_keeps_it', () => {
   const waiting = roomOf();
   expect(heldBy(waiting, heldChatbots([waiting], []))).toBeUndefined();

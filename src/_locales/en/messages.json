@@ -773,5 +773,11 @@
         "content": "$2"
       }
     }
+  },
+  "researchDeep": {
+    "message": "Gemini uses its Deep Research"
+  },
+  "researchDeepHint": {
+    "message": "Better sources, but up to an hour for each topic, and it uses more of your plan."
   }
 }

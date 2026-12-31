@@ -135,6 +135,7 @@ export class ChatPage {
     const isLong = text.length > LONG_TEXT;
     const chatId = (): string | null => this.plugin.chatIdFrom(this.doc.location.href);
     const before = chatId();
+    if (order.deep && !order.askCode) await this.plugin.deep?.turnOn(this.doc);
     await this.plugin.send(this.doc, text);
     // A new chat has our message, also when the page shows nothing: Claude can do that in a tab that nobody sees.
     const isTaken = (): boolean => isThere() || (before === null && chatId() !== null);
@@ -170,7 +171,9 @@ export class ChatPage {
   private async watch(order: Delivery, active: () => boolean): Promise<Settled> {
     let answers: Message[] = [];
     let shown = '';
+    let research = 'none' as 'none' | 'working' | 'report';
     const problem = await this.settle(active, (state) => {
+      if (order.deep && state === 'ready') research = this.plugin.deep?.advance(this.doc) ?? 'none';
       const messages = this.plugin.read(this.doc);
       answers = messages.slice(messages.findLastIndex((item) => item.role === 'user') + 1);
       const text = withoutCode(join(answers));
@@ -178,16 +181,18 @@ export class ChatPage {
         shown = text;
         void this.emit({ room: order.room, turn: order.turn, event: 'growing', text }).catch(() => {});
       }
-      return state === 'ready' && answers.length > 0;
+      return state === 'ready' && answers.length > 0 && research !== 'working';
     }, {
       empty: 'no-answer',
       emptyMs: NO_ANSWER_MS,
       mostMs: order.minutes * 60_000,
-      quietNeeded: () => (takeCode(join(answers), order.room, order.turn) ? QUIET_MS : order.wasStuck ? STUCK_QUIET_MS : NO_CODE_QUIET_MS),
+      quietNeeded: () => (research === 'report' || takeCode(join(answers), order.room, order.turn) ? QUIET_MS : order.wasStuck ? STUCK_QUIET_MS : NO_CODE_QUIET_MS),
     });
     if (problem) return problem;
 
     const taken = takeCode(join(answers), order.room, order.turn);
+    // A report of the site's research mode ends when it ends, and seldom with our code.
+    if (!taken && research === 'report') return { outcome: 'answered', code: 'done', text: join(answers).trim(), copies: this.copies(order) };
     if (!taken) {
       const text = order.acceptAsIs ? this.firstAnswer(`RT-${order.room}-${order.turn}-`) : '';
       return text ? { outcome: 'answered', code: null, text, copies: this.copies(order) } : { outcome: 'no-code' };
