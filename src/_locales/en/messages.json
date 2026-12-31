@@ -649,5 +649,61 @@
   },
   "researchAnswerYou": {
     "message": "Answer to you"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk has sent its maximum for one day to $C$. This limit is there on purpose, to use your account with care. It goes on by itself on $W$, if Chrome is open.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "How Roomtalk uses your accounts"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk does by itself what you could do by hand: copy a question or an answer from one chat and paste it into another. It is made for occasional personal use, so it has limits that cannot be changed:"
+  },
+  "carefulOne": {
+    "message": "Only one room sends at a time. The others wait."
+  },
+  "carefulGap": {
+    "message": "At least $N$ seconds between two messages to the same chatbot.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "$N$ messages at most to each chatbot in 24 hours, counting all rooms.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "If a site shows a usage limit, a human check or a warning, Roomtalk stops. It never tries to get around them, and it does not pretend to be a person."
+  },
+  "carefulWhy": {
+    "message": "The limits are there by design: they keep the use casual and avoid loading the sites."
+  },
+  "carefulRisk": {
+    "message": "Even so, the terms of some sites do not allow automatic use, also when it is light. They can limit or close an account, and for Gemini that may be your whole Google account. Use accounts that you could do without. If one is blocked, its site has a way to appeal."
+  },
+  "carefulUsed": {
+    "message": "Sent in the last 24 hours: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "How Roomtalk uses your accounts"
   }
 }

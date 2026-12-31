@@ -13,6 +13,10 @@
     "#plugins": {
       "pretend": "./tests/browser/pretend-plugin.ts",
       "default": "./src/plugins/index.ts"
+    },
+    "#pace": {
+      "pretend": "./tests/browser/pretend-pace.ts",
+      "default": "./src/core/pace-limits.ts"
     }
   },
   "scripts": {

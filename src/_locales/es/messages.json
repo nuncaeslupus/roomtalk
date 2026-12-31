@@ -649,5 +649,61 @@
   },
   "researchAnswerYou": {
     "message": "Respuesta para ti"
+  },
+  "pauseDayLimit": {
+    "message": "Roomtalk ha enviado su máximo de un día a $C$. Este límite está puesto a propósito, para usar tu cuenta con cuidado. Sigue solo el $W$, si Chrome está abierto.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "w": {
+        "content": "$2"
+      }
+    }
+  },
+  "carefulTitle": {
+    "message": "Cómo usa Roomtalk tus cuentas"
+  },
+  "carefulWhat": {
+    "message": "Roomtalk hace solo lo que podrías hacer a mano: copiar una pregunta o una respuesta de un chat y pegarla en otro. Está pensado para un uso personal y ocasional, así que tiene límites que no se pueden cambiar:"
+  },
+  "carefulOne": {
+    "message": "Solo envía una sala a la vez. Las demás esperan."
+  },
+  "carefulGap": {
+    "message": "Al menos $N$ segundos entre dos mensajes al mismo chatbot.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulDay": {
+    "message": "$N$ mensajes como máximo a cada chatbot en 24 horas, contando todas las salas.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulStops": {
+    "message": "Si un sitio muestra un límite de uso, una comprobación humana o un aviso, Roomtalk se detiene. Nunca intenta esquivarlos, ni se hace pasar por una persona."
+  },
+  "carefulWhy": {
+    "message": "Los límites existen por diseño: mantienen un uso ocasional y evitan cargar los sitios."
+  },
+  "carefulRisk": {
+    "message": "Aun así, las condiciones de algunos sitios no permiten el uso automático, aunque sea poco. Pueden limitar o cerrar una cuenta, y con Gemini puede ser toda tu cuenta de Google. Usa cuentas de las que podrías prescindir. Si bloquean una, su sitio tiene una forma de reclamar."
+  },
+  "carefulUsed": {
+    "message": "Enviados en las últimas 24 horas: $L$",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "carefulMore": {
+    "message": "Cómo usa Roomtalk tus cuentas"
   }
 }

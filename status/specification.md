@@ -115,6 +115,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 
 - It does not solve human checks, get around usage limits, or hide that it is automated. In those cases the room pauses and tells the user.
 - **Several accounts**: the user can keep different rooms on different accounts, each in its own browser profile, with no logging in and out. A room stays on the account it started with. The extension never moves work to another account because a limit was reached, since that gets around the limit. Some sites, such as Mistral, forbid having several accounts at all, so the first notice says so.
+- **Its own limits**, which the user cannot change: one room sends at a time, at least 15 seconds pass between two messages to a chatbot, and each chatbot gets 80 messages at most in 24 hours. They keep the use casual. They are not a disguise: Roomtalk does not imitate how a person types or waits.
 - Before the first automatic send to a chatbot, it tells the user that the site's terms may restrict this and that the account could be blocked.
 - If a site shows a warning about automated use, all rooms stop sending to that chatbot until the user turns it on again.
 - An answer from one chatbot is only text to pass on. It can never change a room's limits, chatbots or permissions.
@@ -256,6 +257,8 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-48 | The lead can ask before it starts, a research can stop after each topic, and the user can talk with the lead in the room or in its chat. What they say reaches the document when the research goes on | agreed | 2026-12-31 |
 | D-49 | Claude leads a research unless the user picks another chatbot | proposed | 2026-12-31 |
 | D-50 | If a research gets too long for a chatbot, Roomtalk will send the findings, rules and alternatives in full, and only the notes that the lead asks for by name | open | 2026-12-31 |
+| D-51 | Fixed limits on how much each account is used, explained in the settings together with the risk. Nothing imitates a person, because that would hide automation from sites that restrict it | proposed | 2026-12-31 |
+| D-52 | A mode in which the user presses send in each chat | open | 2026-12-31 |
 
 ---
 

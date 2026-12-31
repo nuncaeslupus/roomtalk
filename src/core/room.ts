@@ -27,6 +27,8 @@ export type PauseReason =
   | 'no-answer'
   /** The site did not take the message, which is very long. */
   | 'too-long'
+  /** Our own limit of messages in a day. */
+  | 'day-limit'
   /** The lead of a research asks the user before it starts. */
   | 'questions'
   /** A research stopped for the user to read it. */

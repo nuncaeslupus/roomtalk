@@ -89,7 +89,7 @@
               </div>
             </fieldset>
           </div>
-          <label id="terms" class="check"><input name="terms" type="checkbox" /><span data-i18n="roomTerms"></span></label>
+          <label id="terms" class="check"><input name="terms" type="checkbox" /><span><span data-i18n="roomTerms"></span> <a href="#settings" data-i18n="carefulMore"></a></span></label>
           <div class="end"><p id="form-problem" class="problem" role="alert"></p><button data-i18n="roomStart"></button></div>
         </div>
       </form>
@@ -156,6 +156,19 @@
             <button id="drive-disconnect" class="quiet" data-i18n="driveDisconnect"></button>
           </div>
           <p class="drive-error" role="alert" hidden></p>
+        </section>
+        <section id="careful" class="card">
+          <h2 data-i18n="carefulTitle"></h2>
+          <p data-i18n="carefulWhat"></p>
+          <ul>
+            <li data-i18n="carefulOne"></li>
+            <li id="careful-gap"></li>
+            <li id="careful-day"></li>
+            <li data-i18n="carefulStops"></li>
+          </ul>
+          <p data-i18n="carefulWhy"></p>
+          <p data-i18n="carefulRisk"></p>
+          <p id="used-today" class="hint"></p>
         </section>
         <section class="card">
           <h2 data-i18n="roomLanguage"></h2>

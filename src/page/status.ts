@@ -17,6 +17,7 @@ const PAUSE_TEXT: Record<PauseReason, MessageKey> = {
   unsure: 'pauseUnsure',
   'no-answer': 'pauseNoAnswer',
   'too-long': 'pauseTooLong',
+  'day-limit': 'pauseDayLimit',
   questions: 'researchAsksYou',
   review: 'researchYourTurn',
 };
@@ -49,9 +50,9 @@ export function shortStatus(room: Room, held: Set<ChatbotId>): string {
 /** What happened, and what the user can do about it. */
 export function explainPause(room: Room): string {
   const step = problemStep(room);
-  if (room.pauseReason === 'limit' && room.resumeAt && step) {
+  if ((room.pauseReason === 'limit' || room.pauseReason === 'day-limit') && room.resumeAt && step) {
     const when = new Intl.DateTimeFormat(chrome.i18n.getUILanguage(), { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(room.resumeAt);
-    return t('pauseLimitUntil', nameOf(step.chatbot), when);
+    return t(room.pauseReason === 'limit' ? 'pauseLimitUntil' : 'pauseDayLimit', nameOf(step.chatbot), when);
   }
   return room.pauseReason ? t(PAUSE_TEXT[room.pauseReason], step ? nameOf(step.chatbot) : '') : '';
 }
