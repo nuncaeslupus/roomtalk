@@ -16,8 +16,8 @@ export interface Look {
 
 /** Educated guesses; the check exists to replace them with what the pages really have. */
 export const GUESSES = {
-  composer: ['#prompt-textarea', 'rich-textarea [contenteditable="true"]', 'main [contenteditable="true"]', '[contenteditable="true"]', 'main textarea', 'textarea'],
-  send: ['[data-testid="send-button"]', 'button.send-button', 'button[aria-label*="send" i]', 'button[aria-label*="enviar" i]', 'form button[type="submit"]'],
+  composer: ['[data-composer-markdown][contenteditable="true"]', '#prompt-textarea', 'rich-textarea [contenteditable="true"]', 'main [contenteditable="true"]', '[contenteditable="true"]', 'main textarea', 'textarea'],
+  send: ['button[data-composer-primary-action][type="submit"]', '.send-button.submit button', '[data-testid="send-button"]', 'button.send-button', 'button[aria-label*="send" i]', 'button[aria-label*="enviar" i]', 'form button[type="submit"]'],
   stop: ['[data-testid="stop-button"]', 'button.stop', 'button[aria-label*="stop" i]', 'button[aria-label*="detener" i]'],
 } as const;
 
@@ -37,7 +37,7 @@ export function look(doc: Document): Look {
   const composer = findFirst(doc, GUESSES.composer);
   return {
     textLength: text.length,
-    codes: text.match(/RT-test-\d-done/g)?.length ?? 0,
+    codes: text.match(/RT-test-1-done/g)?.length ?? 0,
     busyParts: doc.querySelectorAll('[aria-busy="true"]').length,
     stopButtons: doc.querySelectorAll(GUESSES.stop.join()).length,
     composerEmpty: composer && composerText(composer.element).trim() === '',

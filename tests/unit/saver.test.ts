@@ -22,6 +22,14 @@ vi.mock('../../src/storage/drive/index.ts', () => {
   return {
     drive: {
       isConnected: async () => storage.connected,
+      place: async () => 'here',
+      list: async () => {
+        call();
+        const all = [...storage.files];
+        return all.filter(([, file]) => file.text === undefined).map(([folder]) => ({
+          folder, files: Object.fromEntries(all.filter(([, file]) => file.folder === folder).map(([id, file]) => [file.name, id])),
+        }));
+      },
       newIds: async (count: number) => {
         call();
         return Array.from({ length: count }, () => crypto.randomUUID());
@@ -82,7 +90,7 @@ test('test_text_is_removed_only_after_the_storage_confirms', async () => {
 
 test('test_interrupted_save_makes_no_second_folder', async () => {
   await saveRoom(finished());
-  storage.failsAt = 4;
+  storage.failsAt = 5;
   await saveAll();
   expect((await storageState()).problem).toBe('network');
   storage.failsAt = Infinity;
@@ -130,7 +138,7 @@ test('test_deleted_room_goes_to_the_trash_of_the_storage', async () => {
   await removeRoom(room.id);
   await saveAll();
   expect(storage.trashed).toEqual([folder]);
-  expect(data).toEqual({ storageProblem: null });
+  expect(data).toEqual({ storageProblem: null, broughtFrom: 'here' });
 });
 
 test('test_nothing_is_sent_or_removed_without_a_storage', async () => {
@@ -141,4 +149,32 @@ test('test_nothing_is_sent_or_removed_without_a_storage', async () => {
   await putAwayTexts();
   expect(storage.calls).toBe(0);
   expect(answers((await loadRoom(room.id))!)).toEqual(answers(room));
+});
+
+test('test_new_installation_lists_the_rooms_of_the_storage', async () => {
+  const room = finished();
+  await saveRoom(room);
+  await saveAll();
+  storage.files.set('odd', { name: 'Holidays' }).set('odd-file', { name: 'room.json', folder: 'odd', text: 'not a room' });
+  data = {};
+  await saveAll();
+  const entry = (await loadRoom(room.id))!;
+  expect(entry).toMatchObject({ question: room.question, status: 'done', textAway: true });
+  expect(answers(await wholeRoom(entry))).toEqual(answers(room));
+  expect(Object.keys(data).filter((key) => key.startsWith('room:'))).toHaveLength(1);
+  const { calls } = storage;
+  await saveAll();
+  expect(storage.calls).toBe(calls);
+});
+
+test('test_archiving_a_room_whose_text_is_away_reaches_the_storage', async () => {
+  const room = finished();
+  await saveRoom(room);
+  await saveAll();
+  await putAwayTexts();
+  await saveRoom({ ...(await loadRoom(room.id))!, archived: true });
+  await saveAll();
+  const record = JSON.parse([...storage.files.values()].find((file) => file.name === 'room.json')!.text!) as Room;
+  expect(record.archived).toBe(true);
+  expect(answers(record)).toEqual(answers(room));
 });

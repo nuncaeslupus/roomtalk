@@ -10,6 +10,8 @@ import { isActive, isAnswered, type Room } from './room.ts';
 import { loadRoom, loadRooms, roomKey } from './store.ts';
 
 const PREFIX = 'saved:';
+/** The place whose rooms are already in the list. */
+const BROUGHT_KEY = 'broughtFrom';
 const PROBLEM_KEY = 'storageProblem';
 export const SAVE_ALARM = 'save';
 
@@ -34,9 +36,10 @@ const keepSaved = (id: string, saved: Saved): Promise<void> => chrome.storage.lo
 async function saveRoomFiles(room: Room): Promise<void> {
   const moment = momentOf(room);
   let saved = await loadSaved(room.id);
-  if (saved?.moment === moment || room.steps.length === 0 || room.textAway) return;
+  if (saved?.moment === moment || room.steps.length === 0 || (room.textAway && !saved)) return;
 
-  const files = roomFiles(room);
+  // A room whose text is away changes only when it is archived.
+  const files = roomFiles(await wholeRoom(room));
   const missing = Object.keys(files).filter((name) => !saved?.files[name]);
   if (!saved || missing.length) {
     // The IDs are kept before they are used: an interrupted save goes on with the same files.
@@ -54,6 +57,41 @@ async function saveRoomFiles(room: Room): Promise<void> {
   // The room may have been deleted meanwhile.
   const { trash } = (await loadSaved(room.id)) ?? saved;
   await keepSaved(room.id, { ...saved, moment, trash });
+}
+
+/** What stays in the browser of a room that is safe in the storage. */
+function entryOf(room: Room): Room {
+  const steps = room.steps.map((step) => ({ ...step, sent: '', answer: step.answer === null ? null : '' }));
+  return { ...room, steps, textAway: true };
+}
+
+/** Puts in the list the rooms that the storage already had, from another computer or an earlier installation. */
+async function bringRooms(): Promise<void> {
+  const place = await drive.place();
+  const all = await chrome.storage.local.get(null);
+  if (all[BROUGHT_KEY] === place) return;
+  const known = new Set(Object.entries(all).filter(([key]) => key.startsWith(PREFIX)).map(([, saved]) => (saved as Saved).folder));
+  for (const { folder, files } of await drive.list()) {
+    if (known.has(folder) || !files[RECORD_FILE]) continue;
+    const text = await drive.read(files[RECORD_FILE]);
+    const room = readRecord(text);
+    if (!room || (await loadRoom(room.id))) continue;
+    // Its tabs are gone: a room that was not finished ends here.
+    const entry = entryOf({ ...room, tabs: {}, runningSince: null, status: isActive(room) ? 'stopped' : room.status });
+    await keepSaved(room.id, { folder, files, moment: momentOf(entry), trash: false });
+    await chrome.storage.local.set({ [roomKey(room.id)]: entry });
+  }
+  await chrome.storage.local.set({ [BROUGHT_KEY]: place });
+}
+
+/** The user can change the files, so one that is not a room is left alone. */
+function readRecord(text: string): Room | null {
+  try {
+    const room = JSON.parse(text) as Room;
+    return room.version === 2 && /^\w+$/.test(room.id) && Array.isArray(room.steps) && typeof room.question === 'string' ? room : null;
+  } catch {
+    return null;
+  }
 }
 
 async function emptyTrash(): Promise<void> {
@@ -94,12 +132,13 @@ async function onePass(): Promise<void> {
     await work().catch((error: unknown) => (problem ??= error instanceof StorageError ? error.reason : 'network'));
   };
   await attempt(emptyTrash);
+  await attempt(bringRooms);
   for (const room of await loadRooms()) {
     // Without access every other room would fail in the same way.
     if (problem === 'sign-in') break;
     await attempt(() => saveRoomFiles(room).catch(async (error: unknown) => {
       // Its folder is not there, or belongs to another account: the next time it gets a new one.
-      if (error instanceof StorageError && error.reason === 'gone') await chrome.storage.local.remove(PREFIX + room.id);
+      if (error instanceof StorageError && error.reason === 'gone' && !room.textAway) await chrome.storage.local.remove(PREFIX + room.id);
       throw error;
     }));
   }
@@ -118,8 +157,7 @@ export async function putAwayTexts(): Promise<void> {
   if (!(await drive.isConnected())) return;
   for (const room of await loadRooms()) {
     if (isActive(room) || room.textAway || (await loadSaved(room.id))?.moment !== momentOf(room)) continue;
-    const steps = room.steps.map((step) => ({ ...step, sent: '', answer: step.answer === null ? null : '' }));
-    await chrome.storage.local.set({ [roomKey(room.id)]: { ...room, steps, textAway: true } satisfies Room });
+    await chrome.storage.local.set({ [roomKey(room.id)]: entryOf(room) });
   }
 }
 

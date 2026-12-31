@@ -12,19 +12,16 @@
     "message": "Check the pages of the chatbots"
   },
   "checkIntro": {
-    "message": "Use it when Roomtalk does not recognise a page of ChatGPT or Gemini. It takes about five minutes and makes a file that helps to fix it."
+    "message": "Use it when Roomtalk does not recognise a page of ChatGPT or Gemini. It sends a test question to each one, looks at how the page changes, and makes a file that helps to fix Roomtalk. It takes about two minutes."
   },
   "checkLogin": {
     "message": "Log in to ChatGPT and Gemini in this browser first."
   },
   "checkSends": {
-    "message": "It opens a new chat in each one and sends two short test questions."
-  },
-  "checkWindows": {
-    "message": "It opens and moves windows by itself. Please leave them as they are until it finishes."
+    "message": "Each chat opens in a tab next to this one, and closes when it finishes."
   },
   "checkTerms": {
-    "message": "The terms of these sites may restrict automatic use, and an account could be limited or blocked. By pressing start you accept that risk for these four messages."
+    "message": "The terms of these sites may restrict automatic use, and an account could be limited or blocked. By pressing start you accept that risk for these two messages."
   },
   "checkStart": {
     "message": "Start the check"
@@ -38,7 +35,7 @@
     }
   },
   "stepTyping": {
-    "message": "$CHATBOT$: writing the first question",
+    "message": "$CHATBOT$: writing the question",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -46,7 +43,7 @@
     }
   },
   "stepByHand": {
-    "message": "$CHATBOT$: I could not send the question. Please send it yourself in that window. If the box is empty, write anything that includes RT-test-1-done.",
+    "message": "$CHATBOT$: I could not send the question. Please send it yourself in the tab that is open now. If the box is empty, write anything that includes RT-test-1-done.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -55,14 +52,6 @@
   },
   "stepAnswering": {
     "message": "$CHATBOT$: waiting for the answer",
-    "placeholders": {
-      "chatbot": {
-        "content": "$1"
-      }
-    }
-  },
-  "stepCovered": {
-    "message": "$CHATBOT$: second question, with its window covered by this one",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -98,7 +87,7 @@
     "message": "New room"
   },
   "roomQuestion": {
-    "message": "Your question"
+    "message": "Write your question here"
   },
   "roomFirst": {
     "message": "Starts"
@@ -230,7 +219,7 @@
     "message": "Use another folder of mine"
   },
   "toolTitle": {
-    "message": "What to do"
+    "message": "What they do with it"
   },
   "toolCompare": {
     "message": "Compare"
@@ -262,7 +251,7 @@
     "message": "Search your rooms"
   },
   "listArchived": {
-    "message": "Show the archived ones"
+    "message": "Show archived rooms too"
   },
   "listEmpty": {
     "message": "There are no rooms here."
@@ -473,5 +462,17 @@
   },
   "seeLess": {
     "message": "See less"
+  },
+  "roomsInDrive": {
+    "message": "Rooms saved in Drive"
+  },
+  "roomArchived": {
+    "message": "Archived"
+  },
+  "questionMissing": {
+    "message": "Write your question first."
+  },
+  "termsMissing": {
+    "message": "Tick the box above first."
   }
 }

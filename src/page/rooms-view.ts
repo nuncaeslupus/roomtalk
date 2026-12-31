@@ -1,6 +1,6 @@
 import { summarize } from '../core/summary.ts';
 import { heldChatbots } from '../core/held.ts';
-import type { Room } from '../core/room.ts';
+import { isActive, type Room } from '../core/room.ts';
 import { loadRooms, loadWarned } from '../core/store.ts';
 import { nameOf } from '../core/export.ts';
 import { titleOf } from '../core/title.ts';
@@ -9,7 +9,7 @@ import type { ChatbotId } from '../shared/chatbots.ts';
 import type { RoomOrder } from '../shared/messages.ts';
 import { byId, element, offerFile, redraw } from './dom.ts';
 import { setUpForm } from './form-view.ts';
-import { drawRoom, foldQuestion, setUpRoom } from './room-view.ts';
+import { askDelete, drawRoom, foldQuestion, setUpRoom } from './room-view.ts';
 import { shortStatus, toolName } from './status.ts';
 
 const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -45,12 +45,27 @@ const open = (id: string): void => void (location.hash = `room-${id}`);
 const close = (): void => void (location.hash = '');
 
 function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
+  const archived = room.archived ? [t('roomArchived')] : [];
   const state = room.status === 'waiting' || room.status === 'stopped' ? [shortStatus(room, held)] : [];
-  const link = element('a', room.status, element('span', '', titleOf(room.question)), element('small', '', [toolName(room), ...state].join(' · ')));
+  const link = element('a', room.status, element('span', '', titleOf(room.question)), element('small', '', [...archived, toolName(room), ...state].join(' · ')));
   link.href = `#room-${room.id}`;
   link.title = titleOf(room.question);
   if (room.id === openId()) link.setAttribute('aria-current', 'page');
-  return link;
+  const more = element('button', 'row-more', element('span', 'dots'));
+  more.title = t('roomMore');
+  more.setAttribute('aria-label', `${t('roomMore')}: ${titleOf(room.question)}`);
+  const menu = byId('row-menu');
+  more.popoverTargetElement = menu;
+  // This runs before the menu opens.
+  more.addEventListener('click', () => {
+    menu.dataset.room = room.id;
+    byId('row-archive').hidden = isActive(room) || room.archived;
+    byId('row-restore').hidden = !room.archived;
+    const { left, top, bottom } = more.getBoundingClientRect();
+    const isLow = bottom > innerHeight - 150;
+    Object.assign(menu.style, { left: `${left}px`, top: isLow ? 'auto' : `${bottom + 4}px`, bottom: isLow ? `${innerHeight - top + 4}px` : 'auto' });
+  });
+  return element('div', room.archived ? 'row archived' : 'row', link, more);
 }
 
 function drawWarnings(warned: Awaited<ReturnType<typeof loadWarned>>): void {
@@ -77,8 +92,8 @@ async function refresh(): Promise<void> {
   drawWarnings(warned);
   const search = byId<HTMLInputElement>('search').value;
   const archived = byId<HTMLInputElement>('show-archived').checked;
-  const groups = groupRooms(rooms.filter((room) => room.archived === archived && matches(room, search)), new Date());
-  const content = groups.map((group) => [group.name, group.rooms.map((room) => [room.id, room.status, shortStatus(room, held)])]);
+  const groups = groupRooms(rooms.filter((room) => (archived || !room.archived) && matches(room, search)), new Date());
+  const content = groups.map((group) => [group.name, group.rooms.map((room) => [room.id, room.status, room.archived, shortStatus(room, held)])]);
   redraw(byId('room-list'), [openId(), content], () =>
     groups.map((group) => element('section', '', element('h2', '', group.name), ...group.rooms.map((room) => drawRow(room, held)))),
   );
@@ -89,14 +104,29 @@ async function refresh(): Promise<void> {
   if (current) await drawRoom(current, held);
 }
 
+function setUpRowMenu(): void {
+  const menu = byId('row-menu');
+  const act = (id: string, work: (room: string) => void): void =>
+    byId(id).addEventListener('click', () => {
+      menu.hidePopover();
+      work(menu.dataset.room!);
+    });
+  for (const order of ['archive', 'restore'] as const) {
+    act(`row-${order}`, (id) => void chrome.runtime.sendMessage({ order, id } satisfies RoomOrder));
+  }
+  act('row-delete', askDelete);
+}
+
 export function setUpRooms(): void {
   const askAgain = (): void => {
     if (!location.hash) document.querySelector<HTMLElement>('#new-room textarea')!.focus();
   };
   setUpForm(open);
   setUpRoom(openId, close);
+  setUpRowMenu();
   addEventListener('hashchange', () => {
     foldQuestion(true);
+    document.querySelector('main')!.scrollTo({ top: 0, behavior: 'instant' });
     void refresh().then(askAgain);
   });
   byId('new').addEventListener('click', askAgain);

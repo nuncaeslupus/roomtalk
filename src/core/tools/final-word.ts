@@ -1,5 +1,6 @@
 import { CHATBOTS, type ChatbotId } from '../../shared/chatbots.ts';
 import type { Room, Step } from '../room.ts';
+import { withoutPictures } from './pictures.ts';
 import type { NextMessage } from './types.ts';
 
 export const EVALUATOR = 'evaluator';
@@ -26,7 +27,7 @@ export function finalWord(room: Room, steps: Step[], write: (question: string, a
     {
       chat: EVALUATOR,
       chatbot: room.evaluator,
-      text: write(room.question, answers.map((step) => withoutNames(step.answer!, room.question))),
+      text: write(room.question, answers.map((step) => withoutNames(withoutPictures(step.answer!), room.question))),
       round: Math.max(...steps.map((step) => step.round)) + 1,
       authors: answers.map((step): ChatbotId => step.chatbot),
     },

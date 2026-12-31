@@ -24,5 +24,6 @@ chrome.alarms.onAlarm.addListener(({ name }) => void (name === SAVE_ALARM ? save
 chrome.storage.onChanged.addListener((changes) => {
   if (Object.keys(changes).some((key) => key.startsWith('room:') || key.startsWith('drive'))) void saveAll();
 });
-chrome.runtime.onStartup.addListener(() => void wakeUp());
-chrome.runtime.onInstalled.addListener(() => void wakeUp());
+const begin = (): void => void wakeUp().then(saveAll);
+chrome.runtime.onStartup.addListener(begin);
+chrome.runtime.onInstalled.addListener(begin);

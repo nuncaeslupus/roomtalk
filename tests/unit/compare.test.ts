@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { orderedSteps, roomToMarkdown } from '../../src/core/export.ts';
 import { play, roomOf } from './rooms.ts';
 
 const ANSWERS = ['', 'As ChatGPT, I say pear.', 'Gemini here: apple.', 'B is best.'];
@@ -25,4 +26,18 @@ test('test_compare_question_about_a_chatbot_keeps_its_name', () => {
 test('test_compare_without_evaluator_ends_after_the_answers', () => {
   const room = play(roomOf({ tool: 'compare', rounds: 1 }), () => 'Pear');
   expect(room.steps.map((step) => step.sent)).toEqual(['Secret question', 'Secret question']);
+});
+
+test('test_answers_are_read_in_the_order_of_their_letters', () => {
+  for (let index = 0; index < 20; index++) {
+    const room = run();
+    expect(orderedSteps(room).map((step) => step.chatbot)).toEqual([...room.steps[2]!.authors!, 'gemini']);
+    expect(roomToMarkdown(room).match(/^## \w/gm)).toEqual(['## A', '## B', '## 3']);
+  }
+});
+
+test('test_pictures_go_to_other_chatbots_as_their_names', () => {
+  const room = play(roomOf({ tool: 'compare', evaluator: 'gemini', rounds: 1 }), (turn) => `Pear ${turn}.\n\n![A pear](https://images.openai.com/x)`);
+  expect(room.steps[2]!.sent).toContain('[A pear]');
+  expect(room.steps[2]!.sent).not.toContain('https:');
 });

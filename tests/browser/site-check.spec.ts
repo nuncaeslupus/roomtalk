@@ -38,11 +38,13 @@ test('test_site_check_records_both_sites_without_private_text', async () => {
 
   expect(report.sites.map((site: { id: string; error: unknown }) => [site.id, site.error])).toEqual([['chatgpt', null], ['gemini', null]]);
   for (const site of report.sites) {
-    expect(Object.keys(site.pages)).toEqual(['before', 'typed', 'writing', 'finished1', 'finished2']);
+    expect(Object.keys(site.pages)).toEqual(['before', 'typed', 'writing', 'finished']);
     expect(site.pages.writing).toContain('aria-busy="true"');
-    expect(site.pages.finished2).toContain('RT-test-2-done');
+    expect(site.pages.finished).toContain('RT-test-1-done');
     expect(site.sendButton).toBe('[data-testid="send-button"]');
   }
+  // Its tabs stay behind and close at the end.
+  expect(context.pages().filter((item) => item.url().startsWith('https:'))).toHaveLength(0);
   expect(text.toLowerCase()).not.toContain('secret');
   await context.close();
 });

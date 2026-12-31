@@ -24,3 +24,10 @@ test('test_answer_cannot_bring_code_or_load_anything', () => {
   const links = [...box.querySelectorAll('a')];
   expect(links.every((link) => /^https:/.test(link.href) && link.rel === 'noopener noreferrer')).toBe(true);
 });
+
+test('test_pictures_show_only_from_the_site_of_a_chatbot', () => {
+  const box = drawMarkdown('![a](https://images.openai.com/a?purpose=inline)\n\n![b](https://images.openai.com/b)\n\nText\n\n![c](https://bad.example/c.png) ![d](/d.png)');
+  expect([...box.querySelectorAll('.pictures')].map((group) => group.querySelectorAll('a > img').length)).toEqual([2]);
+  expect([...box.querySelectorAll('img')].every((image) => image.referrerPolicy === 'no-referrer' || image.getAttribute('referrerpolicy') === 'no-referrer')).toBe(true);
+  expect(box.querySelector<HTMLAnchorElement>('a[href="https://bad.example/c.png"]')!.textContent).toBe('c');
+});

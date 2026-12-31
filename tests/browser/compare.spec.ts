@@ -12,7 +12,7 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   // Its answers are in the room, so its tabs are closed.
   await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
   await expect(home.locator('#room-list .done')).toHaveCount(1);
-  await expect(home.locator('#current article a').first()).toHaveAttribute('href', /^https:\/\/chatgpt\.com\/c\/\w+$/);
+  await expect(home.locator('#current article a').first()).toHaveAttribute('href', /^https:\/\/(chatgpt|gemini\.google)\.com\/(c|app)\/\w+$/);
 
   await expect(home.locator('#steps article')).toHaveCount(3);
   const boxes = await Promise.all([0, 1, 2].map((index) => home.locator('#steps article').nth(index).boundingBox()));
@@ -21,7 +21,10 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   expect(boxes[2]!.y).toBeLessThan(boxes[1]!.y);
   await expect(home.locator('#steps article').nth(2)).toContainText(/A = (ChatGPT, B = Gemini|Gemini, B = ChatGPT)/);
   const letters = await home.locator('#steps article:not(.yellow) h2 .hint').allTextContents();
-  expect(letters.toSorted()).toEqual(['Answer A', 'Answer B']);
+  expect(letters).toEqual(['Answer A', 'Answer B']);
+  expect(boxes[0]!.x).toBeLessThan(boxes[1]!.x);
+  // Together they are as wide as the judge.
+  expect(boxes[1]!.x + boxes[1]!.width).toBeCloseTo(boxes[2]!.x + boxes[2]!.width, 0);
 
   const download = home.waitForEvent('download');
   await home.locator('#file-text').click();
@@ -47,10 +50,25 @@ test('test_list_searches_archives_and_deletes', async () => {
   await expect(home.locator('#restore')).toBeVisible();
   await home.locator('#new').click();
   await expect(rows).toHaveCount(0);
-  await home.locator('#show-archived').check();
+  await home.locator('#search').fill('');
   await expect(rows).toHaveCount(1);
+  // With the archived ones, all of them.
+  await home.locator('#show-archived').check();
+  await expect(rows).toHaveCount(2);
+  const archived = home.locator('.row.archived');
+  await expect(archived).toHaveCount(1);
+  await archived.hover();
+  await archived.locator('.row-more').click();
+  await expect(home.locator('#row-archive')).toBeHidden();
+  await home.locator('#row-restore').click();
+  await expect(archived).toHaveCount(0);
+  await rows.first().hover();
+  await home.locator('.row-more').first().click();
+  await home.locator('#row-delete').click();
+  await home.locator('#delete-dialog button.quiet').click();
+  expect(await readRooms(home)).toHaveLength(2);
 
-  await rows.click();
+  await rows.first().click();
   await home.locator('#more summary').click();
   await home.locator('#delete').click();
   await home.locator('#delete-dialog button.quiet').click();
@@ -67,7 +85,13 @@ test('test_new_room_needs_two_chatbots_and_the_judge_is_optional', async () => {
   const { context, home } = await launch('dist-pretend', chatPage(GOOD));
   const question = home.locator('[name=question]');
   await expect(question).toBeFocused();
+  await home.locator('.end button').click();
+  await expect(home.locator('#question-problem')).toHaveText('Write your question first.');
   await question.fill('Which fruit is best?');
+  await expect(home.locator('#question-problem')).toBeHidden();
+  await question.press('Enter');
+  await expect(home.locator('#form-problem')).toHaveText('Tick the box above first.');
+  expect(await readRooms(home)).toHaveLength(0);
   await home.locator('[name=terms]').check();
   await home.locator('[name=chatbot][value=gemini]').uncheck();
   await question.press('Enter');
@@ -117,5 +141,6 @@ test('test_discussion_of_a_long_prompt_has_a_short_title_and_ends_with_a_conclus
   expect(await height()).toBe(folded);
   await expect(home.locator('#steps article')).toHaveCount(3);
   await expect(home.locator('#steps .yellow h2')).toContainText('Conclusion by Gemini');
+  await expect(home.locator('#steps .yellow')).toBeInViewport();
   await context.close();
 });

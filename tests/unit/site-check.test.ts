@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { expect, test } from 'vitest';
 import { maskAddress, maskElement } from '../../src/site-check/mask.ts';
-import { KNOWN_WORDS, testQuestion } from '../../src/site-check/question.ts';
+import { KNOWN_WORDS, TEST_QUESTION } from '../../src/site-check/question.ts';
 
 const PRIVATE = ['Maria', 'Lopez', 'maria.lopez', 'divorce', 'Budget', '6812ab34', '99887766', 'token'];
 
@@ -43,5 +43,5 @@ test('test_address_keeps_only_the_kind_of_page', () => {
 });
 
 test('test_question_is_one_line_and_asks_for_its_own_code', () => {
-  expect(testQuestion(2)).toMatch(/^[^\n]+RT-test-2-done$/);
+  expect(TEST_QUESTION).toMatch(/^[^\n]+RT-test-1-done$/);
 });

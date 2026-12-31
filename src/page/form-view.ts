@@ -57,6 +57,14 @@ export function setUpForm(opened: (id: string) => void): void {
     byId('terms').hidden = terms.checked;
   });
 
+  /** Says what is missing, next to where it is missing. */
+  const mark = (input: HTMLElement, problem: string, text: string): void => {
+    input.toggleAttribute('aria-invalid', Boolean(text));
+    byId(problem).textContent = text;
+  };
+  question.addEventListener('input', () => mark(question, 'question-problem', ''));
+  terms.addEventListener('change', () => mark(terms, 'form-problem', ''));
+
   question.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
     event.preventDefault();
@@ -65,7 +73,16 @@ export function setUpForm(opened: (id: string) => void): void {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!question.value.trim() || new FormData(form).getAll('chatbot').length < 2) return;
+    if (new FormData(form).getAll('chatbot').length < 2) return;
+    if (!question.value.trim()) {
+      mark(question, 'question-problem', t('questionMissing'));
+      return question.focus();
+    }
+    if (!terms.checked) {
+      // Leaving the question is a change of the form, which empties the message: focus first.
+      terms.focus();
+      return mark(terms, 'form-problem', t('termsMissing'));
+    }
     void readRequest(form).then(async (request) => {
       question.value = '';
       byId('terms').hidden = true;

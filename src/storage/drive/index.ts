@@ -1,5 +1,5 @@
 /** Google Drive, through its web interface. */
-import { StorageError, type StoragePlugin, type StoredFile } from '../types.ts';
+import { StorageError, type StoragePlugin, type StoredFile, type StoredRoom } from '../types.ts';
 import { access, chooseFolder, forgetAccess } from './sign-in.ts';
 
 const FILES = 'https://www.googleapis.com/drive/v3/files';
@@ -118,6 +118,38 @@ export async function useChosenFolder(): Promise<void> {
   await useFolder(folder, true);
 }
 
+interface Found {
+  id: string;
+  name: string;
+  parents?: string[];
+}
+
+async function find(query: string): Promise<Found[]> {
+  const found: Found[] = [];
+  let next: string | undefined;
+  do {
+    const search = new URLSearchParams({ q: query, pageSize: '1000', fields: 'nextPageToken,files(id,name,parents)', ...(next && { pageToken: next }) });
+    const page = (await (await call(`${FILES}?${search}`)).json()) as { files: Found[]; nextPageToken?: string };
+    found.push(...page.files);
+    next = page.nextPageToken;
+  } while (next);
+  return found;
+}
+
+/** Google shows us only what Roomtalk made. */
+async function list(): Promise<StoredRoom[]> {
+  const settings = await driveSettings();
+  if (!settings) return [];
+  const folders = await find(`'${settings.folder}' in parents and mimeType = '${FOLDER_TYPE}' and trashed = false`);
+  if (!folders.length) return [];
+  const rooms = new Map(folders.map(({ id }): [string, StoredRoom] => [id, { folder: id, files: {} }]));
+  for (const { id, name, parents } of await find(`mimeType != '${FOLDER_TYPE}' and trashed = false`)) {
+    const room = rooms.get(parents?.[0] ?? '');
+    if (room) room.files[name] = id;
+  }
+  return [...rooms.values()];
+}
+
 export const drive: StoragePlugin = {
   id: 'drive',
   async connect() {
@@ -130,8 +162,10 @@ export const drive: StoragePlugin = {
     await chrome.storage.local.remove(SETTINGS_KEY);
   },
   isConnected: async () => (await driveSettings()) !== null,
+  place: async () => (await driveSettings())?.folder ?? null,
   newIds,
   save,
+  list,
   read: async (id) => (await call(`${FILES}/${id}?alt=media`)).text(),
   trash: async (id) => {
     await call(`${FILES}/${id}?fields=id`, { method: 'PATCH', ...asJson({ trashed: true }) });

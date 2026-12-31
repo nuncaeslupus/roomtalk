@@ -12,19 +12,16 @@
     "message": "Comprobar las páginas de los chatbots"
   },
   "checkIntro": {
-    "message": "Úsalo cuando Roomtalk no reconozca una página de ChatGPT o Gemini. Tarda unos cinco minutos y crea un archivo que ayuda a arreglarlo."
+    "message": "Úsalo cuando Roomtalk no reconozca una página de ChatGPT o Gemini. Envía una pregunta de prueba a cada uno, mira cómo cambia la página y crea un archivo que ayuda a arreglar Roomtalk. Tarda unos dos minutos."
   },
   "checkLogin": {
     "message": "Antes, inicia sesión en ChatGPT y Gemini en este navegador."
   },
   "checkSends": {
-    "message": "Abre un chat nuevo en cada uno y envía dos preguntas cortas de prueba."
-  },
-  "checkWindows": {
-    "message": "Abre y mueve ventanas por sí sola. Déjalas como están hasta que termine."
+    "message": "Cada chat se abre en una pestaña al lado de esta y se cierra al terminar."
   },
   "checkTerms": {
-    "message": "Las condiciones de estos sitios pueden restringir el uso automático, y una cuenta podría quedar limitada o bloqueada. Al pulsar el botón aceptas ese riesgo para estos cuatro mensajes."
+    "message": "Las condiciones de estos sitios pueden restringir el uso automático, y una cuenta podría quedar limitada o bloqueada. Al pulsar el botón aceptas ese riesgo para estos dos mensajes."
   },
   "checkStart": {
     "message": "Empezar la comprobación"
@@ -38,7 +35,7 @@
     }
   },
   "stepTyping": {
-    "message": "$CHATBOT$: escribiendo la primera pregunta",
+    "message": "$CHATBOT$: escribiendo la pregunta",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -46,7 +43,7 @@
     }
   },
   "stepByHand": {
-    "message": "$CHATBOT$: no he podido enviar la pregunta. Envíala tú en esa ventana. Si el cuadro está vacío, escribe algo que incluya RT-test-1-done.",
+    "message": "$CHATBOT$: no he podido enviar la pregunta. Envíala tú en la pestaña que se ha abierto. Si el cuadro está vacío, escribe algo que incluya RT-test-1-done.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -55,14 +52,6 @@
   },
   "stepAnswering": {
     "message": "$CHATBOT$: esperando la respuesta",
-    "placeholders": {
-      "chatbot": {
-        "content": "$1"
-      }
-    }
-  },
-  "stepCovered": {
-    "message": "$CHATBOT$: segunda pregunta, con su ventana tapada por esta",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -98,7 +87,7 @@
     "message": "Nueva sala"
   },
   "roomQuestion": {
-    "message": "Tu pregunta"
+    "message": "Escribe aquí tu pregunta"
   },
   "roomFirst": {
     "message": "Empieza"
@@ -230,7 +219,7 @@
     "message": "Usar otra carpeta mía"
   },
   "toolTitle": {
-    "message": "Qué hacer"
+    "message": "Qué hacen con ella"
   },
   "toolCompare": {
     "message": "Comparar"
@@ -262,7 +251,7 @@
     "message": "Buscar en tus salas"
   },
   "listArchived": {
-    "message": "Ver las archivadas"
+    "message": "Ver también las archivadas"
   },
   "listEmpty": {
     "message": "No hay salas aquí."
@@ -473,5 +462,17 @@
   },
   "seeLess": {
     "message": "Ver menos"
+  },
+  "roomsInDrive": {
+    "message": "Salas guardadas en Drive"
+  },
+  "roomArchived": {
+    "message": "Archivada"
+  },
+  "questionMissing": {
+    "message": "Escribe antes tu pregunta."
+  },
+  "termsMissing": {
+    "message": "Marca antes la casilla de arriba."
   }
 }

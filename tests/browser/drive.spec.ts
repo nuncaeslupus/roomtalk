@@ -13,6 +13,7 @@ async function connect(context: BrowserContext, answers: 'yes' | 'no'): Promise<
         if (url.pathname.endsWith('/generateIds')) {
           return Response.json({ ids: Array.from({ length: Number(url.searchParams.get('count')) }, () => crypto.randomUUID()) });
         }
+        if (!init.body) return Response.json({ files: [] });
         const parts = String(init.body).split('\r\n');
         if (url.pathname.startsWith('/upload/')) files[(JSON.parse(parts[3]!) as { id: string }).id] = parts[7]!;
         return Response.json({});
