@@ -1,59 +1,114 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { BRIEF, DIRECT, INTAKE, PLAN, reviewOf } from '../unit/research-room.ts';
 import { chatPage, launch, readRoom, sentMessages, start, waitForStatus } from './extension.ts';
 
-const PLAN = '## RT-TITLE\nThe best fruit\n## RT-PROJECT\n- Domain: fruit\n## RT-QUEUE\n| ID | Topic | Question |\n| --- | --- | --- |\n| new | Apples | Good? |\n| new | Pears | Good? |';
-const BRIEF = '## RT-BRIEF\nStudy this fruit.\n## RT-RESEARCH\nOwn words.';
-const REVIEW = '## RT-FINDING\nGood fruit.\n## RT-RULES\n- **VALIDATED SHOULD.** Eat it.\n## RT-NOTES\nNice notes.\n## RT-REFERENCES\n- A study\n## RT-QUEUE\nNone\n## RT-SUMMARY\nDone.';
+/** A text inside the script of the page. */
+const asCode = (text: string): string => JSON.stringify(text).replaceAll('<', '\\u003c');
 
 /** Every message of a research says what it is for. */
 const research = (before = ''): string => `${before}
-  const text = question.includes('This first message only sets it up') ? ${JSON.stringify(PLAN)}
-    : question.includes('## RT-HYPOTHESES') ? ${JSON.stringify(BRIEF)}
-    : question.includes('## RT-FINDING') ? ${JSON.stringify(REVIEW)}
-    : question.includes('## RT-SYNTHESIS') ? '## RT-SYNTHESIS\\nEat fruit.' : 'An opinion.';
+  const text = question.includes('(This is the user') ? 'Figs are sweeter.'
+    : question.includes('## RT-QUESTIONS') ? ${asCode(INTAKE)}
+    : question.includes('## RT-PROJECT') ? ${asCode(PLAN)}
+    : question.includes('## RT-PREFLIGHT') ? ${asCode(BRIEF)}
+    : question.includes('## RT-OPINIONS') ? ${asCode(reviewOf(1).replaceAll('Gemini-1', 'ChatGPT-1, Gemini-1'))}
+    : question.includes('## RT-REPLY') ? ${asCode(DIRECT)}
+    : question.includes('## RT-SYNTHESIS') ? '## RT-SYNTHESIS\\nEat fruit (Q-001).' : 'An opinion.';
   return text + '\\nRT-' + room + '-' + turn + '-done';`;
 
-test('test_research_runs_from_start_to_document_without_clicks', async () => {
+test('test_research_asks_stops_talks_and_goes_on', async () => {
+  test.setTimeout(150_000);
   const { context, home, chats } = await launch('dist-pretend', chatPage(research()));
   await home.locator('[name=tool][value=research]').check({ force: true });
   await expect(home.locator('[name=judging]')).toBeHidden();
   await home.locator('[name=lead]').selectOption('gemini');
+  await expect(home.locator('#lead-hint')).toBeVisible();
   await home.locator('[name=topics]').selectOption('1');
+  await expect(home.locator('[name=asks-first]')).toBeChecked();
   await home.locator('[name=question]').fill('Which fruit is best?');
   await home.locator('[name=terms]').check();
   await home.locator('.end button').click();
+
+  // The lead asks before it starts.
+  await waitForStatus(home, 'paused');
+  await expect(home.locator('#talk-log')).toContainText('Fresh or dried?');
+  await expect(home.locator('#pause')).toBeHidden();
+  await home.locator('#talk-text').fill('Fresh.');
+  await home.locator('#stops-each').check();
+  await home.locator('#talk-go').click();
+
+  // It stops after the plan, because the switch changed.
+  await expect(home.locator('#contents')).toContainText('Q-001: Apples', { timeout: 30_000 });
+  await waitForStatus(home, 'paused');
+  await expect(home.locator('.report')).toContainText('Are apples good?');
+  await home.locator('#talk-go').click();
+  await expect(home.locator('#contents')).toContainText('Version 1.1', { timeout: 60_000 });
+  await waitForStatus(home, 'paused');
+  await expect(home.locator('#talk-log')).toContainText('Fruit 1 is fine.');
+
+  // Each topic can be read, and the report too.
+  await home.locator('#contents button', { hasText: 'Q-001' }).click();
+  await expect(home.locator('#steps .answer.folded')).toHaveCount(3);
+  await home.locator('#contents button', { hasText: 'Report' }).click();
+  await home.locator('.report a[href="#q-001"]').click();
+  await expect(home.locator('.report-tabs [aria-current]')).toHaveText('Session Notes');
+  await expect(home.locator('.report')).toContainText('Long answer 1');
+
+  // The user writes in the chat of the lead, and then here.
+  const lead = context.pages().find((page) => page.url().includes('gemini'))!;
+  await lead.locator('textarea').fill('Remember dates');
+  await lead.locator('button').click();
+  await expect(lead.locator('[data-role=assistant]').last()).toHaveText('Direct reply.');
+  await home.locator('#talk-text').fill('And figs?');
+  await home.locator('#talk-text').press('Enter');
+  await expect(home.locator('#talk-log')).toContainText('Figs are sweeter.', { timeout: 30_000 });
+  await expect(home.locator('#talk-log')).toContainText('Remember dates');
+  await waitForStatus(home, 'paused');
+  await home.locator('#stops-each').uncheck();
+  await home.locator('#more-count').selectOption('0');
+  await home.locator('#talk-go').click();
   const room = await waitForStatus(home, 'done');
-  expect(room.steps.map((step) => `${step.chatbot} ${step.chat}`)).toEqual([
-    'gemini plan', 'gemini Q-001-lead', 'chatgpt Q-001-chatgpt', 'gemini Q-001-lead', 'gemini end-1',
+  expect(room.steps.map((step) => `${step.chatbot} ${step.chat} ${step.part}`)).toEqual([
+    'gemini plan intake', 'gemini plan plan', 'gemini Q-001-lead brief', 'chatgpt Q-001-chatgpt opinion', 'gemini Q-001-lead review',
+    'gemini Q-001-lead chat', 'gemini Q-001-lead direct', 'gemini end-7 synthesis',
   ]);
-  // The two messages of the lead about a topic are in one chat, and all the others have their own.
   expect(chats.size).toBe(4);
-  expect(room.steps[1]!.chatId).toBe(room.steps[3]!.chatId);
   await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
-
   await expect(home.locator('#room-question')).toHaveText('The best fruit');
-  await expect(home.locator('#room-list a')).toContainText('The best fruit');
-  await expect(home.locator('.document')).toContainText('Eat fruit.');
-  await expect(home.locator('.topic')).toHaveCount(3);
-  await expect(home.locator('.topic .answer.folded')).toHaveCount(5);
-  await home.locator('#more summary').click();
-  const download = home.waitForEvent('download');
-  await home.locator('#file-page').click();
-  const page = readFileSync(await (await download).path(), 'utf8');
-  expect(page).toContain('Good fruit.');
 
-  // The topic that was left can be researched later.
-  await home.locator('#go-on').click();
+  await expect(home.locator('#file-text')).toBeVisible();
+  const download = home.waitForEvent('download');
+  await home.locator('#file-text').click();
+  const report = await (await download).path();
+  expect((await download).suggestedFilename()).toBe('the-best-fruit_v1.3.html');
+  expect(readFileSync(report, 'utf8')).toContain('Remember dates');
+  await context.close();
+});
+
+test('test_research_finished_answers_questions_and_takes_more_topics', async () => {
+  test.setTimeout(120_000);
+  const { context, home } = await launch('dist-pretend', chatPage(research()));
+  await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt'] });
+  await waitForStatus(home, 'done');
+  await home.locator('#room-list a').click();
+  // A question after the end leaves it finished, and what is left can be researched.
+  await home.locator('#talk-text').fill('And now?');
+  await home.locator('#talk-send').click();
+  await waitForStatus(home, 'running');
+  await waitForStatus(home, 'done');
+  await expect(home.locator('#talk-log')).toContainText('Figs are sweeter.');
+  await home.locator('#more-count').selectOption('1');
+  await home.locator('#talk-go').click();
   await waitForStatus(home, 'running');
   const more = await waitForStatus(home, 'done');
-  expect(more.steps.slice(5).map((step) => step.chat)).toEqual(['Q-002-lead', 'Q-002-chatgpt', 'Q-002-lead', 'end-2']);
-  await expect(home.locator('#go-on')).toBeHidden();
+  expect(more.says![0]!.unread).toBe(false);
+  expect(more.steps.slice(5).map((step) => step.part)).toEqual(['chat', 'direct', 'brief', 'opinion', 'review', 'synthesis']);
   await context.close();
 });
 
 test('test_research_waits_for_a_limit_and_goes_on_by_itself', async () => {
-  const limit = "if (question.includes('## RT-FINDING') && !localStorage.limited) { localStorage.limited = 1; return null; }";
+  const limit = "if (question.includes('## RT-OPINIONS') && !localStorage.limited) { localStorage.limited = 1; return null; }";
   const { context, home, chats } = await launch('dist-pretend', chatPage(research(limit)));
   test.setTimeout(150_000);
   await start(home, { tool: 'research', rounds: 1 });
@@ -62,16 +117,21 @@ test('test_research_waits_for_a_limit_and_goes_on_by_itself', async () => {
   expect(paused.resumeAt! - Date.now()).toBeGreaterThan(2.9 * 3_600_000);
   await home.locator('#room-list a').click();
   await expect(home.locator('#pause-text')).toContainText('goes on by itself');
+  // What the user says now waits for its turn.
+  await home.locator('#talk-text').fill('And figs?');
+  await home.locator('#talk-send').click();
+  await expect(home.locator('#talk-log')).toContainText('And figs?');
   // Three hours later.
   await home.evaluate(async (id) => {
     const room = (await chrome.storage.local.get(`room:${id}`))[`room:${id}`] as object;
     await chrome.storage.local.set({ [`room:${id}`]: { ...room, resumeAt: 1 } });
     await chrome.alarms.create('resume', { when: Date.now() });
   }, paused.id);
-  const room = await waitForStatus(home, 'done');
-  expect(room.steps).toHaveLength(5);
+  await expect(home.locator('#talk-log')).toContainText('Figs are sweeter.', { timeout: 60_000 });
+  const room = await waitForStatus(home, 'paused');
+  expect(room.steps.map((step) => step.part)).toEqual(['plan', 'brief', 'opinion', 'review', 'chat']);
   // The review was not sent twice: the chatbot was only asked for its answer.
-  expect(sentMessages(chats).filter((text) => text.includes('## RT-FINDING'))).toHaveLength(1);
+  expect(sentMessages(chats).filter((text) => text.includes('## RT-OPINIONS'))).toHaveLength(1);
   expect(sentMessages(chats).filter((text) => text.includes('Please answer my last message'))).toHaveLength(1);
   await context.close();
 });
@@ -88,7 +148,7 @@ test('test_research_stopped_goes_on_and_lets_a_short_room_go_first', async () =>
   await home.locator('#room-list a', { hasText: 'fruit' }).click();
   await home.locator('#stop').click();
   const stopped = await waitForStatus(home, 'stopped', { id });
-  await home.locator('#go-on').click();
+  await home.locator('#talk-go').click();
   const room = await waitForStatus(home, 'done', { id });
   expect(room.steps.filter((step) => step.answer)).toHaveLength(5);
   const kept = stopped.steps.filter((step) => step.answer !== null);

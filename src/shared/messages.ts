@@ -20,12 +20,17 @@ export type ChatOrder =
       minutes: number;
       acceptAsIs: boolean;
     }
+  /** Asks for what the user and the chatbot wrote there after the answer to this message. The reply is `ReadReply`. */
+  | { chat: 'read'; room: string; turn: number }
   | { chat: 'stop' };
+
+/** Null while the chat has not loaded. */
+export type ReadReply = string[] | null;
 
 export type Settled =
   | { outcome: 'answered'; code: CodeStatus | null; text: string; copies: number }
   | {
-      outcome: Extract<PauseReason, 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout' | 'no-code' | 'no-answer' | 'unsure'>;
+      outcome: Extract<PauseReason, 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout' | 'no-code' | 'no-answer' | 'unsure' | 'too-long'>;
       /** For `limit`: when it ends, if the site says so. */
       ends?: number | null;
       /** The page with its text masked. */
@@ -48,4 +53,9 @@ export type RoomOrder =
   | { order: 'start'; request: RoomRequest }
   /** The user read the warning of a site and wants to use it again. */
   | { order: 'allow'; chatbot: ChatbotId }
+  /** The user talks with the lead of a research, or lets it go on, with `more` topics at most. */
+  | { order: 'say'; id: string; text: string; kind: 'chat' }
+  | { order: 'say'; id: string; text: string; kind: 'go'; more: number }
+  /** If a research stops after each topic. It can change at any time. */
+  | { order: 'stops-each'; id: string; on: boolean }
   | { order: 'stop' | 'continue' | 'archive' | 'restore' | 'delete'; id: string };

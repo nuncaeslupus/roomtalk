@@ -3,6 +3,7 @@ import type { Room } from '../../src/core/room.ts';
 import { isSafe, putAwayTexts, saveAll, storageState, trashSaved, wholeRoom } from '../../src/core/saver.ts';
 import { loadRoom, removeRoom, saveRoom } from '../../src/core/store.ts';
 import { StorageError, type StoredFile } from '../../src/storage/types.ts';
+import { playResearch, researchRoom } from './research-room.ts';
 import { play, roomOf } from './rooms.ts';
 
 const storage = vi.hoisted(() => ({
@@ -180,8 +181,8 @@ test('test_archiving_a_room_whose_text_is_away_reaches_the_storage', async () =>
 });
 
 test('test_research_sends_only_the_files_that_changed_and_comes_back_whole', async () => {
-  const room = play(roomOf({ tool: 'research', rounds: 1 }), (turn) => `Plain answer number ${turn} about fruit.`);
-  const before = { ...room, status: 'running' as const, steps: room.steps.slice(0, 4) };
+  const room = playResearch(researchRoom({ rounds: 1 })).room;
+  const before = { ...room, status: 'running' as const, steps: room.steps.slice(0, 5) };
   await saveRoom(before);
   await saveAll();
   const calls = storage.calls;

@@ -124,7 +124,7 @@ export function setUpRooms(): void {
     if (!location.hash) document.querySelector<HTMLElement>('#new-room textarea')!.focus();
   };
   setUpForm(open);
-  setUpRoom(openId, close);
+  setUpRoom(openId, close, refresh);
   setUpRowMenu();
   setUpSide();
   addEventListener('hashchange', () => {

@@ -1,7 +1,9 @@
 /** The files of a room, as they are kept in a storage. */
 import { authorsOf, heading, nameOf, roomToMarkdown } from './export.ts';
-import { toWebPage } from './research/web-page.ts';
-import { readResearch, startedTopics } from './research/research.ts';
+import { knownOf } from './research/checks.ts';
+import { reportOf } from './research/report.ts';
+import { startedTopics } from './research/research.ts';
+import { sourceOf } from './research/source.ts';
 import { readable } from './research/sections.ts';
 import type { Room } from './room.ts';
 import { roomTitle } from './title.ts';
@@ -13,11 +15,12 @@ const safe = (text: string): string => text.replace(/[\\/:*?"<>|\p{Cc}]+/gu, ' '
 
 export const folderName = (room: Room): string => `${room.createdAt.slice(0, 10)} ${safe(roomTitle(room))} (${room.id})`;
 
-/** The document, also as a web page, and one file for each topic with the brief and what everyone answered. */
+/** The source of the document, its report as a web page, and one file for each topic with the brief and what everyone answered. */
 function researchFiles(room: Room): Record<string, string> {
-  const text = roomToMarkdown(room);
-  const files: Record<string, string> = { 'research.md': text, 'research.html': toWebPage(text, roomTitle(room), room.language) };
-  const { queue, findings } = readResearch(room);
+  const known = knownOf(room);
+  const source = sourceOf(known, room.language);
+  const files: Record<string, string> = { 'research-source.md': source, 'report.html': reportOf(known, source, room.language) };
+  const { queue, findings } = known;
   for (const { id, steps } of startedTopics(room)) {
     const topic = [...findings, ...queue].find((item) => item.id === id);
     const parts = steps.filter((step) => step.answer !== null).map((step) => `## ${nameOf(step.chatbot)}\n\n${readable(step.answer!)}`);

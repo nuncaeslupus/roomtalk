@@ -514,14 +514,6 @@
   "researchSynthesis": {
     "message": "Conclusions"
   },
-  "researchDocument": {
-    "message": "The research so far, version $V$",
-    "placeholders": {
-      "v": {
-        "content": "$1"
-      }
-    }
-  },
   "researchPlanning": {
     "message": "Planning the topics"
   },
@@ -539,17 +531,6 @@
       }
     }
   },
-  "researchMore": {
-    "message": "Research $N$ more topics",
-    "placeholders": {
-      "n": {
-        "content": "$1"
-      }
-    }
-  },
-  "researchPage": {
-    "message": "Download as a web page (HTML)"
-  },
   "pauseLimitUntil": {
     "message": "You reached the usage limit of $CHATBOT$. Roomtalk goes on by itself on $WHEN$, if Chrome is open.",
     "placeholders": {
@@ -560,5 +541,113 @@
         "content": "$2"
       }
     }
+  },
+  "pauseTooLong": {
+    "message": "$C$ did not take the message, which is very long. Continue tries again. If it fails again, use another chatbot as the lead.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchAsksYou": {
+    "message": "It has questions for you"
+  },
+  "researchYourTurn": {
+    "message": "Waiting for you"
+  },
+  "researchAsksFirst": {
+    "message": "Let it ask me before starting"
+  },
+  "researchStopsEach": {
+    "message": "Stop after each topic"
+  },
+  "researchLeadHint": {
+    "message": "The lead reads the whole research at each topic. Gemini without a paid plan may forget part of a long one."
+  },
+  "researchReport": {
+    "message": "Report"
+  },
+  "researchReportVersion": {
+    "message": "Version $V$",
+    "placeholders": {
+      "v": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchStateDone": {
+    "message": "Done"
+  },
+  "researchStateNow": {
+    "message": "In progress"
+  },
+  "researchStateLeft": {
+    "message": "To do"
+  },
+  "researchIndex": {
+    "message": "Contents of the research"
+  },
+  "researchCheck": {
+    "message": "Corrections"
+  },
+  "researchQuestions": {
+    "message": "Questions"
+  },
+  "researchDirections": {
+    "message": "Your directions"
+  },
+  "researchTalk": {
+    "message": "Talk with $C$",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      }
+    }
+  },
+  "researchTalkBox": {
+    "message": "Your message"
+  },
+  "researchTalkHint": {
+    "message": "Ask about the results, correct them or propose topics. What you agree goes into the research when it continues, and so does what you write directly in its chat."
+  },
+  "researchTalkBusy": {
+    "message": "It gets your message as soon as the current answer is complete. Then the research waits for you."
+  },
+  "researchTalkQuestions": {
+    "message": "Answer below, or directly in its chat. You can also start without answering."
+  },
+  "researchYou": {
+    "message": "You"
+  },
+  "researchSend": {
+    "message": "Send"
+  },
+  "researchBegin": {
+    "message": "Start the research"
+  },
+  "researchGoOn": {
+    "message": "Continue the research"
+  },
+  "researchMoreTopics": {
+    "message": "More topics at most"
+  },
+  "researchProblems": {
+    "message": "The automatic checks still find this:"
+  },
+  "researchUnread": {
+    "message": "The chat could not be read again, so what you wrote there may be missing."
+  },
+  "researchSource": {
+    "message": "Download for research-buddy (Markdown)"
+  },
+  "researchNoReport": {
+    "message": "The report starts when the plan is ready."
+  },
+  "researchPending": {
+    "message": "Not started yet."
+  },
+  "researchAnswerYou": {
+    "message": "Answer to you"
   }
 }

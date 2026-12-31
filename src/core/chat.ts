@@ -1,7 +1,7 @@
 /** Runs inside a chat page: sends one message at most once, and says when its answer is complete. */
 import type { ChatbotPlugin, Message, PageState } from '../plugins/types.ts';
 import { maskElement } from '../site-check/mask.ts';
-import type { ChatEvent, ChatOrder, Settled } from '../shared/messages.ts';
+import type { ChatEvent, ChatOrder, ReadReply, Settled } from '../shared/messages.ts';
 import { takeCode, withoutCode } from './code.ts';
 import { findLimit } from './limit.ts';
 
@@ -17,6 +17,9 @@ const UNKNOWN_MS = 20_000;
 /** Waiting for the user is better than waiting for an answer that does not come. */
 const NO_ANSWER_MS = 60_000;
 const MAX_SHAPE = 40_000;
+/** Sites can refuse a message of this size, and take longer to show it. */
+const LONG_TEXT = 30_000;
+const LONG_MS = 60_000;
 
 type Emit = (event: ChatEvent) => Promise<unknown>;
 type Delivery = Extract<ChatOrder, { chat: 'deliver' }>;
@@ -42,9 +45,25 @@ export class ChatPage {
     private readonly emit: Emit,
   ) {}
 
+  /** What came after the answer to a message: the user can write here too. */
+  readAfter({ room, turn }: Extract<ChatOrder, { chat: 'read' }>): ReadReply {
+    if (this.plugin.state(this.doc) !== 'ready') return null;
+    const messages = this.plugin.read(this.doc);
+    const ours = messages.findLastIndex((item) => item.role === 'user' && item.markdown.replaceAll('\\', '').includes(`RT-${room}-${turn}-`));
+    if (ours < 0) return null;
+    const theirs: string[] = [];
+    // Our own messages can be there too, when the room was stopped before their answer.
+    let isOurs = true;
+    for (const { role, markdown } of messages.slice(ours + 1)) {
+      if (role === 'user') isOurs = markdown.replaceAll('\\', '').includes(`RT-${room}-`);
+      if (!isOurs) theirs.push(`${role === 'user' ? '**User:**' : '**Lead:**'} ${markdown.trim()}`);
+    }
+    return theirs;
+  }
+
   handle(order: ChatOrder): void {
     if (order.chat === 'deliver') void this.deliver(order);
-    else {
+    else if (order.chat === 'stop') {
       this.current = '';
       if (this.plugin.state(this.doc) === 'writing') this.plugin.stop(this.doc);
     }
@@ -110,12 +129,11 @@ export class ChatPage {
     if (isThere()) return this.askAnswer(order, active);
 
     if (!(await this.maySend(order, active))) return null;
-    await this.plugin.send(this.doc, order.askCode ?? order.text);
-    for (let waited = 0; waited < UNKNOWN_MS && active(); waited += POLL_MS) {
-      if (isThere()) return null;
-      await sleep(POLL_MS);
-    }
-    return { outcome: 'unknown' };
+    const text = order.askCode ?? order.text;
+    const isLong = text.length > LONG_TEXT;
+    await this.plugin.send(this.doc, text);
+    for (const end = Date.now() + (isLong ? LONG_MS : UNKNOWN_MS); Date.now() < end && active(); await sleep(POLL_MS)) if (isThere()) return null;
+    return { outcome: isLong ? 'too-long' : 'unknown' };
   }
 
   /** After a usage limit the message can be in the chat with nothing below it. */

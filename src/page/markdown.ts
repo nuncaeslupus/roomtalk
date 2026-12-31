@@ -36,6 +36,15 @@ function joinPictures(body: HTMLElement): void {
   }
 }
 
+/** HTML that comes from our own Markdown, where nothing of the chatbots is active. */
+export function drawSafe(html: string): HTMLElement {
+  const { body } = new DOMParser().parseFromString(html, 'text/html');
+  const box = document.createElement('div');
+  box.className = 'text';
+  box.append(...body.childNodes);
+  return box;
+}
+
 export function drawMarkdown(text: string): HTMLElement {
   const { body } = new DOMParser().parseFromString(markdown.render(text), 'text/html');
   for (const picture of body.querySelectorAll('img')) drawPicture(picture);

@@ -26,6 +26,7 @@ async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
     chatbots: isCompare ? chatbots : [first, ...chatbots.filter((id) => id !== first)],
     evaluator: tool !== 'research' && data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
     rounds: isCompare ? 1 : Number(data.get(tool === 'research' ? 'topics' : 'rounds')),
+    ...(tool === 'research' && { asksFirst: data.has('asks-first'), stopsEach: data.has('stops-each') }),
   };
 }
 
@@ -45,18 +46,24 @@ export function setUpForm(opened: (id: string) => void): void {
 
   for (const count of TOPICS) field('topics').add(new Option(String(count), String(count), count === USUAL_TOPICS, count === USUAL_TOPICS));
 
+  let leadPicked = false;
   const showOptions = (): void => {
     const data = new FormData(form);
     for (const part of form.querySelectorAll<HTMLElement>('[data-tool]')) part.hidden = !part.dataset.tool!.split(' ').includes(String(data.get('tool')));
     field('evaluator').disabled = !data.has('judging');
     const chosen = data.getAll('chatbot') as ChatbotId[];
     for (const select of [field('first'), field('lead')]) {
-      const before = select.value;
+      // The owner's researches always had Claude as their lead. Another one stays once it is picked.
+      const before = select.name === 'lead' && !leadPicked ? 'claude' : select.value;
       select.replaceChildren(...chosen.map((id) => new Option(nameOf(id), id, false, id === before)));
     }
+    byId('lead-hint').hidden = data.get('tool') !== 'research' || field('lead').value !== 'gemini';
     byId('form-problem').textContent = chosen.length < 2 ? t('roomMinimum') : '';
   };
-  form.addEventListener('change', showOptions);
+  form.addEventListener('change', (event) => {
+    leadPicked ||= event.target === field('lead');
+    showOptions();
+  });
   showOptions();
 
   // Asked once: the answer stays.

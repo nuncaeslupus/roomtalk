@@ -6,13 +6,11 @@ import { t, type MessageKey } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
 import { awayIcon, bubble, byId, element, offerFile, redraw } from './dom.ts';
-import { hasMoreTopics, MORE_TOPICS } from '../core/research/research.ts';
 import { readable } from '../core/research/sections.ts';
-import { toWebPage } from '../core/research/web-page.ts';
 import { drawMarkdown } from './markdown.ts';
-import { drawResearch, progressOf, stepTitle } from './research-view.ts';
+import { drawResearch, drawTalk, progressOf, setUpResearch, stepTitle } from './research-view.ts';
 import { readRoom, readyRoom } from './texts.ts';
-import { explainPause, problemStep, shortStatus, toolName } from './status.ts';
+import { explainPause, isForUser, problemStep, shortStatus, toolName } from './status.ts';
 
 const keyOf = (room: string, turn: number): string => `${room}-${turn}`;
 
@@ -44,12 +42,21 @@ function showFoldAll(): void {
   byId('fold-all').textContent = t(cards.every((card) => card.matches('.folded')) ? 'unfoldAll' : 'foldAll');
 }
 
+let shown: Room | null = null;
+const growingOf = (step: Step): string | undefined => shown ? growing.get(keyOf(shown.id, step.turn)) : undefined;
+const redrawTalk = (): void => {
+  if (shown?.tool === 'research') drawTalk(shown, growingOf);
+};
+
 /** Draws in its card what a chatbot has written so far. */
 function showGrowing(event: ChatEvent): void {
   if (event.event !== 'growing') return;
   const key = keyOf(event.room, event.turn);
   growing.set(key, event.text);
   const card = document.querySelector(`[data-step="${CSS.escape(key)}"]`);
+  // The lead answers the user in their talk.
+  redrawTalk();
+  if (!card) return;
   // An answer that is complete has its arrow already.
   if (!card || card.querySelector('.fold')) return;
   card.querySelector('.text')?.remove();
@@ -57,7 +64,7 @@ function showGrowing(event: ChatEvent): void {
 }
 
 function drawStep(room: Room, step: Step): HTMLElement {
-  const title = element('h2', '', bubble(step.chatbot), room.tool === 'research' ? stepTitle(room, step) : step.authors ? t(room.tool === 'compare' ? 'evaluatorTitle' : 'conclusionTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
+  const title = element('h2', '', bubble(step.chatbot), room.tool === 'research' ? stepTitle(step) : step.authors ? t(room.tool === 'compare' ? 'evaluatorTitle' : 'conclusionTitle', nameOf(step.chatbot)) : nameOf(step.chatbot));
   if (room.tool === 'conversation' && !step.authors) title.append(element('span', 'hint', t('roomRound', String(step.round))));
   // The judge speaks of answers A and B: say here which one this is.
   const letter = letterOf(room, step);
@@ -115,7 +122,7 @@ function showQuestion(room: Room): void {
 function showReading(room: Room): void {
   showQuestion(room);
   byId('room-status').textContent = t('roomFetching');
-  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'go-on', 'file-text']) byId(id).hidden = true;
+  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'file-text']) byId(id).hidden = true;
   redraw(byId('steps'), [room.id, 'reading'], () => [element('div', 'card answer reading')]);
 }
 
@@ -148,30 +155,34 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('room-hint').hidden = room.status !== 'running';
   const steps = byId('steps');
   steps.className = room.tool;
-  redraw(steps, [room.id, room.status, room.steps.map((step) => [step.turn, step.answer, step.chatId])], () => (room.tool === 'research' ? drawResearch(room, (step) => drawStep(room, step)) : orderedSteps(room).map((step) => drawStep(room, step))));
+  shown = room;
+  const isResearch = room.tool === 'research' && !failed;
+  byId('talk').hidden = byId('contents').hidden = !isResearch;
+  if (isResearch) {
+    drawResearch(room, (step) => drawStep(room, step));
+    // The words of the user are kept with the room, also when its text is in the storage.
+    drawTalk({ ...room, textAway: false }, growingOf);
+  } else redraw(steps, [room.id, room.status, room.steps.map((step) => [step.turn, step.answer, step.chatId])], () => orderedSteps(room).map((step) => drawStep(room, step)));
   showFoldAll();
   showFinalWord(room);
 
-  byId('pause').hidden = room.status !== 'paused';
+  byId('pause').hidden = room.status !== 'paused' || isForUser(room);
   byId('pause-text').textContent = explainPause(room);
   const step = problemStep(room);
   byId('open-tab').hidden = !step || room.tabs[step.chat] === undefined || room.pauseReason === 'closed';
   if (step) byId('open-tab').textContent = t('openTab', nameOf(step.chatbot));
   tabToOpen = step && room.tabs[step.chat];
 
-  const isMore = room.status === 'done' && hasMoreTopics(room);
-  byId('go-on').hidden = room.tool !== 'research' || failed || !(room.status === 'stopped' || isMore);
-  byId('go-on').textContent = isMore ? t('researchMore', String(MORE_TOPICS)) : t('roomContinue');
   byId('stop').hidden = !isActive(room);
   byId('archive').hidden = isActive(room) || room.archived;
   byId('restore').hidden = !room.archived;
   const hasAnswers = room.steps.some((step) => step.answer !== null);
   byId('file-text').hidden = byId('file-data').hidden = !hasAnswers;
-  byId('file-page').hidden = !hasAnswers || room.tool !== 'research';
+  byId('file-source').hidden = !hasAnswers || !isResearch;
   byId('more').hidden = isActive(room) && !hasAnswers;
   if (hasAnswers) {
-    offerFile('file-text', `roomtalk-${room.id}.md`, roomToMarkdown(room));
-    if (room.tool === 'research') offerFile('file-page', `roomtalk-${room.id}.html`, toWebPage(roomToMarkdown(room), roomTitle(room), room.language));
+    // A research offers its report instead.
+    if (!isResearch) offerFile('file-text', `roomtalk-${room.id}.md`, roomToMarkdown(room));
     offerFile('file-data', `roomtalk-${room.id}.json`, JSON.stringify(room, null, 2));
   }
 }
@@ -190,13 +201,13 @@ export function foldQuestion(fold: boolean): void {
   more.textContent = t(fold ? 'seeMore' : 'seeLess');
 }
 
-export function setUpRoom(openId: () => string | null, close: () => void): void {
+export function setUpRoom(openId: () => string | null, close: () => void, refresh: () => Promise<void>): void {
+  setUpResearch(openId, refresh);
   const send = (order: 'stop' | 'continue' | 'archive' | 'restore'): void => {
     const id = openId();
     if (id) void chrome.runtime.sendMessage({ order, id } satisfies RoomOrder);
   };
   for (const order of ['stop', 'continue', 'archive', 'restore'] as const) byId(order).addEventListener('click', () => send(order));
-  byId('go-on').addEventListener('click', () => send('continue'));
 
   const dialog = byId<HTMLDialogElement>('delete-dialog');
   byId('delete').addEventListener('click', () => {

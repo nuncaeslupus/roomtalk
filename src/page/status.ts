@@ -16,6 +16,9 @@ const PAUSE_TEXT: Record<PauseReason, MessageKey> = {
   closed: 'pauseClosed',
   unsure: 'pauseUnsure',
   'no-answer': 'pauseNoAnswer',
+  'too-long': 'pauseTooLong',
+  questions: 'researchAsksYou',
+  review: 'researchYourTurn',
 };
 
 const STATUS_TEXT: Record<Room['status'], MessageKey> = {
@@ -30,12 +33,16 @@ const TOOL_TEXT: Record<ToolId, MessageKey> = { compare: 'toolCompare', conversa
 
 export const toolName = (room: Room): string => t(TOOL_TEXT[room.tool]);
 
+/** A research that stopped for its user, with nothing wrong. */
+export const isForUser = (room: Room): boolean => room.status === 'paused' && (room.pauseReason === 'questions' || room.pauseReason === 'review');
+
 /** The step that explains a pause. */
 export const problemStep = (room: Room): Step | undefined => room.steps.find((item) => item.problem !== null) ?? room.steps.at(-1);
 
 /** The short text of the list, which also says who keeps a room waiting. */
 export function shortStatus(room: Room, held: Set<ChatbotId>): string {
   const chatbot = heldBy(room, held);
+  if (isForUser(room)) return t(PAUSE_TEXT[room.pauseReason!]);
   return chatbot ? t('roomHeld', nameOf(chatbot)) : t(STATUS_TEXT[room.status]);
 }
 
