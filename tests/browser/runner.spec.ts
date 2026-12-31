@@ -198,7 +198,7 @@ test('test_runner_a_busy_chatbot_makes_only_its_messages_wait', async () => {
   const first = await start(home);
   await expect.poll(() => sentMessages(chats).length, { timeout: 20_000 }).toBe(1);
   const second = await start(home, { tool: 'compare' });
-  await expect.poll(async () => (await readRoom(home, second)).steps.map((step) => [step.chatbot, step.answer !== null]), { timeout: 20_000 })
+  await expect.poll(async () => (await readRoom(home, second)).steps.map((step) => [step.chatbot, step.answer !== null]).sort(), { timeout: 20_000 })
     .toEqual([['chatgpt', false], ['gemini', true]]);
   // Its clock does not run while it only waits.
   expect(await readRoom(home, second)).toMatchObject({ status: 'waiting', runningSince: null });

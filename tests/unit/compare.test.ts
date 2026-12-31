@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { orderedSteps, roomToMarkdown } from '../../src/core/export.ts';
+import { letterOf, orderedSteps, roomToMarkdown } from '../../src/core/export.ts';
 import { play, roomOf } from './rooms.ts';
 
 const ANSWERS = ['', 'As ChatGPT, I say pear.', 'Gemini here: apple.', 'B is best.'];
@@ -9,11 +9,13 @@ const run = (question = 'Which fruit?') =>
 test('test_compare_evaluator_message_has_no_names', () => {
   const orders = new Set<string>();
   for (let index = 0; index < 60; index++) {
-    const step = run().steps[2]!;
+    const { steps } = run();
+    const step = steps[2]!;
     expect(step.sent).not.toMatch(/chatgpt|gemini/i);
     expect(step.sent).toContain('I say pear.');
     // The page can still tell who wrote which answer.
-    expect(step.sent.indexOf('pear') < step.sent.indexOf('apple')).toBe(step.authors![0] === 'chatgpt');
+    expect(step.sent.indexOf('pear')).toBeLessThan(step.sent.indexOf('apple'));
+    expect(step.authors).toEqual(steps.slice(0, 2).map((item) => item.chatbot));
     orders.add(step.authors!.join());
   }
   expect(orders.size).toBe(2);
@@ -33,6 +35,15 @@ test('test_answers_are_read_in_the_order_of_their_letters', () => {
     const room = run();
     expect(orderedSteps(room).map((step) => step.chatbot)).toEqual([...room.steps[2]!.authors!, 'gemini']);
     expect(roomToMarkdown(room).match(/^## \w/gm)).toEqual(['## A', '## B', '## 3']);
+  }
+});
+
+test('test_order_and_letters_stay_the_same_when_the_judge_arrives', () => {
+  for (let index = 0; index < 20; index++) {
+    const room = run();
+    const shown = (steps: typeof room.steps) => orderedSteps({ ...room, steps }).filter((step) => !step.authors).map((step) => [letterOf({ ...room, steps }, step), step.chatbot]);
+    expect(shown(room.steps.slice(0, 2))).toEqual(shown(room.steps));
+    expect(shown(room.steps).map(([letter]) => letter)).toEqual(['A', 'B']);
   }
 });
 
