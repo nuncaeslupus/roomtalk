@@ -104,7 +104,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 5. Checks the parts of each answer and the document, as research-buddy's validator does. What fails goes back to the lead twice at most; then the room stops and shows it to the user.
 6. Saves the new version with its complete report, stops if the user asked for it, and opens a fresh chat for the next topic.
 
-**The user in a research.** They can talk with the lead at any time, in the room or in the chat itself; the research waits meanwhile. When it goes on, the lead writes in the document what they agreed. A switch, which can change at any time, makes it stop after each topic.
+**The user in a research.** They can talk with the lead at any time, in the room or in the chat itself; the research waits meanwhile. When it goes on, the lead writes in the document what they agreed. A switch, which can change at any time, makes it stop after each topic. They can also remove a guest that does not help, in one topic or in all, and bring it back.
 
 **How research is stored.** The answers are the record, and the document is made from them each time: a source file of research-buddy, which its own tools accept, and its report as one web page. There is also one file per topic with everything that was said.
 
@@ -286,6 +286,8 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-77 | The tab of a second opinion closes as soon as its answer is there. That of the lead stays until the topic ends, because it writes there again | agreed | 2026-12-31 |
 | D-78 | A line or two without our code, for a long message, is a refusal: after its page is loaded again once, the message goes once more, to a new chat. The same for a second opinion that says it is blocked. If that one is blocked too, the research goes on without it, and says so at the end of the topic and of the research | agreed | 2026-12-31 |
 | D-72 | DeepSeek, Mistral and Grok join the other chatbots, so Roomtalk may also work in chat.deepseek.com, chat.mistral.ai and grok.com. Approved by the owner, who was told that Grok's policy forbids bots and scripts, DeepSeek's terms copying with robots, and Mistral's taking content out and having several accounts | agreed | 2026-12-31 |
+| D-79 | The user can remove a second opinion from a research while it runs, with an X on its box in the map: only in that topic or in the whole research, and bring it back there. What it was doing is dropped, an answer that is there stays, and the lead compares what there is. If the research was paused only for that chatbot, it goes on. The lead itself cannot be removed | agreed | 2026-12-31 |
+| D-80 | The map shows the mark from 1 to 5 that the lead gives to each second opinion. After 2 or less in two topics in a row the lead proposes to go on without it, and the user decides while the research goes on. After a no, only new marks count | agreed | 2026-12-31 |
 
 ---
 

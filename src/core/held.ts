@@ -1,7 +1,13 @@
 import type { ChatbotId } from '../shared/chatbots.ts';
+import { isOut } from './research/guests.ts';
+import { startedTopics } from './research/research.ts';
 import type { PauseReason, Room } from './room.ts';
 
-export const chatbotsOf = (room: Room): ChatbotId[] => [...room.chatbots, ...(room.evaluator ? [room.evaluator] : [])];
+/** Without those that the user removed, who keep nobody waiting. */
+export const chatbotsOf = (room: Room): ChatbotId[] => {
+  const topic = room.guests && startedTopics(room).at(-1)?.id;
+  return [...room.chatbots.filter((id) => !isOut(room, topic, id)), ...(room.evaluator ? [room.evaluator] : [])];
+};
 
 /** Chatbots that need the user first: any other room would only stop at the same place. */
 export function heldChatbots(rooms: Room[], warned: ChatbotId[]): Set<ChatbotId> {

@@ -4,6 +4,7 @@ import {
   briefPrompt, chatPrompt, directPrompt, fixPrompt, intakePrompt, opinionPrompt, planPrompt, reviewPrompt, studyPrompt, synthesisPrompt, withoutBlocks,
 } from '../research/prompts.ts';
 import { fixesOf, guestChat, isWork, leadChat, leadOf, PLAN, readResearch, saidAfter, sectionsOf, startedTopics, textOf, topicOfStep, wordsOf } from '../research/research.ts';
+import { isOut } from '../research/guests.ts';
 import { documentOf, sourceOf } from '../research/source.ts';
 import { NO_MAXIMUM, type ResearchPart, type Room, type Step } from '../room.ts';
 import { withoutPictures } from './pictures.ts';
@@ -107,13 +108,14 @@ export const research: Tool = {
     // Without a brief nobody else can help: the user has to see it.
     if (!text && !now && last === brief) return 'review';
     const opinions = steps.filter((step) => step.part === 'opinion');
-    const waited = room.chatbots.slice(1).filter((chatbot) => !opinions.some((step) => step.chatbot === chatbot));
+    const guests = room.chatbots.slice(1).filter((chatbot) => !isOut(room, topic, chatbot));
+    const waited = guests.filter((chatbot) => !opinions.some((step) => step.chatbot === chatbot));
     const about = readResearch(room).queue.find(({ id }) => id === topic) ?? { id: topic, topic, question: '' };
-    if (waited.length) {
+    // The lead does its own research while the others do theirs. Until 2026-12-31 it came with the brief.
+    const isDone = steps.some((step) => step.part === 'study') || sectionsOf(room, brief).has('RESEARCH');
+    if (waited.length || !isDone) {
       const sent = opinionPrompt(text ?? `${about.topic}\n\n${about.question}`);
-      // The lead does its own research while the others do theirs. Until 2026-12-31 it came with the brief.
-      const isDone = steps.some((step) => step.part === 'study') || sectionsOf(room, brief).has('RESEARCH');
-      return [...(isDone ? [] : message('study', brief.chat, studyPrompt(about))), ...waited.flatMap((chatbot) => message('opinion', guestChat(topic, chatbot), sent, chatbot))];
+      return [...(isDone ? [] : message('study', brief.chat, studyPrompt(about, guests.length > 0))), ...waited.flatMap((chatbot) => message('opinion', guestChat(topic, chatbot), sent, chatbot))];
     }
     const words = wordsOf(steps.filter(isWork).flatMap((step) => saidAfter(room, step)));
     return message('review', brief.chat, reviewPrompt(about, opinions.map((step) => ({ name: `${nameOf(step.chatbot)}-1`, text: withoutPictures(step.answer || 'It could not answer.') })), words) + (room.limits.rounds >= NO_MAXIMUM ? OPEN_END : ''));

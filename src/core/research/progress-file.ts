@@ -43,7 +43,7 @@ export function progressFile(room: Room, now = new Date()): ProgressFile {
     const finding = topic && 'finding' in topic ? String(topic.finding) : '';
     const inside = state === 'done' || (id !== current?.id)
       ? finding && `<p>${say.found}: ${escape(finding.slice(0, 600))}</p>`
-      : `<ul>${phases.map((phase) => `<li>${MARK[phase.state]} ${escape(phaseText(phase.name, phase.tasks.map(({ chatbot }) => nameOf(chatbot))))}</li>`).join('')}</ul>`;
+      : `<ul>${phases.map((phase) => `<li>${MARK[phase.state]} ${escape(phaseText(phase.name, phase.tasks.filter((task) => !task.isOut).map(({ chatbot }) => nameOf(chatbot))))}</li>`).join('')}</ul>`;
     return `<p>${title}</p>${inside || ''}`;
   });
   const bar = '█'.repeat(Math.round(percent / 5)) + '░'.repeat(20 - Math.round(percent / 5));

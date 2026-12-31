@@ -2,6 +2,7 @@
 import type { ChatbotId } from '../../shared/chatbots.ts';
 import { isActive, isAnswered, type ResearchPart, type Room, type Step } from '../room.ts';
 import { usedMs } from '../stop.ts';
+import { isOut, marksOf } from './guests.ts';
 import { leadOf, readResearch, startedTopics, topicOfStep, type Research, type Topic } from './research.ts';
 
 export type State = 'done' | 'active' | 'held' | 'left';
@@ -12,6 +13,10 @@ export interface Task {
   chatbot: ChatbotId;
   step: Step | undefined;
   state: State;
+  /** The user removed it from this topic. */
+  isOut?: boolean;
+  /** How good its answer was for the lead, from 1 to 5. */
+  mark?: number;
 }
 
 export interface Phase {
@@ -70,7 +75,7 @@ export function progressOf(room: Room, known: Research = readResearch(room), now
     const state = !step ? 'left' : isAnswered(step) ? 'done' : !isMoving || step.problem ? 'held' : step.queued ? 'left' : 'active';
     return { chatbot, step, state };
   };
-  const phase = (name: PhaseName, tasks: Task[]): Phase => ({ name, tasks, state: stateOf(tasks.map(({ state }) => state)) });
+  const phase = (name: PhaseName, tasks: Task[]): Phase => ({ name, tasks, state: stateOf(tasks.filter((task) => !task.isOut).map(({ state }) => state)) });
 
   const planSteps = room.steps.filter((step) => step.chat === 'plan');
   const planPhases = [...(room.asksFirst ? [phase('intake', [taskOf(planSteps, 'intake')])] : []), phase('plan', [taskOf(planSteps, 'plan')])];
@@ -85,7 +90,14 @@ export function progressOf(room: Room, known: Research = readResearch(room), now
   ];
   topics.forEach((topic, index) => {
     const steps = started.find(({ id }) => id === topic.id)?.steps ?? [];
-    const guests = room.chatbots.slice(1).map((chatbot) => taskOf(steps, 'opinion', chatbot));
+    const others = room.chatbots.slice(1);
+    const finding = known.findings.find(({ id }) => id === topic.id);
+    const marks = finding ? marksOf(finding.opinions, others) : {};
+    const isClosed = steps.some((step) => step.part === 'review');
+    const guests = others.map((chatbot): Task => {
+      const task = taskOf(steps, 'opinion', chatbot);
+      return { ...task, ...(marks[chatbot] !== undefined && { mark: marks[chatbot] }), ...(!task.step && (isClosed || isOut(room, topic.id, chatbot)) && { isOut: true }) };
+    });
     // Until 2026-12-31 the lead did its research with the brief.
     const isOld = guests.some(({ step }) => step) && !steps.some((step) => step.part === 'study');
     stages.push({
