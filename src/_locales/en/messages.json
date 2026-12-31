@@ -209,7 +209,7 @@
     "message": "Download"
   },
   "roomDownloadData": {
-    "message": "Download its data"
+    "message": "Download the data (JSON)"
   },
   "roomSummary": {
     "message": "Download a report of the rooms"
@@ -413,7 +413,7 @@
     "message": "The language of what Roomtalk adds to your questions."
   },
   "roomMore": {
-    "message": "More"
+    "message": "More actions"
   },
   "roomRound": {
     "message": "Round $N$",
@@ -448,5 +448,19 @@
   },
   "driveOffShort": {
     "message": "The rooms are only in this browser."
+  },
+  "roomConclusion": {
+    "message": "Write the conclusion with"
+  },
+  "conclusionTitle": {
+    "message": "Conclusion by $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomWholeQuestion": {
+    "message": "See the whole question"
   }
 }

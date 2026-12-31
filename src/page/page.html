@@ -54,12 +54,13 @@
             </fieldset>
             <fieldset>
               <legend data-i18n="optionsTitle"></legend>
-              <div data-tool="compare" class="option">
-                <label class="check"><input name="judging" type="checkbox" checked /><span data-i18n="roomEvaluator"></span></label>
-                <select name="evaluator" data-i18n-label="roomEvaluator"></select>
-              </div>
               <label data-tool="conversation" class="option"><span data-i18n="roomFirst"></span><select name="first"></select></label>
               <label data-tool="conversation" class="option"><span data-i18n="roomRounds"></span><select name="rounds"></select></label>
+              <div class="option">
+                <label class="check"><input name="judging" type="checkbox" checked />
+                  <span id="final-word"><span data-tool="compare" data-i18n="roomEvaluator"></span><span data-tool="conversation" data-i18n="roomConclusion"></span></span></label>
+                <select name="evaluator" aria-labelledby="final-word"></select>
+              </div>
             </fieldset>
           </div>
           <label id="terms" class="check"><input name="terms" type="checkbox" required /><span data-i18n="roomTerms"></span></label>
@@ -77,7 +78,7 @@
             <button id="stop" class="ghost" data-i18n="roomStop"></button>
             <a id="file-text" class="button ghost" data-i18n="roomDownload"></a>
             <details id="more" class="menu">
-              <summary class="button ghost" data-i18n="roomMore"></summary>
+              <summary class="button ghost" data-i18n-label="roomMore"><span class="dots" aria-hidden="true"></span></summary>
               <div>
                 <a id="file-data" data-i18n="roomDownloadData"></a>
                 <button id="archive" data-i18n="roomArchive"></button>
@@ -94,6 +95,10 @@
             <button id="continue" class="dark" data-i18n="roomContinue"></button>
           </div>
         </div>
+        <details id="whole-question">
+          <summary data-i18n="roomWholeQuestion"></summary>
+          <p id="question-text"></p>
+        </details>
         <p id="room-hint" class="hint" data-i18n="roomVisible"></p>
         <div id="steps"></div>
         <dialog id="delete-dialog">

@@ -15,6 +15,7 @@ export function translatePage(doc: Document): void {
   for (const element of doc.querySelectorAll<HTMLElement>('[data-i18n-label]')) {
     const text = t(element.dataset.i18nLabel as MessageKey);
     element.setAttribute('aria-label', text);
-    if (!(element instanceof HTMLSelectElement)) element.setAttribute('placeholder', text);
+    if (element.matches('input, textarea')) element.setAttribute('placeholder', text);
+    if (element.matches('summary')) element.title = text;
   }
 }

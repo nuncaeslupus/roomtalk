@@ -209,7 +209,7 @@
     "message": "Descargar"
   },
   "roomDownloadData": {
-    "message": "Descargar sus datos"
+    "message": "Descargar los datos (JSON)"
   },
   "roomSummary": {
     "message": "Descargar un informe de las salas"
@@ -413,7 +413,7 @@
     "message": "El idioma de lo que Roomtalk añade a tus preguntas."
   },
   "roomMore": {
-    "message": "Más"
+    "message": "Más acciones"
   },
   "roomRound": {
     "message": "Ronda $N$",
@@ -448,5 +448,19 @@
   },
   "driveOffShort": {
     "message": "Las salas solo están en este navegador."
+  },
+  "roomConclusion": {
+    "message": "Escribir la conclusión con"
+  },
+  "conclusionTitle": {
+    "message": "Conclusión de $CHATBOT$",
+    "placeholders": {
+      "chatbot": {
+        "content": "$1"
+      }
+    }
+  },
+  "roomWholeQuestion": {
+    "message": "Ver la pregunta completa"
   }
 }

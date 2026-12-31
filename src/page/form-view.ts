@@ -20,7 +20,7 @@ async function readRequest(form: HTMLFormElement): Promise<RoomRequest> {
     question: String(data.get('question')).trim(),
     language: await roomLanguage(),
     chatbots: isCompare ? chatbots : [first, ...chatbots.filter((id) => id !== first)],
-    evaluator: isCompare && data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
+    evaluator: data.has('judging') ? (data.get('evaluator') as ChatbotId) : null,
     rounds: isCompare ? 1 : Number(data.get('rounds')),
   };
 }
