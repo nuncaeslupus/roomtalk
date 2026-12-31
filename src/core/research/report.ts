@@ -1,5 +1,6 @@
 /** The complete report: every section of the document, with the look of research-buddy. It opens anywhere and asks nothing from the network. */
 import MarkdownIt from 'markdown-it';
+import { tidyMarkdown } from '../tidy-markdown.ts';
 import type { RoomLanguage } from '../code.ts';
 import { REPORT_SCRIPT, REPORT_STYLE } from './framework.ts';
 import type { Research, Rule } from './research.ts';
@@ -81,7 +82,7 @@ export function reportParts(research: Research, source: string, language: RoomLa
 
   let headings = 0;
   const draw = (id: string, name: string, text: string): ReportPart => {
-    const tokens = markdown.parse(text, {});
+    const tokens = markdown.parse(tidyMarkdown(text), {});
     const contents: ReportPart['contents'] = [];
     // The names of our own fields start their line, in bold.
     tokens.forEach(({ type, children }, index) => {

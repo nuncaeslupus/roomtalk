@@ -2,6 +2,7 @@
 import type { ChatbotPlugin, Message, PageState } from '../plugins/types.ts';
 import { maskElement } from '../site-check/mask.ts';
 import type { ChatEvent, ChatOrder, ReadReply, Settled } from '../shared/messages.ts';
+import { STALLED_MS, STUCK_QUIET_MS } from '#pace';
 import { takeCode, withoutCode } from './code.ts';
 import { findLimit } from './limit.ts';
 
@@ -12,8 +13,6 @@ const SAYS_MS = 3_000;
 const QUIET_MS = 2_500;
 /** Without its code an answer may only have paused, so we wait longer before asking for the code. */
 const NO_CODE_QUIET_MS = 8_000;
-/** A page that was loaded again can show half of an answer that is still being written. */
-const STUCK_QUIET_MS = 60_000;
 /** Pages pass through strange states while they load. */
 const PROBLEM_MS = 5_000;
 const UNKNOWN_MS = 20_000;
@@ -23,6 +22,9 @@ const MAX_SHAPE = 40_000;
 /** Sites can refuse a message of this size, and take longer to show it. */
 const LONG_TEXT = 30_000;
 const LONG_MS = 60_000;
+/** A long message with an answer as short as this was not done. */
+const LONG_QUESTION = 1_500;
+const SHORT_ANSWER = 500;
 
 type Emit = (event: ChatEvent) => Promise<unknown>;
 type Delivery = Extract<ChatOrder, { chat: 'deliver' }>;
@@ -33,6 +35,8 @@ interface Patience {
   emptyMs: number;
   mostMs: number;
   quietNeeded?: () => number;
+  /** An answer that started, and is not whole. */
+  isHalf?: () => boolean;
 }
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
@@ -205,6 +209,7 @@ export class ChatPage {
     }, {
       empty: 'no-answer',
       emptyMs: NO_ANSWER_MS,
+      isHalf: () => this.plugin.stalls === true && !order.deep && shown !== '',
       mostMs: order.minutes * 60_000,
       quietNeeded: () => (research === 'report' || takeCode(join(answers), order.room, order.turn) ? QUIET_MS : order.wasStuck ? STUCK_QUIET_MS : NO_CODE_QUIET_MS),
     });
@@ -215,7 +220,7 @@ export class ChatPage {
     if (!taken && research === 'report') return { outcome: 'answered', code: 'done', text: join(answers).trim(), copies: this.copies(order) };
     if (!taken) {
       const text = order.acceptAsIs ? this.firstAnswer(`RT-${order.room}-${order.turn}-`) : '';
-      return text ? { outcome: 'answered', code: null, text, copies: this.copies(order) } : { outcome: 'no-code' };
+      return text ? { outcome: 'answered', code: null, text, copies: this.copies(order) } : { outcome: 'no-code', isShort: order.text.length > LONG_QUESTION && join(answers).length < SHORT_ANSWER };
     }
     const copies = this.copies(order);
     if (taken.text) return { outcome: 'answered', code: taken.status, text: taken.text, copies };
@@ -265,6 +270,7 @@ export class ChatPage {
       if (!isGood && state !== 'writing' && state !== 'ready' && quiet >= (state === 'unknown' ? UNKNOWN_MS : PROBLEM_MS)) {
         return { outcome: state };
       }
+      if (state === 'writing' && quiet >= STALLED_MS && options.isHalf?.()) return { outcome: 'unknown' };
       if (now - start > options.mostMs) return { outcome: 'timeout' };
       await sleep(POLL_MS);
     }

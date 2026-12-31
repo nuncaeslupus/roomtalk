@@ -39,6 +39,8 @@ export type Settled =
       outcome: Extract<PauseReason, 'login' | 'limit' | 'human-check' | 'warning' | 'unknown' | 'timeout' | 'no-code' | 'no-answer' | 'unsure' | 'too-long'>;
       /** For `limit`: when it ends, if the site says so. */
       ends?: number | null;
+      /** For `no-code`: a line or two for a long message, as when a chatbot refuses. */
+      isShort?: boolean;
       /** The page with its text masked. */
       shape?: string;
     };

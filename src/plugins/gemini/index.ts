@@ -110,6 +110,7 @@ export const gemini: ChatbotPlugin = {
   send: (doc, text) => writeAndSend(doc, COMPOSER, SEND, text),
   read,
   activity: (doc) => lastAnswer(doc)?.querySelector(`${REPORT_CARD}.processing .current-step`)?.textContent.trim() || null,
+  stalls: true,
   deep: { turnOn, advance },
   stop: (doc) => doc.querySelector<HTMLElement>(STOP)?.click(),
 };

@@ -50,8 +50,8 @@ export function activityOf(room: Room, step: Step, phase: PhaseName | undefined)
 
 export const stageName = ({ id, number }: Stage): string => (id === 'plan' ? t('stagePlan') : id === 'end' ? t('researchSynthesis') : t('stageTopic', String(number)));
 
-/** The groups that the user opened, and how large the map is. */
-const opened = new Set<string>();
+/** What the user opened or closed, and how large the map is. */
+const opened = new Map<string, boolean>();
 let showsAll = false;
 let zoom = 1;
 
@@ -62,7 +62,7 @@ function boxesOf({ stages, current }: Progress, room: string): Box[] {
   const boxes: Box[] = [];
   const isLong = stages.length > MOST_BOXES + 2;
   for (const stage of stages) {
-    const isOpen = showsAll || stage === current || opened.has(`${room} ${stage.id}`);
+    const isOpen = opened.get(`${room} ${stage.id}`) ?? (showsAll || stage === current);
     const last = boxes.at(-1);
     const key = `${room} ${stage.state}-${stage.number}`;
     if (isLong && !isOpen && stage.number && last?.kind === 'group' && last.stages[0]!.state === stage.state) last.stages.push(stage);
@@ -98,15 +98,16 @@ export const taskName = (phase: Phase, { chatbot }: Task): string => `${phase.na
 function drawStage(stage: Stage, isOpen: boolean, isCurrent: boolean, pick: Pick, fold: () => void): HTMLElement {
   const title = element('button', 'stage-title', element('span', 'who', element('i', 'mark'), element('strong', '', stageName(stage))), element('span', 'topic-name', stage.topic?.topic ?? ''), element('small', '', t(STATE_TEXT[stage.state])));
   title.title = [stage.topic?.topic, stage.topic?.question, t(STATE_TEXT[stage.state])].filter(Boolean).join('\n\n');
-  title.addEventListener('click', () => pick(stage.id));
+  title.addEventListener('click', fold);
   const box = element('li', `stage is-${stage.state}${isOpen ? ' open' : ''}${isCurrent ? ' current' : ''}`, element('div', 'stage-line', title));
-  if (!isCurrent && !showsAll) {
-    const arrow = element('button', 'fold');
-    arrow.setAttribute('aria-expanded', String(isOpen));
-    arrow.setAttribute('aria-label', arrow.title = t(isOpen ? 'stageFold' : 'stageUnfold'));
-    arrow.addEventListener('click', fold);
-    box.firstElementChild!.append(arrow);
-  }
+  const detail = element('button', 'link', t('stageDetail'));
+  detail.title = t('openAnswer');
+  detail.addEventListener('click', () => pick(stage.id));
+  const arrow = element('button', 'fold');
+  for (const button of [title, arrow]) button.setAttribute('aria-expanded', String(isOpen));
+  arrow.setAttribute('aria-label', arrow.title = t(isOpen ? 'stageFold' : 'stageUnfold'));
+  arrow.addEventListener('click', fold);
+  box.firstElementChild!.append(detail, arrow);
   if (isOpen) {
     box.append(element('div', 'branch', element('div', 'flow', ...stage.phases.map((phase) =>
       element('div', 'phase', ...phase.tasks.map((task) => drawTask(phase, task, () => pick(stage.id, taskName(phase, task)))))))));
@@ -146,12 +147,13 @@ function sayNow(room: Room, { current, total }: Progress): Node[] {
   const upper = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
   const says = isTalk ? t(last.part === 'chat' ? 'nowTalks' : 'nowDirect', lead) : phase ? t(NOW[phase.name], lead) : '';
   const next = phase && current!.phases[current!.phases.indexOf(phase) + 1];
-  const you = room.status === 'waiting' ? t('researchNobody') : room.status === 'running' ? t('youWait') : isForUser(room) ? t('youTalk', lead) : t('researchHeld');
+  // Over the tabs it says why a room is paused, and how it goes on.
+  const you = room.status === 'waiting' ? t('researchNobody') : room.status === 'running' ? t('youWait') : null;
   return [
-    element('h2', '', title),
+    element('h2', '', isForUser(room) && room.pauseReason === 'review' ? t('nextUp', title) : title),
     element('p', '', upper(says), ...(missing.length ? [' ', element('strong', '', t('nowMissing', listOf(missing)))] : [])),
     ...(next && !isTalk ? [element('p', 'hint', t('nowNext', t(NOW[next.name], lead)))] : []),
-    element('p', room.status === 'paused' ? 'you is-held' : 'you', you),
+    ...(you ? [element('p', 'you', you)] : []),
   ];
 }
 
@@ -165,7 +167,7 @@ export function drawProgress(room: Room, known: Research, pick: Pick): Progress 
       if (box.kind === 'stage') {
         const key = `${room.id} ${box.stage.id}`;
         return drawStage(box.stage, box.isOpen, box.stage === current, pick, () => {
-          if (!opened.delete(key)) opened.add(key);
+          opened.set(key, !box.isOpen);
           draw();
         });
       }
@@ -173,7 +175,7 @@ export function drawProgress(room: Room, known: Research, pick: Pick): Progress 
       const button = element('button', 'stage-title', element('span', 'who', element('i', 'mark'), element('strong', '', t('stageTopics', String(first.number), String(last.number)))), element('span', 'topic-name', t('stageOpen')));
       button.title = box.stages.map((stage) => `${stage.number}. ${stage.topic!.topic}`).join('\n');
       button.addEventListener('click', () => {
-        opened.add(box.key);
+        opened.set(box.key, true);
         draw();
       });
       return element('li', `stage group is-${first.state}`, element('div', 'stage-line', button));
@@ -208,6 +210,7 @@ export function setUpMap(draw: () => Promise<unknown>, room: () => Room | null):
   });
   byId('map-all').addEventListener('click', () => {
     showsAll = !showsAll;
+    opened.clear();
     void draw();
   });
   byId('map-less').addEventListener('click', () => setZoom(zoom / 1.25));

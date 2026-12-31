@@ -710,9 +710,6 @@
   "researchNobody": {
     "message": "Waiting for a chatbot that is busy in another room."
   },
-  "researchHeld": {
-    "message": "Paused. The notice above says why."
-  },
   "researchMinutes": {
     "message": "$N$ min",
     "placeholders": {
@@ -833,14 +830,6 @@
   },
   "youWait": {
     "message": "You don't have to do anything. It goes on by itself while this computer and Chrome are on."
-  },
-  "youTalk": {
-    "message": "It is your turn: talk with $A$ below, and go on when you want.",
-    "placeholders": {
-      "a": {
-        "content": "$1"
-      }
-    }
   },
   "thinks": {
     "message": "Thinking"
@@ -1264,5 +1253,72 @@
         "content": "$1"
       }
     }
+  },
+  "stepQueued": {
+    "message": "Waits for its turn"
+  },
+  "stepWillShow": {
+    "message": "Its answer will show here while it writes."
+  },
+  "pendingAbout": {
+    "message": "It has not started yet. Its answer will be here."
+  },
+  "stageDetail": {
+    "message": "See detail"
+  },
+  "freeDone": {
+    "message": "You can research more topics."
+  },
+  "freeStopped": {
+    "message": "You can go on where it was."
+  },
+  "freeQuestions": {
+    "message": "$A$ has questions before it starts. Answer them below, or start already.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "The plan is ready. Go on when you want. If you want to change something, tell $A$ below first.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "Topic $N$ is finished. Go on when you want. If you want to change something, tell $A$ below first.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "Next · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ could not answer in topic $N$, so it went on without that opinion.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "Could not answer"
   }
 }

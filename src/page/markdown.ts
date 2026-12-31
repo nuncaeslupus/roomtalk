@@ -1,5 +1,6 @@
 /** Draws the answers of the chatbots. Their text comes from outside: no HTML, no scripts, and no pictures from unknown sites. */
 import MarkdownIt from 'markdown-it';
+import { tidyMarkdown } from '../core/tidy-markdown.ts';
 import { CHATBOTS } from '../shared/chatbots.ts';
 
 const markdown = new MarkdownIt({ html: false, breaks: true, linkify: true });
@@ -46,7 +47,7 @@ export function drawSafe(html: string): HTMLElement {
 }
 
 export function drawMarkdown(text: string): HTMLElement {
-  const { body } = new DOMParser().parseFromString(markdown.render(text), 'text/html');
+  const { body } = new DOMParser().parseFromString(markdown.render(tidyMarkdown(text)), 'text/html');
   for (const picture of body.querySelectorAll('img')) drawPicture(picture);
   joinPictures(body);
   for (const link of body.querySelectorAll('a')) {

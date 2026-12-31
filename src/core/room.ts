@@ -58,6 +58,8 @@ export interface Step {
   unanswered?: boolean;
   /** How many times its page was loaded again, because it showed nothing or stopped changing. */
   refreshed?: number;
+  /** The chatbot refused, and the message went again to a new chat. */
+  isSecondChat?: boolean;
   /** The user saw the answer without its code and chose to go on with it. */
   acceptAsIs: boolean;
   /** How many times the message is in the chat. More than one is a mistake of ours. */

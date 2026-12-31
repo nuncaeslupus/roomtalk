@@ -710,9 +710,6 @@
   "researchNobody": {
     "message": "Esperando a un chatbot que está ocupado en otra sala."
   },
-  "researchHeld": {
-    "message": "En pausa. El aviso de arriba dice por qué."
-  },
   "researchMinutes": {
     "message": "$N$ min",
     "placeholders": {
@@ -833,14 +830,6 @@
   },
   "youWait": {
     "message": "No tienes que hacer nada. Sigue sola mientras este ordenador y Chrome estén encendidos."
-  },
-  "youTalk": {
-    "message": "Te toca a ti: habla con $A$ abajo, y continúa cuando quieras.",
-    "placeholders": {
-      "a": {
-        "content": "$1"
-      }
-    }
   },
   "thinks": {
     "message": "Pensando"
@@ -1264,5 +1253,72 @@
         "content": "$1"
       }
     }
+  },
+  "stepQueued": {
+    "message": "Espera su turno"
+  },
+  "stepWillShow": {
+    "message": "Su respuesta aparecerá aquí mientras la escribe."
+  },
+  "pendingAbout": {
+    "message": "Todavía no ha empezado. Su respuesta estará aquí."
+  },
+  "stageDetail": {
+    "message": "Ir a detalle"
+  },
+  "freeDone": {
+    "message": "Puedes investigar más temas."
+  },
+  "freeStopped": {
+    "message": "Puedes seguir donde estaba."
+  },
+  "freeQuestions": {
+    "message": "$A$ tiene preguntas antes de empezar. Respóndele abajo, o empieza ya.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freePlan": {
+    "message": "El plan está listo. Continúa cuando quieras. Si quieres cambiar algo, díselo antes a $A$ abajo.",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "freeTopic": {
+    "message": "El tema $N$ está terminado. Continúa cuando quieras. Si quieres cambiar algo, díselo antes a $A$ abajo.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      },
+      "a": {
+        "content": "$2"
+      }
+    }
+  },
+  "nextUp": {
+    "message": "A continuación · $T$",
+    "placeholders": {
+      "t": {
+        "content": "$1"
+      }
+    }
+  },
+  "missedOpinion": {
+    "message": "$C$ no pudo responder en el tema $N$, así que se siguió sin su opinión.",
+    "placeholders": {
+      "c": {
+        "content": "$1"
+      },
+      "n": {
+        "content": "$2"
+      }
+    }
+  },
+  "stepBlocked": {
+    "message": "No pudo responder"
   }
 }
