@@ -269,7 +269,7 @@
     "message": "Delete this room?"
   },
   "deleteText": {
-    "message": "It is removed from Roomtalk, and its folder goes to the trash of your Drive if it was saved there. The chats stay in the chatbots’ own sites."
+    "message": "It is removed from Roomtalk, and its folder goes to the trash of your Drive if it was saved there. The chats stay in the chatbots’ own sites. If you shared it, its link stops working."
   },
   "deleteYes": {
     "message": "Delete"
@@ -1472,5 +1472,68 @@
   },
   "fileBuddyAbout": {
     "message": "To go on with the research in $1."
+  },
+  "share": {
+    "message": "Share"
+  },
+  "shareTitle": {
+    "message": "Share this conversation"
+  },
+  "shareLooking": {
+    "message": "Looking in your Drive…"
+  },
+  "shareWorking": {
+    "message": "Making the document…"
+  },
+  "shareConnect": {
+    "message": "The shared conversation is a Google document in your Drive, so Roomtalk needs access to it first. From then on your rooms are saved there too."
+  },
+  "shareWarning": {
+    "message": "Anyone who has the link will be able to read your question and all the answers, without signing in. Google can show them your name as the owner. Check that there is nothing private in it."
+  },
+  "shareYes": {
+    "message": "Make it public and get the link"
+  },
+  "shareIsPublic": {
+    "message": "Anyone who has this link can read the conversation."
+  },
+  "shareIsOld": {
+    "message": "Anyone who has this link can read the conversation. The answers that came later are not in it until you add them."
+  },
+  "shareUpdate": {
+    "message": "Add the new answers"
+  },
+  "shareAddress": {
+    "message": "Link to the conversation"
+  },
+  "shareCopy": {
+    "message": "Copy"
+  },
+  "shareCopied": {
+    "message": "Copied"
+  },
+  "shareOpen": {
+    "message": "Open"
+  },
+  "shareStop": {
+    "message": "Stop sharing"
+  },
+  "shareStopped": {
+    "message": "The link no longer works. The document stays in your Drive, only for you."
+  },
+  "shareCancel": {
+    "message": "Cancel"
+  },
+  "shareClose": {
+    "message": "Close"
+  },
+  "shareNetwork": {
+    "message": "Drive does not answer now. Try again in a moment."
+  },
+  "shareRefused": {
+    "message": "Google did not allow it. If the account belongs to a company or a school, its rules may forbid public links."
+  },
+  "shareNotKnown": {
+    "message": "Roomtalk could not see if this conversation is shared."
   }
 }

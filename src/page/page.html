@@ -108,6 +108,7 @@
           <div id="actions">
           <div class="buttons">
             <button id="stop" class="ghost" data-i18n="roomStop"></button>
+            <button id="share" class="ghost" data-i18n="share" hidden></button>
             <div id="download"><button id="file-text" class="ghost"></button><select id="file-format" data-i18n-label="fileFormat"></select></div>
             <details id="more" class="menu">
               <summary class="button ghost" data-i18n-label="roomMore"><span class="dots" aria-hidden="true"></span></summary>
@@ -255,6 +256,24 @@
         <div class="buttons">
           <button value="delete" data-i18n="deleteYes"></button>
           <button value="" class="quiet" data-i18n="deleteNo" autofocus></button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="share-dialog">
+      <form method="dialog">
+        <h2 data-i18n="shareTitle"></h2>
+        <p id="share-text" role="status"></p>
+        <div id="share-link">
+          <input id="share-address" readonly data-i18n-label="shareAddress" />
+          <button id="share-copy" type="button" data-i18n="shareCopy"></button>
+        </div>
+        <p id="share-problem" class="problem" role="alert"></p>
+        <div class="buttons">
+          <button id="share-connect" type="button" data-i18n="driveConnect"></button>
+          <button id="share-yes" type="button"></button>
+          <a id="share-open" class="button quiet" target="_blank" rel="noopener noreferrer" data-i18n="shareOpen"></a>
+          <button id="share-stop" type="button" class="quiet" data-i18n="shareStop"></button>
+          <button id="share-close" value="" class="quiet" autofocus></button>
         </div>
       </form>
     </dialog>
