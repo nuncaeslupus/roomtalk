@@ -74,12 +74,13 @@ function drawRow(room: Room, held: Set<ChatbotId>): HTMLElement {
   return element('div', room.archived ? 'row archived' : 'row', link, more);
 }
 
-/** Which kinds of room the list shows. Without any, all of them. */
-const kinds = new Set<ToolId>();
+const KINDS = ['compare', 'conversation', 'research'] as const;
+/** The kinds of room that the list shows. */
+const kinds = new Set<ToolId>(KINDS);
 let showsArchived = false;
 
 function drawKinds(): void {
-  redraw(byId('kinds'), [...kinds], () => (['compare', 'conversation', 'research'] as const).map((tool) => {
+  redraw(byId('kinds'), [...kinds], () => KINDS.map((tool) => {
     const button = element('button', tool, toolIcon(tool), toolText(tool));
     button.setAttribute('aria-pressed', String(kinds.has(tool)));
     button.addEventListener('click', () => {
@@ -113,7 +114,7 @@ async function refresh(): Promise<void> {
 
   drawWarnings(warned);
   const search = byId<HTMLInputElement>('search').value;
-  const groups = groupRooms(rooms.filter((room) => (showsArchived || !room.archived) && (!kinds.size || kinds.has(room.tool)) && matches(room, search)), new Date());
+  const groups = groupRooms(rooms.filter((room) => (showsArchived || !room.archived) && kinds.has(room.tool) && matches(room, search)), new Date());
   const content = groups.map((group) => [group.name, group.rooms.map((room) => [room.id, room.title, room.status, room.archived, shortStatus(room, held)])]);
   redraw(byId('room-list'), [openId(), content], () =>
     groups.map((group) => element('section', '', element('h2', '', group.name), ...group.rooms.map((room) => drawRow(room, held)))),

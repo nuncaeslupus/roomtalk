@@ -274,6 +274,8 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-65 | Progress is only the map, with the topics one below the other. The answers have their own tab, with a place for every step, also those to come; a click on the map opens the answer. The report shows the notes topic by topic, and the sources in the order of the topics | agreed | 2026-12-31 |
 | D-66 | A research can have no maximum of topics: it ends when its lead has none left. The user can change the maximum and add topics at any time | agreed | 2026-12-31 |
 | D-67 | What the user writes while a research works reaches the lead at the end of the topic, and the research goes on after it, or waits when "Continuous research" is off. Until then it can be edited or removed | agreed | 2026-12-31 |
+| D-68 | A chatbot page that hangs does not hold the rest: after some tries its chat is opened in a new tab, and the message is not sent again | agreed | 2026-12-31 |
+| D-69 | The kinds of room are all marked in the list, and unmarking one hides it | agreed | 2026-12-31 |
 
 ---
 

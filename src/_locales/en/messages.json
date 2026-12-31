@@ -1103,7 +1103,7 @@
     "message": "Use it as it is"
   },
   "listKinds": {
-    "message": "Show only these kinds of room"
+    "message": "Kinds of room shown"
   },
   "talkAbout": {
     "message": "Ask $A$ about the research, correct it or propose a topic",
@@ -1163,7 +1163,7 @@
     "message": "Answers"
   },
   "notYet": {
-    "message": "Not yet"
+    "message": "To do"
   },
   "openAnswer": {
     "message": "See it in Answers"
@@ -1256,5 +1256,13 @@
   },
   "roomHalf": {
     "message": "Stopped halfway"
+  },
+  "timeLeftHours": {
+    "message": "about $A$ left",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
   }
 }
