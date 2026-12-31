@@ -3,6 +3,7 @@ import { roomFiles } from '../../src/core/files.ts';
 import { checkBrief, checkPlan, checkReview, checkSource, knownOf } from '../../src/core/research/checks.ts';
 import { FRAMEWORK } from '../../src/core/research/framework.ts';
 import { withoutBlocks } from '../../src/core/research/prompts.ts';
+import { arsenalName, arsenalOf } from '../../src/core/research/arsenal.ts';
 import { readResearch, readRule } from '../../src/core/research/research.ts';
 import { reportOf, reportParts, topicParts } from '../../src/core/research/report.ts';
 import { readItems, readQueue, readSections } from '../../src/core/research/sections.ts';
@@ -243,7 +244,7 @@ describe('files', () => {
     const known = knownOf(run(1));
     const source = sourceOf(known, 'es');
     const titles = reportParts(known, source, 'es').map(({ title }) => title);
-    expect(titles.slice(0, 5)).toEqual(['Resumen', 'Síntesis', 'Especificación del proyecto', 'Theory', 'Buying guide']);
+    expect(titles.slice(0, 5)).toEqual(['Resumen', 'Síntesis', 'Especificación del proyecto', 'Buying guide', 'Cola de investigación']);
     const page = reportOf(known, source, 'es');
     for (const text of ['Qué falta', 'Are pears', '<a id="q-001"></a>', '<a href="#r-1">R-1</a>', 'Juice 1', '&lt;script&gt;alert(1)']) expect(page).toContain(text);
     expect(page.slice(page.indexOf('<body>'), page.lastIndexOf('<script>'))).not.toMatch(/<script>alert|<img|Block format|<!-- @/);
@@ -251,4 +252,29 @@ describe('files', () => {
     // Before the conclusions, their place is not shown.
     expect(reportParts(knownOf({ ...run(1), steps: run(1).steps.slice(0, 5) }), source, 'en').some(({ title }) => title === 'Deliverable Synthesis')).toBe(false);
   });
+});
+
+test('test_sections_with_lower_headings_fill_the_report_and_empty_ones_leave_it', () => {
+  const room = fullRun();
+  const withSections = { ...room, steps: room.steps.map((step) => {
+    if (step.part === 'plan') return { ...step, answer: step.answer!.replace(/(## RT-SECTIONS\n)[\s\S]*?(?=\n## RT-)/, '$1- Theory: what is known.\n- Costs: what it costs.') };
+    if (step.part === 'review') return { ...step, answer: step.answer!.replace(/(## RT-SECTIONS\n)[\s\S]*?(?=\n## RT-)/, '$1##### Theory\n\nFruit is good.\n\n###### Detail\n\nVery good.') };
+    return step;
+  }) };
+  const known = knownOf(withSections);
+  expect(known.sections.map(({ name }) => name)).toEqual(['Theory', 'Costs']);
+  expect(known.sections[0]!.texts[0]).toBe('Fruit is good.\n\n###### Detail\n\nVery good.');
+  const titles = (synthesis: string): string[] => reportParts({ ...known, synthesis }, sourceOf({ ...known, synthesis }, 'en'), 'en').map(({ title }) => title);
+  expect(titles('')).toEqual(expect.arrayContaining(['Theory', 'Costs']));
+  expect(titles('Eat fruit.')).toContain('Theory');
+  expect(titles('Eat fruit.')).not.toContain('Costs');
+});
+
+test('test_file_for_claude_arsenal_has_the_guide_and_all_of_the_research', () => {
+  const known = knownOf(fullRun());
+  const text = arsenalOf(known, sourceOf(known, 'en'));
+  expect(arsenalName(known)).toMatch(/-claude-arsenal\.md$/);
+  expect(text).toContain('explore-idea');
+  expect(text).toContain('Long answer 1');
+  expect(text).not.toContain('<!-- @');
 });

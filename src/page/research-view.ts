@@ -4,6 +4,7 @@ import { leadOf, startedTopics, textOf, sectionsOf, topicOfStep, type Research }
 import { proposalOf, type GuestChange } from '../core/research/guests.ts';
 import { progressOf, type Phase, type Progress, type Stage, type Task } from '../core/research/progress.ts';
 import { reportOf, reportParts, topicParts, type ReportPart } from '../core/research/report.ts';
+import { arsenalName, arsenalOf } from '../core/research/arsenal.ts';
 import { sourceName, sourceOf } from '../core/research/source.ts';
 import { isActive, isAnswered, type ResearchPart, type Room, type Step } from '../core/room.ts';
 import { allProblems, lastWork } from '../core/tools/research.ts';
@@ -45,6 +46,7 @@ function make(room: Room): Made {
   made = { key, known, source, parts: known.version === '0' ? [] : reportParts(known, source, room.language).flatMap((part) => (part.name === NOTES && known.findings.length ? topicParts(part) : [part])) };
   offerFile('file-text', `${sourceName(known).replace(/-source\.md$/, '')}.html`, reportOf(known, source, room.language));
   offerFile('file-source', sourceName(known), source);
+  offerFile('file-arsenal', arsenalName(known), arsenalOf(known, source));
   return made;
 }
 
@@ -206,7 +208,7 @@ function drawAnswers(room: Room, known: Research, { stages, extra, current }: Pr
     return [
       ...(chosen === 'plan' ? [element('article', 'card', element('h2', '', t('yourQuestion')), drawMarkdown(room.question))] : []),
       ...(topic ? [element('article', 'card', element('h2', '', topic.topic), drawMarkdown(finding ? `${topic.question}\n\n**${finding.finding}**\n\n${known.changes.find(({ version }) => version === finding.version)?.summary ?? ''}` : topic.question))] : []),
-      ...(steps.length || stage?.id === current?.id ? [] : [element('p', 'hint', t(!stage ? 'topicExtraAbout' : chosen === 'end' ? 'endPending' : 'researchPending'))]),
+      ...(steps.length || (stage && stage.id === current?.id) ? [] : [element('p', 'hint', stage ? t(chosen === 'end' ? 'endPending' : 'researchPending') : t('topicExtraAbout', nameOf(leadOf(room))))]),
       ...drawTree(placesOf(room, steps, stage, drawStep)),
       ...(waits ? [element('article', 'card pending', element('h2', '', t('researchYou'), element('span', 'hint', t('waitsShort'))), drawMarkdown(waits))] : []),
       ...(finding ? [element('p', 'topic-end', element('span', 'is-done', element('i', 'mark'), t('topicEnd', String(stage!.number))))] : []),

@@ -1068,10 +1068,15 @@
     }
   },
   "topicExtra": {
-    "message": "Supera el máximo"
+    "message": "Sin investigar"
   },
   "topicExtraAbout": {
-    "message": "Supera tu máximo de temas, así que no se investigará. Puedes subir el máximo arriba."
+    "message": "$L$ lo propuso, pero supera tu máximo de temas y no se ha investigado. Para investigarlo, sube el máximo de arriba. Si la investigación ya ha terminado, continúa con un tema más.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
   },
   "endPending": {
     "message": "Se escriben al terminar el último tema."
@@ -1320,6 +1325,12 @@
   },
   "stepBlocked": {
     "message": "No pudo responder"
+  },
+  "researchArsenal": {
+    "message": "Descargar para empezar un proyecto con claude-arsenal"
+  },
+  "researchArsenalAbout": {
+    "message": "Para un proyecto de software: claude-arsenal convierte la investigación en una especificación, un plan y tareas."
   },
   "guestRemove": {
     "message": "Quitar a $C$",

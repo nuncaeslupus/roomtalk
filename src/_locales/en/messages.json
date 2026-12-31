@@ -1068,10 +1068,15 @@
     }
   },
   "topicExtra": {
-    "message": "Over the maximum"
+    "message": "Not researched"
   },
   "topicExtraAbout": {
-    "message": "It is over your maximum of topics, so it will not be researched. You can raise the maximum above."
+    "message": "$L$ proposed it, but it is over your maximum of topics, so it was not researched. To research it, raise the maximum above. If the research is finished, go on with one more topic.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
   },
   "endPending": {
     "message": "They are written when the last topic finishes."
@@ -1320,6 +1325,12 @@
   },
   "stepBlocked": {
     "message": "Could not answer"
+  },
+  "researchArsenal": {
+    "message": "Download to start a project with claude-arsenal"
+  },
+  "researchArsenalAbout": {
+    "message": "For a software project: claude-arsenal turns the research into a specification, a plan and tasks."
   },
   "guestRemove": {
     "message": "Remove $C$",
