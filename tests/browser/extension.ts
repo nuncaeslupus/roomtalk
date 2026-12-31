@@ -13,9 +13,10 @@ export async function launch(
   const extension = resolve(folder);
   const context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium',
-    args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
+    // Hidden tabs ask for their first page before Playwright can answer: nothing may reach the real sites.
+    args: ['--proxy-server=http://127.0.0.1:9', `--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
   });
-  await context.route(/^https:\/\/(chatgpt|gemini\.google)\.com\//, async (route) => {
+  await context.route(/^https:\/\/(chatgpt\.com|gemini\.google\.com|claude\.ai)\//, async (route) => {
     const request = route.request();
     const { host, pathname } = new URL(request.url());
     if (request.method() === 'POST') {

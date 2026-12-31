@@ -17,7 +17,7 @@ export interface Look {
 /** Educated guesses; the check exists to replace them with what the pages really have. */
 export const GUESSES = {
   composer: ['[data-composer-markdown][contenteditable="true"]', '#prompt-textarea', 'rich-textarea [contenteditable="true"]', 'main [contenteditable="true"]', '[contenteditable="true"]', 'main textarea', 'textarea'],
-  send: ['button[data-composer-primary-action][type="submit"]', '.send-button.submit button', '[data-testid="send-button"]', 'button.send-button', 'button[aria-label*="send" i]', 'button[aria-label*="enviar" i]', 'form button[type="submit"]'],
+  send: ['button[data-testid="send-button"]', 'button[data-composer-primary-action][type="submit"]', '.send-button.submit button', 'button.send-button', 'button[aria-label*="send" i]', 'button[aria-label*="enviar" i]', 'form button[type="submit"]'],
   stop: ['[data-testid="stop-button"]', 'button.stop', 'button[aria-label*="stop" i]', 'button[aria-label*="detener" i]'],
 } as const;
 

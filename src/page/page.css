@@ -42,6 +42,8 @@ select {
   background: #fff url('icons/arrow.svg') no-repeat right 1rem center / 12px 8px;
 }
 select:disabled { opacity: 0.45; cursor: default; }
+/* Drawn with lines, in the color of the text. */
+.icon { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bubble { flex: none; width: 2rem; height: 2rem; }
 
 /* The side: what you can start, and every room. */
@@ -63,14 +65,14 @@ select:disabled { opacity: 0.45; cursor: default; }
 #room-list:hover::-webkit-scrollbar-thumb { background: #7fa594a0; }
 #room-list h2 { padding: 0.6rem 0.6rem 0.25rem; font-size: 0.9rem; font-weight: 600; color: var(--dim); }
 #room-list .row { position: relative; }
-#room-list a { padding-right: 2.75rem !important; display: grid; grid-template-columns: 0.65rem minmax(0, 1fr); align-items: center; column-gap: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 0.75rem; color: inherit; text-decoration: none; line-height: 1.3; }
+#room-list a { padding-right: 2.75rem !important; display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); align-items: center; column-gap: 0.6rem; padding: 0.45rem 0.6rem; border-radius: 0.75rem; color: inherit; text-decoration: none; line-height: 1.3; }
 #room-list a:hover, #show-settings:hover { background: #24513f; }
 #room-list a[aria-current], #show-settings[aria-current] { background: var(--chosen); }
-#room-list a::before { content: ''; grid-row: 1 / 3; width: 0.6rem; height: 0.6rem; border-radius: 50%; }
-#room-list .paused::before { background: var(--yellow); }
-#room-list .running::before { background: #8fe0bf; animation: beat 1.4s infinite; }
-#room-list .waiting::before { box-shadow: inset 0 0 0 2px #8fe0bf; }
-#room-list a > * { grid-column: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The icon says what the room does, and its color how it is going. */
+#room-list .icon { grid-row: 1 / 3; grid-column: 1; width: 1.1rem; height: 1.1rem; color: var(--edge); }
+#room-list .paused .icon { color: var(--yellow); }
+#room-list .running .icon { color: #8fe0bf; animation: beat 1.4s infinite; }
+#room-list a > :not(.icon) { grid-column: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #room-list small { color: var(--dim); font-size: 0.82rem; }
 #room-list .archived a { color: #93b3a4; font-style: italic; }
 #room-list .archived small { color: inherit; }
@@ -82,8 +84,10 @@ select:disabled { opacity: 0.45; cursor: default; }
 #archived-tool { padding: 0 0.6rem; }
 #drive-notice { border: 1px solid var(--yellow); border-radius: 0.75rem; padding: 0.6rem 0.75rem; }
 #show-settings { flex: none; box-sizing: border-box; min-height: 2.75rem; border-radius: 0.75rem; padding: 0.5rem 0.6rem; display: flex; align-items: center; color: inherit; text-decoration: none; font-weight: 600; }
-#drive-short { padding: 0 0.6rem; }
-#drive-short:empty { display: none; }
+#drive-line { padding: 0 0.6rem; }
+#drive-line:has(#drive-short:empty) { display: none; }
+.with-icon { display: flex; align-items: center; gap: 0.6rem; }
+#side .with-icon .icon { flex: none; width: 1.1rem; height: 1.1rem; }
 @keyframes beat { 50% { opacity: 0.25; } }
 
 main { scroll-behavior: smooth; overflow-y: auto; padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
@@ -92,7 +96,7 @@ main { scroll-behavior: smooth; overflow-y: auto; padding: 2.5rem clamp(1.25rem,
 .card .hint { color: #56625b; }
 
 /* A new room. */
-#new-room { width: 100%; max-width: 47.5rem; margin: auto; display: grid; gap: 1.4rem; }
+#new-room { width: 100%; max-width: 47.5rem; margin: clamp(0rem, 7vh, 5rem) auto 0; display: grid; gap: 1.4rem; }
 #new-room h1 { font-size: 2.75rem; text-align: center; }
 #new-room .card { display: grid; gap: 1.1rem; }
 textarea { display: block; box-sizing: border-box; width: 100%; border: 2px solid #a9a28f; border-radius: 1rem; background: #fff; padding: 0.9rem 1rem; font-size: 1.25rem; resize: vertical; }
@@ -106,7 +110,9 @@ input[aria-invalid] { outline: 3px solid var(--red) !important; outline-offset: 
 fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
 legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 0.6rem; }
-.tools label { position: relative; border: 2px solid var(--line); border-radius: 1rem; background: #fff; padding: 0.7rem 0.9rem; cursor: pointer; line-height: 1.35; }
+.tools label { position: relative; border: 2px solid var(--line); border-radius: 1rem; background: #fff; padding: 0.7rem 0.9rem; cursor: pointer; line-height: 1.35; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.7rem; align-content: center; align-items: center; }
+.tools .icon { grid-row: 1 / 3; }
+.tools label > :not(.icon, input) { grid-column: 2; }
 .tools label:has(:checked) { border-color: var(--ground); background: var(--mint); }
 .tools strong { display: block; font-size: 1.06rem; }
 .tools .later { border: 2px dashed #b9b09a; background: transparent; color: #5c6660; cursor: default; }
@@ -152,7 +158,10 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .answer.yellow { flex-basis: 100% !important; order: -1; scroll-margin-top: 1.25rem; }
 .answer h2 { display: flex; align-items: center; gap: 0.6rem; }
 .answer h2 .hint { font-weight: 400; }
-.answer h2 a { margin-left: auto; font-size: 0.9rem; font-weight: 500; color: inherit; text-underline-offset: 3px; }
+.answer h2 .hint { white-space: nowrap; }
+.answer h2 a { margin-left: auto; flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 0.6rem; color: inherit; }
+.answer h2 a:hover { background: #16241f1a; }
+.answer h2 a .icon { width: 1.15rem; height: 1.15rem; }
 .answer.yellow .hint { color: #4d3d10; }
 .fold { flex: none; width: 2.25rem; min-height: 2.25rem; padding: 0; border-radius: 0.6rem; background: url('icons/arrow.svg') no-repeat center / 14px 9px; rotate: 180deg; }
 .fold:hover { background-color: #16241f1a; }

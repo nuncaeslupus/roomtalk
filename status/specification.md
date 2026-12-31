@@ -246,6 +246,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-37 | The archived rooms are listed with the others, and look different. Each room of the list has its own menu | agreed | 2026-12-31 |
 | D-38 | Claude is the third chatbot, so Roomtalk may also work in claude.ai. Approved by the owner | agreed | 2026-12-31 |
 | D-39 | The texts of finished rooms that were read stay in the memory of the browser until it closes, never on its disk | agreed | 2026-12-31 |
+| D-40 | What Roomtalk adds to a question is in the language of the question, unless the user picks one in the settings | agreed | 2026-12-31 |
 
 ---
 

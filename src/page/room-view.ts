@@ -5,7 +5,7 @@ import { isWhole, titleOf } from '../core/title.ts';
 import { t, type MessageKey } from '../shared/i18n.ts';
 import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
-import { bubble, byId, element, offerFile, redraw } from './dom.ts';
+import { awayIcon, bubble, byId, element, offerFile, redraw } from './dom.ts';
 import { drawMarkdown } from './markdown.ts';
 import { readRoom, readyRoom } from './texts.ts';
 import { explainPause, problemStep, shortStatus, toolName } from './status.ts';
@@ -57,7 +57,9 @@ function drawStep(room: Room, step: Step): HTMLElement {
   const letter = letterOf(room, step);
   if (letter) title.append(element('span', 'hint', t('answerLetter', letter)));
   if (step.chatId && step.answer !== null) {
-    const link = element('a', '', t('openChat'));
+    const link = element('a', '', awayIcon());
+    link.title = t('openChat');
+    link.setAttribute('aria-label', t('openChat'));
     link.href = CHATBOTS.find((item) => item.id === step.chatbot)!.chatUrl(step.chatId);
     link.target = '_blank';
     title.append(link);
