@@ -175,10 +175,11 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
 
   // A research also says here that it is over, or that it waits for the user, with the button to go on.
   const isFree = isResearch && !room.archived && (isForUser(room) || !isActive(room));
-  byId('pause').hidden = room.status !== 'paused' && !isFree;
+  const isStopped = room.status === 'stopped' && !isResearch && !failed && !room.archived;
+  byId('pause').hidden = room.status !== 'paused' && !isFree && !isStopped;
   byId('pause').classList.toggle('yellow', room.status === 'paused');
   byId('pause-state').textContent = t(room.status === 'done' ? 'roomDone' : room.status === 'stopped' ? 'roomStopped' : 'roomPaused');
-  byId('pause-text').textContent = isFree ? freeText(room) : explainPause(room);
+  byId('pause-text').textContent = isFree ? freeText(room) : isStopped ? t('stoppedAbout') : explainPause(room);
   byId('talk-go').hidden = !isFree;
   byId('talk-go').textContent = t(room.pauseReason === 'questions' && room.status === 'paused' ? 'researchBegin' : 'researchGoOn');
   byId('more-topics').hidden = !isFree || room.status !== 'done';

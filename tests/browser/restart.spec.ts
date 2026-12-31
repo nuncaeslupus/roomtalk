@@ -92,3 +92,28 @@ test('test_restart_before_gemini_gives_an_address_needs_no_help', async () => {
   expect(turnsOf(sentMessages(chats))).toEqual(['1', '2']);
   await again.context.close();
 });
+
+for (const knowsChat of [true, false]) {
+  test(`test_room_that_came_back_stopped_goes_on: ${knowsChat ? 'reads the final word from its chat' : 'asks again without a chat'}`, async () => {
+    const page = chatPage(LONG);
+    const { context, home, chats } = await launch('dist-pretend', page);
+    const id = await start(home, { tool: 'compare', rounds: 1, evaluator: 'chatgpt' });
+    await expect.poll(async () => (await readRoom(home, id)).steps.find((step) => step.chat === 'evaluator')?.chatId ?? null, { timeout: 30_000 }).not.toBeNull();
+    const room = await readRoom(home, id);
+    await context.close();
+
+    // The extension was removed and installed again: the room comes from the storage, without its tabs.
+    const steps = room.steps.map((step) => (step.chat === 'evaluator' && !knowsChat ? { ...step, chatId: null } : step));
+    const again = await launch('dist-pretend', page, { chats });
+    await again.home.evaluate((back) => chrome.storage.local.set({ [`room:${back.id}`]: back }), { ...room, steps, status: 'stopped' as const, tabs: {}, runningSince: null });
+    await again.home.locator('#room-list a').first().click();
+    await expect(again.home.locator('#pause-text')).toContainText('What is missing is read from its chat');
+    await again.home.locator('#continue').click();
+    const done = await waitForStatus(again.home, 'done', { id });
+    expect(done.pauses).toEqual([]);
+    expect(done.steps.at(-1)!.answer).toContain('number 3 is best.');
+    expect(turnsOf(sentMessages(chats))).toEqual(knowsChat ? ['1', '2', '3'] : ['1', '2', '3', '3']);
+    await expect(again.home.locator('#pause')).toBeHidden();
+    await again.context.close();
+  });
+}

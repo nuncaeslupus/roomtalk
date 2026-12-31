@@ -1265,6 +1265,9 @@
   "freeDone": {
     "message": "You can research more topics."
   },
+  "stoppedAbout": {
+    "message": "What is missing is read from its chat. If it is not there, it is asked again."
+  },
   "freeStopped": {
     "message": "You can go on where it was."
   },
