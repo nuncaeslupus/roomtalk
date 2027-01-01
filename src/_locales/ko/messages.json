@@ -1453,6 +1453,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "모델 표시 없음"
+  },
+  "noticesTitle": {
+    "message": "사이트에 표시된 내용"
+  },
+  "noticesAbout": {
+    "message": "답변이 오지 않았을 때 사이트에 이 내용이 표시되었습니다. 이 룸에만 남고 누구에게도 전송되지 않습니다. Roomtalk이 이해하지 못한 알림이 있으면 복사해서 제작자에게 보내 주세요."
+  },
+  "proposalMode": {
+    "message": "사용한 모델과 모드: $M$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "$C$ 제외",
     "placeholders": {

@@ -1453,6 +1453,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "model no indicat"
+  },
+  "noticesTitle": {
+    "message": "Què van dir els webs"
+  },
+  "noticesAbout": {
+    "message": "Quan una resposta no va arribar, el web va mostrar això. Es queda en aquesta sala i no s'envia a ningú. Si Roomtalk no va entendre un avís, copia'l i envia'l al seu autor."
+  },
+  "proposalMode": {
+    "message": "Va respondre amb: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "Treu $C$",
     "placeholders": {

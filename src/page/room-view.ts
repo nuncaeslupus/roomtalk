@@ -88,6 +88,7 @@ function drawStep(room: Room, step: Step): HTMLElement {
   }
   const key = keyOf(room.id, step.turn);
   const card = element('article', step.authors ? 'card answer yellow' : 'card answer', title);
+  if (step.mode !== undefined && step.phase !== 'planned') words.append(element('span', 'hint mode', step.mode ?? t('modeUnknown')));
   words.append(stateOf(room, step));
   if (link) title.append(link);
   const draw = (text: string): HTMLElement => {
@@ -108,6 +109,17 @@ function drawStep(room: Room, step: Step): HTMLElement {
   // A research has many long answers.
   makeFoldable(card, title, key, room.tool === 'research');
   return card;
+}
+
+/** What the sites said instead of an answer, to copy it. */
+function drawNotices(room: Room): void {
+  const notices = room.notices ?? [];
+  byId('notices').hidden = !notices.length;
+  redraw(byId('notices-list'), [room.id, notices], () => notices.map(({ chatbot, text }) => {
+    const copy = element('button', 'quiet', t('shareCopy'));
+    copy.addEventListener('click', () => void navigator.clipboard.writeText(`${nameOf(chatbot)}: ${text}`).then(() => (copy.textContent = t('shareCopied'))));
+    return element('li', '', element('strong', '', nameOf(chatbot)), element('p', '', text), copy);
+  }));
 }
 
 async function saveText(room: Room): Promise<MessageKey | null> {
@@ -137,7 +149,7 @@ function showQuestion(room: Room): void {
 function showReading(room: Room): void {
   showQuestion(room);
   byId('room-status').textContent = t('roomFetching');
-  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'file', 'share']) byId(id).hidden = true;
+  for (const id of ['room-saved', 'room-hint', 'pause', 'stop', 'talk', 'contents', 'topics', 'topics-about', 'now', 'report-about', 'notices', 'file', 'share']) byId(id).hidden = true;
   redraw(byId('steps'), [room.id, 'reading'], () => [element('div', 'card answer reading')]);
 }
 
@@ -178,7 +190,7 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
     drawResearch(room, (step) => drawStep(room, step));
     // The words of the user are kept with the room, also when its text is in the storage.
     drawTalk({ ...room, textAway: false }, growingOf);
-  } else redraw(steps, [room.id, room.status, room.steps.map((step) => [step.turn, step.answer, step.chatId])], () => orderedSteps(room).map((step) => drawStep(room, step)));
+  } else redraw(steps, [room.id, room.status, room.steps.map((step) => [step.turn, step.answer, step.chatId, step.mode])], () => orderedSteps(room).map((step) => drawStep(room, step)));
   showFoldAll();
   showFinalWord(room);
 
@@ -202,6 +214,7 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('look').hidden = isFree || !canLook;
   byId('look').dataset.turn = String(step?.turn);
   byId('continue').textContent = t(canLook && room.pauseReason === 'no-code' ? 'useAsIs' : 'roomContinue');
+  drawNotices(room);
   const isRateable = !failed && (await asksRating(room));
   const follow = isResearch ? await progressAddress(room.id) : null;
   if (mine !== drawing) return;

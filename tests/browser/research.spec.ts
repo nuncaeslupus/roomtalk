@@ -281,6 +281,9 @@ for (const [name, notice, waits, code] of [
     expect(room.pauses).toEqual([]);
     expect(room.steps.filter((step) => step.part === 'opinion').map((step) => [step.chatbot, step.code])).toEqual([['chatgpt', code], ['claude', 'done']]);
     if (code === 'blocked') await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
+    // The words of the site are kept, to copy them.
+    await home.locator('#notices summary').click();
+    await expect(home.locator('#notices-list li')).toHaveText([new RegExp(`^ChatGPT${notice.replace(/[.()]/g, '\\$&')}Copy$`)]);
     await context.close();
   });
 }

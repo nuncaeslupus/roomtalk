@@ -108,3 +108,30 @@ test('test_waiting_room_says_which_chatbot_keeps_it', () => {
   expect(heldBy(waiting, heldChatbots([waiting], []))).toBeUndefined();
   expect(heldBy(waiting, heldChatbots([waiting], ['gemini']))).toBe('gemini');
 });
+
+test('test_chat_says_the_mode_of_the_moment_of_sending_and_the_new_words_of_the_page', async () => {
+  const { window } = new JSDOM('<main><p>An old notice of the site</p><aside><p>A chat about my secrets</p></aside></main>', { url: 'https://chat.example/c/old' });
+  const { document } = window;
+  vi.stubGlobal('Element', window.Element);
+  vi.stubGlobal('Node', window.Node);
+  const events: ChatEvent[] = [];
+  const sent: string[] = [];
+  let mode = '  Neon\n High ';
+  const plugin: ChatbotPlugin = {
+    id: 'gemini', origin: '', newChatUrl: '', state: () => 'ready', stop: () => {}, chatIdFrom: () => 'old', mode: () => mode,
+    read: () => ['Hello', ...sent].map((markdown) => ({ role: 'user' as const, markdown })),
+    send: async (_, text) => {
+      sent.push(text);
+      mode = 'Basic';
+      document.querySelector('main')!.insertAdjacentHTML('beforeend', `<p>${text}</p><p>**${text}**</p><div><div>The moon is too full today</div><button>Upgrade to another plan</button></div>`);
+      document.querySelector('aside')!.insertAdjacentHTML('beforeend', '<p>Another chat of mine</p>');
+    },
+  };
+  new ChatPage(document, plugin, async (event) => {
+    events.push(event);
+    return true;
+  }).handle({ ...ORDER, text: `${TEXT} and more`, startedChat: null } as ChatOrder);
+  await vi.advanceTimersByTimeAsync(100_000);
+  expect(events.find(({ event }) => event === 'sent')).toMatchObject({ mode: 'Neon High' });
+  expect(events.at(-1)).toMatchObject({ event: 'settled', result: { outcome: 'no-answer', notice: 'The moon is too full today' } });
+});

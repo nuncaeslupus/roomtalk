@@ -1,4 +1,5 @@
 /** Mistral, whose chat was called Le Chat and is now Vibe, as seen on 2026-12-31. Every selector of the site is in this file. */
+import { wordsIn } from '../mode.ts';
 import { plainCode, toMarkdown } from '../markdown.ts';
 import type { ChatbotPlugin, Message, PageState } from '../types.ts';
 import { writeAndSend } from '../write.ts';
@@ -8,6 +9,8 @@ const COMPOSER = 'form [contenteditable="true"]';
 const SUBMIT = 'form button[type="submit"]:not([hidden])';
 /** Its label is translated, but its icon, a square, is the same in every language. */
 const STOP = 'form button[type="button"]:has(path[d="M20 4H4V20H20V4Z"]), form button[aria-label*="stop" i], form button[aria-label*="detener" i]';
+/** As seen on 2027-01-02 without a session: it says how it answers, such as "Think", in the language of the page. */
+const MODE = 'form button[data-menu-trigger][aria-haspopup="menu"]';
 const MESSAGE = '[data-message-author-role]';
 const USER_TEXT = '.rich-text-editor';
 /** Without its reasoning, which is a part of another type. */
@@ -55,6 +58,7 @@ export const mistral: ChatbotPlugin = {
   newChatUrl: 'https://chat.mistral.ai/work',
   chatIdFrom: (url) => /\/(?:work|chat)\/([0-9a-f]{8}-[0-9a-f-]{27})/.exec(url)?.[1] ?? null,
   state,
+  mode: (doc) => wordsIn(doc.querySelector(MODE)),
   send: (doc, text) => writeAndSend(doc, COMPOSER, SUBMIT, text),
   read,
   stalls: true,

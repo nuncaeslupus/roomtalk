@@ -3,7 +3,7 @@
  * can do better than a chatbot is done here: names of topics and rules, moving a topic from the queue
  * to the tracker, never losing what was written before, versions and history.
  */
-import type { ChatbotId } from '../../shared/chatbots.ts';
+import { nameOf, type ChatbotId } from '../../shared/chatbots.ts';
 import type { ResearchPart, Room, Said, Step } from '../room.ts';
 import { titleOf } from '../title.ts';
 import { readItems, readQueue, readSections, type Row } from './sections.ts';
@@ -43,6 +43,8 @@ export interface Finding extends Topic {
   sources: string;
   notes: string;
   opinions: string;
+  /** The model and the mode of each second opinion, as its site said. */
+  modes: string;
   impact: string;
   version: string;
   date: string;
@@ -111,6 +113,12 @@ export function startedTopics(room: Room): { id: string; steps: Step[] }[] {
     if (id) topics.set(id, [...(topics.get(id) ?? []), step]);
   }
   return [...topics].map(([id, steps]) => ({ id, steps }));
+}
+
+/** "Grok-1: Fast", one line for each second opinion. Empty when none was seen, as in rooms from before. */
+export function modesOf(opinions: Step[]): string {
+  if (!opinions.some(({ mode }) => mode)) return '';
+  return opinions.map(({ chatbot, mode }) => `- ${nameOf(chatbot)}-1: ${mode ?? 'not known'}`).join('\n');
 }
 
 const ofLead: (ResearchPart | undefined)[] = ['brief', 'review', 'plan'];
@@ -294,7 +302,7 @@ export function readResearch(room: Room, until?: Step): Research {
       made.summary ||= finding;
       research.findings.push({
         ...topic, finding, notes, preflight: textOf(before.get('PREFLIGHT')), registered: textOf(before.get('HYPOTHESES')), resolved: textOf(sections.get('HYPOTHESES')),
-        sources: textOf(sections.get('SOURCES')), opinions: textOf(sections.get('OPINIONS')), impact: textOf(sections.get('IMPACT')), version: made.version, date: made.date,
+        sources: textOf(sections.get('SOURCES')), opinions: textOf(sections.get('OPINIONS')), modes: modesOf(room.steps.filter((item) => item.part === 'opinion' && topicOfStep(item) === id)), impact: textOf(sections.get('IMPACT')), version: made.version, date: made.date,
       });
       research.queue = updateQueue(research.queue.filter((item) => item.id !== id), readQueue(sections.get('QUEUE')), given, research.findings);
       add(sections, made);

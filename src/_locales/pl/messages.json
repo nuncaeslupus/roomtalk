@@ -1453,6 +1453,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "nie podano modelu"
+  },
+  "noticesTitle": {
+    "message": "Co pokazały strony"
+  },
+  "noticesAbout": {
+    "message": "Gdy odpowiedź nie nadeszła, strona pokazała ten tekst. Zostaje on w tym pokoju i nie jest nikomu wysyłany. Jeśli Roomtalk nie zrozumiał komunikatu, skopiuj go i wyślij autorowi."
+  },
+  "proposalMode": {
+    "message": "Użyty model i tryb: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "Usuń $C$",
     "placeholders": {

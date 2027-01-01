@@ -1453,6 +1453,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "モデルの表示なし"
+  },
+  "noticesTitle": {
+    "message": "サイトに表示された内容"
+  },
+  "noticesAbout": {
+    "message": "回答が届かなかったとき、サイトにはこのように表示されました。内容はこのルームに残り、誰にも送信されません。Roomtalk が理解できなかったお知らせは、コピーして作者に送ってください。"
+  },
+  "proposalMode": {
+    "message": "使われたモデルとモード：$M$",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "$C$ を外す",
     "placeholders": {

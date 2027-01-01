@@ -33,7 +33,7 @@ export function roomToMarkdown(room: Room): string {
   const answers = orderedSteps(room).filter((step) => step.answer !== null);
   const parts = answers.map((step) => {
     const authors = step.authors ? ` (${authorsOf(step)})` : '';
-    return `## ${letterOf(room, step) ?? step.turn}. ${nameOf(step.chatbot)}${authors}\n\n${step.answer}`;
+    return `## ${letterOf(room, step) ?? step.turn}. ${nameOf(step.chatbot)}${step.mode ? ` · ${step.mode}` : ''}${authors}\n\n${step.answer}`;
   });
   return [heading(room), ...parts].join('\n\n') + '\n';
 }

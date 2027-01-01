@@ -1,5 +1,6 @@
 /** Gemini, as seen on 2026-12-26. Every selector of the site is in this file. */
 import { sleep } from '../../shared/sleep.ts';
+import { wordsIn } from '../mode.ts';
 import { plainCode, plainFormula, toMarkdown } from '../markdown.ts';
 import type { ChatbotPlugin, Message, PageState } from '../types.ts';
 import { writeAndSend } from '../write.ts';
@@ -13,6 +14,8 @@ const MESSAGE = 'user-query, model-response';
 const MENU = 'simplified-input-menu button[aria-haspopup="menu"]';
 const MENU_ITEM = '.cdk-overlay-container [role^="menuitem"]';
 const DEEP_IS_ON = '[data-test-id="deselect-drawer-item-gem-button"]';
+/** As seen on 2027-01-02: "Neon" and "High", the model and how much it thinks. */
+const MODE = '[data-test-id="bard-mode-menu-button"]';
 const ACCEPT_PLAN = 'deep-research-confirmation-widget [data-test-id="confirm-button"] button';
 const REPORT_CARD = 'immersive-entry-chip gem-processing-card';
 const REPORT_TEXT = 'deep-research-immersive-panel message-content .markdown';
@@ -107,6 +110,7 @@ export const gemini: ChatbotPlugin = {
   newChatUrl: 'https://gemini.google.com/app',
   chatIdFrom: (url) => /\/app\/([0-9a-f]{12,})/.exec(url)?.[1] ?? null,
   state,
+  mode: (doc) => [wordsIn(doc.querySelector(MODE)), doc.querySelector(DEEP_IS_ON) && 'Deep Research'].filter(Boolean).join(' · ') || null,
   send: (doc, text) => writeAndSend(doc, COMPOSER, SEND, text),
   read,
   activity: (doc) => lastAnswer(doc)?.querySelector(`${REPORT_CARD}.processing .current-step`)?.textContent.trim() || null,

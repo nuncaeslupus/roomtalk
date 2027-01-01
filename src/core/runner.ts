@@ -14,7 +14,7 @@ import { changeGuest, droppedSteps, type GuestChange } from './research/guests.t
 import { withTime } from './research/progress.ts';
 import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
-import { changeStep, createRoom, isActive, isAnswered, NO_MAXIMUM, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
+import { addNotice, changeStep, createRoom, isActive, isAnswered, NO_MAXIMUM, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
 import { isOverTime, usedMs } from './stop.ts';
 import { loadRoom, loadRooms, loadWarned, moveOldRoom, removeRoom, saveRoom, saveWarned } from './store.ts';
 import { TOOLS } from './tools/index.ts';
@@ -564,7 +564,7 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
   // The page draws what is growing by itself.
   if (event.event === 'alive' || event.event === 'growing') return Promise.resolve(true);
   return inOrder(async () => {
-    const room = await loadRoom(event.room);
+    let room = await loadRoom(event.room);
     const step = room?.steps.find((item) => item.turn === event.turn);
     if (event.event === 'sending') return maySend(room, step, tabId);
     if (!room || !step || room.tabs[step.chat] !== tabId || isAnswered(step)) return true;
@@ -573,11 +573,12 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
 
     const chatId = event.chatId ?? step.chatId;
     if (event.event === 'sent') {
-      await saveRoom(changeStep(room, step.turn, { phase: 'sent', chatId, unanswered: false }));
+      await saveRoom(changeStep(room, step.turn, { phase: 'sent', chatId, unanswered: false, mode: step.mode ?? event.mode }));
       return true;
     }
 
     const { result } = event;
+    if (result.outcome !== 'answered' && result.notice) room = await saveRoom(addNotice(room, step.chatbot, result.notice));
     // A second opinion that could not be given gets another chance, in a new chat, and then the research goes on without it.
     const isOpinion = step.part === 'opinion';
     const canRestart = !step.isSecondChat && isFirstOfChat(room, step) && room.status === 'running';
@@ -652,7 +653,7 @@ async function maySend(room: Room | null, step: Step | undefined, tabId: number 
   }
   // A first message goes to a new chat, also when the site lost the chat that it had.
   if (step.phase === 'planned' || (isFirstOfChat(room, step) && !step.codeAskedAgain)) {
-    await saveRoom(changeStep(room, step.turn, { phase: 'sending', chatId: isFirstOfChat(room, step) ? null : step.chatId }));
+    await saveRoom(changeStep(room, step.turn, { phase: 'sending', chatId: isFirstOfChat(room, step) ? null : step.chatId, mode: undefined }));
   }
   return true;
 }

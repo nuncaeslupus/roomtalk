@@ -1453,6 +1453,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "model tidak ditampilkan"
+  },
+  "noticesTitle": {
+    "message": "Yang dikatakan situs"
+  },
+  "noticesAbout": {
+    "message": "Saat jawaban tidak datang, situs menampilkan ini. Isinya tetap di ruang ini dan tidak dikirim ke siapa pun. Jika Roomtalk tidak memahami suatu pemberitahuan, salin dan kirimkan kepada pembuatnya."
+  },
+  "proposalMode": {
+    "message": "Dijawab dengan: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "Keluarkan $C$",
     "placeholders": {

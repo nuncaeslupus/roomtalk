@@ -1453,6 +1453,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "Modell nicht angezeigt"
+  },
+  "noticesTitle": {
+    "message": "Was die Seiten gemeldet haben"
+  },
+  "noticesAbout": {
+    "message": "Als eine Antwort ausblieb, zeigte die Seite dies an. Es bleibt in diesem Raum und wird an niemanden gesendet. Wenn Roomtalk einen Hinweis nicht verstanden hat, kopiere ihn und schicke ihn dem Autor."
+  },
+  "proposalMode": {
+    "message": "Geantwortet mit: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "$C$ entfernen",
     "placeholders": {

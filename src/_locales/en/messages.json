@@ -1453,6 +1453,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "model not shown"
+  },
+  "noticesTitle": {
+    "message": "What the sites said"
+  },
+  "noticesAbout": {
+    "message": "When an answer did not come, the site showed this. It stays in this room, and nobody else gets it. If Roomtalk did not understand a notice, copy it and send it to its author."
+  },
+  "proposalMode": {
+    "message": "It answered with: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "Remove $C$",
     "placeholders": {

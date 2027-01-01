@@ -69,11 +69,19 @@ export interface Step {
   copies: number;
   /** For an evaluator: who wrote answer A, answer B and so on. */
   authors: ChatbotId[] | null;
+  /** The model and the mode that the site said it used. Null when it did not say, and missing in older rooms and where we can't read it. */
+  mode?: string | null;
   sent: string;
   answer: string | null;
   code: CodeStatus | null;
   startedAt: string;
   endedAt: string | null;
+}
+
+export interface Notice {
+  chatbot: ChatbotId;
+  text: string;
+  at: string;
 }
 
 export interface Room {
@@ -95,6 +103,8 @@ export interface Room {
   pauses: PauseReason[];
   /** The page at each pause, with all its text masked, to find out later what happened. */
   shapes: string[];
+  /** What the sites said when no answer came, in their words. It is how we learn their notices. */
+  notices?: Notice[];
   limits: { rounds: number; minutes: number };
   /** Only in a research: the lead can ask first, it stops after each topic, and what the user said. */
   asksFirst?: boolean;
@@ -148,6 +158,15 @@ export function createRoom(request: RoomRequest): Room {
 
 export const isActive = (room: Room): boolean => room.status === 'running' || room.status === 'paused' || room.status === 'waiting';
 export const isAnswered = (step: Step): boolean => step.phase === 'answered';
+
+const MOST_NOTICES = 10;
+
+/** The same words again are not another notice. */
+export function addNotice(room: Room, chatbot: ChatbotId, text: string | undefined): Room {
+  const before = room.notices ?? [];
+  if (!text || before.some((item) => item.chatbot === chatbot && item.text === text)) return room;
+  return { ...room, notices: [...before, { chatbot, text, at: new Date().toISOString() }].slice(-MOST_NOTICES) };
+}
 
 export function changeStep(room: Room, turn: number, change: Partial<Step>): Room {
   return { ...room, steps: room.steps.map((step) => (step.turn === turn ? { ...step, ...change } : step)) };

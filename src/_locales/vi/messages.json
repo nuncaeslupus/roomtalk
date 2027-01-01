@@ -1453,6 +1453,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "không hiển thị mô hình"
+  },
+  "noticesTitle": {
+    "message": "Nội dung các trang đã hiển thị"
+  },
+  "noticesAbout": {
+    "message": "Khi không có câu trả lời, trang đã hiển thị nội dung này. Nội dung ở lại trong phòng này và không được gửi cho ai. Nếu Roomtalk không hiểu một thông báo, hãy sao chép và gửi cho tác giả."
+  },
+  "proposalMode": {
+    "message": "Đã trả lời bằng: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "Bỏ $C$",
     "placeholders": {
