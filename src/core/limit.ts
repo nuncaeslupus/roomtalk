@@ -44,10 +44,11 @@ const AND = '[\\s,]*(?:(?:and|und|et|en|e|y|i|oraz|та|і|ve|dan|và|और)\\s
 const SPAN = [
   unit('days?|días?|dies|dias?|d|tag(?:en|e)?|jours?|giorn[oi]|dag(?:en)?|dni|dzień|день|дні|днів|gün|hari|ngày|दिन|日|天|일'),
   unit('hours?|hrs?|hor[ae]s?|h|std\\.?|stunden?|heures?|or[ae]|uur|uren|godzin\\p{L}*|годин\\p{L}*|saat|jam|giờ|घंटे|घंटा|घंटों|時間|小时|小時|시간'),
-  unit('minut\\p{L}*|mins?|m|хвилин\\p{L}*|dakika|dk|menit|phút|मिनट|分钟|分鐘|分|분'),
+  unit('minut\\p{L}*|minuut|mins?|m|хвилин\\p{L}*|dakika|dk|menit|phút|मिनट|分钟|分鐘|分|분'),
 ].join(AND);
-const SPAN_AFTER = new RegExp(`(?<!\\p{L})(?:in|en|em|dans|dentro de|d['’]aquí a|tra|fra|over|za|через|dalam|sau|wait|espera)\\s+${SPAN}`, 'giu');
-const SPAN_BEFORE = new RegExp(`(?<!\\d)(?=\\d)${SPAN}\\s*(?:後|后|후|sonra|içinde|में)`, 'giu');
+const SPAN_AFTER = new RegExp(`(?<!\\p{L})(?:in|en|em|dans|dentro de|d['’]aquí a|tra|fra|over(?=\\s+\\d+\\s*(?:uur|uren|minuut|minuten|dag))|za|через|dalam|sau|wait|espera)\\s+${SPAN}`, 'giu');
+// "3点30分后" and "1月3日后" are a time and a date.
+const SPAN_BEFORE = new RegExp(`(?<![\\d:點点时時시月월]\\s?)(?=\\d)${SPAN}\\s*(?:後|后|후|sonra|içinde|में)`, 'giu');
 
 /** How long the notice says to wait, or null. */
 function spanIn(text: string): number | null {
@@ -75,6 +76,8 @@ function namesOf(): Names {
   ['tues', 'thurs'].forEach((name, index) => days.set(name, 2 + 2 * index));
   ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'].forEach((name, day) => days.set(name, day));
   ['周日', '周一', '周二', '周三', '周四', '周五', '周六'].forEach((name, day) => days.set(name, day).set(name.replace('周', '週'), day));
+  // After "on", Polish and Ukrainian change the word.
+  [['niedzielę', 'неділю'], [], [], ['środę', 'середу'], [], ["п'ятницу", 'п’ятницу', 'пʼятницу'], ['sobotę', 'суботу']].forEach((words, day) => words.forEach((word) => days.set(word, day)));
   for (const language of LANGUAGES) {
     tomorrow.push(new Intl.RelativeTimeFormat(language, { numeric: 'auto' }).format(1, 'day').toLowerCase());
     // 3 January 2027 was a Sunday. Short names of days are left out, because many are common words: "so", "do", "sam".
@@ -122,8 +125,8 @@ const CLOCKS = [
   /\b(?<hour>\d{1,2}):(?<minute>\d{2})\s*(?<half>SA|CH|дп|пп)(?!\p{L})/giu,
   /\b(?<hour>\d{1,2}):(?<minute>\d{2})\b/g,
   /\b(?<hour>\d{1,2})\s?h\s?(?<minute>\d{2})\b/gi,
-  /(?<![\d.])(?<hour>(?<=(?:pukul|jam)\s+)\d|\d{2})\.(?<minute>\d{2})(?![\d.]*\d)/gi,
-  /\b(?<hour>\d{1,2})\s*(?:Uhr\b|[時时點点시]\s*(?!間)(?:(?<minute>\d{1,2})\s*[分분])?)/gi,
+  /(?<![\d.,])(?<![$€£¥₹]\s?)(?<hour>(?<=(?:pukul|jam)\s+)\d|\d{2})\.(?<minute>\d{2})(?![\d.]*\d|\s?(?:[$€£¥₹%/]|USD|EUR))/gi,
+  /\b(?<hour>\d{1,2})\s*(?:Uhr\b|[時时點点시](?![間间간])\s*(?:(?<minute>\d{1,2})\s*[分분])?)/gi,
 ];
 
 /** The last one in the text: the time of the message itself can come before the notice. */

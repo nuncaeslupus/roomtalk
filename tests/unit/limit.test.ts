@@ -72,6 +72,25 @@ test('test_limit_is_read_in_every_language_of_the_page', () => {
   }
 });
 
+test('test_limit_time_is_not_taken_from_other_numbers', () => {
+  const noon = new Date(2027, 0, 1, 14, 0);
+  const times: [string, number | null][] = [
+    ['请在下午3点30分后重试', at(2027, 0, 1, 15, 30)],
+    ['已达到上限，1月3日后重置', at(2027, 0, 3, 23, 59)],
+    ['한도에 도달했습니다. 1월 3일 후', at(2027, 0, 3, 23, 59)],
+    ['5시간 한도에 도달했습니다', null],
+    ['1小时30分钟后重试', at(2027, 0, 1, 15, 30)],
+    ['You sent 100 messages over 24 hours. Resets at 2:20 PM', at(2027, 0, 1, 14, 20)],
+    ['You have reached your limit. Upgrade for $20.00/month', null],
+    ['Limite atteinte. Passez à Pro pour 20.00 €', null],
+    ['Spróbuj ponownie w środę o 15:00', at(2027, 0, 6, 15, 0)],
+    ['Спробуйте в суботу о 15:00', at(2027, 0, 2, 15, 0)],
+    ["Спробуйте у п'ятницу о 15:00", at(2027, 0, 1, 15, 0)],
+    ['Over 1 minuut', at(2027, 0, 1, 14, 1)],
+  ];
+  for (const [text, expected] of times) expect([text, limitEnds(text, noon)]).toEqual([text, expected]);
+});
+
 test('test_limit_is_not_seen_where_waiting_changes_nothing', () => {
   for (const text of ['Length limit reached, please start a new chat', '5-hour limit resets 3pm - continuing with usage credits', '1 message remaining until 3 PM', 'Approaching weekly limit', 'Server is busy. Please try again later', 'Send a message']) {
     expect([text, saysLimit(text)]).toEqual([text, false]);

@@ -251,13 +251,14 @@ test('test_research_goes_on_without_an_opinion_whose_page_never_works', async ()
   await context.close();
 });
 
-for (const [name, notice, waits] of [
-  ['waits_only_for_an_opinion_whose_limit_ends_soon', 'Has agotado tus mensajes por ahora. Habrá más mensajes el sábado a las 0:13 (en 22 minutos).', true],
-  ['goes_on_without_an_opinion_whose_limit_ends_late', 'Has agotado tus mensajes por ahora. Habrá más mensajes dentro de 3 horas.', false],
+for (const [name, notice, waits, code] of [
+  ['waits_only_for_an_opinion_whose_limit_ends_soon', 'Has agotado tus mensajes por ahora. Habrá más mensajes el sábado a las 0:13 (en 22 minutos).', true, 'done'],
+  ['waits_for_the_limit_of_an_opinion_only_once', 'Has agotado tus mensajes por ahora. Habrá más mensajes en 22 minutos.', true, 'blocked'],
+  ['goes_on_without_an_opinion_whose_limit_ends_late', 'Has agotado tus mensajes por ahora. Habrá más mensajes dentro de 3 horas.', false, 'blocked'],
 ] as const) {
   test(`test_research_${name}`, async () => {
     test.setTimeout(220_000);
-    const limit = "if (location.host === 'chatgpt.com' && !localStorage.limited) { localStorage.limited = 1; return null; }";
+    const limit = `if (location.host === 'chatgpt.com' && !localStorage.limited) { localStorage.limited = '${waits && code === 'blocked' ? '' : 1}'; return null; }`;
     const page = chatPage(research(limit)).replace('You have reached your limit. Try again in 3 hours.', notice);
     const { context, home } = await launch('dist-pretend', page);
     await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt', 'claude'] });
@@ -278,8 +279,8 @@ for (const [name, notice, waits] of [
     }
     const room = await waitForStatus(home, 'done', { timeout: 150_000 });
     expect(room.pauses).toEqual([]);
-    expect(room.steps.filter((step) => step.part === 'opinion').map((step) => [step.chatbot, step.code])).toEqual([['chatgpt', waits ? 'done' : 'blocked'], ['claude', 'done']]);
-    if (!waits) await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
+    expect(room.steps.filter((step) => step.part === 'opinion').map((step) => [step.chatbot, step.code])).toEqual([['chatgpt', code], ['claude', 'done']]);
+    if (code === 'blocked') await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
     await context.close();
   });
 }

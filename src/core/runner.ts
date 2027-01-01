@@ -6,7 +6,7 @@ import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, ChatOrder, ReadReply, RoomOrder } from '../shared/messages.ts';
 import { LOAD_MS, SILENT_MS } from '#pace';
 import { withCodeRequest } from './code.ts';
-import { busyChatbots, heldBy, heldChatbots, limitedChatbots } from './held.ts';
+import { busyChatbots, heldBy, heldChatbots, isLimited, limitedChatbots } from './held.ts';
 import { fill, ROOM_TEXTS } from './languages/index.ts';
 import { promptsIn } from './prompts.ts';
 import { setSkip, takeTurn } from './pace.ts';
@@ -616,7 +616,8 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
     } else if (result.outcome === 'no-code' && !step.codeAskedAgain) {
       await give(await saveRoom(changeStep(room, step.turn, { chatId, codeAskedAgain: true })), step.turn);
       await startWaiting();
-    } else if (canGoWithout(step, result.outcome)) {
+    } else if (canGoWithout(step, result.outcome) || (isOpinion && result.isShort)) {
+      // Nothing, or a few words, also when asked again: it may be a notice that we do not know.
       await rest(await goWithout(changeStep(room, step.turn, { chatId }), step));
       await startWaiting();
     } else {
@@ -667,7 +668,7 @@ export function wakeUp(): Promise<void> {
       const room = await loadRoom(id);
       if (room?.status !== 'running') continue;
       const late = room.steps.filter((step) => !isAnswered(step));
-      if (isOverTime(room, Date.now()) && late.length > 0 && late.every((step) => !step.queued && canGoWithout(step, 'timeout'))) {
+      if (isOverTime(room, Date.now()) && late.length > 0 && late.every((step) => (!step.queued || isLimited(step)) && canGoWithout(step, 'timeout'))) {
         let next = room;
         for (const step of late) next = await goWithout(next, step);
       } else if (isOverTime(room, Date.now())) {
