@@ -28,6 +28,8 @@ const SHOWN_AT = 2;
 const mostRefreshes = (room: Room): number => (room.tool === 'research' ? 10 : 2);
 /** The page of a long answer can stay in the past, while the chat has all of it: loading it again is cheaper than another message. */
 const LOOKS = 8;
+/** A page that hangs is given up after these tries, because everything else waits meanwhile. */
+const MOST_SILENT = 3;
 const READ_MS = 30_000;
 const RESUME_ALARM = 'resume';
 /** When a site does not say when its limit ends, and the least to wait before looking again. */
@@ -189,6 +191,9 @@ async function handOut(room: Room, taken: Set<ChatbotId>): Promise<void> {
 async function give(room: Room, turn: number): Promise<Room | null> {
   const result = await deliver(room, turn);
   if (typeof result !== 'string') return result;
+  // No page answered, not even a new one: the alarm tries again in a moment, and the other chats go on.
+  const refreshed = room.steps.find((step) => step.turn === turn)!.refreshed ?? 0;
+  if (result === 'unknown' && refreshed < mostRefreshes(room)) return saveRoom(changeStep((await loadRoom(room.id)) ?? room, turn, { refreshed: refreshed + 1 }));
   await pause(changeStep(room, turn, { problem: result }), result);
   return null;
 }
@@ -287,14 +292,16 @@ async function deliver(room: Room, turn: number): Promise<Room | PauseReason> {
   };
   let isSilent = false;
   for (const isLast of [false, true]) {
+    let silences = 0;
     for (const end = Date.now() + LOAD_MS; Date.now() < end && !stopRequested.has(room.id); await sleep(500)) {
       const problem: unknown = await tell(tab, order).then(() => null, (error: unknown) => error);
       if (!problem) return current;
       isSilent = problem instanceof Silent;
+      if (isSilent && (silences += 1) >= MOST_SILENT) break;
       if (!(await chrome.tabs.get(tab).catch(() => null))) return 'closed';
     }
     if (isLast || stopRequested.has(room.id)) continue;
-    if (isSilent && step.chatId) {
+    if (isSilent && (step.chatId || step.phase === 'planned')) {
       current = await openAgain(current, step);
       tab = current.tabs[step.chat];
       if (tab === undefined) return 'closed';
