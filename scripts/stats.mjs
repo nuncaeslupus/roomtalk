@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 const REPO = process.env.GITHUB_REPOSITORY ?? 'nuncaeslupus/roomtalk';
 
 /** The ID of Roomtalk in each store. Empty until it is published there, and then its number is not asked for. */
-export const STORES = { Chrome: '', Firefox: '', Edge: '' };
+export const STORES = { Chrome: 'ahmhfleehdofmhcfgpbglkonoikmmojn', Firefox: '', Edge: '' };
 
 const READ_STORE = {
   // Chrome gives no number to programs, so it comes from the service that draws the badges: "1k" is 1000.
