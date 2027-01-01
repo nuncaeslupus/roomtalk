@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "ब्राउज़र की भाषा"
-  }
+  },
+  "rateAsk": { "message": "क्या Roomtalk आपके काम आता है? आपकी रेटिंग से दूसरे लोग इसे आसानी से खोज पाते हैं।" },
+  "rateLink": { "message": "Roomtalk को रेटिंग दें" },
+  "rateClose": { "message": "फिर न दिखाएँ" }
 }

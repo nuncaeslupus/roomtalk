@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "ブラウザの言語"
-  }
+  },
+  "rateAsk": { "message": "Roomtalk は役に立っていますか？評価していただくと、ほかの人が見つけやすくなります。" },
+  "rateLink": { "message": "Roomtalk を評価する" },
+  "rateClose": { "message": "今後表示しない" }
 }

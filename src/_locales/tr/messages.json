@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "Tarayıcının dili"
-  }
+  },
+  "rateAsk": { "message": "Roomtalk işinize yarıyor mu? Bir değerlendirme, başkalarının onu bulmasına yardımcı olur." },
+  "rateLink": { "message": "Roomtalk’u değerlendir" },
+  "rateClose": { "message": "Bir daha gösterme" }
 }

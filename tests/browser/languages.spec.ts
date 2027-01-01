@@ -31,8 +31,10 @@ test('test_every_language_fits_in_the_page', async () => {
   const { context, home } = await launch('dist-pretend', chatPage(research()));
   await home.setViewportSize({ width: 1280, height: 900 });
   // The filters of the list show only with rooms of two kinds.
-  await start(home, { rounds: 1 });
-  await waitForStatus(home, 'done');
+  for (const question of ['Which fruit is best?', 'Which tree is best?']) {
+    const room = await start(home, { question, rounds: 1 });
+    await waitForStatus(home, 'done', { id: room });
+  }
   const id = await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt'] });
   await waitForStatus(home, 'done', { id });
   await expect(home.locator('#kinds button')).toHaveCount(3);
@@ -59,6 +61,8 @@ test('test_every_language_fits_in_the_page', async () => {
     }
     await home.locator('#room-list a').first().click();
     await home.locator('#file summary').click();
+    // The third finished room asks for a rating.
+    await expect(home.locator('#rate')).toBeVisible();
     await look('room');
     await home.locator('#file summary').click();
     for (const index of [1, 2]) {

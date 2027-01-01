@@ -303,3 +303,29 @@ test('test_compare_works_with_deepseek_mistral_and_grok', async () => {
   for (const site of ['https://chat.deepseek.com/a/chat/s/', 'https://chat.mistral.ai/work/', 'https://grok.com/c/']) expect(links).toContain(site);
   await context.close();
 });
+
+test('test_the_third_finished_room_asks_for_a_rating_until_it_is_closed', async () => {
+  const { context, home } = await launch('dist-pretend', chatPage(GOOD));
+  const finish = async (): Promise<void> => {
+    const id = await start(home, { tool: 'compare', rounds: 1 });
+    await waitForStatus(home, 'done', { id });
+    await home.evaluate((room) => (location.hash = `#room-${room}`), id);
+    await expect(home.locator('#archive')).toHaveJSProperty('hidden', false);
+    await expect(home.locator('#steps article')).toHaveCount(2);
+  };
+  const line = home.locator('#rate');
+  await finish();
+  await finish();
+  await expect(line).toBeHidden();
+  await finish();
+  await expect(line).toBeVisible();
+  await expect(home.locator('#rate-link')).toHaveAttribute('href', /^https:\/\/chromewebstore\.google\.com\/detail\/\w+\/reviews$/);
+  if (process.env.PICTURES) await home.screenshot({ path: `${process.env.PICTURES}/rate.png` });
+  await home.locator('#rate-close').click();
+  await expect(line).toBeHidden();
+  await finish();
+  await expect(line).toBeHidden();
+  await home.locator('#show-settings').click();
+  await expect(home.locator('#rate-always')).toBeVisible();
+  await context.close();
+});

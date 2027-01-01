@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "브라우저 언어"
-  }
+  },
+  "rateAsk": { "message": "Roomtalk이 도움이 되나요? 평가를 남기면 다른 사람들이 찾는 데 도움이 됩니다." },
+  "rateLink": { "message": "Roomtalk 평가하기" },
+  "rateClose": { "message": "다시 표시하지 않기" }
 }

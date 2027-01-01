@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "浏览器的语言"
-  }
+  },
+  "rateAsk": { "message": "Roomtalk 对你有帮助吗？你的评分能让更多人发现它。" },
+  "rateLink": { "message": "为 Roomtalk 评分" },
+  "rateClose": { "message": "不再显示" }
 }

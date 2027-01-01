@@ -1573,5 +1573,8 @@
     "message": "To go on with it"
   },
   "pageLanguage": { "message": "Language of Roomtalk" },
-  "languageOfBrowser": { "message": "Language of the browser" }
+  "languageOfBrowser": { "message": "Language of the browser" },
+  "rateAsk": { "message": "Is Roomtalk useful to you? A rating helps other people find it." },
+  "rateLink": { "message": "Rate Roomtalk" },
+  "rateClose": { "message": "Don’t show again" }
 }

@@ -290,6 +290,14 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #contents button[aria-current] { color: var(--paper); border-color: var(--yellow); }
 #contents .mark { width: 0.7rem; height: 0.7rem; }
 #contents .is-active > .mark { background: #8fe0bf; border-color: #8fe0bf; }
+#rate { background: var(--butter); display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; margin: 0; padding: 0.6rem 1rem; }
+#rate[hidden] { display: none; }
+#rate > span { flex: 0 1 auto; }
+.stars::before { content: '★★★★★' / ''; letter-spacing: 2px; }
+#rate-link { color: var(--ink); font-size: 1.35rem; text-decoration: none; }
+#rate-close { min-height: 2.25rem; margin-left: auto; padding: 0 0.5rem; background: none; color: var(--ink); }
+#rate-always { color: inherit; text-underline-offset: 4px; }
+#rate-always .stars { color: var(--yellow); }
 #split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
 #split:has(> #topics:not([hidden])) { grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr); }
 @media (max-width: 68rem) { #split:has(> #topics:not([hidden])) { grid-template-columns: minmax(0, 1fr); } #split > #topics { position: static; max-height: 17rem; } }
