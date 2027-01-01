@@ -1,14 +1,16 @@
-# <img src="docs/logo.png" width="40" height="40" alt="" align="top"> Roomtalk
+# Roomtalk
 
 **Ask once, and let your AI chatbots compare, discuss or research it together, without copying and pasting between tabs.**
 
 <p align="center">
-  <img src="docs/hero.png" width="100%" alt="Roomtalk: one question goes to several AI chatbots, which can compare their answers with one of them as judge, discuss it by replying in turns, or research it topic by topic into a report with its sources">
+  <img src="https://raw.githubusercontent.com/nuncaeslupus/roomtalk/main/docs/hero.png" width="100%" alt="Roomtalk: you ask what is the best way to learn Italian and tick Claude, ChatGPT and Gemini; they compare, discuss or research it; and you see answers A, B and C with the one that Gemini judges the best. No server, your own accounts, and its own limits for casual use">
 </p>
 
 [![CI](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/roomtalk/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/roomtalk)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Stats](https://img.shields.io/badge/stats-daily-2c7a5a.svg)](https://nuncaeslupus.github.io/roomtalk/stats/)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/nuncaeslupus/roomtalk)
 [![Built with claude-arsenal](https://img.shields.io/badge/built%20with-claude--arsenal-d97756)](https://github.com/nuncaeslupus/claude-arsenal)
 
 One chatbot gives you one opinion. To get a second one, you copy the question to another
@@ -48,7 +50,22 @@ Put the new files in the same folder and press the reload arrow of Roomtalk.
 Build it with `pnpm build --firefox`, open `about:debugging#/runtime/this-firefox`, press
 **Load Temporary Add-on** and choose `dist-firefox/manifest.json`. Firefox removes it when it closes.
 
-## What it does
+## Example
+
+You ask *What is the best way to learn Italian in three months?* in a **Compare** room, with
+Gemini as the judge. ChatGPT, Gemini and Claude answer at the same time, and then Gemini reads
+the three answers as A, B and C and says which is the best and why:
+
+<p align="center"><img src="https://raw.githubusercontent.com/nuncaeslupus/roomtalk/main/docs/compare.png" width="820" alt="A Compare room: Gemini judges answers A, B and C and says that B is the best and why, with the answers of Gemini and ChatGPT below it"></p>
+
+A **Research** room takes longer. Here the first topic is finished, and in the second one Claude
+waits for the other two:
+
+<p align="center"><img src="https://raw.githubusercontent.com/nuncaeslupus/roomtalk/main/docs/research.png" width="820" alt="A Research room: the preparation and the first topic are done, and in the second one Claude has finished while ChatGPT and Gemini still look for sources"></p>
+
+<p align="center"><sub>The real page of Roomtalk, with sample texts.</sub></p>
+
+## Features
 
 Each question opens a *room*, and you choose what the chatbots do in it:
 
@@ -58,18 +75,10 @@ Each question opens a *room*, and you choose what the chatbots do in it:
 | **Discuss** | They answer in turns, each one reading what the one before said | When they have nothing to add or the rounds run out. One of them can write the conclusion |
 | **Research** | One chatbot leads: it divides the question into topics, everyone researches each topic without seeing the others, and the lead compares the answers and checks the sources | A report that grows with each topic. You can correct it or add topics on the way |
 
-<p align="center"><img src="docs/compare.png" width="820" alt="A Compare room: Gemini judges answers A, B and C and says that B is the best and why, with the answers of Gemini and ChatGPT below it"></p>
-
-<p align="center"><img src="docs/research.png" width="820" alt="A Research room: the preparation and the first topic are done, and in the second one Claude has finished while ChatGPT and Gemini still look for sources"></p>
-
-<p align="center"><sub>The real page of Roomtalk, with sample texts.</sub></p>
-
-You can also:
-
-- keep your rooms in a folder of your Google Drive;
-- share a conversation with a link, which makes a Google document that anyone with the link can read;
-- download a room to read it, or to go on with it in other tools;
-- use it in 19 languages: Catalan, Chinese (simplified and traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil and Portugal), Spanish, Turkish, Ukrainian and Vietnamese.
+- **Google Drive**: keep your rooms in a folder of your Drive, if you want.
+- **Share**: a link to a Google document that anyone with the link can read.
+- **Download**: a room as a file, to read it or to go on with it in other tools.
+- **Languages**: Catalan, Chinese (simplified and traditional), Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil and Portugal), Spanish, Turkish, Ukrainian and Vietnamese.
 
 ## How it works
 
@@ -93,6 +102,14 @@ a usage limit or changes its page, Roomtalk stops and tells you what it needs.
 
 These limits keep the use casual. They do not make it allowed: each site decides what its
 terms permit, and can limit or close an account even if you keep all of them on.
+
+## Why this, not X
+
+| Alternative | Where Roomtalk differs | Where the alternative is the better pick |
+|---|---|---|
+| Copying and pasting by hand | It changes tabs, copies, pastes and waits for you, and keeps everything in one place | One quick second opinion, or an account that you cannot risk |
+| Asking only one chatbot | You see where several disagree, and they can correct each other | Simple questions, or when your plans have few messages left |
+| Tools that use the APIs of the models | No API keys and no extra bill: it uses the chats and plans you already have | Automation, big jobs and scripts. APIs are made for that, and Roomtalk is not |
 
 ## Privacy and permissions
 
@@ -123,21 +140,27 @@ The [privacy policy](https://nuncaeslupus.github.io/roomtalk/privacy.html) has t
 
 ## Development
 
-`pnpm check` runs the types, the style rules, the tests and the build.
-`pnpm test:browser` runs the extension in Chrome, and in Firefox if it is installed with
-geckodriver, against pretend chatbots.
-`pnpm package:stores` writes in `packages/` the files for the stores of Chrome, Edge and Firefox, and
-the source for Firefox's reviewers.
-`node scripts/draw-brand.mjs` draws the logo, the icons and the picture at the top of this page, and
-`node scripts/take-pictures.ts` takes the other pictures from the built extension.
+Node.js 22 or later, and pnpm.
+
+```bash
+pnpm install
+pnpm check              # types, style rules, tests and build
+pnpm test:browser       # the extension in Chrome (and Firefox with geckodriver), against pretend chatbots
+pnpm package:stores     # the files for each store in packages/, and the source for Firefox's reviewers
+node scripts/draw-brand.mjs     # redraws the logo, the icons and docs/hero.png
+node scripts/take-pictures.ts   # retakes the other pictures, from the built extension
+```
 
 ## Related projects
 
-- [AI Chats Exporter and Printer](https://github.com/nuncaeslupus/ai-chat-exporter): saves or prints your AI conversations.
-- [research-buddy](https://github.com/nuncaeslupus/research-buddy): the research method behind the Research rooms.
-- [claude-arsenal](https://github.com/nuncaeslupus/claude-arsenal): spec-driven workflow and task queue for Claude Code.
+- [ai-chat-exporter](https://github.com/nuncaeslupus/ai-chat-exporter) — saves or prints your AI conversations.
+- [research-buddy](https://github.com/nuncaeslupus/research-buddy) — the research method behind the Research rooms.
+- [nacho-viewer](https://github.com/nuncaeslupus/nacho-viewer) — free desktop Markdown viewer, to read the rooms you download.
+- [claude-arsenal](https://github.com/nuncaeslupus/claude-arsenal) — spec-driven Claude Code workflow and gated task queue.
 
 ## License
 
 MIT. See [LICENSE](LICENSE). Not affiliated with or endorsed by OpenAI, Google, Anthropic,
 DeepSeek, Mistral AI or xAI.
+
+More tools by the same author: [github.com/nuncaeslupus](https://github.com/nuncaeslupus).
