@@ -1,7 +1,7 @@
 import type { ChatbotId } from '../shared/chatbots.ts';
 import { isOut } from './research/guests.ts';
 import { startedTopics } from './research/research.ts';
-import type { PauseReason, Room } from './room.ts';
+import type { PauseReason, Room, Step } from './room.ts';
 
 /** Without those that the user removed, who keep nobody waiting. */
 export const chatbotsOf = (room: Room): ChatbotId[] => {
@@ -23,3 +23,9 @@ export const busyChatbots = (rooms: Room[]): ChatbotId[] =>
 /** The chatbot that keeps a waiting room from starting, if there is one. */
 export const heldBy = (room: Room, held: Set<ChatbotId>): ChatbotId | undefined =>
   room.status === 'waiting' ? chatbotsOf(room).find((id) => held.has(id)) : undefined;
+
+/** Chatbots whose usage limit ends in a moment. */
+export const limitedChatbots = (rooms: Room[], now: number): ChatbotId[] =>
+  rooms.filter((room) => room.status === 'running' || room.status === 'waiting').flatMap((room) => room.steps.filter((step) => isLimited(step, now)).map((step) => step.chatbot));
+
+export const isLimited = (step: Step, now = Date.now()): boolean => step.queued === true && (step.limitedUntil ?? 0) > now;

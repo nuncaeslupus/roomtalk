@@ -17,7 +17,7 @@ import { drawResearch, drawTalk, setUpResearch, stepTitle } from './research-vie
 import { setUpShare } from './share-view.ts';
 import { asksRating, setUpRating } from './rate.ts';
 import { readRoom, readyRoom } from './texts.ts';
-import { explainPause, freeText, isForUser, problemStep, shortStatus, toolName } from './status.ts';
+import { explainPause, freeText, isForUser, limitText, problemStep, shortStatus, toolName } from './status.ts';
 
 const keyOf = (room: string, turn: number): string => `${room}-${turn}`;
 
@@ -64,6 +64,8 @@ function tabButtons(room: Room, step: Step): HTMLElement {
 function stateOf(room: Room, step: Step): HTMLElement {
   if (step.code === 'blocked') return stateLine('held', t('stepBlocked'));
   if (step.answer !== null) return stateLine('done', t(STATE_TEXT.done));
+  const limited = room.status !== 'paused' && room.status !== 'stopped' && limitText(step);
+  if (limited) return stateLine('held', limited);
   if (room.status !== 'running' || step.problem) return stateLine('held', t(room.status === 'stopped' ? 'roomStopped' : STATE_TEXT.held));
   return step.queued ? stateLine('left', t('stepQueued')) : stateLine('active', t('stepWaiting'));
 }

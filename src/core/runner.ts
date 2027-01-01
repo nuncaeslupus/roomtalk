@@ -6,7 +6,7 @@ import { CHATBOTS, type ChatbotId } from '../shared/chatbots.ts';
 import type { ChatEvent, ChatOrder, ReadReply, RoomOrder } from '../shared/messages.ts';
 import { LOAD_MS, SILENT_MS } from '#pace';
 import { withCodeRequest } from './code.ts';
-import { busyChatbots, heldBy, heldChatbots } from './held.ts';
+import { busyChatbots, heldBy, heldChatbots, isLimited, limitedChatbots } from './held.ts';
 import { fill, ROOM_TEXTS } from './languages/index.ts';
 import { promptsIn } from './prompts.ts';
 import { setSkip, takeTurn } from './pace.ts';
@@ -37,6 +37,9 @@ const RESUME_ALARM = 'resume';
 /** When a site does not say when its limit ends, and the least to wait before looking again. */
 const LIMIT_MS = 60 * 60_000;
 const LIMIT_LEAST_MS = 10 * 60_000;
+/** A second opinion waits for a limit that ends before this. For a longer one, its topic goes on without it. */
+const LIMIT_SHORT_MS = 30 * 60_000;
+const limitOver = (ends: number | null | undefined, now: number): number => Math.max(ends ?? now + LIMIT_MS, now + LIMIT_LEAST_MS) + 60_000;
 /** How long an answer can take. A research can think and search for long. */
 const answerMinutes = (room: Room, step: Step): number => (isDeep(room, step) ? 90 : room.tool === 'research' ? 40 : 10);
 const isDeep = (room: Room, step: Step): boolean => room.deep === true && step.part === 'opinion' && step.chatbot === 'gemini';
@@ -95,7 +98,7 @@ async function setStatus(room: Room, status: Room['status'], pauseReason: PauseR
 
 const pause = async (room: Room, reason: PauseReason, ends: number | null = null): Promise<void> => {
   const now = Date.now();
-  const resumeAt = reason === 'day-limit' ? ends : reason === 'limit' ? Math.max(ends ?? now + LIMIT_MS, now + LIMIT_LEAST_MS) + 60_000 : null;
+  const resumeAt = reason === 'day-limit' ? ends : reason === 'limit' ? limitOver(ends, now) : null;
   await setStatus({ ...room, resumeAt }, 'paused', reason);
   await setResumeAlarm();
   await startWaiting();
@@ -116,7 +119,7 @@ async function startWaiting(): Promise<void> {
   for (;;) {
     const rooms = await loadRooms();
     const held = heldChatbots(rooms, await loadWarned());
-    const taken = new Set([...held, ...busyChatbots(rooms)]);
+    const taken = new Set([...held, ...busyChatbots(rooms), ...limitedChatbots(rooms, Date.now())]);
     const ready = rooms.filter((room) =>
       !stopRequested.has(room.id) && (room.status === 'running' || (room.status === 'waiting' && !heldBy(room, held)))
       && (room.steps.every(isAnswered) || room.steps.some((step) => step.queued && !taken.has(step.chatbot))));
@@ -212,6 +215,17 @@ async function goWithout(room: Room, step: Step): Promise<Room> {
     ...changeStep(room, step.turn, { phase: 'answered', problem: null, answer: '', code: 'blocked', endedAt: new Date().toISOString(), sent: TOOLS[room.tool].record?.(step.sent) ?? step.sent }),
     tabs,
   });
+  if (tab !== undefined) await inTime(chrome.tabs.remove(tab)).catch(() => {});
+  return next;
+}
+
+/** A second opinion met the usage limit of its site, and only that opinion waits: once, and for a short time. */
+async function meetLimit(room: Room, step: Step, ends: number | null | undefined): Promise<Room> {
+  const now = Date.now();
+  if (step.limitedUntil || !ends || ends > now + LIMIT_SHORT_MS) return goWithout(room, step);
+  const { [step.chat]: tab, ...tabs } = room.tabs;
+  // It goes again in a new chat, because the one it has stays without an answer.
+  const next = await saveRoom({ ...changeStep(room, step.turn, { phase: 'planned', chatId: null, queued: true, refreshed: 0, codeAskedAgain: false, limitedUntil: limitOver(ends, now) }), tabs });
   if (tab !== undefined) await inTime(chrome.tabs.remove(tab)).catch(() => {});
   return next;
 }
@@ -606,8 +620,13 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
       await rest(await goWithout(changeStep(room, step.turn, { chatId }), step));
       await startWaiting();
     } else {
-      if (result.outcome === 'warning') await warn(step.chatbot);
       const shapes = [...room.shapes, ...(result.shape ? [result.shape] : [])].slice(-MAX_SHAPES);
+      if (result.outcome === 'limit' && isOpinion) {
+        await rest(await meetLimit({ ...changeStep(room, step.turn, { chatId }), shapes }, step, result.ends));
+        await startWaiting();
+        return true;
+      }
+      if (result.outcome === 'warning') await warn(step.chatbot);
       await pause({ ...changeStep(room, step.turn, { chatId, problem: result.outcome }), shapes }, result.outcome, result.ends);
     }
     return true;
@@ -648,7 +667,7 @@ export function wakeUp(): Promise<void> {
       const room = await loadRoom(id);
       if (room?.status !== 'running') continue;
       const late = room.steps.filter((step) => !isAnswered(step));
-      if (isOverTime(room, Date.now()) && late.length > 0 && late.every((step) => !step.queued && canGoWithout(step, 'timeout'))) {
+      if (isOverTime(room, Date.now()) && late.length > 0 && late.every((step) => (!step.queued || isLimited(step)) && canGoWithout(step, 'timeout'))) {
         let next = room;
         for (const step of late) next = await goWithout(next, step);
       } else if (isOverTime(room, Date.now())) {
