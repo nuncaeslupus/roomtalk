@@ -27,3 +27,5 @@ for (const [name, sets] of [['bricolage-grotesque', ['latin', 'latin-ext', 'viet
   for (const set of sets) cpSync(`${from}/files/${name}-${set}-wght-normal.woff2`, `${out}/fonts/${name}-${set}.woff2`);
   cpSync(`${from}/LICENSE`, `${out}/fonts/${name}-LICENSE.txt`);
 }
+cpSync('node_modules/@fontsource/noto-sans-math/files/noto-sans-math-math-400-normal.woff2', `${out}/fonts/noto-sans-math.woff2`);
+cpSync('node_modules/@fontsource/noto-sans-math/LICENSE', `${out}/fonts/noto-sans-math-LICENSE.txt`);

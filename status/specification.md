@@ -303,6 +303,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-93 | The line to write to the lead of a research has its own place under the page: what scrolls ends above it, and it never covers anything | agreed | 2026-12-31 |
 | D-94 | The page is in the 19 languages of AI Chats Exporter, by the browser's or picked in the settings. The room language offers the same 19, and what Roomtalk writes to the chatbots is translated too | proposed | 2026-12-31 |
 | D-95 | D-76 is also for Mistral. Where the site keeps a chat without an answer, a page without any word after two minutes is loaded again too, once: it may only be thinking | proposed | 2027-01-01 |
+| D-96 | Formulas are drawn as MathML by Temml, which comes inside the package with the font Noto Sans Math. Answers keep the source of each formula as `$…$` or `$$…$$`. A shared document gets plain letters, because Google Docs loses MathML. Prices such as "$5 and $10" stay as they are | proposed | 2027-01-01 |
 
 ---
 

@@ -1,7 +1,8 @@
 /** Markdown of the chatbots as HTML for a file: nothing in it is active, and nothing is asked from the network. */
 import MarkdownIt from 'markdown-it';
+import { drawFormulas } from './formulas.ts';
 
-export function safeMarkdown(): MarkdownIt {
+export function safeMarkdown(formulas?: 'math' | 'letters'): MarkdownIt {
   const markdown = new MarkdownIt({ html: false, breaks: true, linkify: true });
   // Only whole addresses: "room.md" is not one.
   markdown.linkify.set({ fuzzyLink: false, fuzzyEmail: false });
@@ -20,5 +21,5 @@ export function safeMarkdown(): MarkdownIt {
     }
     return open(all, index, options, env, self);
   };
-  return markdown;
+  return drawFormulas(markdown, formulas);
 }

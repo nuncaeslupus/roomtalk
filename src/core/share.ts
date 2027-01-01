@@ -22,12 +22,12 @@ const answersOf = (room: Room): number => room.steps.filter(isAnswered).length;
 
 /** What the storage turns into a document. It has the answers and not what Roomtalk wrote to the chatbots. */
 export function sharedPage(room: Room): string {
-  const markdown = safeMarkdown();
+  const markdown = safeMarkdown('letters');
   const { escapeHtml } = markdown.utils;
   let body: string;
   if (room.tool === 'research') {
     const known = knownOf(room);
-    const parts = reportParts(known, sourceOf(known, room.language), room.language);
+    const parts = reportParts(known, sourceOf(known, room.language), room.language, 'letters');
     body = `<h1>${escapeHtml(roomTitle(room))}</h1>${parts.map((part) => `<h2>${part.title}</h2>${part.body}`).join('')}`;
   } else body = markdown.render(tidyMarkdown(roomToMarkdown(room)));
   return `<html lang="${room.language}"><head><meta charset="utf-8"></head><body>${body.replaceAll('<table>', '<table border="1">')}</body></html>`;
