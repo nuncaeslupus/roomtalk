@@ -616,8 +616,7 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
     } else if (result.outcome === 'no-code' && !step.codeAskedAgain) {
       await give(await saveRoom(changeStep(room, step.turn, { chatId, codeAskedAgain: true })), step.turn);
       await startWaiting();
-    } else if (canGoWithout(step, result.outcome) || (isOpinion && result.isShort)) {
-      // Nothing, or a few words, also when asked again: it may be a notice that we do not know.
+    } else if (canGoWithout(step, result.outcome)) {
       await rest(await goWithout(changeStep(room, step.turn, { chatId }), step));
       await startWaiting();
     } else {

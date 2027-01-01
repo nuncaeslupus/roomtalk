@@ -15,16 +15,16 @@ const REACHED = new RegExp([
 /** Mistral speaks of messages that are over, and never of a limit. */
 const MESSAGES = '(?:messages?|requests?|credits|prompts|mensajes?|missatges?|nachrichten|messaggi|mensagens|mensagem|berichten|wiadomości|повідомлен\\p{L}*|mesaj\\p{L}*|pesan|tin nhắn|संदेश|मैसेज|メッセージ|메시지|消息|訊息)';
 const OVER = [
-  'out of', 'used (?:up )?(?:all )?(?:of )?your', 'no more', 'too many', 'too frequent(?:ly)?', 'agotad[oa]s?', 'no te quedan', 'no tienes más', 'demasiad[oa]s',
-  'esgotat', 'exhaurit', 'no et queden', 'aufgebraucht', 'verbraucht', 'ausgeschöpft', 'keine', 'épuisé', "n['’]avez plus de", "n['’]as plus de", 'esaurit[oi]', 'finito', 'non hai più',
-  'esgot\\p{L}+', 'não tem mais', 'sem mais', 'opgebruikt', 'verbruikt', 'geen', 'wyczerp\\p{L}+', 'wykorzyst\\p{L}+', 'zużył\\p{L}+', 'вичерп\\p{L}+', 'використали', 'закінчилися',
-  'tükendi', 'tükettin\\p{L}*', 'bitti', 'kalmadı', 'doldu', 'habis', 'kehabisan', 'đã hết', 'hết', 'không còn', 'समाप्त', 'खत्म', 'ख़त्म',
-  '使い切\\p{L}*', '残っていません', 'なくなりました', '소진\\p{L}*', '모두 사용\\p{L}*', '다 사용\\p{L}*', '없습니다', '用完', '用尽', '用盡', '耗尽', '耗盡',
+  'out of', 'used (?:up )?(?:all )?(?:of )?your', 'you have no(?: more)?', 'too many', 'too frequent(?:ly)?', 'agotad[oa]s?', 'no te quedan', 'no tienes más', 'demasiad[oa]s',
+  'esgotat', 'exhaurit', 'no et queden', 'aufgebraucht', 'verbraucht', 'ausgeschöpft', 'du hast keine', 'sie haben keine', 'épuisé', "n['’]avez plus de", "n['’]as plus de", 'esaurit[oi]', 'finito', 'non hai più',
+  'esgot\\p{L}+', 'não tem mais', 'opgebruikt', 'verbruikt', 'je hebt geen', 'u hebt geen', 'wyczerp\\p{L}+', 'wykorzyst\\p{L}+', 'zużył\\p{L}+', 'вичерп\\p{L}+', 'використали', 'закінчилися',
+  'tükendi', 'tükettin\\p{L}*', 'bitti', 'kalmadı', 'doldu', 'habis', 'kehabisan', 'đã hết', 'bạn không còn', 'समाप्त', 'खत्म', 'ख़त्म',
+  '使い切\\p{L}*', '残っていません', 'なくなりました', '소진\\p{L}*', '모두 사용\\p{L}*', '다 사용\\p{L}*', '用完', '用尽', '用盡', '耗尽', '耗盡',
 ].join('|');
 const NEAR = '[^.!?\\n。]{0,40}';
 const NO_MESSAGES = new RegExp(`(?<!\\p{L})(?:${OVER})${NEAR}${MESSAGES}|${MESSAGES}${NEAR}(?:${OVER})`, 'iu');
 /** The chat is full, or the site goes on by other means: waiting changes nothing. */
-const NO_WAIT = /length limit|continuing with|now using credits/i;
+const NO_WAIT = /length|longitud|llargada|länge|longueur|lunghezza|comprimento|lengte|długoś|довжин|uzunlu|panjang|độ dài|लंबाई|長さ|길이|长度|長度|continuing with|now using credits/i;
 const MAX = 400;
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;

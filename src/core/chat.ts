@@ -114,7 +114,7 @@ export class ChatPage {
         const timer = setInterval(tellId, POLL_MS);
         result = await this.watch(order, active).finally(() => clearInterval(timer));
       }
-      if (['unknown', 'no-answer', 'unsure', 'no-code', 'too-long'].includes(result.outcome)) {
+      if (['unknown', 'no-answer', 'unsure', 'no-code'].includes(result.outcome)) {
         const limit = findLimit(this.doc, this.plugin.read(this.doc).map((item) => item.markdown), new Date());
         if (limit) result = { outcome: 'limit', ends: limit.ends };
       }
