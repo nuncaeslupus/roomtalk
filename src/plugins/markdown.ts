@@ -2,8 +2,23 @@ import TurndownService from 'turndown';
 import { strikethrough, tables } from 'turndown-plugin-gfm';
 import { withoutBars } from '../shared/bars.ts';
 
-/** Turns the content of an answer into Markdown. `prepare` cleans a copy, never the page itself. */
+/** What each part of a page said the last time. */
+const known = new WeakMap<Element, { html: string; markdown: string }>();
+
+/**
+ * Turns the content of an answer into Markdown. `prepare` cleans a copy, never the page itself.
+ * Roomtalk reads a page several times each second while it waits, so what did not change is not worked out again.
+ */
 export function toMarkdown(content: Element, prepare: (copy: HTMLElement) => void): string {
+  const html = content.innerHTML;
+  const before = known.get(content);
+  if (before?.html === html) return before.markdown;
+  const markdown = convert(content, prepare);
+  known.set(content, { html, markdown });
+  return markdown;
+}
+
+function convert(content: Element, prepare: (copy: HTMLElement) => void): string {
   const copy = content.cloneNode(true) as HTMLElement;
   prepare(copy);
   for (const math of copy.querySelectorAll('math')) {

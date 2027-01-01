@@ -120,3 +120,16 @@ test('test_gemini_formulas_keep_their_source', () => {
   document.body.innerHTML = '<model-response><message-content><div class="markdown"><p>It is (<span class="math-inline" data-math="\\beta_1 = 0{,}35">x</span>)</p><div class="math-block" data-math="\\frac{a}{b}">x</div></div></message-content></model-response>';
   expect(gemini.read(document)[0]!.markdown).toBe('It is ($\\beta_1 = 0{,}35$)\n\n$$\\frac{a}{b}$$');
 });
+
+test('test_gemini_answer_that_did_not_change_is_not_worked_out_again', () => {
+  document.body.innerHTML = '<model-response><message-content><div class="markdown"><p>One</p></div></message-content></model-response>';
+  const copies = vi.spyOn(Element.prototype, 'cloneNode');
+  const read = (): string => gemini.read(document)[0]!.markdown;
+  expect(read()).toBe('One');
+  const before = copies.mock.calls.length;
+  expect(read()).toBe('One');
+  expect(copies.mock.calls.length).toBe(before);
+  document.querySelector('p')!.append(' and <b>');
+  expect(read()).toContain('One and');
+  copies.mockRestore();
+});
