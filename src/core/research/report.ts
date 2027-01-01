@@ -2,7 +2,7 @@
 import MarkdownIt from 'markdown-it';
 import { safeMarkdown } from '../safe-markdown.ts';
 import { tidyMarkdown } from '../tidy-markdown.ts';
-import { ROOM_TEXTS, type RoomLanguage } from '../languages/index.ts';
+import { fill, ROOM_TEXTS, type RoomLanguage } from '../languages/index.ts';
 import { REPORT_SCRIPT, REPORT_STYLE } from './framework.ts';
 import type { Research, Rule } from './research.ts';
 import { withoutFramework } from './source.ts';
@@ -21,7 +21,24 @@ export interface ReportPart {
 const FIELDS = new Set(['Objective / key question.', 'Finding.', 'Prior context.', 'Pre-registration.', 'Hypothesis resolution.', 'Results.', 'Sources consulted.', 'Decisions adopted.', 'Rejected claims.', 'Second-opinion evaluation.', 'Cross-section impact.', 'Compliance validation.']);
 
 /** What the source says to who edits it, and not to who reads it. */
-const NOT_FOR_READERS = /^(\*\*(Block format|Supersession mechanics)|Specific venues per tier|Methodology rules specific|Pending topics in priority|Living status board|Each entry: |Newest first\. |Chronological narrative|One subsection per|All sources cited|Rules adopted during research|Permanent record of)/;
+const NOT_FOR_READERS = /^(\*\*(Block format|Supersession mechanics)|Specific venues per tier|Methodology rules specific|Pending topics in priority|Living status board|Each entry: |Newest first\. |Chronological narrative|One subsection per|All sources cited|Rules adopted during research|Permanent record of|\*\*(Status lifecycle|Force keywords))/;
+
+/** Other words of the source for something that already has a text. */
+const SAME: Record<string, string> = {
+  'Project initialization': 'Project initialized', 'Project initialized.': 'Project initialized', 'Project setup completed in session zero.': 'Project initialized',
+  'Structure defined; tiers, queue, and rules populated.': 'Domain, tiers, rules, sections and the first topics were set up.',
+  'Objective / Key Question': 'Question', 'Decision / Finding': 'Finding', Outcome: 'Finding', 'Not given.': 'None.',
+  'Directions of the user': 'Change that you asked for', 'Deliverable synthesis': 'Deliverable Synthesis', 'PASS (checked by Roomtalk).': 'PASS',
+};
+/** The labels that Roomtalk or the lead write inside a line, in the parts where they are. */
+const LABELS: Record<string, RegExp> = {
+  'Adopted Rules': /(?<=(?:VALIDATED|PROPOSED|SUPERSEDED) )(?:MUST NOT|MUST|SHOULD NOT|SHOULD|MAY)(?=\.$)/g,
+  'Discarded Alternatives': /\b(?:Rationale|Rejected in|Superseded by):/g,
+  'Reasoning Journey': /^The user said:/g,
+  Changelog: /^(?:Rules adopted|Alternatives discarded|Sources added|Compliance validation):/g,
+};
+/** Only in capitals: they are the marks of the method, and the chatbots write them in any language. */
+const STATUS = /\b(?:VALIDATED|PROPOSED|REJECTED|SUPERSEDED)\b/g;
 
 const cell = (text: string): string => text.replace(/\n+/g, ' ').replace(/(?<!\\)\|/g, '\\|');
 
@@ -41,16 +58,29 @@ function stateOf(research: Research, say: (text: string) => string): string {
 
 export function reportParts(research: Research, source: string, language: RoomLanguage): ReportPart[] {
   const texts: Record<string, string> = ROOM_TEXTS[language].report;
-  const say = (text: string): string => (Object.hasOwn(texts, text) ? texts[text]! : text);
+  /** The source is always in English, for the chatbots. Who reads the report gets its words in the language of the room. */
+  const say = (text: string): string => {
+    const key = language !== 'en' && Object.hasOwn(SAME, text) ? SAME[text]! : text;
+    return Object.hasOwn(texts, key) ? texts[key]! : text;
+  };
+  /** The words of the method inside a line: the whole line, a label or a mark. */
+  const sayInside = (part: string, text: string): string => {
+    const whole = say(text.trim());
+    if (whole !== text.trim()) return text.replace(text.trim(), () => whole);
+    return text.replace(/(?<=^Compliance validation: )(?:(\d+) open|PASS)$/, (word, number?: string) => (number ? fill(say('{number} open'), { number }) : say(word)))
+      .replace(LABELS[part] ?? STATUS, say).replace(STATUS, say);
+  };
+  const sayHeading = (text: string): string =>
+    /^v[\d.]+: /.test(text) ? text.replace(/(?<=^v[\d.]+: )(?:(Q-\d+) researched|.+?)(?= — [\d-]+$)/, (title, topic?: string) => (topic ? fill(say('{topic} researched'), { topic }) : say(title))) : say(text);
   const markdown = safeMarkdown();
   const { escapeHtml } = markdown.utils;
   const { rules } = markdown.renderer;
-  const sources = (rule: Rule): string => ([['Tier 1', rule.tier1], ['Tier 2', rule.tier2]] as const)
-    .filter(([, items]) => items.length).map(([name, items]) => `<br>${name}: ${items.map((item) => markdown.renderInline(item)).join('; ')}`).join('');
+  const sources = (rule: Rule): string => ([['Tier 1:', rule.tier1], ['Tier 2:', rule.tier2]] as const)
+    .filter(([, items]) => items.length).map(([name, items]) => `<br>${say(name)} ${items.map((item) => markdown.renderInline(item)).join('; ')}`).join('');
   const fence = rules.fence!;
   rules.fence = (all, index, options, env, self) => {
     const rule = all[index]!.info.trim() === 'yaml rule' && research.rules.find((item) => item.id === /^id: (.+)$/m.exec(all[index]!.content)?.[1]);
-    return rule ? `<p class="rt-rule">${rule.id} · ${rule.supersededBy ? 'SUPERSEDED' : rule.status} · ${rule.force} · v${rule.version}${sources(rule)}</p>\n` : fence(all, index, options, env, self);
+    return rule ? `<p class="rt-rule">${rule.id} · ${say(rule.supersededBy ? 'SUPERSEDED' : rule.status)} · ${say(rule.force)} · v${rule.version}${sources(rule)}</p>\n` : fence(all, index, options, env, self);
   };
 
   let headings = 0;
@@ -61,7 +91,10 @@ export function reportParts(research: Research, source: string, language: RoomLa
     tokens.forEach(({ type, children }, index) => {
       if (type !== 'inline' || children?.[1]?.type !== 'strong_open' || !children[2]) return;
       if (FIELDS.has(children[2].content)) tokens[index - 1]!.attrJoin('class', 'rt-field');
-      children[2].content = say(children[2].content);
+    });
+    tokens.forEach(({ type, children }, index) => {
+      if (type !== 'inline' || tokens[index - 1]?.type === 'heading_open') return;
+      for (const child of children ?? []) if (child.type === 'text') child.content = sayInside(name, child.content);
     });
     tokens.forEach((token, index) => {
       const inline = tokens[index + 1];
@@ -75,7 +108,7 @@ export function reportParts(research: Research, source: string, language: RoomLa
       if (token.type !== 'heading_open' || !inline) return;
       const level = Number(token.tag.slice(1));
       token.attrSet('id', `h-${++headings}`);
-      const title = say(inline.content);
+      const title = sayHeading(inline.content);
       if (title !== inline.content) Object.assign(inline.children![0]!, { content: title });
       if (level === 3) contents.push({ id: `h-${headings}`, title: escapeHtml(title.replace(/[*_`]/g, '')), level });
     });
