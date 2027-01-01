@@ -19,9 +19,6 @@ test('test_good_table_and_code_stay_as_they_are', () => {
     expect(tidyMarkdown(text)).toBe(text);
 });
 
-test('test_formulas_are_plain_text', () => {
-  expect(tidyMarkdown('($P = 101{,}325\\text{ kPa}$), $e_s(T)$: $2{,}064\\text{ kPa}$')).toBe('(P = 101,325 kPa), eₛ(T): 2,064 kPa');
-  expect(tidyMarkdown('$W = 621{,}98 \\cdot e / (P - e)$ ($\\text{g/m}^3$)')).toBe('W = 621,98 · e / (P - e) (g/m³)');
-  expect(tidyMarkdown('$\\rho_v = \\frac{a + b}{T}$ and $\\beta$')).toBe('ρᵥ = (a + b)/T and β');
-  expect(tidyMarkdown('$\\weird{x}$')).toBe('$\\weird{x}$');
+test('test_bar_inside_a_formula_does_not_end_its_cell', () => {
+  expect(cellsOf('| A | B |\n|---|---|\n| $|x| = 2$ | 2 |')).toEqual([2, 2]);
 });

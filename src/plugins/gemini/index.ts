@@ -1,6 +1,6 @@
 /** Gemini, as seen on 2026-12-26. Every selector of the site is in this file. */
 import { sleep } from '../../shared/sleep.ts';
-import { plainCode, toMarkdown } from '../markdown.ts';
+import { plainCode, plainFormula, toMarkdown } from '../markdown.ts';
 import type { ChatbotPlugin, Message, PageState } from '../types.ts';
 import { writeAndSend } from '../write.ts';
 
@@ -49,7 +49,7 @@ function readAnswer(message: Element): string {
             return line;
           }));
         }
-        for (const formula of copy.querySelectorAll('[data-math]')) formula.replaceWith(`$${formula.getAttribute('data-math')}$`);
+        for (const formula of copy.querySelectorAll('[data-math]')) plainFormula(formula, formula.getAttribute('data-math')!, formula.matches('.math-block'));
         for (const extra of copy.querySelectorAll('.table-footer, source-footnote, sources-carousel-inline')) extra.remove();
       }),
     )

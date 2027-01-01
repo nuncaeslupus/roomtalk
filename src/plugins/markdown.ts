@@ -1,5 +1,6 @@
 import TurndownService from 'turndown';
 import { strikethrough, tables } from 'turndown-plugin-gfm';
+import { withoutBars } from '../shared/bars.ts';
 
 /** Turns the content of an answer into Markdown. `prepare` cleans a copy, never the page itself. */
 export function toMarkdown(content: Element, prepare: (copy: HTMLElement) => void): string {
@@ -7,11 +8,12 @@ export function toMarkdown(content: Element, prepare: (copy: HTMLElement) => voi
   prepare(copy);
   for (const math of copy.querySelectorAll('math')) {
     const formula = math.querySelector('annotation')?.textContent;
-    if (formula) (math.closest('.katex') ?? math).replaceWith(`$${formula}$`);
+    const isDisplay = math.getAttribute('display') === 'block' || math.closest('.katex-display') !== null;
+    if (formula) plainFormula(math.closest('.katex') ?? math, formula, isDisplay);
   }
   for (const extra of copy.querySelectorAll('button, svg, style, script, [hidden], [aria-hidden="true"]')) extra.remove();
   // A paragraph inside a cell would break the row of the table.
-  for (const cell of copy.querySelectorAll('th, td')) cell.textContent = cell.textContent!.trim().replace(/\s+/g, ' ');
+  for (const cell of copy.querySelectorAll('th, td')) flatten(cell);
 
   keepLineBreaks(copy);
 
@@ -26,8 +28,35 @@ export function toMarkdown(content: Element, prepare: (copy: HTMLElement) => voi
       return `${mark}${text}${item.nextElementSibling ? '\n' : ''}`;
     },
   });
+  service.addRule('formula', {
+    filter: (node) => node.hasAttribute('data-formula'),
+    // As it is: the marks that Markdown puts before a sign would break it.
+    replacement: (_, node) => {
+      const mark = (node as Element).getAttribute('data-formula')!;
+      return `${mark}${node.textContent}${mark}`;
+    },
+  });
   service.use([tables, strikethrough]);
   return service.turndown(copy).trim();
+}
+
+/** Replaces a site's own drawing of a formula with its source, which Markdown gets as it is. */
+export function plainFormula(box: Element, tex: string, isDisplay: boolean): void {
+  const source = box.ownerDocument.createElement('span');
+  source.setAttribute('data-formula', isDisplay ? '$$' : '$');
+  source.textContent = tex.trim().replace(/\s+/g, ' ');
+  box.replaceWith(source);
+}
+
+function flatten(cell: Element): void {
+  const formulas = [...cell.querySelectorAll('[data-formula]')];
+  // A bar would end the cell.
+  const sources = formulas.map((formula) => withoutBars(formula.textContent!));
+  const place = '\uE000';
+  for (const formula of formulas) formula.textContent = place;
+  const texts = cell.textContent!.trim().replace(/\s+/g, ' ').split(place);
+  formulas.forEach((formula, index) => (formula.textContent = sources[index]!));
+  cell.replaceChildren(...texts.flatMap((text, index) => (index ? [formulas[index - 1]!, text] : [text])));
 }
 
 /** Sites can show a plain new line of the page as a line break, and HTML would turn it into a space. */
