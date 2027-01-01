@@ -18,7 +18,10 @@ One or two questions were sent on each site from a new chat, with `execCommand('
 The model and the mode (2027-01-02, looked at without sending anything):
 
 - Gemini has a button with both, such as "Neon" and "High", in two elements with no space between them.
-- Mistral has a button with "Fast" or "Think", in the language of the page. Seen without a session.
-- Grok shows none without a session. ChatGPT, DeepSeek and Claude: not looked at yet.
+- Mistral has a button with "Fast" or "Think", in the language of the page. Its menu, in a free account, also offers models by name.
+- Grok has a button with "Fast". In a free account its menu says that Auto, Expert and Heavy need SuperGrok. Without a session there is no button.
+- DeepSeek has two switches, DeepThink and Search, and names no model.
+- ChatGPT, in a free account, has a "Think" switch and names no model. Its menu in paid accounts was not seen.
+- Claude: not looked at yet.
 
 Not seen: usage limits, warnings, human checks, the login pages of DeepSeek and Grok, and how the sites behave in a hidden tab.

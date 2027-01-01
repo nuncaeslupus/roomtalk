@@ -2,6 +2,7 @@
  * DeepSeek, as seen on 2026-12-31. Every selector of the site is in this file.
  * Most of its class names change with each version of the site; only those that begin with `ds-` or `md-` stay.
  */
+import { switchesIn } from '../mode.ts';
 import { plainCode, toMarkdown } from '../markdown.ts';
 import type { ChatbotPlugin, Message, PageState } from '../types.ts';
 import { writeAndSend } from '../write.ts';
@@ -10,6 +11,8 @@ const COMPOSER = 'textarea';
 /** The same button sends and stops. */
 const ACTION = '.ds-button--primary.ds-button--circle';
 const SEND = `${ACTION}:not(.ds-button--disabled)`;
+/** As seen on 2027-01-02: DeepThink and Search. The site does not name its model. */
+const MODE = '.ds-toggle-button[aria-pressed]';
 const ROW = '[data-virtual-list-item-key]';
 const USER_TEXT = '.ds-collapsible-text';
 /** Without its reasoning and its search steps, which are in `.ds-think-content`. */
@@ -56,6 +59,7 @@ export const deepseek: ChatbotPlugin = {
   newChatUrl: 'https://chat.deepseek.com/',
   chatIdFrom: (url) => /\/chat\/s\/([0-9a-f]{8}-[0-9a-f-]{27})/.exec(url)?.[1] ?? null,
   state,
+  mode: (doc) => switchesIn(doc.querySelectorAll(MODE)),
   send: (doc, text) => writeAndSend(doc, COMPOSER, SEND, text),
   read,
   stop: (doc) => {

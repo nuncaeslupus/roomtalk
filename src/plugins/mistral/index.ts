@@ -9,7 +9,7 @@ const COMPOSER = 'form [contenteditable="true"]';
 const SUBMIT = 'form button[type="submit"]:not([hidden])';
 /** Its label is translated, but its icon, a square, is the same in every language. */
 const STOP = 'form button[type="button"]:has(path[d="M20 4H4V20H20V4Z"]), form button[aria-label*="stop" i], form button[aria-label*="detener" i]';
-/** As seen on 2027-01-02 without a session: it says how it answers, such as "Think", in the language of the page. */
+/** As seen on 2027-01-02: it says how it answers, such as "Think", in the language of the page. */
 const MODE = 'form button[data-menu-trigger][aria-haspopup="menu"]';
 const MESSAGE = '[data-message-author-role]';
 const USER_TEXT = '.rich-text-editor';

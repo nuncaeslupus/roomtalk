@@ -9,3 +9,7 @@ export function wordsIn(item: Element | null): string | null {
   read(item);
   return words.filter(Boolean).join(' ') || null;
 }
+
+/** Switches that are on or off, such as "DeepThink ✓ · Search ✗". */
+export const switchesIn = (items: Iterable<Element>): string | null =>
+  [...items].map((item) => `${wordsIn(item) ?? '?'} ${item.getAttribute('aria-pressed') === 'true' ? '✓' : '✗'}`).join(' · ') || null;

@@ -37,4 +37,13 @@ test('test_mode_is_read_from_the_button_of_each_site', () => {
   expect(modeOf('gemini', '<p>Neon</p>')).toBeNull();
   const menu = '<form><button type="button" aria-label="Settings"></button><button type="button" data-menu-trigger="" aria-haspopup="menu">Think<svg><title>x</title></svg></button></form>';
   expect(modeOf('mistral', menu)).toBe('Think');
+  const files = '<button data-testid="attach-button" aria-haspopup="menu">Files</button>';
+  expect(modeOf('grok', `<form data-composer="">${files}<button aria-haspopup="menu" aria-label="Model: Fast">Fast</button></form>`)).toBe('Fast');
+  expect(modeOf('grok', `<form data-composer="">${files}</form>`)).toBeNull();
+  const toggle = (name: string, isOn: boolean): string => `<div class="ds-toggle-button" aria-pressed="${isOn}">${name}</div>`;
+  expect(modeOf('deepseek', toggle('DeepThink', true) + toggle('Search', false))).toBe('DeepThink ✓ · Search ✗');
+  const picker = (inside: string): string => `<form><div data-composer-model-picker=""><span>${inside}</span></div></form>`;
+  expect(modeOf('chatgpt', picker('<button aria-pressed="false">Think</button>'))).toBe('Think ✗');
+  expect(modeOf('chatgpt', picker('<button>High</button>'))).toBe('High');
+  expect(modeOf('chatgpt', '<form></form>')).toBeNull();
 });

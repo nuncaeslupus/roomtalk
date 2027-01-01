@@ -1,4 +1,5 @@
 /** Grok, as seen on 2026-12-31. Every selector of the site is in this file: its class names change, its `data-` names stay. */
+import { wordsIn } from '../mode.ts';
 import { plainCode, toMarkdown } from '../markdown.ts';
 import type { ChatbotPlugin, Message, PageState } from '../types.ts';
 import { writeAndSend } from '../write.ts';
@@ -8,6 +9,8 @@ const COMPOSER = '[data-query-bar-editor]';
 const ACTION = '[data-composer-action]';
 const SEND = '[data-composer-action="send"]';
 const STOP = '[data-testid="composer-stop"]';
+/** As seen on 2027-01-02: the other menu of the box is the one of the files. */
+const MODE = '[data-composer] button[aria-haspopup="menu"]:not([data-testid])';
 const USER = '[data-testid="user-message"]';
 const USER_TEXT = '[data-bubble-text]';
 const ANSWER = '[data-testid="assistant-message"]';
@@ -53,6 +56,7 @@ export const grok: ChatbotPlugin = {
   newChatUrl: 'https://grok.com/',
   chatIdFrom: (url) => /\/c\/([0-9a-f]{8}-[0-9a-f-]{27})/.exec(url)?.[1] ?? null,
   state,
+  mode: (doc) => wordsIn(doc.querySelector(MODE)),
   send: (doc, text) => writeAndSend(doc, COMPOSER, SEND, text),
   read,
   stop: (doc) => doc.querySelector<HTMLElement>(STOP)?.click(),
