@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { answerLetters } from '../../src/core/answer-names.ts';
+import { ROOM_TEXTS } from '../../src/core/languages/index.ts';
 
 /** The text with each letter that was found between brackets. */
 const marked = (text: string, count = 6): string => {
@@ -28,6 +29,9 @@ describe('the letters of the answers in what a judge writes', () => {
     ['回答Aが最も良い。回答 B は短い', '回答[A]が最も良い。回答 [B] は短い'],
     ['답변 A가 가장 좋습니다', '답변 [A]가 가장 좋습니다'],
     ['因为回答A和B很好', '因为回答[A]和[B]很好'],
+    ['A may be right, B may not', '[A] may be right, [B] may not'],
+    ['A weighs the first option; B weighs the second', '[A] weighs the first option; [B] weighs the second'],
+    ['A destaca el precio', '[A] destaca el precio'],
     ['Según A, no', 'Según [A], no'],
     ['A sostiene que sí; B lo niega', '[A] sostiene que sí; [B] lo niega'],
     ['mientras que B y C no', 'mientras que [B] y [C] no'],
@@ -74,6 +78,8 @@ describe('the letters of the answers in what a judge writes', () => {
   test.each([
     'A good answer has examples.', 'A pesar de todo, es buena.', 'Protágoras (siglo V a. C.) dijo', 'La vitamina C es buena.', 'Vitamin C is good.',
     'entre A Coruña y Madrid', 'la C++ de siempre', 'Hepatitis B and C', 'Es del año 400 a. C: nada', 'Plan B',
+    'Q&A, M&A, R&D, I+D', 'The U.S.A. and a Ph.D. in S.A.', 'In 500 B.C. it was', 'Team B, Medicare Part B, the letter C', 'Python, C y Java', 'E = mc²', 'C and D vitamins', 'Vitamins B6 and C',
+    'A. First point', 'B) Segundo punto', 'D. Juan vino',
     'ir de A a B',
     'Going from A to B is easy.',
     'A mi juicio, es buena.',
@@ -101,6 +107,13 @@ describe('the letters of the answers in what a judge writes', () => {
   ])('test_letters_ignored: %s', (text) => expect(marked(text)).toBe(text));
 
   test.each(['A', 'B:', 'E', 'A, C'])('test_letters_alone_in_a_cell_or_bold: %s', (text) => expect(marked(text)).toBe(text.replace(/[A-H]/g, '[$&]')));
+
+  test.each(Object.entries(ROOM_TEXTS))('test_prompts_ask_for_a_word_that_is_found: %s', (_, say) => {
+    for (const [word, prompt] of [[say.answer, say.promptEvaluate], [say.position, say.promptConclude]] as const) {
+      const asked = new RegExp(`${word} ?A`, 'iu').exec(prompt)?.[0];
+      expect(marked(`${asked}`)).toBe(`${asked}`.replace(/A$/, '[A]'));
+    }
+  });
 
   test('test_letters_only_of_answers_that_exist', () => expect(marked('Answer C', 2)).toBe('Answer C'));
 });
