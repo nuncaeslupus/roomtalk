@@ -23,13 +23,11 @@ export function nameAnswers(box: HTMLElement, authors: ChatbotId[]): HTMLElement
   const texts: Text[] = [];
   while (walker.nextNode()) texts.push(walker.currentNode as Text);
   for (const node of texts) {
-    const parent = node.parentElement!;
-    if (parent.closest('code, pre, a')) continue;
-    const isAlone = parent.matches('strong, b, h1, h2, h3, h4, h5, h6, th, td') && parent.childNodes.length === 1;
+    if (node.parentElement!.closest('code, pre, a')) continue;
     const text = node.data;
     const parts: (Node | string)[] = [];
     let from = 0;
-    for (const place of answerLetters(text, authors.length, isAlone)) {
+    for (const place of answerLetters(text, authors.length)) {
       // The word and its balloon stay on the same line.
       parts.push(text.slice(from, place).replace(/ $/, '\u00a0'), letterBubble(text[place]!, authors[LETTERS.indexOf(text[place]!)]!));
       from = place + 1;
