@@ -8,6 +8,8 @@ The store of Edge refuses the names of other browsers: for it, take the groups `
 ```bash
 pnpm build && node demo/shots.ts                              # photographs the page into demo/assets/
 uvx reelspec@0.14.0 render demo/board.yaml --format mp4 -o build/roomtalk
+# The GIF of the README. reelspec makes none of more than a minute.
+ffmpeg -y -i build/roomtalk.mp4 -vf "fps=15,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" docs/video.gif
 ```
 
 The rooms are in `scripts/sample-rooms.ts`, shared with the pictures of the README. If the form changes, `shots.ts`
