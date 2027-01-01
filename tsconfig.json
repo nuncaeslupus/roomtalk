@@ -15,5 +15,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "tests", "scripts", "*.config.*"]
+  "include": ["src", "tests", "demo", "scripts", "*.config.*"]
 }
