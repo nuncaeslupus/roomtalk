@@ -8,12 +8,15 @@ import type { Room, RoomRequest } from '../../src/core/room.ts';
 export type Chats = Map<string, [role: string, text: string][]>;
 
 export async function launch(
-  folder: string, chatPage: string, { chats = new Map() as Chats, profile = mkdtempSync(join(tmpdir(), 'roomtalk-')) } = {},
+  folder: string, chatPage: string, { chats = new Map() as Chats, profile = mkdtempSync(join(tmpdir(), 'roomtalk-')), language = 'en-US' } = {},
 ): Promise<{ context: BrowserContext; home: Page; chats: Chats; profile: string }> {
   const extension = resolve(folder);
   const context = await chromium.launchPersistentContext(profile, {
     // Edge takes the same extension: `BROWSER_BIN=/usr/bin/microsoft-edge pnpm test:browser`.
     ...(process.env.BROWSER_BIN ? { executablePath: process.env.BROWSER_BIN } : { channel: 'chromium' }),
+    // The language of the browser, and the one that its pages see.
+    env: { ...process.env, LANGUAGE: language.replace('-', '_') } as Record<string, string>,
+    locale: language,
     // Hidden tabs ask for their first page before Playwright can answer: nothing may reach the real sites.
     args: ['--proxy-server=http://127.0.0.1:9', `--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
   });

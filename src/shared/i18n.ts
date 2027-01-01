@@ -3,15 +3,19 @@ import type en from '../_locales/en/messages.json';
 export type MessageKey = keyof typeof en;
 
 const KEY = 'pageLanguage';
-/** The languages of the texts of Roomtalk, as Chrome names their folders. */
-export const PAGE_LANGUAGES = ['ca', 'de', 'en', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'pt_BR', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW'];
+/** The languages of the texts of Roomtalk, as Chrome names their folders. Its store does not take one that is only `pt`. */
+export const PAGE_LANGUAGES = ['ca', 'de', 'en', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt_BR', 'pt_PT', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW'];
 
 type Texts = Record<string, { message: string; placeholders?: Record<string, { content: string }> }>;
 /** Only when the user chose a language that is not the one of the browser. */
 let chosen: { language: string; texts: Texts } | null = null;
 
 /** The language that the user chose for Roomtalk, or `auto`. */
-export const pageLanguage = async (): Promise<string> => ((await chrome.storage.local.get(KEY))[KEY] as string | undefined) ?? 'auto';
+export async function pageLanguage(): Promise<string> {
+  const language = ((await chrome.storage.local.get(KEY))[KEY] as string | undefined) ?? 'auto';
+  // The name that it had at first.
+  return language === 'pt' ? 'pt_PT' : language;
+}
 export const setPageLanguage = (language: string): Promise<void> => chrome.storage.local.set({ [KEY]: language });
 
 /** Chrome only knows its own language, so the texts of another one are read from their file. Before anything is written in the page. */

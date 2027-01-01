@@ -9,12 +9,12 @@ Google answers only to the addresses in the list of Roomtalk's client: Google Cl
 the OAuth client, **Authorized redirect URIs**. The address has the ID of the extension in it, and each store gives its own.
 Until its address is in the list, everything works in that browser except Google Drive.
 
-| Copy | Address to add | When it is known |
+| Copy | Address | State |
 |---|---|---|
 | Unpacked, in Chrome or Edge | `https://noalbaibfkhgkeniemhahcngibeoepic.chromiumapp.org/` | Already in the list. The `key` in `src/manifest.json` fixes it |
-| Chrome Web Store | `https://<item ID>.chromiumapp.org/` | When the package is uploaded as a draft, before publishing |
-| Edge Add-ons | `https://<CRX ID>.chromiumapp.org/` | When Partner Center shows the CRX ID, on the overview page of the extension |
-| Firefox Add-ons, and unpacked in Firefox | `http://127.0.0.1/mozoauth2/6b9743aeb9f9d352b033de3fcee70a3e5ab5116e` | Now: it comes from the ID in `scripts/manifest.mjs`, which must never change |
+| Chrome Web Store | `https://<item ID>.chromiumapp.org/` | Already in the list. The item ID is in the dashboard |
+| Edge Add-ons | `https://baghhdigfeblahppnaclcenhmafehghf.chromiumapp.org/` | Already in the list |
+| Firefox Add-ons, and unpacked in Firefox | `http://127.0.0.1/mozoauth2/6b9743aeb9f9d352b033de3fcee70a3e5ab5116e` | Already in the list. It comes from the ID in `scripts/manifest.mjs`, which must never change |
 
 - The slash at the end of the `chromiumapp.org` addresses is part of them. The one for Firefox has none.
 - Firefox also has an `extensions.allizom.org` address, but Google wants proof of who owns it. Firefox accepts the
