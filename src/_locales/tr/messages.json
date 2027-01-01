@@ -304,7 +304,7 @@
     "message": "Henüz yanıt yok"
   },
   "pauseUnsure": {
-    "message": "Mesaj giderken Chrome kapandı ($CHATBOT$). Oradaki sohbetlerinde görmüyorsan \"Devam et\" onu yeni bir sohbette gönderir.",
+    "message": "Mesaj giderken tarayıcı kapandı ($CHATBOT$). Oradaki sohbetlerinde görmüyorsan \"Devam et\" onu yeni bir sohbette gönderir.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "$CHATBOT$ kullanım sınırına ulaştın. Chrome açıksa Roomtalk kendiliğinden devam eder ($WHEN$).",
+    "message": "$CHATBOT$ kullanım sınırına ulaştın. Tarayıcı açıksa Roomtalk kendiliğinden devam eder ($WHEN$).",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "Sana yanıt"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk bir günlük üst sınırına ulaştı: $C$. Bu sınır, hesabını özenle kullanmak için bilerek konmuştur. Chrome açıksa kendiliğinden devam eder ($W$).",
+    "message": "Roomtalk bir günlük üst sınırına ulaştı: $C$. Bu sınır, hesabını özenle kullanmak için bilerek konmuştur. Tarayıcı açıksa kendiliğinden devam eder ($W$).",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "Bir şey yapman gerekmiyor. Bu bilgisayar ve Chrome açık olduğu sürece kendiliğinden devam eder."
+    "message": "Bir şey yapman gerekmiyor. Bu bilgisayar ve tarayıcı açık olduğu sürece kendiliğinden devam eder."
   },
   "thinks": {
     "message": "Düşünüyor"

@@ -30,15 +30,21 @@ extra program and no API key.
 
 ## Quick start
 
-You need Chrome 120 or later, and to be logged in to at least two of the chatbots.
+You need Chrome or Edge 120 or later, or Firefox 140 or later, and to be logged in to at least two of the chatbots.
 
 1. Build it: `pnpm install && pnpm build` (Node.js 22 or later).
 2. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
 3. Press **Load unpacked** and choose the `dist` folder.
+   In Edge the page is `edge://extensions`. For Firefox, see [below](#firefox).
 4. Press the Roomtalk icon, write a question, choose the chatbots and press **Start**.
 
 To update, do not press **Remove**: Chrome then deletes the rooms that are only in this browser.
 Put the new files in the same folder and press the reload arrow of Roomtalk.
+
+### Firefox
+
+Build it with `pnpm build --firefox`, open `about:debugging#/runtime/this-firefox`, press
+**Load Temporary Add-on** and choose `dist-firefox/manifest.json`. Firefox removes it when it closes.
 
 ## What it does
 
@@ -100,9 +106,10 @@ The [privacy policy](https://nuncaeslupus.github.io/roomtalk/privacy.html) has t
 
 ## Limitations
 
-- It works on Chrome only for now.
+- It has been used every day only in Chrome. In Edge and Firefox it is tested with pretend chatbots, not yet with the real ones.
+- In Firefox, Google Drive can ask you to connect again after an hour.
 - It reads the pages of the chatbots, so a change in one of them can stop it until Roomtalk is updated.
-- It works while your computer and Chrome are on.
+- It works while your computer and the browser are on.
 - The answers can be wrong, also when all the chatbots agree.
 
 ## Documentation
@@ -115,7 +122,10 @@ The [privacy policy](https://nuncaeslupus.github.io/roomtalk/privacy.html) has t
 ## Development
 
 `pnpm check` runs the types, the style rules, the tests and the build.
-`pnpm test:browser` runs the extension in Chrome against pretend chatbots.
+`pnpm test:browser` runs the extension in Chrome, and in Firefox if it is installed with
+geckodriver, against pretend chatbots.
+`pnpm package:stores` writes in `packages/` the files for the stores of Chrome, Edge and Firefox, and
+the source for Firefox's reviewers.
 `node scripts/draw-brand.mjs` draws the logo, the icons and the picture at the top of this page, and
 `node scripts/take-pictures.ts` takes the other pictures from the built extension.
 

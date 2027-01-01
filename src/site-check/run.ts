@@ -18,7 +18,7 @@ export interface SiteReport {
 
 export interface Report {
   version: 1;
-  chrome: string;
+  browser: string;
   language: string;
   sites: SiteReport[];
 }
@@ -119,7 +119,7 @@ async function until(limit: number, problem: string, test: () => Promise<boolean
 export function newReport(sites: SiteReport[]): Report {
   return {
     version: 1,
-    chrome: /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? '',
+    browser: /(Edg|Firefox)\/\d+/.exec(navigator.userAgent)?.[0] ?? /Chrome\/\d+/.exec(navigator.userAgent)?.[0] ?? '',
     language: navigator.language,
     sites,
   };
