@@ -4,7 +4,7 @@ import { maskElement } from '../site-check/mask.ts';
 import { CHATBOTS } from '../shared/chatbots.ts';
 import type { ChatEvent, ChatOrder, ReadReply, Settled } from '../shared/messages.ts';
 import { sleep } from '../shared/sleep.ts';
-import { STALLED_MS, STUCK_QUIET_MS } from '#pace';
+import { STALLED_MS, STUCK_QUIET_MS, WORDLESS_MS } from '#pace';
 import { takeCode, withoutCode } from './code.ts';
 import { findLimit } from './limit.ts';
 
@@ -37,8 +37,8 @@ interface Patience {
   emptyMs: number;
   mostMs: number;
   quietNeeded?: () => number;
-  /** An answer that is not whole, in a page that can stop while its chat goes on. */
-  isHalf?: () => boolean;
+  /** How long it can write without a change, in a page that can stop while its chat goes on. */
+  stalledMs?: () => number;
 }
 
 /** Between two requests for frames in a tab that nobody sees. */
@@ -219,8 +219,12 @@ export class ChatPage {
     }, {
       empty: 'no-answer',
       emptyMs: NO_ANSWER_MS,
-      // Without a word yet it may only be thinking, so that is tried once, and only where the chat is kept.
-      isHalf: () => this.plugin.stalls === true && !order.deep && (shown !== '' || (!order.wasStuck && !forgetsUnanswered)),
+      stalledMs: () => {
+        if (!this.plugin.stalls || order.deep) return Infinity;
+        if (shown) return STALLED_MS;
+        // Without a word yet it may only be thinking, so that is tried once, and later where the chat can be lost.
+        return order.wasStuck ? Infinity : forgetsUnanswered ? WORDLESS_MS : STALLED_MS;
+      },
       mostMs: order.minutes * 60_000,
       quietNeeded: () => (research === 'report' || takeCode(join(answers), order.room, order.turn) ? QUIET_MS : order.wasStuck ? STUCK_QUIET_MS : NO_CODE_QUIET_MS),
     });
@@ -281,7 +285,7 @@ export class ChatPage {
       if (!isGood && state !== 'writing' && state !== 'ready' && quiet >= (state === 'unknown' ? UNKNOWN_MS : PROBLEM_MS)) {
         return { outcome: state };
       }
-      if (state === 'writing' && quiet >= STALLED_MS && options.isHalf?.()) return { outcome: 'unknown' };
+      if (state === 'writing' && quiet >= (options.stalledMs?.() ?? Infinity)) return { outcome: 'unknown' };
       if (now - start > options.mostMs) return { outcome: 'timeout' };
       await sleep(POLL_MS);
     }

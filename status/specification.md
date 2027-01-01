@@ -303,6 +303,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-93 | The line to write to the lead of a research has its own place under the page: what scrolls ends above it, and it never covers anything | agreed | 2026-12-31 |
 | D-94 | The page is in the 19 languages of AI Chats Exporter, by the browser's or picked in the settings. The room language offers the same 19, and what Roomtalk writes to the chatbots is translated too | proposed | 2026-12-31 |
 | D-95 | D-76 is also for Mistral. Where the site keeps a chat without an answer, a page without any word after two minutes is loaded again too, once: it may only be thinking | proposed | 2027-01-01 |
+| D-96 | Completes D-56, D-68 and D-76. A Gemini page without any word is loaded again too, once, after five minutes: if Gemini lost the chat, the message goes again. A page that hangs again in its new tab no longer pauses the room at once: it is tried again every half minute, up to 10 times in a research and 2 in other rooms, and each try holds the other chats for less time | proposed | 2027-01-01 |
 
 ---
 

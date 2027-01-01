@@ -200,6 +200,31 @@ test('test_runner_page_that_hangs_is_opened_again_and_holds_nobody', async () =>
   await context.close();
 });
 
+test('test_runner_page_that_hangs_again_and_again_does_not_pause_the_room', async () => {
+  test.setTimeout(240_000);
+  // Only the fourth page of Gemini works, as when the computer is short of memory.
+  const { context, home, chats } = await launch('dist-pretend', chatPage(GOOD).replace('<script>', `<script>
+    if (location.host === 'gemini.google.com' && (localStorage.pages = Number(localStorage.pages ?? 0) + 1) < 4) setTimeout(() => { for (const end = Date.now() + 200_000; Date.now() < end;); }, 1_500);`));
+  await start(home, { rounds: 1, chatbots: ['gemini', 'chatgpt'] });
+  const room = await waitForStatus(home, 'done', { timeout: 200_000 });
+  expect(room.pauses).toEqual([]);
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2']);
+  await context.close();
+});
+
+test('test_runner_loads_again_a_gemini_page_that_never_wrote_a_word', async () => {
+  const { context, home, chats } = await launch('dist-pretend', chatPage(GOOD, { savesLate: true }).replace("p.textContent += parts.splice(0, step).join('');", `
+    if (location.host === 'gemini.google.com' && !localStorage.stuck) { localStorage.stuck = 1; clearInterval(timer); return; }
+    p.textContent += parts.splice(0, step).join('');`));
+  await start(home, { rounds: 1 });
+  const room = await waitForStatus(home, 'done');
+  expect(room.pauses).toEqual([]);
+  expect(room.steps.find((step) => step.chatbot === 'gemini')!.refreshed).toBe(1);
+  // Gemini lost the chat, so nothing of the first try is there.
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2']);
+  await context.close();
+});
+
 test('test_runner_a_busy_chatbot_makes_only_its_messages_wait', async () => {
   // This ChatGPT writes and never ends.
   const { context, home, chats } = await open(`if (location.host === 'chatgpt.com') {
