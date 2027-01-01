@@ -6,6 +6,7 @@
   <img src="https://raw.githubusercontent.com/nuncaeslupus/roomtalk/main/docs/hero.png" width="100%" alt="Roomtalk: you ask what is the best way to learn Italian and tick Claude, ChatGPT and Gemini; they compare, discuss or research it; and you see answers A, B and C with the one that Gemini judges the best. No server, your own accounts, and its own limits for casual use">
 </p>
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/ahmhfleehdofmhcfgpbglkonoikmmojn?label=chrome%20web%20store)](https://chromewebstore.google.com/detail/roomtalk/ahmhfleehdofmhcfgpbglkonoikmmojn)
 [![CI](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/roomtalk/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/roomtalk)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -31,25 +32,27 @@ extra program and no API key.
 > **A site can limit or close your account**, and for Gemini that may be your whole Google
 > account. Use accounts that you could do without.
 
-**Status:** in development, and tried only by its owner. It is not in any extension store yet.
+**Status:** new. It is in the Chrome Web Store, and under review in the stores of Firefox and Edge.
 
 ## Quick start
 
-You need Chrome or Edge 120 or later, or Firefox 140 or later, and to be logged in to at least two of the chatbots.
+1. Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/roomtalk/ahmhfleehdofmhcfgpbglkonoikmmojn). You need Chrome 120 or later.
+2. Log in to at least two of the chatbots in the same browser.
+3. Press the Roomtalk icon, write a question, choose the chatbots and press **Start**.
 
-1. Build it: `pnpm install && pnpm build` (Node.js 22 or later).
-2. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
-3. Press **Load unpacked** and choose the `dist` folder.
-   In Edge the page is `edge://extensions`. For Firefox, see [below](#firefox).
-4. Press the Roomtalk icon, write a question, choose the chatbots and press **Start**.
+Chrome updates it by itself. Removing it deletes the rooms that are only in this browser, so
+connect Google Drive in Settings, or download them, if you want to keep them.
 
-To update, do not press **Remove**: Chrome then deletes the rooms that are only in this browser.
-Put the new files in the same folder and press the reload arrow of Roomtalk.
+### From the source
 
-### Firefox
+For Edge 120 or later and Firefox 140 or later until their stores accept it, or to change the code.
+You need Node.js 22 or later, and pnpm.
 
-Build it with `pnpm build --firefox`, open `about:debugging#/runtime/this-firefox`, press
-**Load Temporary Add-on** and choose `dist-firefox/manifest.json`. Firefox removes it when it closes.
+- **Chrome and Edge**: run `pnpm install && pnpm build`, open `chrome://extensions` or
+  `edge://extensions`, turn on **Developer mode**, press **Load unpacked** and choose the `dist` folder.
+  To update, build it again in the same folder and press the reload arrow of Roomtalk, not **Remove**.
+- **Firefox**: run `pnpm install && pnpm build --firefox`, open `about:debugging#/runtime/this-firefox`,
+  press **Load Temporary Add-on** and choose `dist-firefox/manifest.json`. Firefox removes it when it closes.
 
 ## Example
 
