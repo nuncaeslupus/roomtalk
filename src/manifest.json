@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extensionName__",
   "description": "__MSG_extensionDescription__",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAj2M6AcFnyuL7mcGgM6k4qKJYtssLvi6D4/bpB7q+v33wncJv3byLl6jr8n1LyBhIuKcFn2VyJruDzjkUwDG405g55i2Ug3EEzgbb+1+LZgvkBmX2rnuWoeRhMzbkr0Gzd8sAkr8I9Q8uWcKCPRZwKCWYsV1Dui5dv3SlUxmvxI4q4/1oKRA2fU+5/POj1wG0kRLRUv4I+uV7cQIszv3q89+FaplJsRJOpgstC1XkScex/+uPJxm+HjBFL4wpjFACmLMIfV53lR3cPka8SLhsDF58JNkXw3CK5ExdRfgEpWimfQ8zbqcyJFNTIrSQS2hU9H3hQqoR8xQuUdTHOOxeeQIDAQAB",
   "default_locale": "en",
   "minimum_chrome_version": "120",

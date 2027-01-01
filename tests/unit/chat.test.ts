@@ -2,6 +2,7 @@ import { JSDOM } from 'jsdom';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { ChatPage } from '../../src/core/chat.ts';
 import { heldBy, heldChatbots } from '../../src/core/held.ts';
+import { PLUGINS } from '../../src/plugins/index.ts';
 import type { ChatEvent, ChatOrder } from '../../src/shared/messages.ts';
 import type { ChatbotPlugin } from '../../src/plugins/types.ts';
 import { roomOf } from './rooms.ts';
@@ -78,6 +79,28 @@ test('test_chat_report_of_a_research_mode_needs_no_code', async () => {
   new ChatPage(document, plugin, async (event) => events.push(event)).handle({ ...ORDER, deep: true });
   await vi.advanceTimersByTimeAsync(40_000);
   expect(events.at(-1)).toMatchObject({ event: 'settled', result: { outcome: 'answered', code: 'done', text: 'The report' } });
+});
+
+test('test_chat_page_that_stops_while_it_writes_is_loaded_again', async () => {
+  // Mistral on 2027-01-01: the answer was complete in its chat, and the page in a hidden tab waited for it for ever.
+  const stuckAt = async (id: 'mistral' | 'gemini', answer: string, more: object = {}): Promise<string[]> => {
+    const { document } = new JSDOM('<main></main>', { url: 'https://chat.example/c/old' }).window;
+    const events: ChatEvent[] = [];
+    const plugin: ChatbotPlugin = {
+      id, origin: '', newChatUrl: '', stalls: PLUGINS.find((item) => item.id === id)!.stalls, state: () => 'writing', stop: () => {}, chatIdFrom: () => 'old', send: async () => {},
+      read: () => [{ role: 'user', markdown: TEXT }, { role: 'assistant', markdown: answer }],
+    };
+    new ChatPage(document, plugin, async (event) => events.push(event)).handle({ ...ORDER, ...more });
+    await vi.advanceTimersByTimeAsync(130_000);
+    return outcomes(events);
+  };
+  expect(await stuckAt('mistral', 'Half an answ')).toEqual(['unknown']);
+  expect(await stuckAt('mistral', '')).toEqual(['unknown']);
+  expect(await stuckAt('gemini', 'Half an answ')).toEqual(['unknown']);
+  // It may only be thinking for long: without a word, once is enough.
+  expect(await stuckAt('mistral', '', { wasStuck: true })).toEqual([]);
+  // Gemini forgets a chat that is closed before its first answer.
+  expect(await stuckAt('gemini', '')).toEqual([]);
 });
 
 test('test_waiting_room_says_which_chatbot_keeps_it', () => {

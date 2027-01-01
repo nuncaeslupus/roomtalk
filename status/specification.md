@@ -302,6 +302,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-92 | New room always shows a notice next to its options: Roomtalk only saves copying and pasting, it is not for big jobs or for spending many tokens, it has its own limits, and an account can be limited or closed. When the limits are skipped, the notice says so | agreed | 2026-12-31 |
 | D-93 | The line to write to the lead of a research has its own place under the page: what scrolls ends above it, and it never covers anything | agreed | 2026-12-31 |
 | D-94 | The page is in the 19 languages of AI Chats Exporter, by the browser's or picked in the settings. The room language offers the same 19, and what Roomtalk writes to the chatbots is translated too | proposed | 2026-12-31 |
+| D-95 | D-76 is also for Mistral. Where the site keeps a chat without an answer, a page without any word after two minutes is loaded again too, once: it may only be thinking | proposed | 2027-01-01 |
 
 ---
 
