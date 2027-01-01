@@ -7,6 +7,7 @@
 </p>
 
 [![CI](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nuncaeslupus/roomtalk/badge)](https://scorecard.dev/viewer/?uri=github.com/nuncaeslupus/roomtalk)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Stats](https://img.shields.io/badge/stats-daily-2c7a5a.svg)](https://nuncaeslupus.github.io/roomtalk/stats/)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/nuncaeslupus/roomtalk)
