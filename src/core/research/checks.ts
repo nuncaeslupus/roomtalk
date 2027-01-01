@@ -2,7 +2,7 @@
 import { readResearch, readRule, sectionsOf, textOf, topicOfStep, type Research } from './research.ts';
 import { nameOf } from '../../shared/chatbots.ts';
 import type { Room, Step } from '../room.ts';
-import { readItems, readQueue } from './sections.ts';
+import { isEmptyQueue, readItems, readQueue } from './sections.ts';
 
 const has = (sections: Map<string, string>, name: string): boolean => Boolean(sections.get(name)?.trim());
 const missing = (sections: Map<string, string>, names: string[]): string[] => names.filter((name) => !has(sections, name)).map((name) => `The part RT-${name} is missing.`);
@@ -59,7 +59,7 @@ export function checkReview(room: Room, step: Step, opinions: string[]): string[
     if (!/(VALIDATED|PROPOSED)\W+(MUST|SHOULD|MAY)/i.test(item)) problems.push(`The rule ${name} does not start with its status and force.`);
     else if (rule.status === 'VALIDATED' && rule.tier1.length < 2) problems.push(`The rule ${name} is VALIDATED with ${rule.tier1.length} Tier-1 sources in its line "Tier 1:", and it needs at least 2 that are independent.`);
   }
-  if (textOf(sections.get('QUEUE')) && !readQueue(sections.get('QUEUE')).length) problems.push('RT-QUEUE cannot be read: write a table with the columns ID, Topic and Objective / Key Question, or "None".');
+  if (textOf(sections.get('QUEUE')) && !isEmptyQueue(sections.get('QUEUE')) && !readQueue(sections.get('QUEUE')).length) problems.push('RT-QUEUE cannot be read: write a table with the columns ID, Topic and Objective / Key Question, or "None".');
   return problems;
 }
 

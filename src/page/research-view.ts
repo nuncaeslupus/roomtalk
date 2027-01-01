@@ -13,7 +13,7 @@ import type { RoomOrder } from '../shared/messages.ts';
 import { awayIcon, bubble, byId, element, redraw } from './dom.ts';
 import { makeFoldable, stateLine } from './fold.ts';
 import { drawMarkdown, drawSafe } from './markdown.ts';
-import { drawProgress, sendGuest, setUpMap, stageName, STATE_TEXT, taskName } from './progress-view.ts';
+import { drawProgress, sendGuest, setUpMap, showStage, stageName, STATE_TEXT, taskName, unfoldStage } from './progress-view.ts';
 import { isForUser } from './status.ts';
 import { topicChoices } from './topic-count.ts';
 
@@ -37,7 +37,7 @@ let made: Made | null = null;
 
 /** The document takes a moment to make, so it is made again only when an answer or the user changed it. */
 function make(room: Room): Made {
-  const key = JSON.stringify([room.id, room.says, room.steps.map((step) => [step.turn, step.answer?.length])]);
+  const key = JSON.stringify([room.id, room.says, room.leftOut, room.steps.map((step) => [step.turn, step.answer?.length])]);
   if (made?.key === key) return made;
   const known = knownOf(room);
   const source = sourceOf(known, room.language);
@@ -183,10 +183,13 @@ function drawAnswers(room: Room, known: Research, { stages, extra, current }: Pr
   byId('topics').hidden = false;
   const before = byId('topics').querySelector('[aria-current]')?.textContent;
   const topics = [...stages.map((item) => ({ id: item.id, name: item.topic?.topic ?? stageName(item), number: item.number, state: item.state })), ...extra.map(({ id, topic }) => ({ id, name: topic, number: 0, state: 'extra' as const }))];
-  redraw(byId('topics'), [room.id, chosen, topics], () => topics.map(({ id, name, number, state }) => {
+  redraw(byId('topics'), [room.id, chosen, topics], () => topics.flatMap(({ id, name, number, state }) => {
     const line = choice(id === chosen, `is-${state === 'extra' ? 'left' : state}`, () => goToAnswer(room.id, id), element('i', 'mark'), element('span', '', number ? `${number}. ${name}` : name), element('small', '', t(state === 'extra' ? 'topicExtra' : STATE_TEXT[state])));
     line.title = name;
-    return line;
+    if (id !== chosen) return [line];
+    const back = element('button', 'link', t('seeProgress'));
+    back.addEventListener('click', () => goToProgress(room.id, id));
+    return [line, back];
   }));
   showChosen(before);
 
@@ -195,7 +198,7 @@ function drawAnswers(room: Room, known: Research, { stages, extra, current }: Pr
   const started = startedTopics(room).length;
   redraw(byId('most-topics'), [room.id, rounds, started], () => topicChoices(rounds, Math.max(1, started)));
 
-  const steps = room.steps.filter((step) => (chosen === 'plan' ? step.chat === 'plan' : chosen === 'end' ? step.chat.startsWith('end-') : topicOfStep(step) === chosen));
+  const steps = room.steps.filter((step) => (chosen === 'plan' ? step.chat === 'plan' : chosen === 'end' ? step.chat.startsWith('end-') && !stages.some(({ id }) => id === step.chat) : chosen.startsWith('end-') ? step.chat === chosen : chosen.startsWith('direct-') ? chosen === `direct-${step.turn}` : topicOfStep(step) === chosen));
   const waits = chosen === usual ? room.asks : '';
   redraw(byId('steps'), [room.id, chosen, room.status, known.version, waits, stage?.state, steps.map((step) => [step.turn, step.answer, step.chatId, step.problem, step.queued]), room.guests], () => {
     const finding = known.findings.find((item) => item.id === chosen);
@@ -209,6 +212,13 @@ function drawAnswers(room: Room, known: Research, { stages, extra, current }: Pr
       ...(finding ? [element('p', 'topic-end', element('span', 'is-done', element('i', 'mark'), t('topicEnd', String(stage!.number))))] : []),
     ];
   });
+}
+
+/** The way back: where a stage is in the map. */
+function goToProgress(room: string, id: string): void {
+  unfoldStage(room, id);
+  openTab.set(room, 'progress');
+  void redrawRoom().then(() => showStage(id));
 }
 
 /** Opens a stage in its tab, at what a chatbot did or will do there. */
@@ -229,7 +239,7 @@ function whenHeard(room: Room): string {
   if (isForUser(room) || !isActive(room)) return t('waitsGo', lead);
   if (room.steps.at(-1)?.part === 'chat') return t('waitsAnswer', lead);
   const { current } = progressOf(room, make(room).known);
-  return current?.number ? t('waitsTopic', lead, String(current.number)) : t(current?.id === 'end' ? 'waitsEnd' : 'waitsPlan', lead);
+  return current?.number ? t('waitsTopic', lead, String(current.number)) : t(current?.id === 'end' ? 'waitsEnd' : current?.id.startsWith('direct-') ? 'waitsAnswer' : 'waitsPlan', lead);
 }
 
 /** The lead thinks that a chatbot does not help. The research goes on meanwhile, and the user decides. */
@@ -290,6 +300,23 @@ export function drawResearch(room: Room, drawStep: (step: Step) => HTMLElement):
     const progress = drawProgress(room, all.known, (id, task) => goToAnswer(room.id, id, task));
     if (tab === 'answers') drawAnswers(room, all.known, progress, drawStep);
   }
+}
+
+/** Without any topic there is nothing to go on with. */
+function allowGo(): void {
+  byId<HTMLButtonElement>('talk-go').disabled = !byId('proposed').hidden && !document.querySelector('#proposed-list input:checked');
+}
+
+/** At the end, the user marks which of the topics that the lead proposed over the maximum are researched. Returns if there are any. */
+export function drawExtra(room: Room | null): boolean {
+  const extra = room ? progressOf(room, make(room).known).extra : [];
+  byId('proposed').hidden = !extra.length;
+  redraw(byId('proposed-list'), [room?.id, extra], () => extra.map(({ id, topic, question }) => {
+    const box = Object.assign(element('input'), { type: 'checkbox', value: id, checked: true });
+    return element('label', 'check', box, element('span', '', element('strong', '', topic), element('small', '', question)));
+  }));
+  allowGo();
+  return extra.length > 0;
 }
 
 /** The talk since the last work: what the lead asked or found, and what was said after it. */
@@ -369,7 +396,8 @@ export function setUpResearch(openRoom: () => string | null, draw: () => Promise
     const id = openRoom();
     if (!id || (kind === 'chat' && !text.value.trim())) return text.focus();
     const about = { order: 'say', id, text: text.value } as const;
-    const more = byId('more-topics').hidden ? {} : { more: Number(byId<HTMLSelectElement>('more-count').value) };
+    const topics = byId('proposed').hidden ? null : [...document.querySelectorAll<HTMLInputElement>('#proposed-list input:checked')].map(({ value }) => value);
+    const more = topics ? { topics } : byId('more-topics').hidden ? {} : { more: Number(byId<HTMLSelectElement>('more-count').value) };
     const isBusy = byId('talk-go').hidden;
     void chrome.runtime.sendMessage((kind === 'chat' ? { ...about, kind } : { ...about, kind, ...more }) satisfies RoomOrder);
     text.value = '';
@@ -399,6 +427,8 @@ export function setUpResearch(openRoom: () => string | null, draw: () => Promise
   };
   byId('goes-on').addEventListener('change', (event) => send((id) => ({ order: 'stops-each', id, on: !(event.target as HTMLInputElement).checked })));
   byId('most-topics').addEventListener('change', (event) => send((id) => ({ order: 'most-topics', id, most: Number((event.target as HTMLSelectElement).value) })));
+  byId('proposed-none').addEventListener('click', () => send((id) => ({ order: 'leave-topics', id })));
+  byId('proposed-list').addEventListener('change', allowGo);
   byId('talk-drop').addEventListener('click', () => send((id) => ({ order: 'asks', id, text: '' })));
   byId('talk-edit').addEventListener('click', () => {
     text.value = [shown()?.asks, text.value].filter(Boolean).join('\n\n');

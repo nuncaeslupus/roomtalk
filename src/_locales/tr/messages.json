@@ -1080,12 +1080,32 @@
     "message": "Araştırılmadı"
   },
   "topicExtraAbout": {
-    "message": "$L$ önerdi, ama en çok konu sayını aştığı için araştırılmadı. Araştırmak için yukarıdaki sayıyı artır. Araştırma bittiyse bir konu daha ekleyerek devam et.",
+    "message": "$L$ önerdi, ama en çok konu sayını aşıyor. Araştırmanın sonunda araştırılıp araştırılmayacağını sen seçersin.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Önerilen konu"
+  },
+  "extraAsk": {
+    "message": "$L$ yeni konular öneriyor. Araştırılacakları işaretle: diğerleri listeden çıkar.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "İşaretlenenleri araştır"
+  },
+  "extraNone": {
+    "message": "Hiçbiri, burada kalsın"
+  },
+  "doesDirect": {
+    "message": "Söylediklerini ekler"
   },
   "endPending": {
     "message": "Son konu bitince yazılır."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Henüz başlamadı. Yanıtı burada olacak."
+  },
+  "seeProgress": {
+    "message": "İlerleme'de gör"
   },
   "stageDetail": {
     "message": "Ayrıntıyı gör"

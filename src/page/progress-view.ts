@@ -2,7 +2,7 @@
 import { answersDone, partsOf } from '../core/research/parts.ts';
 import { progressOf, type Phase, type PhaseName, type Progress, type Stage, type State, type Task } from '../core/research/progress.ts';
 import { isOut, type GuestChange } from '../core/research/guests.ts';
-import { leadOf, type Research } from '../core/research/research.ts';
+import { leadOf, type Research, type Topic } from '../core/research/research.ts';
 import { isActive, type Room, type Step } from '../core/room.ts';
 import { nameOf, type ChatbotId } from '../shared/chatbots.ts';
 import { languageTag, t, type MessageKey } from '../shared/i18n.ts';
@@ -11,9 +11,9 @@ import { bubble, byId, element, redraw, typing } from './dom.ts';
 import { isForUser } from './status.ts';
 import { wire } from './wires.ts';
 
-const DOES: Record<PhaseName, MessageKey> = { intake: 'doesIntake', plan: 'doesPlan', brief: 'doesBrief', together: 'doesTogether', review: 'doesReview', end: 'doesEnd' };
-const NOW: Record<PhaseName, MessageKey> = { intake: 'nowIntake', plan: 'nowPlan', brief: 'nowBrief', together: 'nowTogether', review: 'nowReview', end: 'nowEnd' };
-const THINKS: Record<PhaseName, MessageKey> = { intake: 'thinks', plan: 'thinks', brief: 'thinksBrief', together: 'thinksTogether', review: 'thinksReview', end: 'thinks' };
+const DOES: Record<PhaseName, MessageKey> = { intake: 'doesIntake', plan: 'doesPlan', brief: 'doesBrief', together: 'doesTogether', review: 'doesReview', direct: 'doesDirect', end: 'doesEnd' };
+const NOW: Record<PhaseName, MessageKey> = { intake: 'nowIntake', plan: 'nowPlan', brief: 'nowBrief', together: 'nowTogether', review: 'nowReview', direct: 'nowDirect', end: 'nowEnd' };
+const THINKS: Record<PhaseName, MessageKey> = { intake: 'thinks', plan: 'thinks', brief: 'thinksBrief', together: 'thinksTogether', review: 'thinksReview', direct: 'thinks', end: 'thinks' };
 export const STATE_TEXT: Record<State, MessageKey> = { done: 'researchStateDone', active: 'researchStateNow', held: 'researchStateHeld', left: 'researchStateLeft' };
 /** A chatbot page tells that it is there every 20 seconds. */
 const SILENT_MS = 90_000;
@@ -48,7 +48,7 @@ export function activityOf(room: Room, step: Step, phase: PhaseName | undefined)
   return words ? t('liveWrites', words.toLocaleString(languageTag())) : t(phase ? THINKS[phase] : 'thinks');
 }
 
-export const stageName = ({ id, number }: Stage): string => (id === 'plan' ? t('stagePlan') : id === 'end' ? t('researchSynthesis') : t('stageTopic', String(number)));
+export const stageName = ({ id, number }: Stage): string => (id === 'plan' ? t('stagePlan') : id.startsWith('end') ? t('researchSynthesis') : id.startsWith('direct-') ? t('researchDirections') : t('stageTopic', String(number)));
 
 /** What the user opened or closed, and how large the map is. */
 const opened = new Map<string, boolean>();
@@ -139,6 +139,7 @@ function drawStage(room: Room, stage: Stage, isOpen: boolean, isCurrent: boolean
   title.title = [stage.topic?.topic, stage.topic?.question, t(STATE_TEXT[stage.state])].filter(Boolean).join('\n\n');
   title.addEventListener('click', fold);
   const box = element('li', `stage is-${stage.state}${isOpen ? ' open' : ''}${isCurrent ? ' current' : ''}`, element('div', 'stage-line', title));
+  box.dataset.stage = stage.id;
   const detail = element('button', 'link', t('stageDetail'));
   detail.title = t('openAnswer');
   detail.addEventListener('click', () => pick(stage.id));
@@ -151,6 +152,17 @@ function drawStage(room: Room, stage: Stage, isOpen: boolean, isCurrent: boolean
     box.append(element('div', 'branch', element('div', 'flow', ...stage.phases.map((phase) =>
       element('div', 'phase', ...phase.tasks.map((task) => drawTask(phase, task, nameOf(leadOf(room)), () => pick(stage.id, taskName(phase, task)), phase.name === 'together' ? guestButton(room, stage, task, isCurrent) : null)))))));
   }
+  return box;
+}
+
+/** A topic that the lead proposed over the maximum: nobody decided yet to research it. */
+function drawProposed({ id, topic, question }: Topic, pick: Pick): HTMLElement {
+  const title = element('button', 'stage-title', element('span', 'who', element('i', 'mark'), element('strong', '', t('topicProposed'))), element('span', 'topic-name', topic), element('small', '', t('topicExtra')));
+  title.title = [topic, question].join('\n\n');
+  const detail = element('button', 'link', t('stageDetail'));
+  for (const button of [title, detail]) button.addEventListener('click', () => pick(id));
+  const box = element('li', 'stage is-left proposed', element('div', 'stage-line', title, detail));
+  box.dataset.stage = id;
   return box;
 }
 
@@ -198,11 +210,11 @@ function sayNow(room: Room, { current, total }: Progress): Node[] {
 
 export function drawProgress(room: Room, known: Research, pick: Pick): Progress {
   const progress = progressOf(room, known);
-  const { stages, current, done, total, percent, minutesLeft } = progress;
+  const { stages, extra, current, done, total, percent, minutesLeft } = progress;
   redraw(byId('now-text'), [room.id, room.status, room.pauseReason, current, total, room.steps.length], () => (isActive(room) ? sayNow(room, progress) : [element('h2', '', t(room.status === 'done' ? 'researchFinished' : 'roomStopped'))]));
   const shape = stages.map(({ id, topic, state, phases }) => [id, topic?.topic, state, phases.map((phase) => phase.tasks.map((task) => [task.state, task.step?.turn, task.isOut, task.mark]))]);
-  const drawBoxes = (): void => redraw(byId('map'), [room.id, room.archived, room.guests, shape, showsAll, [...opened], current?.id], () =>
-    boxesOf(progress, room.id).map((box) => {
+  const drawBoxes = (): void => redraw(byId('map'), [room.id, room.archived, room.guests, shape, extra, showsAll, [...opened], current?.id], () =>
+    [...boxesOf(progress, room.id).map((box) => {
       if (box.kind === 'stage') {
         const key = `${room.id} ${box.stage.id}`;
         return drawStage(room, box.stage, box.isOpen, box.stage === current, pick, () => {
@@ -218,7 +230,7 @@ export function drawProgress(room: Room, known: Research, pick: Pick): Progress 
         draw();
       });
       return element('li', `stage group is-${first.state}`, element('div', 'stage-line', button));
-    }));
+    }), ...extra.map((topic) => drawProposed(topic, pick))]);
   const draw = (): void => {
     drawBoxes();
     drawLive(room);
@@ -237,6 +249,10 @@ function setZoom(value: number): void {
   zoom = Math.min(1.5, Math.max(LEAST_ZOOM, value));
   byId('map').style.zoom = String(zoom);
 }
+
+/** Unfolds a stage before the map is drawn, and then brings it into view. */
+export const unfoldStage = (room: string, id: string): void => void opened.set(`${room} ${id}`, true);
+export const showStage = (id: string): void => byId('map').querySelector(`[data-stage="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center' });
 
 const centerMap = (): void => byId('map').querySelector('.current')?.scrollIntoView({ block: 'center' });
 

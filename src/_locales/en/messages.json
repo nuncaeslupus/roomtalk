@@ -1080,12 +1080,32 @@
     "message": "Not researched"
   },
   "topicExtraAbout": {
-    "message": "$L$ proposed it, but it is over your maximum of topics, so it was not researched. To research it, raise the maximum above. If the research is finished, go on with one more topic.",
+    "message": "$L$ proposed it, but it is over your maximum of topics. At the end of the research, you choose whether to research it.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Proposed topic"
+  },
+  "extraAsk": {
+    "message": "$L$ proposes new topics. Tick the ones to research: the others are taken off the list.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Research the ticked topics"
+  },
+  "extraNone": {
+    "message": "None, leave it here"
+  },
+  "doesDirect": {
+    "message": "Adds what you said"
   },
   "endPending": {
     "message": "They are written when the last topic finishes."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "It has not started yet. Its answer will be here."
+  },
+  "seeProgress": {
+    "message": "See in Progress"
   },
   "stageDetail": {
     "message": "See detail"

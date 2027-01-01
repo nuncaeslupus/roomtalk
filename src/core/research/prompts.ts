@@ -2,6 +2,7 @@
 import { FRAMEWORK } from './framework.ts';
 import { NO_MAXIMUM } from '../room.ts';
 import type { Topic } from './research.ts';
+import { partOf, readItems, readSections } from './sections.ts';
 
 const FORMAT = `Format of your answer: start each part with its heading exactly as shown, alone on its line, in capital letters and not translated. Inside a part use only smaller headings (#### or less). If a part has nothing, write "None" in it, and never leave a part out. Write directly in the chat, not in a file, canvas or artifact.`;
 
@@ -192,9 +193,24 @@ One short paragraph: how this topic changed the direction of the project.
 What changed, for the user, in 3 to 8 lines of plain language, with what is best to research next and why.`;
 
 /** Free talk: nothing of it reaches the document until the research goes on. */
-export const chatPrompt = (text: string): string => `${text}
+/** The program reads this part, and the user does not see it. */
+const GO = 'RT-GO';
 
-(This is the user, who is reading the research and talks with you. Answer in their language, in plain text and as briefly as the matter allows, without the parts with RT- headings. Search the web if you need it, and cite what you use. Nothing changes in the document yet: when the user goes on with the research, you will be asked to write down what you two agreed.)`;
+/** What the lead says to the user, and the topics that it starts because the user asked for them. */
+export function readGo(answer: string): { text: string; topics: string[] } {
+  const topics = readItems(readSections(answer).get('GO'));
+  const lines = answer.split('\n');
+  const at = lines.findIndex((line) => partOf(line) === 'GO');
+  return { text: at < 0 ? answer : lines.slice(0, at).join('\n').trim(), topics };
+}
+
+export const leftOutText = (topics: Topic[]): string => (topics.length ? `\n\nThe user left these topics out. Do not propose them again, also not with another name, unless the user asks for them: ${topics.map(({ topic }) => topic).join('; ')}.` : '');
+
+export const chatPrompt = (text: string, queue: Topic[]): string => `${text}
+
+(This is the user, who is reading the research and talks with you. Answer in their language, in plain text and as briefly as the matter allows, without the parts with RT- headings. Search the web if you need it, and cite what you use. Nothing changes in the document yet: when the user goes on with the research, you will be asked to write down what you two agreed.
+
+Topics still to research: ${queue.length ? queue.map(({ id, topic }) => `${id} ${topic}`).join('; ') : 'none'}. Only if the user asks in this message to do one of them now, or to research something new now, do not do it in this answer, because it would stay out of the document. Say in one sentence that it starts now, and end with the heading "## ${GO}", alone on its line, and below it a list with the ID and name of each topic that they asked for ("new" as the ID of a new one). A question, a doubt or an idea is not such a request: then leave that heading out.)`;
 
 export const directPrompt = (text: string, talked: boolean): string => `The user has read the research as it is now, and it goes on.${talked ? '\n\nWhat you two said in this chat after your last work counts: take it into account and write its results below, because only these parts reach the document.' : ''}${text ? `
 
@@ -209,7 +225,7 @@ ${FORMAT}
 ## RT-REPLY
 Your answer to the user, complete.
 
-${CHANGES} If the user drops a topic, leave its row out of the table and say why in RT-REPLY.
+${CHANGES} A topic that the user asked to do now goes first in the table. If the user drops a topic, leave its row out of the table and say why in RT-REPLY.
 
 ## RT-JOURNEY
 One short paragraph: what the user decided and how it changes the direction.

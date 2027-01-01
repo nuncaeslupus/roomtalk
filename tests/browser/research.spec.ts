@@ -60,10 +60,12 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect(home.locator('#steps .answer.folded')).toHaveCount(4);
   await home.locator('#steps .answer h2').first().click();
   await expect(home.locator('#steps .answer.folded')).toHaveCount(3);
-  // The map says the same: the topic is done, and the conclusions are left.
-  await home.locator('#contents button', { hasText: 'Progress' }).click();
+  // The way back opens the topic in the map, which says the same: it is done, and the conclusions are left.
+  await home.locator('#topics button', { hasText: 'See in Progress' }).click();
+  await expect(apples.locator('.branch')).toHaveCount(1);
+  await expect(apples).toBeInViewport();
   await expect(home.locator('#map .stage.is-done')).toHaveCount(2);
-  await expect(home.locator('#map .stage.is-left')).toHaveCount(1);
+  await expect(home.locator('#map .stage.is-left:not(.proposed)')).toHaveCount(1);
   await home.locator('#map-all').click();
   await expect(home.locator('#map .task')).toHaveCount(7);
   // Questions to plan; and the brief to two, and these to the review.
@@ -123,12 +125,38 @@ test('test_research_finished_answers_questions_and_takes_more_topics', async () 
   await waitForStatus(home, 'running');
   await waitForStatus(home, 'done');
   await expect(home.locator('#talk-log')).toContainText('Figs are sweeter.');
-  await home.locator('#more-count').selectOption('1');
+  // The lead proposed more topics than the maximum: the user keeps one, and the other leaves the list.
+  await home.locator('#contents button', { hasText: 'Progress' }).click();
+  await expect(home.locator('#map .proposed')).toHaveCount(2);
+  await expect(home.locator('#proposed-list input:checked')).toHaveCount(2);
+  await home.locator('#proposed-list label', { hasText: 'Pears' }).locator('input').uncheck();
   await home.locator('#talk-go').click();
   await waitForStatus(home, 'running');
+  await expect(home.locator('#map')).toContainText('Your directions');
   const more = await waitForStatus(home, 'done');
+  expect(more.leftOut!.map(({ id }) => id)).toEqual(['Q-002']);
   expect(more.says![0]!.unread).toBe(false);
   expect(more.steps.slice(6).map((step) => step.part)).toEqual(['chat', 'direct', 'brief', 'study', 'opinion', 'review', 'synthesis']);
+  await context.close();
+});
+
+test('test_research_talk_starts_a_topic_and_the_others_can_be_left_out', async () => {
+  test.setTimeout(150_000);
+  const { context, home } = await launch('dist-pretend', chatPage(research("if (question.includes('(This is the user')) return 'It starts now.\\n\\n## RT-GO\\n- Q-002 Pears\\nRT-' + room + '-' + turn + '-done';")));
+  await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt'] });
+  await waitForStatus(home, 'done');
+  await home.locator('#room-list a').click();
+  await home.locator('#talk-text').fill('Do Pears');
+  await home.locator('#talk-send').click();
+  await waitForStatus(home, 'running');
+  const more = await waitForStatus(home, 'done', { timeout: 120_000 });
+  expect(more.steps.slice(6).map((step) => step.part)).toEqual(['chat', 'direct', 'brief', 'study', 'opinion', 'review', 'synthesis']);
+  expect(more.steps[6]!.answer).toBe('It starts now.');
+  await expect(home.locator('#proposed')).toBeVisible();
+  await home.locator('#proposed-none').click();
+  await expect(home.locator('#proposed')).toBeHidden();
+  await expect(home.locator('#more-topics')).toBeVisible();
+  expect((await readRoom(home)).status).toBe('done');
   await context.close();
 });
 
