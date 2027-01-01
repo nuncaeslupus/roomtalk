@@ -10,6 +10,7 @@ const SURE = '[role="alert"], [role="alertdialog"], [aria-live="assertive"]';
 const LEAST = 12;
 const MOST = 400;
 const MOST_ALL = 800;
+const MOSTLY = 0.7;
 
 const plain = (text: string): string => text.trim().replace(/\s+/g, ' ');
 
@@ -27,15 +28,24 @@ export const wordsOfPage = (doc: Document): Set<string> => new Set(textsOf(doc).
 export function readNotice(doc: Document, before: Set<string> | null, messages: string[]): string | null {
   // The addresses of links are not in the page. The name of the chat can be anywhere in it.
   const said = [...messages.map((text) => text.replace(/\]\([^)\s]*\)/g, ']')), doc.title].map(lettersOf).join(' ');
+  const words = new Set(messages.flatMap(wordsOf));
+  /** A formula or a footnote is not drawn as it is written, so a text made of the words of the chat is from the chat. */
+  const isOfChat = (text: string): boolean => {
+    const own = wordsOf(text);
+    return own.length > 0 && own.filter((word) => words.has(word)).length >= own.length * MOSTLY;
+  };
   const found: { text: string; rank: number }[] = [];
   for (const { item, text } of textsOf(doc)) {
     if (before ? before.has(text) : !item.closest(SURE)) continue;
     if (said.includes(lettersOf(text)) || found.some((other) => other.text.includes(text))) continue;
+    if (!saysLimit(text) && isOfChat(text)) continue;
     found.push({ text, rank: saysLimit(text) ? 0 : item.closest(SURE) ? 1 : 2 });
   }
   // There is no place for all: the most likely ones go first.
   return found.toSorted((a, b) => a.rank - b.rank).map(({ text }) => text).join('\n').slice(0, MOST_ALL) || null;
 }
+
+const wordsOf = (text: string): string[] => text.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? [];
 
 /** The page draws the marks of Markdown, so only letters and numbers can be compared. */
 function lettersOf(text: string): string {

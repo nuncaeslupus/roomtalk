@@ -132,7 +132,8 @@ export class ChatPage {
         if (limit) result = { outcome: 'limit', ends: limit.ends };
       }
       if (result.outcome !== 'answered' && result.outcome !== 'timeout') {
-        const notice = readNotice(this.doc, this.before?.words ?? null, [order.text, ...this.plugin.read(this.doc).map((item) => item.markdown)]);
+        // A long answer without its code is there: nothing was said in its place.
+        const notice = result.outcome === 'no-code' && !result.isShort ? null : readNotice(this.doc, this.before?.words ?? null, [order.text, ...this.plugin.read(this.doc).map((item) => item.markdown)]);
         result = { ...result, shape: this.shape(), ...(notice && { notice }) };
       }
       // The background may be restarting: insist until it takes the result.

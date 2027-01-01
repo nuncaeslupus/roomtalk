@@ -16,6 +16,7 @@ test('test_notice_after_a_reload_is_only_what_the_page_marks_as_one', () => {
 test('test_notice_leaves_out_the_chat_and_puts_the_limit_first', () => {
   const page = pageOf(`<title>Which fruit is best</title><div class="Thinking-box"><p>The user wants to know about fruit</p></div><p>Which fruit is best</p>
     <p>See <span>the study of apples</span> for more</p>${Array.from({ length: 30 }, (_, n) => `<p>Another new line of this page, number ${n}</p>`).join('')}<div>You have reached your limit. Try again later.</div>`);
+  expect(readNotice(pageOf('<p>The area of the apple is <span>πr2</span> with its skin</p>'), new Set(), ['The area of the apple is $\\pi r^2$ with its skin'])).toBeNull();
   const notice = readNotice(page, new Set(), ['See [the study of apples](https://example.org/apples) for more'])!;
   expect(notice).toMatch(/^You have reached your limit/);
   expect(notice).not.toMatch(/The user wants|Which fruit|apples/);

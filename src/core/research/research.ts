@@ -115,11 +115,11 @@ export function startedTopics(room: Room): { id: string; steps: Step[] }[] {
   return [...topics].map(([id, steps]) => ({ id, steps }));
 }
 
-/** "Grok-1: Fast", one line for each second opinion. Empty when none was seen, as in rooms from before. */
+/** "Grok-1: Fast", one line for each second opinion, with "?" where it is not known. Empty when none was seen, as in rooms from before. */
 export function modesOf(opinions: Step[], lead?: Step): string {
   if (![...opinions, lead].some((step) => step?.mode)) return '';
-  const lines = opinions.map(({ chatbot, mode }) => `- ${nameOf(chatbot)}-1: ${mode ?? 'not known'}`);
-  return [...lines, ...(lead ? [`- ${nameOf(lead.chatbot)} (lead): ${lead.mode ?? 'not known'}`] : [])].join('\n');
+  const lines = opinions.map(({ chatbot, mode }) => `- ${nameOf(chatbot)}-1: ${mode ?? '?'}`);
+  return [...lines, ...(lead ? [`- ${nameOf(lead.chatbot)}: ${lead.mode ?? '?'}`] : [])].join('\n');
 }
 
 const ofLead: (ResearchPart | undefined)[] = ['brief', 'review', 'plan'];

@@ -240,7 +240,7 @@ function drawProposal(room: Room, known: Research): void {
   if (!proposal) return;
   const { chatbot, marks } = proposal;
   const text = new Intl.ListFormat(languageTag()).format(marks.map((mark) => `${mark.toLocaleString(languageTag())}/5`));
-  const modes = [...new Set(room.steps.filter((step) => step.part === 'opinion' && step.chatbot === chatbot && step.answer && step.mode).slice(-marks.length).map(({ mode }) => mode!))];
+  const modes = [...new Set(room.steps.filter((step) => step.part === 'opinion' && step.chatbot === chatbot && step.answer && step.mode && known.findings.some(({ id }) => id === topicOfStep(step))).slice(-marks.length).map(({ mode }) => mode!))];
   const isGoingOn = room.status === 'running' || room.status === 'waiting';
   redraw(byId('proposal'), [room.id, proposal, modes, isGoingOn], () => {
     const decide = (change: GuestChange['change'], label: string, className: string): HTMLElement => {

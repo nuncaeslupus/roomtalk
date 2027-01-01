@@ -128,8 +128,8 @@ describe('what each one reads', () => {
     const steps = room.steps.map((step) => (step.part !== 'opinion' ? step : { ...step, mode: step.chatbot === 'gemini' ? 'Flash' : null }));
     const [message] = TOOLS.research.next({ ...room, steps: steps.slice(0, 5) }) as NextMessage[];
     expect(message!.text).toContain('- Gemini-1: Flash\n');
-    expect(message!.text).toContain('-1: not known');
-    expect(sourceOf(knownOf({ ...room, steps }), 'en')).toMatch(/- Gemini-1: Flash\n[\s\S]*- ChatGPT \(lead\): not known/);
+    expect(message!.text).toContain('Claude-1: ?');
+    expect(sourceOf(knownOf({ ...room, steps }), 'en')).toMatch(/- Gemini-1: Flash\n[\s\S]*- ChatGPT: \?/);
   });
 
   test('test_research_lead_gets_the_framework_and_the_whole_document_in_each_topic', () => {
