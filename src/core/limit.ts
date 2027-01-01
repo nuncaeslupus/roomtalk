@@ -15,22 +15,26 @@ const REACHED = new RegExp([
 /** Mistral speaks of messages that are over, and never of a limit. */
 const MESSAGES = '(?:messages?|requests?|credits|prompts|mensajes?|missatges?|nachrichten|messaggi|mensagens|mensagem|berichten|wiadomości|повідомлен\\p{L}*|mesaj\\p{L}*|pesan|tin nhắn|संदेश|मैसेज|メッセージ|메시지|消息|訊息)';
 const OVER = [
-  'out of', 'used (?:up )?(?:all )?(?:of )?your', 'you have no(?: more)?', 'too many', 'too frequent(?:ly)?', 'agotad[oa]s?', 'no te quedan', 'no tienes más', 'demasiad[oa]s',
-  'esgotat', 'exhaurit', 'no et queden', 'aufgebraucht', 'verbraucht', 'ausgeschöpft', 'du hast keine', 'sie haben keine', 'épuisé', "n['’]avez plus de", "n['’]as plus de", 'esaurit[oi]', 'finito', 'non hai più',
-  'esgot\\p{L}+', 'não tem mais', 'opgebruikt', 'verbruikt', 'je hebt geen', 'u hebt geen', 'wyczerp\\p{L}+', 'wykorzyst\\p{L}+', 'zużył\\p{L}+', 'вичерп\\p{L}+', 'використали', 'закінчилися',
-  'tükendi', 'tükettin\\p{L}*', 'bitti', 'kalmadı', 'doldu', 'habis', 'kehabisan', 'đã hết', 'bạn không còn', 'समाप्त', 'खत्म', 'ख़त्म',
-  '使い切\\p{L}*', '残っていません', 'なくなりました', '소진\\p{L}*', '모두 사용\\p{L}*', '다 사용\\p{L}*', '用完', '用尽', '用盡', '耗尽', '耗盡',
+  'out of', 'used (?:up )?(?:all )?(?:of )?your', 'too many', 'too frequent(?:ly)?', 'agotad[oa]s?', 'demasiad[oa]s',
+  'esgotat', 'exhaurit', 'aufgebraucht', 'verbraucht', 'ausgeschöpft', 'épuisé', "n['’]avez plus de", "n['’]as plus de", 'esaurit[oi]', 'finito',
+  'esgot\\p{L}+', 'opgebruikt', 'verbruikt', 'wyczerp\\p{L}+', 'wykorzyst\\p{L}+', 'zużył\\p{L}+', 'вичерп\\p{L}+', 'використали', 'закінчилися',
+  'tükendi', 'tükettin\\p{L}*', 'bitti', 'kalmadı', 'doldu', 'habis', 'kehabisan', 'đã hết', 'समाप्त', 'खत्म', 'ख़त्म',
+  '使い切\\p{L}*', 'なくなりました', '소진\\p{L}*', '모두 사용\\p{L}*', '다 사용\\p{L}*', '用完', '用尽', '用盡', '耗尽', '耗盡',
 ].join('|');
 const NEAR = '[^.!?\\n。]{0,40}';
-const NO_MESSAGES = new RegExp(`(?<!\\p{L})(?:${OVER})${NEAR}${MESSAGES}|${MESSAGES}${NEAR}(?:${OVER})`, 'iu');
+const beside = (words: string): RegExp => new RegExp(`(?<!\\p{L})(?:${words})${NEAR}${MESSAGES}|${MESSAGES}${NEAR}(?:${words})`, 'iu');
+const NO_MESSAGES = beside(OVER);
+/** An empty list says this too, so it only counts with the time when there are more. */
+const NONE = beside('no|no te quedan|no tienes|sin|sense|no et queden|keine|plus de|non hai più|nessun|não tem|não há|sem|geen|brak|немає|kalmadı|không còn|hết|残っていません|ありません|없습니다|没有|沒有');
 /** The chat is full, or the site goes on by other means: waiting changes nothing. */
-const NO_WAIT = /length|longitud|llargada|länge|longueur|lunghezza|comprimento|lengte|długoś|довжин|uzunlu|panjang|độ dài|लंबाई|長さ|길이|长度|長度|continuing with|now using credits/i;
+const SIZE = '(?:length|character|longitud|caracter|caràcter|llargada|länge|zeichen|longueur|caractère|lunghezza|caratter|comprimento|lengte|tekens|długoś|znaków|довжин|символ|uzunlu|karakter|panjang|độ dài|ký tự|लंबाई|長さ|文字|길이|글자|长度|長度|字符|字元)\\p{L}*';
+const NO_WAIT = new RegExp(`${SIZE}.{0,12}${LIMIT.source}|${LIMIT.source}.{0,12}${SIZE}|(?:conversation|chat) limit|continuing with|now using credits`, 'iu');
 const MAX = 400;
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 
 export const saysLimit = (text: string): boolean =>
-  text.length < MAX && !NO_WAIT.test(text) && ((LIMIT.test(text) && REACHED.test(text)) || NO_MESSAGES.test(text));
+  text.length < MAX && !NO_WAIT.test(text) && ((LIMIT.test(text) && REACHED.test(text)) || NO_MESSAGES.test(text) || (NONE.test(text) && limitEnds(text, new Date()) !== null));
 
 /** The languages of the page of Roomtalk. */
 const LANGUAGES = ['en', 'es', 'ca', 'de', 'fr', 'it', 'pt-BR', 'pt-PT', 'nl', 'pl', 'uk', 'tr', 'id', 'vi', 'hi', 'ja', 'ko', 'zh-CN', 'zh-TW'];

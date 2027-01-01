@@ -93,10 +93,13 @@ test('test_limit_time_is_not_taken_from_other_numbers', () => {
 
 test('test_limit_is_not_seen_where_waiting_changes_nothing', () => {
   for (const text of ['Length limit reached, please start a new chat', '5-hour limit resets 3pm - continuing with usage credits', '1 message remaining until 3 PM', 'Approaching weekly limit', 'Server is busy. Please try again later', 'Send a message',
-    'Has alcanzado el límite de longitud de este chat', 'No more messages', 'Keine Nachrichten', 'Es konnten keine Nachrichten geladen werden', 'Geen berichten', 'Xem hết tin nhắn', '메시지가 없습니다']) {
+    'Has alcanzado el límite de longitud de este chat', 'No more messages', 'Keine Nachrichten', 'Es konnten keine Nachrichten geladen werden', 'Geen berichten', 'Xem hết tin nhắn', '메시지가 없습니다',
+    'You have no messages yet', 'You have no new messages', 'Du hast keine Nachrichten', 'Je hebt geen berichten', 'Non hai più messaggi', 'Bạn không còn tin nhắn nào',
+    'Du hast das Zeichenlimit überschritten', 'Has superado el límite de caracteres', 'Conversation limit reached']) {
     expect([text, saysLimit(text)]).toEqual([text, false]);
   }
-  for (const text of ['You are out of free messages until 3 PM', 'Messages too frequent. Try again later.', 'Too many requests', 'Free limit reached', 'No te quedan mensajes gratuitos hasta las 15:00']) {
+  for (const text of ['You are out of free messages until 3 PM', 'Messages too frequent. Try again later.', 'Too many requests', 'Free limit reached', 'No te quedan mensajes gratuitos hasta las 15:00',
+    'No more messages until 3 PM', 'Keine Nachrichten mehr bis 15 Uhr', 'Geen berichten meer tot 15:00', 'Sem mais mensagens até às 15:00', 'Limit erreicht. Jetzt Abo verlängern']) {
     expect([text, saysLimit(text)]).toEqual([text, true]);
   }
 });
