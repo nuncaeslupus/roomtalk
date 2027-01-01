@@ -305,6 +305,7 @@ Working with several AI chatbots means copying and pasting between tabs. researc
 | D-95 | D-76 is also for Mistral. Where the site keeps a chat without an answer, a page without any word after two minutes is loaded again too, once: it may only be thinking | proposed | 2027-01-01 |
 | D-96 | Formulas are drawn as MathML by Temml, which comes inside the package with the font Noto Sans Math. Answers keep the source of each formula as `$…$` or `$$…$$`. A shared document gets plain letters, because Google Docs loses MathML. Prices such as "$5 and $10" stay as they are | proposed | 2027-01-01 |
 | D-97 | Completes D-56, D-68 and D-76. A Gemini page without any word is loaded again too, once, after five minutes: if Gemini lost the chat, the message goes again. A page that hangs again in its new tab no longer pauses the room at once: it is tried again every half minute, up to 10 times in a research and 2 in other rooms, and each try holds the other chats for less time | proposed | 2027-01-01 |
+| D-98 | A second opinion whose page still does not work after all the tries of D-56 and D-97, or that does not end in its time, is left out of that topic: the lead compares what there is, the room says who is missing in the topic and at the end, and the next topic asks that chatbot again. When the lead itself hangs, the research pauses | agreed | 2027-01-01 |
 
 ---
 
