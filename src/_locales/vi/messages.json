@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "Ngôn ngữ của trình duyệt"
-  }
+  },
+  "rateAsk": { "message": "Roomtalk có hữu ích với bạn không? Một đánh giá sẽ giúp người khác tìm thấy tiện ích này." },
+  "rateLink": { "message": "Đánh giá Roomtalk" },
+  "rateClose": { "message": "Không hiện lại" }
 }

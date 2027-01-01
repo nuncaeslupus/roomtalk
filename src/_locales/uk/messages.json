@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "Мова браузера"
-  }
+  },
+  "rateAsk": { "message": "Roomtalk вам корисний? Оцінка допомагає іншим його знайти." },
+  "rateLink": { "message": "Оцінити Roomtalk" },
+  "rateClose": { "message": "Більше не показувати" }
 }

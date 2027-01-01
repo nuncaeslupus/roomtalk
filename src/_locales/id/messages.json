@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "Bahasa browser"
-  }
+  },
+  "rateAsk": { "message": "Apakah Roomtalk berguna bagi Anda? Penilaian membantu orang lain menemukannya." },
+  "rateLink": { "message": "Beri nilai Roomtalk" },
+  "rateClose": { "message": "Jangan tampilkan lagi" }
 }

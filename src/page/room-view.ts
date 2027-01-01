@@ -15,6 +15,7 @@ import { progressAddress } from '../core/saver.ts';
 import { drawLive, hearLive, STATE_TEXT } from './progress-view.ts';
 import { drawResearch, drawTalk, setUpResearch, stepTitle } from './research-view.ts';
 import { setUpShare } from './share-view.ts';
+import { asksRating, setUpRating } from './rate.ts';
 import { readRoom, readyRoom } from './texts.ts';
 import { explainPause, freeText, isForUser, problemStep, shortStatus, toolName } from './status.ts';
 
@@ -199,8 +200,10 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('look').hidden = isFree || !canLook;
   byId('look').dataset.turn = String(step?.turn);
   byId('continue').textContent = t(canLook && room.pauseReason === 'no-code' ? 'useAsIs' : 'roomContinue');
+  const isRateable = !failed && (await asksRating(room));
   const follow = isResearch ? await progressAddress(room.id) : null;
   if (mine !== drawing) return;
+  byId('rate').hidden = !isRateable;
   byId('follow').hidden = !follow;
   if (follow) byId<HTMLAnchorElement>('follow-link').href = follow;
 
@@ -229,6 +232,7 @@ export function foldQuestion(fold: boolean): void {
 
 export function setUpRoom(openId: () => string | null, close: () => void, refresh: () => Promise<void>): void {
   setUpShare(() => (shown?.id === openId() ? shown : null));
+  setUpRating();
   setUpDownload(() => (shown?.id === openId() ? shown : null));
   setUpResearch(openId, refresh, () => (shown?.id === openId() ? shown : null));
   byId('look').addEventListener('click', () => {

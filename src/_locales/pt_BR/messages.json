@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "Idioma do navegador"
-  }
+  },
+  "rateAsk": { "message": "O Roomtalk é útil para você? Uma avaliação ajuda outras pessoas a encontrá-lo." },
+  "rateLink": { "message": "Avaliar o Roomtalk" },
+  "rateClose": { "message": "Não mostrar novamente" }
 }

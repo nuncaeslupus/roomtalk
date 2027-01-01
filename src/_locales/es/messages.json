@@ -1573,5 +1573,8 @@
     "message": "Para seguir investigando"
   },
   "pageLanguage": { "message": "Idioma de Roomtalk" },
-  "languageOfBrowser": { "message": "Idioma del navegador" }
+  "languageOfBrowser": { "message": "Idioma del navegador" },
+  "rateAsk": { "message": "¿Te resulta útil Roomtalk? Una valoración ayuda a que otras personas lo encuentren." },
+  "rateLink": { "message": "Valorar Roomtalk" },
+  "rateClose": { "message": "No volver a mostrar" }
 }

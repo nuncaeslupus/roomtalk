@@ -1577,5 +1577,8 @@
   },
   "languageOfBrowser": {
     "message": "Taal van de browser"
-  }
+  },
+  "rateAsk": { "message": "Heb je iets aan Roomtalk? Een beoordeling helpt anderen het te vinden." },
+  "rateLink": { "message": "Roomtalk beoordelen" },
+  "rateClose": { "message": "Niet meer tonen" }
 }
