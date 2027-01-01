@@ -1,4 +1,5 @@
 // Photographs the real page for the video, with sample texts: pnpm build && node demo/shots.ts
+import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -24,7 +25,10 @@ const shoot = async (name: string, selector: string) => {
 };
 
 // The form, as someone fills it. Where each thing is goes to a file, for the pointer of the video.
+// The box about the terms is only for the first time.
 await page.goto(home);
+await page.evaluate(() => chrome.storage.local.set({ termsAccepted: true }));
+await page.reload();
 await page.waitForTimeout(800);
 const form = '#new-room > .card';
 const boxes: Record<string, number[]> = {};
@@ -39,9 +43,7 @@ await page.fill('[name=question]', QUESTION);
 await shoot('form-asked', form);
 await page.check('#chatbots [value=claude]');
 await shoot('form-claude', form);
-await page.check('[name=terms]');
-await shoot('form-ready', form);
-for (const [name, selector] of [['card', form], ['question', '[name=question]'], ['compare', '.tools .compare'], ['claude', '#chatbots [value=claude]'], ['terms', '[name=terms]'], ['start', '#new-room .end button']] as const) await find(name, selector);
+for (const [name, selector] of [['card', form], ['question', '[name=question]'], ['compare', '.tools .compare'], ['claude', '#chatbots [value=claude]'], ['start', '#new-room .end button']] as const) await find(name, selector);
 
 const show = async (name: string, room: Room, selector = '#steps') => {
   // Written once the page is open, so that Roomtalk does not go on with a room that is not real.
@@ -59,11 +61,33 @@ await show('compare-done', done);
 const talk = discussed();
 for (const messages of [1, 2, 3]) await show(`discuss-${messages}`, discussing(talk, messages));
 await show('discuss-done', talk);
-// Wider, for the whole map of the steps.
+// Wider, for the whole map. Its balls take 2.4 seconds to cross a line: that is the film, which then starts again.
 await page.setViewportSize({ width: 1560, height: 1500 });
-await show('research', researched(), '#map-box');
+await page.emulateMedia({ reducedMotion: 'no-preference' });
+const LOOP = 2.4, RATE = 30;
+// The films take most of the time: `node demo/shots.ts stills` leaves the last ones as they are.
+for (const finished of process.argv[2] === 'stills' ? [] : [0, 1, 3]) {
+  await show(`map-${finished}`, researched(finished), '#map-box');
+  const map = (await page.locator('#map-box').boundingBox())!;
+  const rows = await page.locator('#map > li').evaluateAll((items) => items.map((item) => { const { top, bottom } = item.getBoundingClientRect(); return [top, bottom]; }));
+  const top = Math.floor(rows[1]![0]!) - 4, height = 2 * Math.ceil((rows[2]![1]! + 4 - top) / 2);
+  const frames = mkdtempSync(join(tmpdir(), 'map-'));
+  for (let frame = 0; frame < LOOP * RATE; frame += 1) {
+    await page.evaluate(([now, loop]) => {
+      for (const svg of document.querySelectorAll<SVGSVGElement>('#map svg')) { svg.pauseAnimations(); svg.setCurrentTime(10 * loop! + now!); }
+      // The marks that beat, at a pace that fits in the film.
+      for (const one of document.getAnimations()) { one.pause(); one.currentTime = (now! / (loop! / 2)) * Number(one.effect!.getComputedTiming().duration); }
+    }, [frame / RATE, LOOP]);
+    await page.screenshot({ path: join(frames, `${String(frame).padStart(3, '0')}.png`), clip: { x: map.x, y: top, width: map.width, height } });
+  }
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(RATE), '-i', join(frames, '%03d.png'), '-c:v', 'libx264', '-crf', '12', '-pix_fmt', 'yuv420p', `${out}/map-${finished}.mp4`]);
+}
+
+// Narrower, for larger letters.
+await page.setViewportSize({ width: 1040, height: 1500 });
+await show('report-room', researched(), '#room-question');
 await page.locator('#tabs > *').last().click();
-for (const [name, part] of [['report', 'How long it takes'], ['sources', 'References']] as const) {
+for (const [name, part] of [['report', 'How long it takes'], ['kept', 'Adopted Rules'], ['discarded', 'Discarded Alternatives'], ['sources', 'References']] as const) {
   await page.locator('#topics button', { hasText: part }).first().click();
   await page.waitForTimeout(300);
   await shoot(name, '#steps');

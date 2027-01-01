@@ -39,7 +39,11 @@ No contradiction.
 - **VALIDATED SHOULD** Plan two hours a day to reach level A2 in three months.
   Tags: hours, plan
   Tier 1: Foreign Language Training, US Department of State, 2024, state.gov, https://www.state.gov/foreign-language-training/ ; Guided learning hours, Cambridge English, 2024, cambridgeenglish.org, https://support.cambridgeenglish.org/
+- **PROPOSED MAY** Start speaking in the first week, with whole phrases.
+  Tags: speaking, plan
+  Tier 1: Guided learning hours, Cambridge English, 2024, cambridgeenglish.org, https://support.cambridgeenglish.org/
 ## RT-DISCARDED
+- **Only an app, with no speaking.** Rationale: no source found measures it.
 - **Fluent in three months.** Rationale: diplomats need 24 weeks or more, full time.
 ## RT-SECTIONS
 #### How long it takes
@@ -56,8 +60,8 @@ The hours set the plan.
 ## RT-SUMMARY
 Plan the hours first.`;
 
-/** In the second topic, with two chatbots still at work. */
-export function researched(): Room {
+/** In the second topic, where `finished` of the three chatbots have answered. After them, the lead compares. */
+export function researched(finished = 1): Room {
   const plan = PLAN.replace('know which fruit to buy', 'know how long it takes and what to do each day').replace('- Theory: how fruit works\n- **Buying guide**: what to buy', '- How long it takes: from a first trip to a job\n- What to do each day: the plan').replace('The best fruit', 'Learning a language as an adult').replace('Apples | Are apples good?', 'How many hours it takes | How long until A2?')
     .replace('Pears | Are pears \\| quinces good?', 'Speaking from the first day | Does it help?');
   const { room } = playResearch(
@@ -66,8 +70,8 @@ export function researched(): Room {
   );
   const second = room.steps.findIndex((step, at) => step.part === 'study' && room.steps.slice(0, at).some((before) => before.part === 'review'));
   const now = Date.now();
-  const steps = room.steps.slice(0, second + 3).map((step, at) => {
-    const isWorking = at > second;
+  const steps = room.steps.slice(0, second + Math.max(3, finished + 1)).map((step, at) => {
+    const isWorking = at >= second + finished;
     const from = now - (isWorking ? 4 : 40 - at * 3) * 60_000;
     return { ...step, startedAt: new Date(from).toISOString(), endedAt: isWorking ? null : new Date(from + 150_000).toISOString(), ...(isWorking ? { phase: 'sent' as const, answer: null, code: null } : {}) };
   });

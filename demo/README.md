@@ -1,7 +1,9 @@
 # The launch video
 
-`board.yaml` is a [reelspec](https://github.com/nuncaeslupus/reelspec) board: one minute, silent, in English. It shows
-the real page with sample texts, and names no browser, so that the same video goes in every store.
+`board.yaml` is a [reelspec](https://github.com/nuncaeslupus/reelspec) board: two minutes, silent, in English. It shows
+the real page with sample texts. The drawings of the browsers come from the npm packages `@browser-logos/*`.
+
+The store of Edge refuses the names of other browsers: for it, take the groups `g0` to `g2` out of the scene `try`.
 
 ```bash
 pnpm build && node demo/shots.ts                              # photographs the page into demo/assets/
