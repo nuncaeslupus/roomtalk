@@ -89,8 +89,9 @@ select:disabled { opacity: 0.45; cursor: default; }
 #show-archived:hover { background: #24513f; }
 #show-archived[aria-pressed='true'] { background: var(--dim); border-color: var(--dim); color: var(--ink); }
 #show-archived .icon { width: 1.2rem; height: 1.2rem; }
-#kinds { display: flex; gap: 0.3rem; }
-#kinds button { flex: 1 1 auto; min-width: 0; min-height: 2rem; padding: 0 0.2rem; gap: 0.25rem; border: 1px solid #3d6a59; border-radius: 2rem; background: none; font-size: 0.8rem; font-weight: 600; color: #93b3a4; }
+/* In some languages the three do not fit in one line. */
+#kinds { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+#kinds button { flex: 1 1 auto; min-width: max-content; min-height: 2rem; padding: 0 0.35rem; gap: 0.25rem; border: 1px solid #3d6a59; border-radius: 2rem; background: none; font-size: 0.8rem; font-weight: 600; color: #93b3a4; }
 #kinds button:hover { background: #24513f; }
 #kinds button[aria-pressed='true'] { background: color-mix(in srgb, var(--kind) 18%, transparent); border-color: var(--kind); color: var(--kind); }
 #kinds button[aria-pressed='false'] { border-style: dashed; text-decoration: line-through; opacity: 0.8; }

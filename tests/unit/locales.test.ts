@@ -36,7 +36,7 @@ describe('visible texts', () => {
   });
 
   test('test_room_texts_are_whole_in_every_language', () => {
-    expect(ROOM_LANGUAGES.map((language) => language.replace('-', '_'))).toEqual(PAGE_LANGUAGES);
+    expect(ROOM_LANGUAGES.map((language) => (language === 'pt' ? 'pt_PT' : language.replace('-', '_'))).sort()).toEqual(PAGE_LANGUAGES);
     const flat = (texts: object): [string, string][] => Object.entries(texts).flatMap(([key, value]) => (typeof value === 'string' ? [[key, value]] : flat(value as object)));
     const places = (text: string): string => (text.match(/\{\w+\}/g) ?? []).sort().join();
     const base = flat(ROOM_TEXTS.en).map(([key, text]) => [key, places(text)]);
