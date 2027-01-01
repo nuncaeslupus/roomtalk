@@ -74,16 +74,14 @@ test('test_restart_after_the_site_lost_the_chat_asks_again_by_itself', async () 
 });
 
 test('test_restart_before_gemini_gives_an_address_needs_no_help', async () => {
-  // The address comes five seconds after the message, as in the real site.
-  const page = chatPage(LONG, { savesLate: true }).replace("history.pushState(", "setTimeout((...to) => history.pushState(...to), 5_000, ");
-  // Slower before Chrome closes: a busy computer can need seconds between the two messages.
-  const slow = page.replace('5_000, ', '60_000, ').replace('}, 100);', '}, 2_000);');
-  const { context, home, chats, profile } = await launch('dist-pretend', slow);
+  // The address comes some seconds after the message, as in the real site. Before the restart it never does, however slow the computer is.
+  const pageAfter = (delay: number) => chatPage(LONG, { savesLate: true }).replace("history.pushState(", `setTimeout((...to) => history.pushState(...to), ${delay}, `);
+  const { context, home, chats, profile } = await launch('dist-pretend', pageAfter(600_000));
   const id = await start(home, { tool: 'compare', rounds: 1 });
-  await expect.poll(async () => (await readRoom(home, id)).steps.map((step) => [step.phase, step.chatId]), { timeout: 30_000 }).toEqual([['sent', null], ['sent', null]]);
+  await expect.poll(async () => (await readRoom(home, id)).steps.map(({ phase, chatId }) => [phase, chatId]), { timeout: 15_000 }).toEqual([['sent', null], ['sent', null]]);
   await context.close();
 
-  const again = await launch('dist-pretend', page, { chats, profile });
+  const again = await launch('dist-pretend', pageAfter(5_000), { chats, profile });
   // ChatGPT keeps such chats, so for that one the user decides.
   await expect.poll(async () => (await readRoom(again.home, id)).pauseReason, { timeout: 15_000 }).toBe('unsure');
   await order(again.home, { order: 'continue', id });

@@ -1,0 +1,518 @@
+# The launch video of Roomtalk: what it solves and how it works. demo/README.md says how to render it.
+version: 1
+title: "Roomtalk: ask once, and your AI chatbots work on it together"
+description: >-
+  Without Roomtalk you carry every answer from one chatbot to another by hand. With it you ask
+  once: the chatbots compare their answers, discuss or research, in your own browser.
+preset: youtube
+theme:
+  name: clean
+  tone: dark
+  background: "#1d4438"
+  fonts: { heading: "google:Bricolage Grotesque:800", body: "google:Figtree:500,600,700,800" }
+defaults: { transition: fade-through, pace: hold, bg: { type: solid, colors: ["#1d4438"] } }
+scenes:
+  # The name, what it is for, and the chatbots it works with.
+  - id: why
+    dur: 7.4
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "logo", type: "image", at: [475, 190, 330, 212], src: "assets/logo.svg", fit: "fill" }
+        - { id: "name", type: "text", at: [90, 410, 1100, 170], text: "Roomtalk", size: 150, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+        - { id: "l1", type: "text", at: [90, 336, 1100, 64], text: "Ask once.", size: 50, weight: 700, color: "#ffc94a", font: "body", align: "center" }
+        - { id: "l2", type: "text", at: [90, 400, 1100, 64], text: "Your AI chatbots work on it together.", size: 50, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: "b0", type: "image", at: [116, 520, 88, 88], src: "bubbles/chatgpt.svg", fit: "fill" }
+        - { id: "n0", type: "text", at: [70, 618, 180, 36], text: "ChatGPT", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g0, type: group, items: [b0, n0] }
+        - { id: "b1", type: "image", at: [308, 520, 88, 88], src: "bubbles/gemini.svg", fit: "fill" }
+        - { id: "n1", type: "text", at: [262, 618, 180, 36], text: "Gemini", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g1, type: group, items: [b1, n1] }
+        - { id: "b2", type: "image", at: [500, 520, 88, 88], src: "bubbles/claude.svg", fit: "fill" }
+        - { id: "n2", type: "text", at: [454, 618, 180, 36], text: "Claude", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g2, type: group, items: [b2, n2] }
+        - { id: "b3", type: "image", at: [692, 520, 88, 88], src: "bubbles/deepseek.svg", fit: "fill" }
+        - { id: "n3", type: "text", at: [646, 618, 180, 36], text: "DeepSeek", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g3, type: group, items: [b3, n3] }
+        - { id: "b4", type: "image", at: [884, 520, 88, 88], src: "bubbles/mistral.svg", fit: "fill" }
+        - { id: "n4", type: "text", at: [838, 618, 180, 36], text: "Mistral", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g4, type: group, items: [b4, n4] }
+        - { id: "b5", type: "image", at: [1076, 520, 88, 88], src: "bubbles/grok.svg", fit: "fill" }
+        - { id: "n5", type: "text", at: [1030, 618, 180, 36], text: "Grok", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g5, type: group, items: [b5, n5] }
+      timeline:
+        - { at: 0.1, target: "logo", action: "pop-in", dur: 0.5 }
+        - { at: 0.7, target: "name", action: "slide-in", by: 40, from: "bottom", dur: 0.5 }
+        - { at: 2, target: "logo", action: "animate", to: {"at": [145, 110, 250, 160]}, ease: "in-out", dur: 0.6 }
+        - { at: 2, target: "name", action: "animate", to: {"at": [230, 100]}, ease: "in-out", dur: 0.6 }
+        - { at: 2.7, target: "l1", action: "slide-in", by: 30, from: "bottom", dur: 0.4 }
+        - { at: 3.4, target: "l2", action: "slide-in", by: 30, from: "bottom", dur: 0.4 }
+        - { at: 4.3, target: "g0", action: "pop-in", dur: 0.3 }
+        - { at: 4.5, target: "g1", action: "pop-in", dur: 0.3 }
+        - { at: 4.7, target: "g2", action: "pop-in", dur: 0.3 }
+        - { at: 4.9, target: "g3", action: "pop-in", dur: 0.3 }
+        - { at: 5.1, target: "g4", action: "pop-in", dur: 0.3 }
+        - { at: 5.3, target: "g5", action: "pop-in", dur: 0.3 }
+
+  # The problem: copying and pasting, each time faster, until you are tired of it.
+  - id: problem
+    dur: 11.69
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "wrong", type: "shape", at: [60, 112, 1160, 560], kind: "rect", fill: "#3a1720", radius: 28, stroke: "#ff6b6b", stroke-width: 4 }
+        - { id: "aw", type: "shape", at: [100, 150, 440, 400], kind: "rect", fill: "#fbf6ea", radius: 22 }
+        - { id: "at", type: "shape", at: [100, 150, 440, 66], kind: "rect", fill: "#3fbf95", radius: 22 }
+        - { id: "au", type: "shape", at: [100, 190, 440, 26], kind: "rect", fill: "#3fbf95", radius: 0 }
+        - { id: "an", type: "text", at: [126, 162, 300, 42], text: "ChatGPT", size: 31, weight: 700, color: "#16241f", font: "body", align: "left" }
+        - { id: "al0", type: "shape", at: [130, 246, 370, 16], kind: "rect", fill: "#d9d0b9", radius: 8 }
+        - { id: "al1", type: "shape", at: [130, 282, 320, 16], kind: "rect", fill: "#d9d0b9", radius: 8 }
+        - { id: "al2", type: "shape", at: [130, 318, 380, 16], kind: "rect", fill: "#d9d0b9", radius: 8 }
+        - { id: "al3", type: "shape", at: [130, 354, 240, 16], kind: "rect", fill: "#d9d0b9", radius: 8 }
+        - { id: "bw", type: "shape", at: [740, 150, 440, 400], kind: "rect", fill: "#fbf6ea", radius: 22 }
+        - { id: "bt", type: "shape", at: [740, 150, 440, 66], kind: "rect", fill: "#e8855c", radius: 22 }
+        - { id: "bu", type: "shape", at: [740, 190, 440, 26], kind: "rect", fill: "#e8855c", radius: 0 }
+        - { id: "bn", type: "text", at: [766, 162, 300, 42], text: "Claude", size: 31, weight: 700, color: "#16241f", font: "body", align: "left" }
+        - { id: "bl0", type: "shape", at: [770, 246, 370, 16], kind: "rect", fill: "#d9d0b9", radius: 8 }
+        - { id: "bl1", type: "shape", at: [770, 282, 320, 16], kind: "rect", fill: "#d9d0b9", radius: 8 }
+        - { id: "bl2", type: "shape", at: [770, 318, 380, 16], kind: "rect", fill: "#d9d0b9", radius: 8 }
+        - { id: "bl3", type: "shape", at: [770, 354, 240, 16], kind: "rect", fill: "#d9d0b9", radius: 8 }
+        - { id: windows, type: group, items: [wrong, aw, at, au, an, al0, al1, al2, al3, bw, bt, bu, bn, bl0, bl1, bl2, bl3] }
+        - { id: "noteb", type: "shape", at: [140, 410, 360, 104], kind: "rect", fill: "#ffc94a", radius: 18 }
+        - { id: "nt", type: "text", at: [140, 438, 360, 48], text: "Its answer", size: 34, weight: 700, color: "#16241f", font: "body", align: "center" }
+        - { id: "ptr", type: "cursor", at: [430, 480] }
+        - { id: "k1r", type: "shape", at: [120, 584, 200, 62], kind: "rect", fill: "#ff6b6b", radius: 31 }
+        - { id: "k1t", type: "text", at: [120, 594, 200, 42], text: "✗ copy", size: 31, weight: 700, color: "#2a0d13", font: "body", align: "center" }
+        - { id: k1, type: group, items: [k1r, k1t] }
+        - { id: "k2r", type: "shape", at: [350, 584, 280, 62], kind: "rect", fill: "#ff6b6b", radius: 31 }
+        - { id: "k2t", type: "text", at: [350, 594, 280, 42], text: "✗ change tab", size: 31, weight: 700, color: "#2a0d13", font: "body", align: "center" }
+        - { id: k2, type: group, items: [k2r, k2t] }
+        - { id: "k3r", type: "shape", at: [660, 584, 210, 62], kind: "rect", fill: "#ff6b6b", radius: 31 }
+        - { id: "k3t", type: "text", at: [660, 594, 210, 42], text: "✗ paste", size: 31, weight: 700, color: "#2a0d13", font: "body", align: "center" }
+        - { id: k3, type: group, items: [k3r, k3t] }
+        - { id: "k4r", type: "shape", at: [900, 584, 270, 62], kind: "rect", fill: "#ff6b6b", radius: 31 }
+        - { id: "k4t", type: "text", at: [900, 594, 270, 42], text: "✗ and again…", size: 31, weight: 700, color: "#2a0d13", font: "body", align: "center" }
+        - { id: k4, type: group, items: [k4r, k4t] }
+        - { id: "note0", type: "text", at: [90, 691, 1100, 26], text: "Illustration", size: 18, weight: 500, color: "#b9d2c6", font: "body", align: "center" }
+        - { id: "cover", type: "shape", at: [0, 0, 1280, 720], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "Today, you copy and paste", size: 80, weight: 800, color: "#ffb3b3", font: "heading", align: "center" }
+        - { id: "tired", type: "image", at: [480, 120, 320, 320], src: "drawings/tired.svg", fit: "fill" }
+        - { id: "again", type: "text", at: [90, 490, 1100, 90], text: "Again, and again, and again…", size: 60, weight: 800, color: "#ffb3b3", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.625}, ease: "in-out", dur: 0.55 }
+        - { at: 2.0, target: "cover", action: "fade-out", dur: 0.3 }
+        - { at: 2.6, target: "ptr", action: "click" }
+        - { at: 2.7, target: "k1", action: "pop-in", dur: 0.25 }
+        - { at: 3.1, target: "noteb", action: "animate", to: {"at": [780, 410]}, ease: "in-out", dur: 0.9 }
+        - { at: 3.1, target: "nt", action: "animate", to: {"at": [780, 438]}, ease: "in-out", dur: 0.9 }
+        - { at: 3.1, target: "ptr", action: "animate", to: {"at": [1070, 480]}, ease: "in-out", dur: 0.9 }
+        - { at: 3.4, target: "k2", action: "pop-in", dur: 0.25 }
+        - { at: 4.02, target: "k3", action: "pop-in", dur: 0.25 }
+        - { at: 4.22, target: "noteb", action: "animate", to: {"at": [140, 410]}, ease: "in-out", dur: 0.75 }
+        - { at: 4.22, target: "nt", action: "animate", to: {"at": [140, 438]}, ease: "in-out", dur: 0.75 }
+        - { at: 4.22, target: "ptr", action: "animate", to: {"at": [430, 480]}, ease: "in-out", dur: 0.75 }
+        - { at: 4.42, target: "k4", action: "pop-in", dur: 0.25 }
+        - { at: 5.16, target: "noteb", action: "animate", to: {"at": [780, 410]}, ease: "in-out", dur: 0.6 }
+        - { at: 5.16, target: "nt", action: "animate", to: {"at": [780, 438]}, ease: "in-out", dur: 0.6 }
+        - { at: 5.16, target: "ptr", action: "animate", to: {"at": [1070, 480]}, ease: "in-out", dur: 0.6 }
+        - { at: 5.91, target: "noteb", action: "animate", to: {"at": [140, 410]}, ease: "in-out", dur: 0.48 }
+        - { at: 5.91, target: "nt", action: "animate", to: {"at": [140, 438]}, ease: "in-out", dur: 0.48 }
+        - { at: 5.91, target: "ptr", action: "animate", to: {"at": [430, 480]}, ease: "in-out", dur: 0.48 }
+        - { at: 6.51, target: "noteb", action: "animate", to: {"at": [780, 410]}, ease: "in-out", dur: 0.38 }
+        - { at: 6.51, target: "nt", action: "animate", to: {"at": [780, 438]}, ease: "in-out", dur: 0.38 }
+        - { at: 6.51, target: "ptr", action: "animate", to: {"at": [1070, 480]}, ease: "in-out", dur: 0.38 }
+        - { at: 6.99, target: "noteb", action: "animate", to: {"at": [140, 410]}, ease: "in-out", dur: 0.3 }
+        - { at: 6.99, target: "nt", action: "animate", to: {"at": [140, 438]}, ease: "in-out", dur: 0.3 }
+        - { at: 6.99, target: "ptr", action: "animate", to: {"at": [430, 480]}, ease: "in-out", dur: 0.3 }
+        - { at: 7.36, target: "noteb", action: "animate", to: {"at": [780, 410]}, ease: "in-out", dur: 0.24 }
+        - { at: 7.36, target: "nt", action: "animate", to: {"at": [780, 438]}, ease: "in-out", dur: 0.24 }
+        - { at: 7.36, target: "ptr", action: "animate", to: {"at": [1070, 480]}, ease: "in-out", dur: 0.24 }
+        - { at: 7.66, target: "noteb", action: "animate", to: {"at": [140, 410]}, ease: "in-out", dur: 0.19 }
+        - { at: 7.66, target: "nt", action: "animate", to: {"at": [140, 438]}, ease: "in-out", dur: 0.19 }
+        - { at: 7.66, target: "ptr", action: "animate", to: {"at": [430, 480]}, ease: "in-out", dur: 0.19 }
+        - { at: 7.9, target: "noteb", action: "animate", to: {"at": [780, 410]}, ease: "in-out", dur: 0.15 }
+        - { at: 7.9, target: "nt", action: "animate", to: {"at": [780, 438]}, ease: "in-out", dur: 0.15 }
+        - { at: 7.9, target: "ptr", action: "animate", to: {"at": [1070, 480]}, ease: "in-out", dur: 0.15 }
+        - { at: 8.09, target: "noteb", action: "animate", to: {"at": [140, 410]}, ease: "in-out", dur: 0.12 }
+        - { at: 8.09, target: "nt", action: "animate", to: {"at": [140, 438]}, ease: "in-out", dur: 0.12 }
+        - { at: 8.09, target: "ptr", action: "animate", to: {"at": [430, 480]}, ease: "in-out", dur: 0.12 }
+        - { at: 8.24, target: "noteb", action: "animate", to: {"at": [780, 410]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.24, target: "nt", action: "animate", to: {"at": [780, 438]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.24, target: "ptr", action: "animate", to: {"at": [1070, 480]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.36, target: "noteb", action: "animate", to: {"at": [140, 410]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.36, target: "nt", action: "animate", to: {"at": [140, 438]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.36, target: "ptr", action: "animate", to: {"at": [430, 480]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.49, target: "noteb", action: "animate", to: {"at": [780, 410]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.49, target: "nt", action: "animate", to: {"at": [780, 438]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.49, target: "ptr", action: "animate", to: {"at": [1070, 480]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.61, target: "noteb", action: "animate", to: {"at": [140, 410]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.61, target: "nt", action: "animate", to: {"at": [140, 438]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.61, target: "ptr", action: "animate", to: {"at": [430, 480]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.74, target: "noteb", action: "animate", to: {"at": [780, 410]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.74, target: "nt", action: "animate", to: {"at": [780, 438]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.74, target: "ptr", action: "animate", to: {"at": [1070, 480]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.86, target: "noteb", action: "animate", to: {"at": [140, 410]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.86, target: "nt", action: "animate", to: {"at": [140, 438]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.86, target: "ptr", action: "animate", to: {"at": [430, 480]}, ease: "in-out", dur: 0.1 }
+        - { at: 8.99, target: "cover", action: "fade-in", dur: 0.5 }
+        - { at: 8.99, target: "h1", action: "fade-out", dur: 0.4 }
+        - { at: 9.39, target: "tired", action: "pop-in", dur: 0.4 }
+        - { at: 9.79, target: "again", action: "fade-in", dur: 0.3 }
+        - { at: 10.09, target: "tired", action: "wiggle", dur: 0.8 }
+
+  # The form of the page, filled step by step.
+  - id: ask
+    dur: 10.0
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "fempty", type: "image", at: [360, 116, 880, 900], src: "assets/form-empty.png", fit: "fill" }
+        - { id: "fasked", type: "image", at: [360, 116, 880, 900], src: "assets/form-asked.png", fit: "fill" }
+        - { id: "fclaude", type: "image", at: [360, 116, 880, 900], src: "assets/form-claude.png", fit: "fill" }
+        - { id: "hide", type: "shape", at: [402, 148, 579, 46], kind: "rect", fill: "#ffffff", radius: 0 }
+        - { id: "band", type: "shape", at: [0, 0, 1280, 108], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "q0", type: "text", at: [40, 130, 60, 60], text: "1", size: 50, weight: 800, color: "#ffc94a", font: "heading", align: "left" }
+        - { id: "w0", type: "text", at: [92, 136, 260, 84], text: "Write your\nquestion", size: 33, weight: 700, color: "#fbf6ea", font: "body", align: "left" }
+        - { id: s0, type: group, items: [q0, w0] }
+        - { id: "q1", type: "text", at: [40, 272, 60, 60], text: "2", size: 50, weight: 800, color: "#ffc94a", font: "heading", align: "left" }
+        - { id: "w1", type: "text", at: [92, 278, 260, 84], text: "Choose what\nthey do", size: 33, weight: 700, color: "#fbf6ea", font: "body", align: "left" }
+        - { id: s1, type: group, items: [q1, w1] }
+        - { id: "q2", type: "text", at: [40, 414, 60, 60], text: "3", size: 50, weight: 800, color: "#ffc94a", font: "heading", align: "left" }
+        - { id: "w2", type: "text", at: [92, 420, 260, 84], text: "Pick your\nchatbots", size: 33, weight: 700, color: "#fbf6ea", font: "body", align: "left" }
+        - { id: s2, type: group, items: [q2, w2] }
+        - { id: "q3", type: "text", at: [40, 556, 60, 60], text: "4", size: 50, weight: 800, color: "#ffc94a", font: "heading", align: "left" }
+        - { id: "w3", type: "text", at: [92, 562, 260, 84], text: "Press Start", size: 33, weight: 700, color: "#fbf6ea", font: "body", align: "left" }
+        - { id: s3, type: group, items: [q3, w3] }
+        - { id: "ptr", type: "cursor", at: [900, 560] }
+        - { id: "cover", type: "shape", at: [0, 0, 1280, 720], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "You ask once", size: 100, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.5}, ease: "in-out", dur: 0.55 }
+        - { at: 2.0, target: "cover", action: "fade-out", dur: 0.3 }
+        - { at: 2.3, target: "s0", action: "fade-in", dur: 0.3 }
+        - { at: 2.4, target: "ptr", action: "move", to: [707, 232], dur: 0.5 }
+        - { at: 2.9, target: "ptr", action: "click" }
+        - { at: 3.0, target: "fasked", action: "fade-in", dur: 0.05 }
+        - { at: 3.1, target: "hide", action: "animate", to: {"at": [981, 148, 2, 46]}, ease: "linear", dur: 1.4 }
+        - { at: 4.6, target: "hide", action: "fade-out", dur: 0.05 }
+        - { at: 4.8, target: "s1", action: "fade-in", dur: 0.3 }
+        - { at: 4.9, target: "ptr", action: "move", to: [580, 461], dur: 0.5 }
+        - { at: 5.4, target: "ptr", action: "click" }
+        - { at: 6.4, target: "s2", action: "fade-in", dur: 0.3 }
+        - { at: 6.3, target: "fempty", action: "animate", to: {"at": [360, -200]}, ease: "in-out", dur: 0.7 }
+        - { at: 6.3, target: "fasked", action: "animate", to: {"at": [360, -200]}, ease: "in-out", dur: 0.7 }
+        - { at: 6.3, target: "fclaude", action: "animate", to: {"at": [360, -200]}, ease: "in-out", dur: 0.7 }
+        - { at: 6.9, target: "ptr", action: "move", to: [418, 382], dur: 0.6 }
+        - { at: 7.6, target: "ptr", action: "click" }
+        - { at: 7.7, target: "fclaude", action: "fade-in", dur: 0.08 }
+        - { at: 8.4, target: "s3", action: "fade-in", dur: 0.3 }
+        - { at: 8.6, target: "ptr", action: "move", to: [1155, 649], dur: 0.6 }
+        - { at: 9.3, target: "ptr", action: "click" }
+
+  # The three tools.
+  - id: three
+    dur: 6.0
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "c0", type: "shape", at: [60, 150, 370, 480], kind: "rect", fill: "#fbf6ea", radius: 30 }
+        - { id: "i0", type: "image", at: [175, 195, 140, 140], src: "drawings/compare.svg", fit: "fill" }
+        - { id: "n0", type: "text", at: [60, 362, 370, 76], text: "Compare", size: 58, weight: 800, color: "#16241f", font: "heading", align: "center" }
+        - { id: "t0", type: "text", at: [70, 458, 350, 100], text: "They all answer,\nand one can judge", size: 33, weight: 600, color: "#3d4b45", font: "body", align: "center" }
+        - { id: g0, type: group, items: [c0, i0, n0, t0] }
+        - { id: "c1", type: "shape", at: [455, 150, 370, 480], kind: "rect", fill: "#fbf6ea", radius: 30 }
+        - { id: "i1", type: "image", at: [570, 195, 140, 140], src: "drawings/conversation.svg", fit: "fill" }
+        - { id: "n1", type: "text", at: [455, 362, 370, 76], text: "Discuss", size: 58, weight: 800, color: "#16241f", font: "heading", align: "center" }
+        - { id: "t1", type: "text", at: [465, 458, 350, 100], text: "They reply to\neach other, in turns", size: 33, weight: 600, color: "#3d4b45", font: "body", align: "center" }
+        - { id: g1, type: group, items: [c1, i1, n1, t1] }
+        - { id: "c2", type: "shape", at: [850, 150, 370, 480], kind: "rect", fill: "#fbf6ea", radius: 30 }
+        - { id: "i2", type: "image", at: [965, 195, 140, 140], src: "drawings/research.svg", fit: "fill" }
+        - { id: "n2", type: "text", at: [850, 362, 370, 76], text: "Research", size: 58, weight: 800, color: "#16241f", font: "heading", align: "center" }
+        - { id: "t2", type: "text", at: [860, 458, 350, 100], text: "They investigate it\ntopic by topic", size: 33, weight: 600, color: "#3d4b45", font: "body", align: "center" }
+        - { id: g2, type: group, items: [c2, i2, n2, t2] }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "Three ways to work, as you need", size: 72, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.694}, ease: "in-out", dur: 0.55 }
+        - { at: 2.1, target: "g0", action: "pop-in", dur: 0.35 }
+        - { at: 2.8, target: "g1", action: "pop-in", dur: 0.35 }
+        - { at: 3.5, target: "g2", action: "pop-in", dur: 0.35 }
+
+  # Compare: every answer, and the judge.
+  - id: compare
+    dur: 13.4
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "c0", type: "image", at: [90, 116, 1100, 269], src: "assets/compare-0.png", fit: "fill" }
+        - { id: "c1", type: "image", at: [90, 116, 1100, 541], src: "assets/compare-1.png", fit: "fill" }
+        - { id: "c2", type: "image", at: [90, 116, 1100, 541], src: "assets/compare-2.png", fit: "fill" }
+        - { id: "c3", type: "image", at: [90, 116, 1100, 574], src: "assets/compare-3.png", fit: "cover", focal: [0.5, 0] }
+        - { id: "cdone", type: "image", at: [90, 116, 1100, 574], src: "assets/compare-done.png", fit: "cover", focal: [0.5, 0] }
+        - { id: "foot", type: "shape", at: [0, 690, 1280, 30], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "band", type: "shape", at: [0, 0, 1280, 108], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "note0", type: "text", at: [90, 691, 1100, 26], text: "The real page, with sample texts", size: 18, weight: 500, color: "#b9d2c6", font: "body", align: "center" }
+        - { id: "cover", type: "shape", at: [0, 0, 1280, 720], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "Compare: they all answer", size: 84, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+        - { id: "h2", type: "text", at: [30, 290, 1220, 120], text: "…and one judges the best", size: 84, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.595}, ease: "in-out", dur: 0.55 }
+        - { at: 2.0, target: "cover", action: "fade-out", dur: 0.3 }
+        - { at: 3.1, target: "c1", action: "fade-in", dur: 0.12 }
+        - { at: 3.2, target: "c0", action: "fade-out", dur: 0.05 }
+        - { at: 4.0, target: "c2", action: "fade-in", dur: 0.12 }
+        - { at: 4.1, target: "c1", action: "fade-out", dur: 0.05 }
+        - { at: 6.4, target: "cover", action: "fade-in", dur: 0.25 }
+        - { at: 6.4, target: "h1", action: "fade-out", dur: 0.2 }
+        - { at: 6.6, target: "h2", action: "pop-in", dur: 0.35 }
+        - { at: 8.1, target: "h2", action: "animate", to: {"at": [30, 0], "scale": 0.595}, ease: "in-out", dur: 0.55 }
+        - { at: 8.6, target: "cover", action: "fade-out", dur: 0.3 }
+        - { at: 7.0, target: "c3", action: "fade-in", dur: 0.05 }
+        - { at: 7.0, target: "c2", action: "fade-out", dur: 0.05 }
+        - { at: 9.6, target: "cdone", action: "fade-in", dur: 0.12 }
+        - { at: 9.7, target: "c3", action: "fade-out", dur: 0.05 }
+
+  # Discuss: each one reads the one before.
+  - id: discuss
+    dur: 13.4
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "d1", type: "image", at: [90, 116, 1100, 319], src: "assets/discuss-1.png", fit: "fill" }
+        - { id: "d2", type: "image", at: [90, 116, 1100, 481], src: "assets/discuss-2.png", fit: "fill" }
+        - { id: "d3", type: "image", at: [90, 116, 1100, 674], src: "assets/discuss-3.png", fit: "fill" }
+        - { id: "ddone", type: "image", at: [90, 116, 1100, 574], src: "assets/discuss-done.png", fit: "cover", focal: [0.5, 0] }
+        - { id: "foot", type: "shape", at: [0, 690, 1280, 30], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "band", type: "shape", at: [0, 0, 1280, 108], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "note0", type: "text", at: [90, 691, 1100, 26], text: "The real page, with sample texts", size: 18, weight: 500, color: "#b9d2c6", font: "body", align: "center" }
+        - { id: "cover", type: "shape", at: [0, 0, 1280, 720], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "Discuss: they reply in turns", size: 82, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+        - { id: "h2", type: "text", at: [30, 290, 1220, 120], text: "…and one writes the conclusion", size: 74, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.61}, ease: "in-out", dur: 0.55 }
+        - { at: 2.0, target: "cover", action: "fade-out", dur: 0.3 }
+        - { at: 3.5, target: "d2", action: "fade-in", dur: 0.12 }
+        - { at: 4.9, target: "d3", action: "fade-in", dur: 0.12 }
+        - { at: 4.9, target: "d1", action: "animate", to: {"at": [90, 16]}, ease: "in-out", dur: 0.5 }
+        - { at: 4.9, target: "d2", action: "animate", to: {"at": [90, 16]}, ease: "in-out", dur: 0.5 }
+        - { at: 4.9, target: "d3", action: "animate", to: {"at": [90, 16]}, ease: "in-out", dur: 0.5 }
+        - { at: 7.0, target: "cover", action: "fade-in", dur: 0.25 }
+        - { at: 7.0, target: "h1", action: "fade-out", dur: 0.2 }
+        - { at: 7.2, target: "h2", action: "pop-in", dur: 0.35 }
+        - { at: 8.7, target: "h2", action: "animate", to: {"at": [30, 0], "scale": 0.676}, ease: "in-out", dur: 0.55 }
+        - { at: 9.2, target: "cover", action: "fade-out", dur: 0.3 }
+        - { at: 7.6, target: "ddone", action: "fade-in", dur: 0.05 }
+        - { at: 7.6, target: "d1", action: "fade-out", dur: 0.05 }
+        - { at: 7.6, target: "d2", action: "fade-out", dur: 0.05 }
+        - { at: 7.6, target: "d3", action: "fade-out", dur: 0.05 }
+
+  # Research, the main one: the real map of its steps, moving.
+  - id: research
+    dur: 10.8
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "m0", type: "video", at: [60, 112, 1160, 522], src: "assets/map-0.mp4", loop: true, fit: "fill", radius: 18 }
+        - { id: "m1", type: "video", at: [60, 112, 1160, 502], src: "assets/map-1.mp4", loop: true, fit: "fill", radius: 18 }
+        - { id: "m3", type: "video", at: [60, 112, 1160, 462], src: "assets/map-3.mp4", loop: true, fit: "fill", radius: 18 }
+        - { id: "k1", type: "text", at: [40, 640, 1200, 46], text: "Each one researches alone, without seeing the others", size: 34, weight: 700, color: "#ffc94a", font: "body", align: "center" }
+        - { id: "k2", type: "text", at: [40, 640, 1200, 46], text: "Then the lead compares them and checks the sources", size: 34, weight: 700, color: "#ffc94a", font: "body", align: "center" }
+        - { id: "note0", type: "text", at: [90, 691, 1100, 26], text: "The real page, with sample texts", size: 18, weight: 500, color: "#b9d2c6", font: "body", align: "center" }
+        - { id: "cover", type: "shape", at: [0, 0, 1280, 720], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "Research: topic by topic", size: 84, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.595}, ease: "in-out", dur: 0.55 }
+        - { at: 2.0, target: "cover", action: "fade-out", dur: 0.3 }
+        - { at: 2.5, target: "k1", action: "fade-in", dur: 0.3 }
+        - { at: 4.6, target: "m1", action: "fade-in", dur: 0.12 }
+        - { at: 4.7, target: "m0", action: "fade-out", dur: 0.05 }
+        - { at: 6.9, target: "m3", action: "fade-in", dur: 0.12 }
+        - { at: 7.0, target: "m1", action: "fade-out", dur: 0.05 }
+        - { at: 6.8, target: "k1", action: "fade-out", dur: 0.15 }
+        - { at: 7.0, target: "k2", action: "fade-in", dur: 0.3 }
+
+  # Why the research is serious: its method.
+  - id: method
+    dur: 9.4
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "c0", type: "shape", at: [60, 124, 570, 262], kind: "rect", fill: "#16352b", radius: 26 }
+        - { id: "k0", type: "icon", at: [94, 160, 64, 64], name: "flag", color: "#ffc94a" }
+        - { id: "a0", type: "text", at: [180, 164, 440, 58], text: "Hypotheses first", size: 42, weight: 800, color: "#fbf6ea", font: "heading", align: "left" }
+        - { id: "b0", type: "text", at: [96, 256, 520, 90], text: "What would prove each one is\ndecided before searching", size: 32, weight: 600, color: "#b9d2c6", font: "body", align: "left" }
+        - { id: g0, type: group, items: [c0, k0, a0, b0] }
+        - { id: "c1", type: "shape", at: [650, 124, 570, 262], kind: "rect", fill: "#16352b", radius: 26 }
+        - { id: "k1", type: "icon", at: [684, 160, 64, 64], name: "book", color: "#ffc94a" }
+        - { id: "a1", type: "text", at: [770, 164, 440, 58], text: "Reliable sources", size: 42, weight: 800, color: "#fbf6ea", font: "heading", align: "left" }
+        - { id: "b1", type: "text", at: [686, 256, 520, 90], text: "Studies and official bodies\nweigh more than blogs", size: 32, weight: 600, color: "#b9d2c6", font: "body", align: "left" }
+        - { id: g1, type: group, items: [c1, k1, a1, b1] }
+        - { id: "c2", type: "shape", at: [60, 410, 570, 262], kind: "rect", fill: "#16352b", radius: 26 }
+        - { id: "k2", type: "icon", at: [94, 446, 64, 64], name: "search", color: "#ffc94a" }
+        - { id: "a2", type: "text", at: [180, 450, 440, 58], text: "Sources get opened", size: 42, weight: 800, color: "#fbf6ea", font: "heading", align: "left" }
+        - { id: "b2", type: "text", at: [96, 542, 520, 90], text: "The lead checks what\nthe others cite", size: 32, weight: 600, color: "#b9d2c6", font: "body", align: "left" }
+        - { id: g2, type: group, items: [c2, k2, a2, b2] }
+        - { id: "c3", type: "shape", at: [650, 410, 570, 262], kind: "rect", fill: "#16352b", radius: 26 }
+        - { id: "k3", type: "icon", at: [684, 446, 64, 64], name: "check", color: "#ffc94a" }
+        - { id: "a3", type: "text", at: [770, 450, 440, 58], text: "Every result, judged", size: 42, weight: 800, color: "#fbf6ea", font: "heading", align: "left" }
+        - { id: "b3", type: "text", at: [686, 542, 520, 90], text: "Validated, proposed or\nrejected, with its evidence", size: 32, weight: 600, color: "#b9d2c6", font: "body", align: "left" }
+        - { id: g3, type: group, items: [c3, k3, a3, b3] }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "It works like a research team", size: 80, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.625}, ease: "in-out", dur: 0.55 }
+        - { at: 2.1, target: "g0", action: "slide-in", by: 40, from: "bottom", dur: 0.4 }
+        - { at: 3.3, target: "g1", action: "slide-in", by: 40, from: "bottom", dur: 0.4 }
+        - { at: 4.5, target: "g2", action: "slide-in", by: 40, from: "bottom", dur: 0.4 }
+        - { at: 5.7, target: "g3", action: "slide-in", by: 40, from: "bottom", dur: 0.4 }
+
+  # The report: what was found, kept and discarded, and the sources.
+  - id: report
+    dur: 13.4
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "rreport", type: "image", at: [380, 116, 860, 221], src: "assets/report.png", fit: "fill" }
+        - { id: "rkept", type: "image", at: [380, 116, 860, 418], src: "assets/kept.png", fit: "cover", focal: [0.5, 1], radius: 22 }
+        - { id: "rdiscarded", type: "image", at: [380, 116, 860, 282], src: "assets/discarded.png", fit: "fill" }
+        - { id: "rsources", type: "image", at: [380, 116, 860, 470], src: "assets/sources.png", fit: "fill" }
+        - { id: "foot", type: "shape", at: [0, 690, 1280, 30], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "band", type: "shape", at: [0, 0, 1280, 108], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "x0", type: "shape", at: [36, 122, 320, 116], kind: "rect", fill: "#2c5e4b", radius: 18 }
+        - { id: "w0", type: "text", at: [60, 136, 290, 90], text: "What was\nfound", size: 32, weight: 700, color: "#fbf6ea", font: "body", align: "left" }
+        - { id: "x1", type: "shape", at: [36, 258, 320, 116], kind: "rect", fill: "#2c5e4b", radius: 18 }
+        - { id: "w1", type: "text", at: [60, 272, 290, 90], text: "Ideas kept,\nand why", size: 32, weight: 700, color: "#fbf6ea", font: "body", align: "left" }
+        - { id: "x2", type: "shape", at: [36, 394, 320, 116], kind: "rect", fill: "#2c5e4b", radius: 18 }
+        - { id: "w2", type: "text", at: [60, 408, 290, 90], text: "Ideas discarded,\nand why", size: 32, weight: 700, color: "#fbf6ea", font: "body", align: "left" }
+        - { id: "x3", type: "shape", at: [36, 530, 320, 116], kind: "rect", fill: "#2c5e4b", radius: 18 }
+        - { id: "w3", type: "text", at: [60, 544, 290, 90], text: "Every source", size: 32, weight: 700, color: "#fbf6ea", font: "body", align: "left" }
+        - { id: "note0", type: "text", at: [90, 691, 1100, 26], text: "The real page, with sample texts", size: 18, weight: 500, color: "#b9d2c6", font: "body", align: "center" }
+        - { id: "cover", type: "shape", at: [0, 0, 1280, 720], kind: "rect", fill: "#1d4438", radius: 0 }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "You get a detailed report", size: 84, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.625}, ease: "in-out", dur: 0.55 }
+        - { at: 2.0, target: "cover", action: "fade-out", dur: 0.3 }
+        - { at: 2.0, target: "x0", action: "fade-in", dur: 0.2 }
+        - { at: 4.6, target: "x0", action: "fade-out", dur: 0.2 }
+        - { at: 4.6, target: "rreport", action: "fade-out", dur: 0.15 }
+        - { at: 4.6, target: "rkept", action: "fade-in", dur: 0.2 }
+        - { at: 4.6, target: "x1", action: "fade-in", dur: 0.2 }
+        - { at: 7.6, target: "x1", action: "fade-out", dur: 0.2 }
+        - { at: 7.6, target: "rkept", action: "fade-out", dur: 0.15 }
+        - { at: 7.6, target: "rdiscarded", action: "fade-in", dur: 0.2 }
+        - { at: 7.6, target: "x2", action: "fade-in", dur: 0.2 }
+        - { at: 10.2, target: "x2", action: "fade-out", dur: 0.2 }
+        - { at: 10.2, target: "rdiscarded", action: "fade-out", dur: 0.15 }
+        - { at: 10.2, target: "rsources", action: "fade-in", dur: 0.2 }
+        - { at: 10.2, target: "x3", action: "fade-in", dur: 0.2 }
+
+  # The rooms, in the Google Drive of the user.
+  - id: drive
+    dur: 10.2
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "folder", type: "image", at: [490, 300, 300, 240], src: "drawings/folder.svg", fit: "fill" }
+        - { id: "fn", type: "text", at: [440, 556, 400, 46], text: "Your Google Drive", size: 34, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: "c0", type: "shape", at: [60, 140, 370, 104], kind: "rect", fill: "#fbf6ea", radius: 22 }
+        - { id: "i0", type: "image", at: [80, 160, 64, 64], src: "drawings/compare.svg", fit: "fill" }
+        - { id: "t0", type: "text", at: [156, 172, 266, 42], text: "Learn Italian", size: 27, weight: 700, color: "#16241f", font: "body", align: "left" }
+        - { id: g0, type: group, items: [c0, i0, t0] }
+        - { id: "c1", type: "shape", at: [455, 140, 370, 104], kind: "rect", fill: "#fbf6ea", radius: 22 }
+        - { id: "i1", type: "image", at: [475, 160, 64, 64], src: "drawings/conversation.svg", fit: "fill" }
+        - { id: "t1", type: "text", at: [551, 172, 266, 42], text: "Home or office?", size: 27, weight: 700, color: "#16241f", font: "body", align: "left" }
+        - { id: g1, type: group, items: [c1, i1, t1] }
+        - { id: "c2", type: "shape", at: [850, 140, 370, 104], kind: "rect", fill: "#fbf6ea", radius: 22 }
+        - { id: "i2", type: "image", at: [870, 160, 64, 64], src: "drawings/research.svg", fit: "fill" }
+        - { id: "t2", type: "text", at: [946, 172, 266, 42], text: "Learn as an adult", size: 27, weight: 700, color: "#16241f", font: "body", align: "left" }
+        - { id: g2, type: group, items: [c2, i2, t2] }
+        - { id: "d1", type: "text", at: [60, 625, 1160, 50], text: "Your rooms, kept in a folder of your own", size: 36, weight: 700, color: "#ffc94a", font: "body", align: "center" }
+        - { id: "d2", type: "text", at: [60, 625, 1160, 50], text: "…and shared with a link, if you want", size: 36, weight: 700, color: "#ffc94a", font: "body", align: "center" }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "Keep them in Google Drive", size: 84, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.595}, ease: "in-out", dur: 0.55 }
+        - { at: 2.0, target: "folder", action: "pop-in", dur: 0.3 }
+        - { at: 2.0, target: "fn", action: "fade-in", dur: 0.3 }
+        - { at: 2.2, target: "g0", action: "pop-in", dur: 0.3 }
+        - { at: 3.9, target: "g0", action: "animate", to: {"at": [455.0, 360], "scale": 0.3}, ease: "in-out", dur: 0.6 }
+        - { at: 4.4, target: "g0", action: "fade-out", dur: 0.15 }
+        - { at: 4.45, target: "folder", action: "pulse", dur: 0.3 }
+        - { at: 2.5, target: "g1", action: "pop-in", dur: 0.3 }
+        - { at: 4.5, target: "g1", action: "animate", to: {"at": [455.0, 360], "scale": 0.3}, ease: "in-out", dur: 0.6 }
+        - { at: 5.0, target: "g1", action: "fade-out", dur: 0.15 }
+        - { at: 5.05, target: "folder", action: "pulse", dur: 0.3 }
+        - { at: 2.8, target: "g2", action: "pop-in", dur: 0.3 }
+        - { at: 5.1, target: "g2", action: "animate", to: {"at": [455.0, 360], "scale": 0.3}, ease: "in-out", dur: 0.6 }
+        - { at: 5.6, target: "g2", action: "fade-out", dur: 0.15 }
+        - { at: 5.65, target: "folder", action: "pulse", dur: 0.3 }
+        - { at: 5.9, target: "d1", action: "fade-in", dur: 0.3 }
+        - { at: 8.0, target: "d1", action: "fade-out", dur: 0.2 }
+        - { at: 8.2, target: "d2", action: "fade-in", dur: 0.3 }
+
+  # What it needs, where the texts go, and what it is not for.
+  - id: trust
+    dur: 8.9
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "c0", type: "shape", at: [70, 124, 1140, 164], kind: "rect", fill: "#16352b", radius: 26 }
+        - { id: "k0", type: "icon", at: [108, 168, 76, 76], name: "globe", color: "#ffc94a" }
+        - { id: "a0", type: "text", at: [222, 150, 960, 58], text: "Nothing else to set up", size: 42, weight: 800, color: "#fbf6ea", font: "heading", align: "left" }
+        - { id: "b0", type: "text", at: [222, 216, 970, 42], text: "The chats where you are already logged in. No API keys.", size: 28, weight: 600, color: "#b9d2c6", font: "body", align: "left" }
+        - { id: g0, type: group, items: [c0, k0, a0, b0] }
+        - { id: "c1", type: "shape", at: [70, 312, 1140, 164], kind: "rect", fill: "#16352b", radius: 26 }
+        - { id: "k1", type: "icon", at: [108, 356, 76, 76], name: "shield", color: "#ffc94a" }
+        - { id: "a1", type: "text", at: [222, 338, 960, 58], text: "No server of ours", size: 42, weight: 800, color: "#fbf6ea", font: "heading", align: "left" }
+        - { id: "b1", type: "text", at: [222, 404, 970, 42], text: "Your questions go to the chatbots you choose and, if you want, your Drive.", size: 28, weight: 600, color: "#b9d2c6", font: "body", align: "left" }
+        - { id: g1, type: group, items: [c1, k1, a1, b1] }
+        - { id: "c2", type: "shape", at: [70, 500, 1140, 164], kind: "rect", fill: "#fff1c4", radius: 26 }
+        - { id: "k2", type: "icon", at: [108, 544, 76, 76], name: "zap", color: "#a65f00" }
+        - { id: "a2", type: "text", at: [222, 526, 960, 58], text: "For everyday questions, not for big jobs", size: 42, weight: 800, color: "#16241f", font: "heading", align: "left" }
+        - { id: "b2", type: "text", at: [222, 592, 970, 42], text: "It has its own limits. Even so, a site can limit or close your account.", size: 28, weight: 600, color: "#16241f", font: "body", align: "left" }
+        - { id: g2, type: group, items: [c2, k2, a2, b2] }
+        - { id: "h1", type: "text", at: [30, 290, 1220, 120], text: "In your browser, with your accounts", size: 66, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+      timeline:
+        - { at: 0.1, target: "h1", action: "pop-in", dur: 0.35 }
+        - { at: 1.6, target: "h1", action: "animate", to: {"at": [30, 0], "scale": 0.758}, ease: "in-out", dur: 0.55 }
+        - { at: 2.1, target: "g0", action: "slide-in", by: 50, from: "left", dur: 0.4 }
+        - { at: 3.6, target: "g1", action: "slide-in", by: 50, from: "left", dur: 0.4 }
+        - { at: 5.1, target: "g2", action: "slide-in", by: 50, from: "left", dur: 0.4 }
+
+  # How to get it.
+  - id: try
+    dur: 6.5
+    canvas:
+      size: [1280, 720]
+      elements:
+        - { id: "logo", type: "image", at: [145, 70, 250, 160], src: "assets/logo.svg", fit: "fill" }
+        - { id: "name", type: "text", at: [330, 60, 900, 170], text: "Roomtalk", size: 150, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+        - { id: "pill", type: "shape", at: [170, 275, 940, 96], kind: "rect", fill: "#ffc94a", radius: 48 }
+        - { id: "cmd", type: "text", at: [170, 296, 940, 56], text: "Free in your browser's extension store", size: 44, weight: 800, color: "#16241f", font: "heading", align: "center" }
+        - { id: "l0", type: "image", at: [392, 410, 96, 96], src: "drawings/chrome.svg", fit: "fill" }
+        - { id: "m0", type: "text", at: [350, 512, 180, 38], text: "Chrome", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g0, type: group, items: [l0, m0] }
+        - { id: "l1", type: "image", at: [592, 410, 96, 96], src: "drawings/firefox.svg", fit: "fill" }
+        - { id: "m1", type: "text", at: [550, 512, 180, 38], text: "Firefox", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g1, type: group, items: [l1, m1] }
+        - { id: "l2", type: "image", at: [792, 410, 96, 96], src: "drawings/edge.png", fit: "fill" }
+        - { id: "m2", type: "text", at: [750, 512, 180, 38], text: "Edge", size: 27, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: g2, type: group, items: [l2, m2] }
+        - { id: "url", type: "text", at: [90, 590, 1100, 50], text: "github.com/nuncaeslupus/roomtalk", size: 34, weight: 600, color: "#fbf6ea", font: "body", align: "center" }
+        - { id: "made", type: "text", at: [880, 672, 376, 32], text: "Video made with reelspec", size: 22, weight: 600, color: "#b9d2c6", font: "body", align: "right" }
+      timeline:
+        - { at: 0.1, target: "logo", action: "fade-in", dur: 0.4 }
+        - { at: 0.1, target: "name", action: "fade-in", dur: 0.4 }
+        - { at: 0.9, target: "pill", action: "pop-in", dur: 0.4 }
+        - { at: 0.9, target: "cmd", action: "pop-in", dur: 0.4 }
+        - { at: 1.5, target: "g0", action: "pop-in", dur: 0.3 }
+        - { at: 1.75, target: "g1", action: "pop-in", dur: 0.3 }
+        - { at: 2.0, target: "g2", action: "pop-in", dur: 0.3 }
+        - { at: 2.5, target: "url", action: "fade-in", dur: 0.4 }
+        - { at: 3, target: "made", action: "fade-in", dur: 0.4 }
