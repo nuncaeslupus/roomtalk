@@ -37,6 +37,23 @@ jobs:
         run: |
           git show "$BASE:approved-permissions.json" > /tmp/approved.json || cp approved-permissions.json /tmp/approved.json
           node scripts/permission-guard.mjs /tmp/approved.json
+
+  # The browser tests mostly wait, and together they take longer than the limit of a job.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps --no-shell chromium
       # The runner brings Firefox and geckodriver.
-      - run: pnpm test:browser
+      - run: pnpm test:browser --shard ${{ matrix.part }}/3 --workers 3 --reporter list
