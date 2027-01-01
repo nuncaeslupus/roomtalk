@@ -8,7 +8,7 @@ import { nameOf, type ChatbotId } from '../shared/chatbots.ts';
 import { languageTag, t, type MessageKey } from '../shared/i18n.ts';
 import type { ChatEvent, RoomOrder } from '../shared/messages.ts';
 import { bubble, byId, element, redraw, typing } from './dom.ts';
-import { isForUser } from './status.ts';
+import { isForUser, limitText } from './status.ts';
 import { wire } from './wires.ts';
 
 const DOES: Record<PhaseName, MessageKey> = { intake: 'doesIntake', plan: 'doesPlan', brief: 'doesBrief', together: 'doesTogether', review: 'doesReview', direct: 'doesDirect', end: 'doesEnd' };
@@ -199,7 +199,9 @@ function sayNow(room: Room, { current, total }: Progress): Node[] {
   const says = isTalk ? t(last.part === 'chat' ? 'nowTalks' : 'nowDirect', lead) : phase ? t(NOW[phase.name], lead) : '';
   const next = phase && current!.phases[current!.phases.indexOf(phase) + 1];
   // Over the tabs it says why a room is paused, and how it goes on.
-  const you = room.status === 'waiting' ? t('researchNobody') : room.status === 'running' ? t('youWait') : null;
+  const isMoving = room.status === 'waiting' || room.status === 'running';
+  const limited = isMoving ? room.steps.map(limitText).find((text) => text !== null) : null;
+  const you = limited ?? (room.status === 'waiting' ? t('researchNobody') : room.status === 'running' ? t('youWait') : null);
   return [
     element('h2', '', isForUser(room) && room.pauseReason === 'review' ? t('nextUp', title) : title),
     element('p', '', upper(says), ...(missing.length ? [' ', element('strong', '', t('nowMissing', listOf(missing)))] : [])),

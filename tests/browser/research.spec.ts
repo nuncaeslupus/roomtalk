@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import type { Room } from '../../src/core/room.ts';
+import type { Room, Step } from '../../src/core/room.ts';
 import { chatPage, launch, readRoom, sentMessages, start, waitForStatus } from './extension.ts';
 import { research } from './research-page.ts';
 
@@ -278,6 +278,40 @@ test('test_research_goes_on_without_an_opinion_whose_page_never_works', async ()
   await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
   await context.close();
 });
+
+for (const [name, notice, waits, code] of [
+  ['waits_only_for_an_opinion_whose_limit_ends_soon', 'Has agotado tus mensajes por ahora. Habrá más mensajes el sábado a las 0:13 (en 22 minutos).', true, 'done'],
+  ['waits_for_the_limit_of_an_opinion_only_once', 'Has agotado tus mensajes por ahora. Habrá más mensajes en 22 minutos.', true, 'blocked'],
+  ['goes_on_without_an_opinion_whose_limit_ends_late', 'Has agotado tus mensajes por ahora. Habrá más mensajes dentro de 3 horas.', false, 'blocked'],
+] as const) {
+  test(`test_research_${name}`, async () => {
+    test.setTimeout(220_000);
+    const limit = `if (location.host === 'chatgpt.com' && !localStorage.limited) { localStorage.limited = '${waits && code === 'blocked' ? '' : 1}'; return null; }`;
+    const page = chatPage(research(limit)).replace('You have reached your limit. Try again in 3 hours.', notice);
+    const { context, home } = await launch('dist-pretend', page);
+    await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt', 'claude'] });
+    await home.locator('#room-list a').click();
+    const opinion = async (chatbot: string): Promise<Step | undefined> => (await readRoom(home)).steps.find((step) => step.part === 'opinion' && step.chatbot === chatbot);
+    if (waits) {
+      await expect.poll(async () => (await opinion('chatgpt'))?.limitedUntil ?? 0, { timeout: 130_000 }).toBeGreaterThan(Date.now() + 20 * 60_000);
+      // The other one was not stopped.
+      await expect.poll(async () => (await opinion('claude'))?.code, { timeout: 30_000 }).toBe('done');
+      await expect.poll(async () => (await readRoom(home)).status).toBe('waiting');
+      await expect(home.locator('#now-text')).toContainText('usage limit of ChatGPT');
+      // 23 minutes later.
+      await home.evaluate(async () => {
+        const [[key, room]] = Object.entries(await chrome.storage.local.get(null)).filter(([item]) => item.startsWith('room:')) as [[string, Room]];
+        await chrome.storage.local.set({ [key]: { ...room, steps: room.steps.map((step) => (step.limitedUntil ? { ...step, limitedUntil: 1 } : step)) } });
+        await chrome.alarms.create('wake', { when: Date.now(), periodInMinutes: 0.5 });
+      });
+    }
+    const room = await waitForStatus(home, 'done', { timeout: 150_000 });
+    expect(room.pauses).toEqual([]);
+    expect(room.steps.filter((step) => step.part === 'opinion').map((step) => [step.chatbot, step.code])).toEqual([['chatgpt', code], ['claude', 'done']]);
+    if (code === 'blocked') await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
+    await context.close();
+  });
+}
 
 test('test_research_without_a_maximum_takes_a_topic_of_the_user', async () => {
   test.setTimeout(150_000);

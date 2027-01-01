@@ -17,7 +17,7 @@ import { drawExtra, drawResearch, drawTalk, setUpResearch, stepTitle } from './r
 import { setUpShare } from './share-view.ts';
 import { asksRating, setUpRating } from './rate.ts';
 import { readRoom, readyRoom } from './texts.ts';
-import { explainPause, freeText, isForUser, problemStep, shortStatus, toolName } from './status.ts';
+import { explainPause, freeText, isForUser, limitText, problemStep, shortStatus, toolName } from './status.ts';
 
 const keyOf = (room: string, turn: number): string => `${room}-${turn}`;
 
@@ -64,6 +64,8 @@ function tabButtons(room: Room, step: Step): HTMLElement {
 function stateOf(room: Room, step: Step): HTMLElement {
   if (step.code === 'blocked') return stateLine('held', t('stepBlocked'));
   if (step.answer !== null) return stateLine('done', t(STATE_TEXT.done));
+  const limited = room.status !== 'paused' && room.status !== 'stopped' && limitText(step);
+  if (limited) return stateLine('held', limited);
   if (room.status !== 'running' || step.problem) return stateLine('held', t(room.status === 'stopped' ? 'roomStopped' : STATE_TEXT.held));
   return step.queued ? stateLine('left', t('stepQueued')) : stateLine('active', t('stepWaiting'));
 }
@@ -187,7 +189,7 @@ export async function drawRoom(entry: Room, held: Set<ChatbotId>): Promise<void>
   byId('pause').classList.toggle('yellow', room.status === 'paused');
   byId('pause-state').textContent = t(room.status === 'done' ? 'roomDone' : room.status === 'stopped' ? 'roomStopped' : 'roomPaused');
   const asksExtra = drawExtra(isFree && room.status === 'done' ? room : null);
-  byId('pause-text').textContent = asksExtra ? t('extraAsk', nameOf(room.chatbots[0]!)) : isFree ? freeText(room) : isStopped ? t('stoppedAbout') : explainPause(room);
+  byId('pause-text').textContent = isFree ? freeText(room, asksExtra) : isStopped ? t('stoppedAbout') : explainPause(room);
   byId('talk-go').hidden = !isFree;
   byId('talk-go').textContent = t(room.pauseReason === 'questions' && room.status === 'paused' ? 'researchBegin' : asksExtra ? 'extraGo' : 'researchGoOn');
   byId('proposed-none').hidden = !asksExtra;
