@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import type { Room } from '../../src/core/room.ts';
 import { chatPage, launch, readRoom, sentMessages, start, waitForStatus } from './extension.ts';
 import { research } from './research-page.ts';
 
@@ -225,6 +226,26 @@ test('test_research_goes_on_without_an_opinion_that_is_blocked_twice', async () 
   expect(room.steps.find((step) => step.part === 'opinion')).toMatchObject({ code: 'blocked', isSecondChat: true });
   expect([...chats.keys()].filter((address) => address.startsWith('chatgpt.com'))).toHaveLength(2);
   // It says so at the end.
+  await home.locator('#room-list a').click();
+  await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
+  await context.close();
+});
+
+test('test_research_goes_on_without_an_opinion_whose_page_never_works', async () => {
+  test.setTimeout(150_000);
+  const page = chatPage(research()).replace('<script>', `<script>
+    if (location.host === 'chatgpt.com') setInterval(() => { document.body.dataset.state = 'unknown'; }, 20);`);
+  const { context, home } = await launch('dist-pretend', page);
+  await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt'] });
+  await expect.poll(async () => (await readRoom(home)).steps.some((step) => step.part === 'opinion'), { timeout: 60_000 }).toBe(true);
+  // As after all the tries, which take some minutes.
+  await home.evaluate(async () => {
+    const [[key, room]] = Object.entries(await chrome.storage.local.get(null)).filter(([name]) => name.startsWith('room:')) as [[string, Room]];
+    await chrome.storage.local.set({ [key]: { ...room, steps: room.steps.map((step) => (step.part === 'opinion' ? { ...step, refreshed: 10 } : step)) } });
+  });
+  const room = await waitForStatus(home, 'done', { timeout: 130_000 });
+  expect(room.pauses).toEqual([]);
+  expect(room.steps.find((step) => step.part === 'opinion')).toMatchObject({ code: 'blocked', answer: '' });
   await home.locator('#room-list a').click();
   await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
   await context.close();

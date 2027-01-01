@@ -23,6 +23,8 @@ import { takesWords } from './tools/research.ts';
 const WAKE_ALARM = 'wake';
 /** What loading the page again can solve: sites sometimes draw nothing in a tab that nobody sees. */
 const STUCK: PauseReason[] = ['unknown', 'no-answer', 'too-long', 'unsure'];
+/** A second opinion with one of these, after all the tries, is left out of its topic. */
+const HUNG: PauseReason[] = ['unknown', 'no-answer', 'unsure', 'timeout'];
 /** The time at which the tab is also shown for a moment. */
 const SHOWN_AT = 2;
 const mostRefreshes = (room: Room): number => (room.tool === 'research' ? 10 : 2);
@@ -192,10 +194,26 @@ async function give(room: Room, turn: number): Promise<Room | null> {
   const result = await deliver(room, turn);
   if (typeof result !== 'string') return result;
   // No page answered, not even a new one: the alarm tries again in a moment, and the other chats go on.
-  const refreshed = room.steps.find((step) => step.turn === turn)!.refreshed ?? 0;
-  if (result === 'unknown' && refreshed < mostRefreshes(room)) return saveRoom(changeStep((await loadRoom(room.id)) ?? room, turn, { refreshed: refreshed + 1 }));
+  const step = room.steps.find((item) => item.turn === turn)!;
+  const refreshed = step.refreshed ?? 0;
+  const saved = (await loadRoom(room.id)) ?? room;
+  if (result === 'unknown' && refreshed < mostRefreshes(room)) return saveRoom(changeStep(saved, turn, { refreshed: refreshed + 1 }));
+  if (canGoWithout(step, result)) return goWithout(saved, step);
   await pause(changeStep(room, turn, { problem: result }), result);
   return null;
+}
+
+const canGoWithout = (step: Step, problem: PauseReason): boolean => step.part === 'opinion' && HUNG.includes(problem);
+
+/** The research goes on without this opinion, as when its chatbot says that it can't answer. The next topic asks that chatbot again. */
+async function goWithout(room: Room, step: Step): Promise<Room> {
+  const { [step.chat]: tab, ...tabs } = room.tabs;
+  const next = await saveRoom({
+    ...changeStep(room, step.turn, { phase: 'answered', problem: null, answer: '', code: 'blocked', endedAt: new Date().toISOString(), sent: TOOLS[room.tool].record?.(step.sent) ?? step.sent }),
+    tabs,
+  });
+  if (tab !== undefined) await inTime(chrome.tabs.remove(tab)).catch(() => {});
+  return next;
 }
 
 /** A room whose messages all wait for a chatbot waits too, and its clock stops. */
@@ -208,6 +226,7 @@ async function rest(room: Room): Promise<void> {
 async function giveAgain(room: Room): Promise<void> {
   let current: Room | null = room;
   for (const { turn } of room.steps.filter((step) => !isAnswered(step) && !step.queued)) if (current) current = await give(current, turn);
+  if (current) await rest(current);
 }
 
 /** Takes what the user said meanwhile, and what they wrote in the chat of the lead. */
@@ -579,8 +598,13 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
       }));
       await refresh(next, next.steps.find((item) => item.turn === step.turn)!);
       await give(next, step.turn);
+      await startWaiting();
     } else if (result.outcome === 'no-code' && !step.codeAskedAgain) {
       await give(await saveRoom(changeStep(room, step.turn, { chatId, codeAskedAgain: true })), step.turn);
+      await startWaiting();
+    } else if (canGoWithout(step, result.outcome)) {
+      await rest(await goWithout(changeStep(room, step.turn, { chatId }), step));
+      await startWaiting();
     } else {
       if (result.outcome === 'warning') await warn(step.chatbot);
       const shapes = [...room.shapes, ...(result.shape ? [result.shape] : [])].slice(-MAX_SHAPES);
@@ -623,7 +647,11 @@ export function wakeUp(): Promise<void> {
       // What happened to the one before can change this one.
       const room = await loadRoom(id);
       if (room?.status !== 'running') continue;
-      if (isOverTime(room, Date.now())) {
+      const late = room.steps.filter((step) => !isAnswered(step));
+      if (isOverTime(room, Date.now()) && late.length > 0 && late.every((step) => !step.queued && canGoWithout(step, 'timeout'))) {
+        let next = room;
+        for (const step of late) next = await goWithout(next, step);
+      } else if (isOverTime(room, Date.now())) {
         for (const tab of Object.values(room.tabs)) await tell(tab, { chat: 'stop' }).catch(() => {});
         await pause(room, 'timeout');
       } else await giveAgain(room);
