@@ -31,6 +31,7 @@
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "6.0.3",
     "@fontsource-variable/figtree": "6.0.1",
+    "@fontsource-variable/inter": "6.0.2",
     "@playwright/test": "1.63.0",
     "@types/chrome": "0.3.10",
     "@types/jsdom": "30.0.0",

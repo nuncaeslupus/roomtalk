@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
-const INK = '#16241f', GREEN = '#1d4438', SIDE = '#16352b', PAPER = '#fbf6ea', YELLOW = '#ffc94a', BUTTER = '#fff1c4', MINT = '#dcebe2', DIM = '#b9d2c6';
+const INK = '#16241f', SIDE = '#16352b', PAPER = '#fbf6ea', YELLOW = '#ffc94a', BUTTER = '#fff1c4', EDGE = '#7fa594', DIM = '#b9d2c6';
 const ORANGE = '#e8855c', BLUE = '#7b93ff', TEAL = '#35b58a';
 
 /** A speech bubble of radius 44; `side` -1 puts its tail on the right. */
@@ -36,43 +36,69 @@ const font = (name, file) =>
 
 const bot = (color, talks = false) => `<img class="bot" src="${picture(svg('0 0 92 94', bubble([46, 46, 1], 1, `fill="${color}"`) + face([46, 45, 1.1], talks)))}">`;
 const lines = (...widths) => widths.map((width) => `<i style="width:${width}%"></i>`).join('');
-const answer = (color, ...widths) => `<div class="answer">${bot(color)}${lines(...widths)}</div>`;
-const said = (color, side, ...widths) => `<div class="said ${side}">${bot(color, true)}<div>${lines(...widths)}</div></div>`;
-const topic = (state, name) => `<div class="topic ${state}"><b>${state === 'done' ? '✓' : ''}</b>${name}<span>${[ORANGE, TEAL, BLUE].map((color) => bot(color)).join('')}</span></div>`;
+const answer = (letter, color, ...widths) => `<div class="answer"><div>${bot(color)}<b style="background:${color}">${letter}</b></div>${lines(...widths)}</div>`;
+const chosen = (name, color) => `<div class="chosen"><b>✓</b>${bot(color)}${name}</div>`;
+const mode = (name, about, now = '') => `<div class="mode ${now}"><b></b><strong>${name}</strong><span>${about}</span></div>`;
+const chip = (name, about) => `<div class="chip"><b>${name}</b>${about}</div>`;
+const arrow = '<svg class="arrow" viewBox="0 0 52 14"><path d="M0 7h46" stroke-dasharray="6 4"/><path d="M41 1l8 6-8 6"/></svg>';
+
+/** The sheet of a technical drawing, as in the other projects of the same author: border, marks and grid. */
+const mark = (x, y) => `<g stroke="${ORANGE}" fill="none"><circle cx="${x}" cy="${y}" r="7"/><path d="M${x - 11} ${y}h22M${x} ${y - 11}v22"/></g>`;
+const sheet = () => {
+  const columns = [...'87654321'].map((name, at) => {
+    const x = 30 + 152.5 * at;
+    const line = at ? `<path d="M${x} 18v12M${x} 610v12"/>` : '';
+    return `${line}<text x="${x + 76}" y="27">${name}</text><text x="${x + 76}" y="620">${name}</text>`;
+  });
+  const rows = [...'ABCD'].map((name, at) => {
+    const y = 30 + 145 * at;
+    const line = at ? `<path d="M18 ${y}h12M1250 ${y}h12"/>` : '';
+    return `${line}<text x="23" y="${y + 76}">${name}</text><text x="1257" y="${y + 76}">${name}</text>`;
+  });
+  return `<svg class="sheet" viewBox="0 0 1280 640"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern></defs>
+<rect width="1280" height="640" fill="url(#grid)"/><g fill="none" stroke="${EDGE}"><rect x="18" y="18" width="1244" height="604" stroke-opacity=".45"/><rect x="30" y="30" width="1220" height="580" stroke-width="1.6"/></g>
+<g stroke="${EDGE}" fill="${EDGE}"><g stroke-width="1">${columns.join('').replaceAll('<text', '<text stroke="none"')}${rows.join('').replaceAll('<text', '<text stroke="none"')}</g></g>${mark(48, 48)}${mark(48, 592)}</svg>`;
+};
 
 const hero = `<style>
-${font('Bricolage', 'bricolage-grotesque')}${font('Figtree', 'figtree')}
+${font('Inter', 'inter')}
 *{box-sizing:border-box}
-body{margin:0;width:1280px;height:640px;padding:42px 56px 0;background:radial-gradient(circle at 85% 0,#2c5e4b,${GREEN} 60%);color:${PAPER};font:500 19px/1.35 Figtree}
-header{display:flex;align-items:center;gap:26px}
-header img{width:164px}
-h1{margin:0;font:700 84px/1 Bricolage;letter-spacing:-2px}
-.ask{margin-left:auto;padding:16px 22px;border-radius:18px 18px 4px 18px;background:${PAPER};color:${INK};font-weight:600;font-size:21px}
-p{margin:22px 0 32px;font-size:26px;color:${DIM}} p b{color:${PAPER};font-weight:650}
-main{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-section{height:344px;padding:20px 22px;border-radius:22px;background:${SIDE}}
-h2{margin:0;font:700 28px/1.1 Bricolage} h2+div{margin:3px 0 16px;color:${DIM}}
-i{display:block;height:8px;margin-top:9px;border-radius:4px;background:#cfc7b1}
-.bot{display:block;width:34px}
-.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.answer{padding:12px;border-radius:14px;background:${PAPER};height:136px}
-.best{display:flex;align-items:center;gap:12px;margin-top:10px;padding:15px 14px;border-radius:14px;background:${BUTTER};border-top:9px solid ${YELLOW};color:${INK};font-weight:650;font-size:18px}
-.said{display:flex;gap:10px;align-items:end;margin-bottom:10px} .said div{width:215px;padding:5px 14px 14px;border-radius:14px;background:${PAPER}}
-.said.right{flex-direction:row-reverse}
-.said.right .bot{transform:scaleX(-1)}
-.topic{display:flex;align-items:center;gap:10px;height:47px;margin-bottom:9px;padding:0 12px;border-radius:13px;background:${PAPER};color:${INK};font-weight:650;font-size:17px}
-.topic b{width:22px;height:22px;border-radius:50%;background:${GREEN};color:#fff;font-size:14px;line-height:22px;text-align:center}
-.topic.now{outline:3px solid ${ORANGE}} .topic.now b{background:#f3c3ab} .topic.next{opacity:.6} .topic.next b{background:none;border:2px solid ${INK}}
-.topic span{display:flex;margin-left:auto;gap:3px} .topic .bot{width:23px}
-.report{padding:11px 14px;border-radius:13px;background:${MINT};color:${INK};font-weight:650;font-size:17px}
-</style>
-<header><img src="${picture(wide)}"><h1>Roomtalk</h1><div class="ask">What is the best way to learn Italian?</div></header>
-<p><b>Ask once. Your AI chatbots work on it together.</b> In your browser, with your own accounts.</p>
-<main>
-<section><h2>Compare</h2><div>Answers side by side</div><div class="row">${answer(ORANGE, 100, 80, 95, 50)}${answer(TEAL, 90, 100, 60)}${answer(BLUE, 100, 95, 85, 70)}</div><div class="best">${bot(BLUE)}One can judge the best</div></section>
-<section><h2>Discuss</h2><div>They reply in turns</div>${said(ORANGE, 'left', 100, 90, 60)}${said(BLUE, 'right', 90, 100, 75)}${said(ORANGE, 'left', 100, 85, 45)}</section>
-<section><h2>Research</h2><div>Topic by topic, in depth</div>${topic('done', 'Topic 1')}${topic('now', 'Topic 2')}${topic('next', 'Topic 3')}<div class="report">A report with its sources</div></section>
-</main>`;
+body{margin:0;width:1280px;height:640px;position:relative;background:${SIDE};color:${PAPER};font:450 15px/1.3 Inter}
+.sheet{position:absolute;inset:0} .sheet text{font:9px 'DejaVu Sans Mono';text-anchor:middle}
+.at{position:absolute}
+h1{margin:0;font:750 70px/1 Inter;letter-spacing:-3px} h1 span{color:${ORANGE}}
+.ask{font-size:26px;letter-spacing:-.2px} .how{font-size:15.5px;color:${DIM}}
+.label{font:700 11px 'DejaVu Sans Mono';letter-spacing:2.2px;color:${YELLOW}}
+.block{display:grid;grid-template-columns:1fr 1fr;width:376px;border:1px solid ${EDGE};font:13px 'DejaVu Sans Mono'}
+.block div{padding:6px 10px 7px} .block div:first-child{grid-column:1/3;border-bottom:1px solid ${EDGE};font-weight:700;font-size:15px} .block div:last-child{border-left:1px solid ${EDGE}}
+.block small{display:block;margin-bottom:3px;font:400 9px 'DejaVu Sans Mono';letter-spacing:1.4px;color:${DIM}}
+.panel{height:252px;padding:18px;border:1.4px solid #3d6a59;border-radius:10px;background:#1b3f33}
+.question{padding:12px 15px;border-radius:14px 14px 3px 14px;background:${PAPER};color:${INK};font-weight:600;font-size:16px}
+.bot{display:block;width:27px}
+.chosen{display:flex;align-items:center;gap:10px;margin-top:17px;font-weight:600;font-size:16px}
+.chosen b{width:18px;height:18px;border-radius:4px;background:${YELLOW};color:${INK};font-size:13px;line-height:18px;text-align:center}
+.mode{display:flex;align-items:center;gap:12px;height:72px;margin-bottom:18px;padding:0 20px 0 16px;border:1.4px solid ${EDGE};border-radius:36px;background:#1b3f33}
+.mode b{width:22px;height:22px;border:2px solid ${EDGE};border-radius:50%};border-radius:50%;color:${ORANGE};font-size:15px;line-height:27px;text-align:center}
+.mode strong{font-size:18px} .mode span{margin-left:auto;color:${DIM};font-size:14px}
+.now{border-color:${ORANGE};background:#4a3d30} .now b{border-color:${ORANGE};background:radial-gradient(${ORANGE} 45%,transparent 50%)}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.answer{height:124px;padding:10px 11px;border-radius:9px;background:${PAPER}} .answer div{display:flex;justify-content:space-between;align-items:center}
+.answer b{width:19px;height:19px;border-radius:50%;color:${INK};font-size:12px;line-height:19px;text-align:center}
+i{display:block;height:6px;margin-top:9px;border-radius:3px;background:#cfc7b1}
+.best{display:flex;align-items:center;gap:12px;height:78px;margin-top:12px;padding:0 15px;border-left:6px solid ${YELLOW};border-radius:9px;background:${BUTTER};color:${INK};font-size:14px} .best strong{display:block;font-size:17px}
+.arrow{position:absolute;width:52px;fill:none;stroke:${ORANGE};stroke-width:1.6}
+.chip{position:absolute;top:546px;width:372px;height:40px;padding:0 14px;border:1.2px solid #3d6a59;border-left:4px solid ${ORANGE};border-radius:4px;background:#1b3f33;font-size:14px;line-height:37px} .chip b{margin-right:12px;font:700 14px 'DejaVu Sans Mono';color:${ORANGE}}
+</style>${sheet()}
+<img class="at" style="left:64px;top:56px;height:84px" src="${picture(wide)}"><h1 class="at" style="left:214px;top:62px">Room<span>talk</span></h1>
+<div class="at ask" style="left:66px;top:156px">Ask once. Your AI chatbots work on it together.</div>
+<div class="at how" style="left:66px;top:195px">A browser extension that does the copying and pasting between ChatGPT, Claude, Gemini and others.</div>
+<div class="at block" style="left:842px;top:62px"><div><small>PROJECT</small>roomtalk</div><div><small>RUNS IN</small>your browser</div><div><small>LICENSE</small>MIT</div></div>
+<div class="at label" style="left:66px;top:248px">YOU ASK</div><div class="at label" style="left:452px;top:248px">THEY WORK</div><div class="at label" style="left:852px;top:248px">YOU DECIDE</div>
+<div class="at panel" style="left:64px;top:272px;width:316px"><div class="question">What is the best way to learn Italian?</div>${chosen('Claude', ORANGE)}${chosen('ChatGPT', TEAL)}${chosen('Gemini', BLUE)}</div>
+<div class="at" style="left:450px;top:272px;width:330px">${mode('Compare', 'answers side by side', 'now')}${mode('Discuss', 'they reply in turns')}${mode('Research', 'topic by topic')}</div>
+<div class="at panel" style="left:850px;top:272px;width:368px"><div class="answers">${answer('A', ORANGE, 100, 80, 95, 50)}${answer('B', TEAL, 90, 100, 75, 60)}${answer('C', BLUE, 100, 95, 60)}</div><div class="best">${bot(BLUE)}<div><strong>Answer B is the best</strong>Judged by Gemini, with its reasons</div></div></div>
+<div class="at" style="left:389px;top:390px">${arrow}</div><div class="at" style="left:789px;top:390px">${arrow}</div>
+<div class="at" style="left:64px;top:0">${chip('no server', 'no API keys, no extra program')}</div><div class="at" style="left:455px;top:0">${chip('your accounts', 'the chats you already use')}</div><div class="at" style="left:846px;top:0">${chip('careful', 'its own limits, for casual use')}</div>`;
 
 const browser = await chromium.launch();
 const draw = async (html, width, height, scale, file) => {

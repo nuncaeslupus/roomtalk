@@ -3,7 +3,7 @@
 **Ask once, and let your AI chatbots compare, discuss or research it together, without copying and pasting between tabs.**
 
 <p align="center">
-  <img src="docs/hero.png" width="100%" alt="Roomtalk: one question goes to several AI chatbots, which can compare their answers with one of them as judge, discuss it by replying in turns, or research it topic by topic into a report with its sources">
+  <img src="docs/hero.png" width="100%" alt="Roomtalk: you ask what is the best way to learn Italian and tick Claude, ChatGPT and Gemini; they compare, discuss or research it; and you see answers A, B and C with the one that Gemini judges the best. No server, your own accounts, and its own limits for casual use">
 </p>
 
 [![CI](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/nuncaeslupus/roomtalk/actions/workflows/check.yml)
