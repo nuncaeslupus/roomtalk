@@ -99,10 +99,16 @@ await page.setViewportSize({ width: 1040, height: 1500 });
 await show('report-room', researched(), '#room-question');
 await page.locator('#tabs > *').last().click();
 const { report } = ROOM_TEXTS[language];
+let kept = 0;
 for (const [name, part] of [['report', say('How long it takes')], ['kept', report['Adopted Rules']], ['discarded', report['Discarded Alternatives']], ['sources', report.References]] as const) {
   await page.locator('#topics button', { hasText: part }).first().click();
   await page.waitForTimeout(300);
   await shoot(name, '#steps');
+  // The video shows this one from its first rule on.
+  if (name === 'kept') kept = await page.locator('#steps').evaluate((steps) => {
+    const { bottom, width } = steps.getBoundingClientRect();
+    return (bottom - steps.querySelector('.rt-rule')!.getBoundingClientRect().top + 10) / width;
+  });
 }
 
 // What the board needs to know of these pictures, which changes with the language: how tall each one is, and where the pointer goes.
@@ -113,6 +119,7 @@ const tall = (file: string, width: number): number => {
 };
 for (const [width, names] of [[1100, ['compare-0', 'compare-1', 'compare-2', 'discuss-1', 'discuss-2', 'discuss-3']], [1160, ['map-0', 'map-1', 'map-3']], [860, ['report', 'discarded', 'sources']]] as const)
   for (const name of names) places[`height.${name.replace('-', '_')}`] = tall(`${name}.${width === 1160 ? 'mp4' : 'png'}`, width);
+places['height.kept'] = Math.min(560, Math.round(860 * kept));
 places['discuss.up'] = Math.min(116, 690 - places['height.discuss_3']!);
 // The form is 880 wide at 360, 116, and goes up until its end is seen.
 const scale = 880 / boxes.card![2]!;

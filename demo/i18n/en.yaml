@@ -1,5 +1,7 @@
 # The texts of the video, by scene. `language` is the folder of its pictures in assets/.
 language: "en"
+heading_font: "Bricolage Grotesque"
+body_font: "Figtree"
 why:
   l1: "Ask once."
   l2: "Your AI chatbots work on it together."

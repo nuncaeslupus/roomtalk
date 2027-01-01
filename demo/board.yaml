@@ -1,6 +1,6 @@
 # The launch video of Roomtalk: what it solves and how it works. demo/README.md says how to render it.
 version: 1
-locales: [en, es]
+locales: [en, ca, de, es, fr, hi, id, it, ja, ko, nl, pl, pt, pt-BR, tr, uk, vi, zh-CN, zh-TW]
 title: "Roomtalk: ask once, and your AI chatbots work on it together"
 description: >-
   Without Roomtalk you carry every answer from one chatbot to another by hand. With it you ask
@@ -10,7 +10,7 @@ theme:
   name: clean
   tone: dark
   background: "#1d4438"
-  fonts: { heading: "google:Bricolage Grotesque:800", body: "google:Figtree:500,600,700,800" }
+  fonts: { heading: "google:{{t.heading_font}}:800", body: "google:{{t.body_font}}:500,600,700,800", ui: "google:Bricolage Grotesque:800" }
 defaults: { transition: fade-through, pace: hold, bg: { type: solid, colors: ["#1d4438"] } }
 scenes:
   # The name, what it is for, and the chatbots it works with.
@@ -20,7 +20,7 @@ scenes:
       size: [1280, 720]
       elements:
         - { id: "logo", type: "image", at: [475, 190, 330, 212], src: "assets/logo.svg", fit: "fill" }
-        - { id: "name", type: "text", at: [90, 410, 1100, 170], text: "Roomtalk", size: 150, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+        - { id: "name", type: "text", at: [90, 410, 1100, 170], text: "Roomtalk", size: 150, weight: 800, color: "#fbf6ea", font: "ui", align: "center" }
         - { id: "l1", type: "text", at: [90, 336, 1100, 64], text: "{{t.why.l1}}", size: 50, weight: 700, color: "#ffc94a", font: "body", align: "center" }
         - { id: "l2", type: "text", at: [90, 400, 1100, 64], text: "{{t.why.l2}}", size: 50, weight: 700, color: "#fbf6ea", font: "body", align: "center" }
         - { id: "b0", type: "image", at: [116, 520, 88, 88], src: "bubbles/chatgpt.svg", fit: "fill" }
@@ -379,7 +379,7 @@ scenes:
       size: [1280, 720]
       elements:
         - { id: "rreport", type: "image", at: [380, 116, 860, "{{height.report}}"], src: "assets/{{t.language}}/report.png", fit: "fill" }
-        - { id: "rkept", type: "image", at: [380, 116, 860, 418], src: "assets/{{t.language}}/kept.png", fit: "cover", focal: [0.5, 1], radius: 22 }
+        - { id: "rkept", type: "image", at: [380, 116, 860, "{{height.kept}}"], src: "assets/{{t.language}}/kept.png", fit: "cover", focal: [0.5, 1], radius: 22 }
         - { id: "rdiscarded", type: "image", at: [380, 116, 860, "{{height.discarded}}"], src: "assets/{{t.language}}/discarded.png", fit: "fill" }
         - { id: "rsources", type: "image", at: [380, 116, 860, "{{height.sources}}"], src: "assets/{{t.language}}/sources.png", fit: "fill" }
         - { id: "foot", type: "shape", at: [0, 690, 1280, 30], kind: "rect", fill: "#1d4438", radius: 0 }
@@ -493,7 +493,7 @@ scenes:
       size: [1280, 720]
       elements:
         - { id: "logo", type: "image", at: [145, 70, 250, 160], src: "assets/logo.svg", fit: "fill" }
-        - { id: "name", type: "text", at: [330, 60, 900, 170], text: "Roomtalk", size: 150, weight: 800, color: "#fbf6ea", font: "heading", align: "center" }
+        - { id: "name", type: "text", at: [330, 60, 900, 170], text: "Roomtalk", size: 150, weight: 800, color: "#fbf6ea", font: "ui", align: "center" }
         - { id: "pill", type: "shape", at: [170, 275, 940, 96], kind: "rect", fill: "#ffc94a", radius: 48 }
         - { id: "cmd", type: "text", at: [170, 296, 940, 56], text: "{{t.try.cmd}}", size: 44, weight: 800, color: "#16241f", font: "heading", align: "center" }
         - { id: "l0", type: "image", at: [392, 410, 96, 96], src: "drawings/chrome.svg", fit: "fill" }

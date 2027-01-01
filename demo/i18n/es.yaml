@@ -1,5 +1,7 @@
 # Where the page has a word for something, use the same word (src/_locales/es).
 language: "es"
+heading_font: "Bricolage Grotesque"
+body_font: "Figtree"
 why:
   l1: "Pregunta una vez."
   l2: "Tus chatbots de IA lo trabajan juntos."
