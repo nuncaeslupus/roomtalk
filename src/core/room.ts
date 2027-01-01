@@ -57,7 +57,7 @@ export interface Step {
   codeAskedAgain: boolean;
   /** The message may be in the chat without an answer, because of a limit: ask for it. */
   unanswered?: boolean;
-  /** When the usage limit that a second opinion met ends: it waits in the queue until then, and the others go on. */
+  /** When the usage limit that a second opinion met ends: it waits in the queue until then, or is left out, and its chatbot is not asked again before. */
   limitedUntil?: number;
   /** How many times its page was loaded again, because it showed nothing or stopped changing. */
   refreshed?: number;
