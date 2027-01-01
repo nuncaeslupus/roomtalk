@@ -11,6 +11,7 @@ import { documentOf, sourceName, sourceOf } from '../../src/core/research/source
 import { NO_MAXIMUM, type Room } from '../../src/core/room.ts';
 import { TOOLS } from '../../src/core/tools/index.ts';
 import { allProblems, problemsOf, takesWords } from '../../src/core/tools/research.ts';
+import { ROOM_LANGUAGES } from '../../src/core/languages/index.ts';
 import { BRIEF, fullRun, goodAnswer, PLAN, playResearch, researchRoom, reviewOf } from './research-room.ts';
 
 const run = (rounds = 2): Room => playResearch(researchRoom({ rounds })).room;
@@ -252,6 +253,15 @@ describe('files', () => {
     // Before the conclusions, their place is not shown.
     expect(reportParts(knownOf({ ...run(1), steps: run(1).steps.slice(0, 5) }), source, 'en').some(({ title }) => title === 'Deliverable Synthesis')).toBe(false);
   });
+});
+
+test.each(ROOM_LANGUAGES.filter((language) => language !== 'en'))('test_report_says_the_words_of_the_method_in_%s', (language) => {
+  const known = knownOf(fullRun());
+  const source = sourceOf(known, language);
+  const text = reportParts(known, source, language).map(({ body }) => body).join('\n').replace(/<[^>]+>/g, '');
+  expect(text).not.toMatch(/VALIDATED|SUPERSEDED|SHOULD|PASS|Rationale|Rejected in|Superseded by|Tier \d|Project (setup|init)|Structure defined|researched|Directions of|Rules adopted|Sources added|No summary|The (findings|user)|Anonymous|Hypothesis|Evidence|Disposition|\{\w+\}/);
+  // The source stays as the chatbots and research-buddy read it.
+  for (const word of ['status: VALIDATED', 'force: SHOULD', 'Rejected in: v1.1', 'Project setup completed in session zero.']) expect(source).toContain(word);
 });
 
 test('test_sections_with_lower_headings_fill_the_report_and_empty_ones_leave_it', () => {
