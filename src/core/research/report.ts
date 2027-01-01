@@ -1,5 +1,6 @@
 /** The complete report: every section of the document, with the look of research-buddy. It opens anywhere and asks nothing from the network. */
 import MarkdownIt from 'markdown-it';
+import { lettersOf } from '../formulas.ts';
 import { safeMarkdown } from '../safe-markdown.ts';
 import { tidyMarkdown } from '../tidy-markdown.ts';
 import { fill, ROOM_TEXTS, type RoomLanguage } from '../languages/index.ts';
@@ -56,7 +57,7 @@ function stateOf(research: Research, say: (text: string) => string): string {
   ].join('\n\n');
 }
 
-export function reportParts(research: Research, source: string, language: RoomLanguage): ReportPart[] {
+export function reportParts(research: Research, source: string, language: RoomLanguage, formulas?: 'math' | 'letters'): ReportPart[] {
   const texts: Record<string, string> = ROOM_TEXTS[language].report;
   /** The source is always in English, for the chatbots. Who reads the report gets its words in the language of the room. */
   const say = (text: string): string => {
@@ -72,7 +73,7 @@ export function reportParts(research: Research, source: string, language: RoomLa
   };
   const sayHeading = (text: string): string =>
     /^v[\d.]+: /.test(text) ? text.replace(/(?<=^v[\d.]+: )(?:(Q-\d+) researched|.+?)(?= — [\d-]+$)/, (title, topic?: string) => (topic ? fill(say('{topic} researched'), { topic }) : say(title))) : say(text);
-  const markdown = safeMarkdown();
+  const markdown = safeMarkdown(formulas);
   const { escapeHtml } = markdown.utils;
   const { rules } = markdown.renderer;
   const sources = (rule: Rule): string => ([['Tier 1:', rule.tier1], ['Tier 2:', rule.tier2]] as const)
@@ -110,7 +111,7 @@ export function reportParts(research: Research, source: string, language: RoomLa
       token.attrSet('id', `h-${++headings}`);
       const title = sayHeading(inline.content);
       if (title !== inline.content) Object.assign(inline.children![0]!, { content: title });
-      if (level === 3) contents.push({ id: `h-${headings}`, title: escapeHtml(title.replace(/[*_`]/g, '')), level });
+      if (level === 3) contents.push({ id: `h-${headings}`, title: escapeHtml(lettersOf(title).replace(/[*_`]/g, '')), level });
     });
     return { id, name, title: escapeHtml(say(name)), body: markdown.renderer.render(tokens, markdown.options, {}), contents };
   };

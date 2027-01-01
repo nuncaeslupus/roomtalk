@@ -1,9 +1,10 @@
 /** Draws the answers of the chatbots. Their text comes from outside: no HTML, no scripts, and no pictures from unknown sites. */
 import MarkdownIt from 'markdown-it';
+import { drawFormulas } from '../core/formulas.ts';
 import { tidyMarkdown } from '../core/tidy-markdown.ts';
 import { CHATBOTS } from '../shared/chatbots.ts';
 
-const markdown = new MarkdownIt({ html: false, breaks: true, linkify: true });
+const markdown = drawFormulas(new MarkdownIt({ html: false, breaks: true, linkify: true }));
 // Only whole addresses: "room.md" is not one.
 markdown.linkify.set({ fuzzyLink: false, fuzzyEmail: false });
 const PICTURE_HOSTS = new Set(CHATBOTS.flatMap(({ pictureHosts }) => pictureHosts));

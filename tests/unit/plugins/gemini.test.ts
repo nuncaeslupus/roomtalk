@@ -115,3 +115,8 @@ test('test_gemini_deep_research_accepts_the_plan_once_and_reads_the_report', () 
   document.body.innerHTML = box + answer('');
   expect(gemini.deep!.advance(document)).toBe('none');
 });
+
+test('test_gemini_formulas_keep_their_source', () => {
+  document.body.innerHTML = '<model-response><message-content><div class="markdown"><p>It is (<span class="math-inline" data-math="\\beta_1 = 0{,}35">x</span>)</p><div class="math-block" data-math="\\frac{a}{b}">x</div></div></message-content></model-response>';
+  expect(gemini.read(document)[0]!.markdown).toBe('It is ($\\beta_1 = 0{,}35$)\n\n$$\\frac{a}{b}$$');
+});
