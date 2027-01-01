@@ -98,7 +98,7 @@ test('test_limit_is_not_seen_where_waiting_changes_nothing', () => {
     'Du hast das Zeichenlimit überschritten', 'Has superado el límite de caracteres', 'Conversation limit reached']) {
     expect([text, saysLimit(text)]).toEqual([text, false]);
   }
-  for (const text of ['You are out of free messages until 3 PM', 'Messages too frequent. Try again later.', 'Too many requests', 'Free limit reached', 'No te quedan mensajes gratuitos hasta las 15:00',
+  for (const text of ['You are out of free messages until 3 PM', 'Messages too frequent. Try again later.', 'Too many requests', 'Free limit reached', "You've hit your weekly chat limit.", 'No te quedan mensajes gratuitos hasta las 15:00',
     'No more messages until 3 PM', 'Keine Nachrichten mehr bis 15 Uhr', 'Geen berichten meer tot 15:00', 'Sem mais mensagens até às 15:00', 'Limit erreicht. Jetzt Abo verlängern']) {
     expect([text, saysLimit(text)]).toEqual([text, true]);
   }
