@@ -66,6 +66,17 @@ test('test_runner_reads_again_a_page_that_showed_half_of_an_answer', async () =>
   await context.close();
 });
 
+test('test_runner_reads_again_a_mistral_page_that_stopped_before_its_first_word', async () => {
+  // Its chat had all of the answer, and the page in a hidden tab went on waiting: seen on 2027-01-01.
+  const page = chatPage(GOOD).replace('p.textContent += parts', "if (location.host === 'chat.mistral.ai') return; p.textContent += parts");
+  const { context, home, chats } = await launch('dist-pretend', page);
+  await start(home, { chatbots: ['chatgpt', 'mistral'] });
+  const room = await waitForStatus(home, 'done');
+  expect(room.steps.map((step) => [step.answer, step.refreshed ?? 0])).toEqual([1, 2, 3, 4].map((turn) => [`Apple number ${turn} is best.`, turn % 2 ? 0 : 1]));
+  expect(turnsOf(sentMessages(chats))).toEqual(['1', '2', '3', '4']);
+  await context.close();
+});
+
 test('test_runner_answer_without_code_is_never_passed_on', async () => {
   const { context, home, chats } = await open("return 'Half an answ';");
   await start(home);

@@ -21,7 +21,7 @@ export const PLUGINS: readonly ChatbotPlugin[] = CHATBOTS.map(({ id, newChatUrl 
       role: item.dataset.role as 'user' | 'assistant',
       markdown: item.textContent ?? '',
     })),
-  stalls: id === 'gemini',
+  stalls: id === 'gemini' || id === 'mistral',
   stop: (doc) => {
     doc.body.dataset.state = 'ready';
   },

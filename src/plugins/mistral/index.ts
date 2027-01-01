@@ -57,5 +57,6 @@ export const mistral: ChatbotPlugin = {
   state,
   send: (doc, text) => writeAndSend(doc, COMPOSER, SUBMIT, text),
   read,
+  stalls: true,
   stop: (doc) => doc.querySelector<HTMLElement>(STOP)?.click(),
 };

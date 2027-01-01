@@ -1,6 +1,7 @@
 /** Runs inside a chat page: sends one message at most once, and says when its answer is complete. */
 import type { ChatbotPlugin, Message, PageState } from '../plugins/types.ts';
 import { maskElement } from '../site-check/mask.ts';
+import { CHATBOTS } from '../shared/chatbots.ts';
 import type { ChatEvent, ChatOrder, ReadReply, Settled } from '../shared/messages.ts';
 import { sleep } from '../shared/sleep.ts';
 import { STALLED_MS, STUCK_QUIET_MS } from '#pace';
@@ -36,7 +37,7 @@ interface Patience {
   emptyMs: number;
   mostMs: number;
   quietNeeded?: () => number;
-  /** An answer that started, and is not whole. */
+  /** An answer that is not whole, in a page that can stop while its chat goes on. */
   isHalf?: () => boolean;
 }
 
@@ -201,6 +202,7 @@ export class ChatPage {
   private async watch(order: Delivery, active: () => boolean): Promise<Settled> {
     let answers: Message[] = [];
     let shown = '';
+    const { forgetsUnanswered } = CHATBOTS.find((item) => item.id === this.plugin.id)!;
     let research = 'none' as 'none' | 'working' | 'report';
     const problem = await this.settle(active, (state) => {
       if (order.deep && state === 'ready') research = this.plugin.deep?.advance(this.doc) ?? 'none';
@@ -217,7 +219,8 @@ export class ChatPage {
     }, {
       empty: 'no-answer',
       emptyMs: NO_ANSWER_MS,
-      isHalf: () => this.plugin.stalls === true && !order.deep && shown !== '',
+      // Without a word yet it may only be thinking, so that is tried once, and only where the chat is kept.
+      isHalf: () => this.plugin.stalls === true && !order.deep && (shown !== '' || (!order.wasStuck && !forgetsUnanswered)),
       mostMs: order.minutes * 60_000,
       quietNeeded: () => (research === 'report' || takeCode(join(answers), order.room, order.turn) ? QUIET_MS : order.wasStuck ? STUCK_QUIET_MS : NO_CODE_QUIET_MS),
     });
