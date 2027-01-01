@@ -19,7 +19,8 @@ extension that does that part for you. It works in the web chats where you are a
 logged in: ChatGPT, Gemini, Claude, DeepSeek, Mistral and Grok. There is no server, no
 extra program and no API key.
 
-<p align="center"><a href="https://youtu.be/4Qc4LF2LWi0"><img src="docs/video.png" width="640" alt="Watch the video of Roomtalk, two minutes: the problem, how to ask, and the three ways to work"></a></p>
+<p align="center"><img src="docs/video.gif" width="820" alt="Video of Roomtalk: today you copy and paste every answer from one chatbot to another; with Roomtalk you ask once, and the chatbots compare their answers, discuss them in turns or research topic by topic into a report with its sources"></p>
+<p align="center"><sub><a href="https://youtu.be/4Qc4LF2LWi0">Full-quality video (YouTube)</a></sub></p>
 
 > [!IMPORTANT]
 > **Roomtalk only saves you from copying and pasting again and again.** It is not made to
