@@ -1,4 +1,5 @@
 /** Runs inside the chatbot's page. It is asked one thing at a time by the extension page. */
+import { typeIn } from '../plugins/write.ts';
 import { maskAddress, maskElement } from './mask.ts';
 import { KNOWN_WORDS } from './question.ts';
 
@@ -49,8 +50,7 @@ export function look(doc: Document): Look {
 export function typeText(doc: Document, text: string): string | null {
   const found = findFirst(doc, GUESSES.composer);
   if (!found) return null;
-  found.element.focus();
-  doc.execCommand('insertText', false, text);
+  typeIn(found.element, text);
   return composerText(found.element).includes(text.slice(0, 20)) ? found.selector : null;
 }
 

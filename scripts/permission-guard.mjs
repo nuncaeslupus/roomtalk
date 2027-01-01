@@ -3,11 +3,12 @@
 // On a pull request, pass the list of the base branch: a change cannot approve itself.
 import { readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { manifestFor } from './manifest.mjs';
 
 const KNOWN_KEYS = new Set([
   'manifest_version', 'key', 'name', 'description', 'version', 'default_locale', 'minimum_chrome_version',
   'action', 'icons', 'background', 'permissions', 'optional_permissions', 'host_permissions',
-  'optional_host_permissions', 'content_scripts',
+  'optional_host_permissions', 'content_scripts', 'browser_specific_settings',
 ]);
 
 const OUTSIDE_CODE = [
@@ -48,8 +49,9 @@ export function sourceFiles(root = 'src') {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
+  const approved = read(process.argv[2] ?? 'approved-permissions.json');
   const problems = [
-    ...manifestProblems(read('src/manifest.json'), read(process.argv[2] ?? 'approved-permissions.json')),
+    ...new Set(['chrome', 'store', 'firefox'].flatMap((target) => manifestProblems(manifestFor(read('src/manifest.json'), target), approved))),
     ...outsideCodeProblems(sourceFiles()),
   ];
   for (const problem of problems) console.error(`Not approved by the owner: ${problem}`);

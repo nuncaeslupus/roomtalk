@@ -24,8 +24,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:browser": "pnpm build && pnpm build --pretend && playwright test",
+    "test:browser": "pnpm build && pnpm build --pretend && pnpm build --firefox --pretend && playwright test",
     "package": "pnpm build && cd dist && zip -qr ../roomtalk.zip .",
+    "package:stores": "node scripts/package-stores.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
   },
   "devDependencies": {

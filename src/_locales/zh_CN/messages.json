@@ -304,7 +304,7 @@
     "message": "尚无回答"
   },
   "pauseUnsure": {
-    "message": "消息发送到 $CHATBOT$ 时 Chrome 关闭了。如果你在那里的聊天中看不到该消息，点击“继续”会在新聊天中发送。",
+    "message": "消息发送到 $CHATBOT$ 时浏览器关闭了。如果你在那里的聊天中看不到该消息，点击“继续”会在新聊天中发送。",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "你已达到 $CHATBOT$ 的使用上限。如果 Chrome 保持打开，Roomtalk 会自动继续（$WHEN$）。",
+    "message": "你已达到 $CHATBOT$ 的使用上限。如果浏览器保持打开，Roomtalk 会自动继续（$WHEN$）。",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "给你的回答"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk 向 $C$ 发送的消息已达到一天的上限。此限制是特意设置的，以便谨慎使用你的账号。如果 Chrome 保持打开，它会自动继续（$W$）。",
+    "message": "Roomtalk 向 $C$ 发送的消息已达到一天的上限。此限制是特意设置的，以便谨慎使用你的账号。如果浏览器保持打开，它会自动继续（$W$）。",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "你无需做任何事。只要这台电脑和 Chrome 开着，它就会自动继续。"
+    "message": "你无需做任何事。只要这台电脑和浏览器开着，它就会自动继续。"
   },
   "thinks": {
     "message": "思考中"
