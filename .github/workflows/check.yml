@@ -55,4 +55,5 @@ jobs:
           node-version: 22
       - run: corepack enable && pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps --no-shell chromium
+      # The runner brings Firefox and geckodriver.
       - run: pnpm test:browser --shard=${{ matrix.part }}/4 --reporter=list

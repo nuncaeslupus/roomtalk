@@ -304,7 +304,7 @@
     "message": "Encara sense resposta"
   },
   "pauseUnsure": {
-    "message": "Chrome s'ha tancat mentre el missatge anava cap a $CHATBOT$. Si no el veus als teus xats d'allà, Continua l'envia en un xat nou.",
+    "message": "El navegador s'ha tancat mentre el missatge anava cap a $CHATBOT$. Si no el veus als teus xats d'allà, Continua l'envia en un xat nou.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "Has arribat al límit d'ús de $CHATBOT$. Roomtalk continua tot sol ($WHEN$) si Chrome és obert.",
+    "message": "Has arribat al límit d'ús de $CHATBOT$. Roomtalk continua tot sol ($WHEN$) si el navegador és obert.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "Resposta per a tu"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk ha enviat a $C$ el seu màxim d'un dia. Aquest límit hi és expressament, per fer servir el teu compte amb cura. Continua tot sol ($W$) si Chrome és obert.",
+    "message": "Roomtalk ha enviat a $C$ el seu màxim d'un dia. Aquest límit hi és expressament, per fer servir el teu compte amb cura. Continua tot sol ($W$) si el navegador és obert.",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "No has de fer res. Continua tot sol mentre aquest ordinador i Chrome estiguin en marxa."
+    "message": "No has de fer res. Continua tot sol mentre aquest ordinador i el navegador estiguin en marxa."
   },
   "thinks": {
     "message": "Pensant"

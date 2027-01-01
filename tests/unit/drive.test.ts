@@ -71,6 +71,7 @@ beforeEach(() => {
   };
   vi.stubGlobal('chrome', {
     storage: { local: area(), session: area() },
+    runtime: { getURL: () => 'chrome-extension://roomtalk/' },
     identity: {
       getRedirectURL: () => BACK,
       launchWebAuthFlow: async ({ url }: { url: string }) => {

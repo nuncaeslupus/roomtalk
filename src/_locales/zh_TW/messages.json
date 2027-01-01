@@ -304,7 +304,7 @@
     "message": "尚無回答"
   },
   "pauseUnsure": {
-    "message": "訊息傳送到 $CHATBOT$ 時 Chrome 關閉了。如果你在那裡的聊天中看不到該訊息，按一下「繼續」會在新聊天中傳送。",
+    "message": "訊息傳送到 $CHATBOT$ 時瀏覽器關閉了。如果你在那裡的聊天中看不到該訊息，按一下「繼續」會在新聊天中傳送。",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "你已達到 $CHATBOT$ 的使用上限。如果 Chrome 保持開啟，Roomtalk 會自動繼續（$WHEN$）。",
+    "message": "你已達到 $CHATBOT$ 的使用上限。如果瀏覽器保持開啟，Roomtalk 會自動繼續（$WHEN$）。",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "給你的回答"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk 向 $C$ 傳送的訊息已達到一天的上限。此限制是特意設定的，以便謹慎使用你的帳號。如果 Chrome 保持開啟，它會自動繼續（$W$）。",
+    "message": "Roomtalk 向 $C$ 傳送的訊息已達到一天的上限。此限制是特意設定的，以便謹慎使用你的帳號。如果瀏覽器保持開啟，它會自動繼續（$W$）。",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "你無需做任何事。只要這台電腦和 Chrome 開著，它就會自動繼續。"
+    "message": "你無需做任何事。只要這台電腦和瀏覽器開著，它就會自動繼續。"
   },
   "thinks": {
     "message": "思考中"

@@ -304,7 +304,7 @@
     "message": "Ainda sem resposta"
   },
   "pauseUnsure": {
-    "message": "O Chrome fechou enquanto a mensagem ia para o $CHATBOT$. Se você não a vir nos seus chats de lá, Continuar a envia em um novo chat.",
+    "message": "O navegador fechou enquanto a mensagem ia para o $CHATBOT$. Se você não a vir nos seus chats de lá, Continuar a envia em um novo chat.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "Você atingiu o limite de uso do $CHATBOT$. O Roomtalk continua sozinho ($WHEN$) se o Chrome estiver aberto.",
+    "message": "Você atingiu o limite de uso do $CHATBOT$. O Roomtalk continua sozinho ($WHEN$) se o navegador estiver aberto.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "Resposta para você"
   },
   "pauseDayLimit": {
-    "message": "O Roomtalk enviou ao $C$ o máximo de um dia. Este limite existe de propósito, para usar sua conta com cuidado. Ele continua sozinho ($W$) se o Chrome estiver aberto.",
+    "message": "O Roomtalk enviou ao $C$ o máximo de um dia. Este limite existe de propósito, para usar sua conta com cuidado. Ele continua sozinho ($W$) se o navegador estiver aberto.",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "Você não precisa fazer nada. Ela continua sozinha enquanto este computador e o Chrome estiverem ligados."
+    "message": "Você não precisa fazer nada. Ela continua sozinha enquanto este computador e o navegador estiverem ligados."
   },
   "thinks": {
     "message": "Pensando"

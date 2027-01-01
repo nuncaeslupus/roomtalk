@@ -1,7 +1,8 @@
 # Dependencies and builds
 node_modules/
 dist/
-dist-pretend/
+dist-*/
+packages/
 build/
 
 # Local secrets and env

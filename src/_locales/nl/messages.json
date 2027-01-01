@@ -304,7 +304,7 @@
     "message": "Nog geen antwoord"
   },
   "pauseUnsure": {
-    "message": "Chrome sloot terwijl het bericht naar $CHATBOT$ ging. Als je het daar niet in je chats ziet, verstuurt Doorgaan het in een nieuwe chat.",
+    "message": "De browser sloot terwijl het bericht naar $CHATBOT$ ging. Als je het daar niet in je chats ziet, verstuurt Doorgaan het in een nieuwe chat.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -541,7 +541,7 @@
     }
   },
   "pauseLimitUntil": {
-    "message": "Je hebt de gebruikslimiet van $CHATBOT$ bereikt. Roomtalk gaat vanzelf verder ($WHEN$) als Chrome open is.",
+    "message": "Je hebt de gebruikslimiet van $CHATBOT$ bereikt. Roomtalk gaat vanzelf verder ($WHEN$) als de browser open is.",
     "placeholders": {
       "chatbot": {
         "content": "$1"
@@ -637,7 +637,7 @@
     "message": "Antwoord aan jou"
   },
   "pauseDayLimit": {
-    "message": "Roomtalk heeft zijn maximum voor één dag naar $C$ gestuurd. Deze limiet is er met opzet, om zorgvuldig met je account om te gaan. Het gaat vanzelf verder ($W$) als Chrome open is.",
+    "message": "Roomtalk heeft zijn maximum voor één dag naar $C$ gestuurd. Deze limiet is er met opzet, om zorgvuldig met je account om te gaan. Het gaat vanzelf verder ($W$) als de browser open is.",
     "placeholders": {
       "c": {
         "content": "$1"
@@ -838,7 +838,7 @@
     }
   },
   "youWait": {
-    "message": "Je hoeft niets te doen. Het gaat vanzelf verder zolang deze computer en Chrome aan staan."
+    "message": "Je hoeft niets te doen. Het gaat vanzelf verder zolang deze computer en de browser aan staan."
   },
   "thinks": {
     "message": "Denkt na"
