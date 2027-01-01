@@ -37,5 +37,22 @@ jobs:
         run: |
           git show "$BASE:approved-permissions.json" > /tmp/approved.json || cp approved-permissions.json /tmp/approved.json
           node scripts/permission-guard.mjs /tmp/approved.json
+
+  # These take more than ten minutes in a row, so they are shared among four machines.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: corepack enable && pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps --no-shell chromium
-      - run: pnpm test:browser
+      - run: pnpm test:browser --shard=${{ matrix.part }}/4 --reporter=list
