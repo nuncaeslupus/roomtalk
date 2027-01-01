@@ -43,7 +43,7 @@ export interface Finding extends Topic {
   sources: string;
   notes: string;
   opinions: string;
-  /** The model and the mode of each second opinion, as its site said. */
+  /** The model and the mode of each second opinion and of the lead, as their sites said. */
   modes: string;
   impact: string;
   version: string;
@@ -116,9 +116,10 @@ export function startedTopics(room: Room): { id: string; steps: Step[] }[] {
 }
 
 /** "Grok-1: Fast", one line for each second opinion. Empty when none was seen, as in rooms from before. */
-export function modesOf(opinions: Step[]): string {
-  if (!opinions.some(({ mode }) => mode)) return '';
-  return opinions.map(({ chatbot, mode }) => `- ${nameOf(chatbot)}-1: ${mode ?? 'not known'}`).join('\n');
+export function modesOf(opinions: Step[], lead?: Step): string {
+  if (![...opinions, lead].some((step) => step?.mode)) return '';
+  const lines = opinions.map(({ chatbot, mode }) => `- ${nameOf(chatbot)}-1: ${mode ?? 'not known'}`);
+  return [...lines, ...(lead ? [`- ${nameOf(lead.chatbot)} (lead): ${lead.mode ?? 'not known'}`] : [])].join('\n');
 }
 
 const ofLead: (ResearchPart | undefined)[] = ['brief', 'review', 'plan'];
@@ -302,7 +303,7 @@ export function readResearch(room: Room, until?: Step): Research {
       made.summary ||= finding;
       research.findings.push({
         ...topic, finding, notes, preflight: textOf(before.get('PREFLIGHT')), registered: textOf(before.get('HYPOTHESES')), resolved: textOf(sections.get('HYPOTHESES')),
-        sources: textOf(sections.get('SOURCES')), opinions: textOf(sections.get('OPINIONS')), modes: modesOf(room.steps.filter((item) => item.part === 'opinion' && topicOfStep(item) === id)), impact: textOf(sections.get('IMPACT')), version: made.version, date: made.date,
+        sources: textOf(sections.get('SOURCES')), opinions: textOf(sections.get('OPINIONS')), modes: modesOf(room.steps.filter((item) => item.part === 'opinion' && topicOfStep(item) === id), step), impact: textOf(sections.get('IMPACT')), version: made.version, date: made.date,
       });
       research.queue = updateQueue(research.queue.filter((item) => item.id !== id), readQueue(sections.get('QUEUE')), given, research.findings);
       add(sections, made);

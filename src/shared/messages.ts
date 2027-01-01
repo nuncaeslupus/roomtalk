@@ -55,8 +55,8 @@ export type ChatEvent = { room: string; turn: number } & (
   | { event: 'growing'; text: string }
   /** Asks for leave right before sending. Until then, everyone knows that nothing was sent. */
   | { event: 'sending' }
-  /** With the model and the mode that the site shows, null when it shows none, and nothing where we don't know how to read it. */
-  | { event: 'sent'; chatId: string | null; mode?: string | null }
+  /** With the model and the mode that the site shows, null when it shows none, and nothing where we don't know how to read it. `isNew`: the message was sent now, and not only found. */
+  | { event: 'sent'; chatId: string | null; mode?: string | null; isNew?: boolean }
   | { event: 'settled'; chatId: string | null; result: Settled }
 );
 

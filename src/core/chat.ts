@@ -115,11 +115,13 @@ export class ChatPage {
       if (!result) {
         // The address of a new chat can take a moment. Without it the chat is lost if Chrome closes.
         let told: string | null | undefined;
+        // A request for the code is not the message: its answer is already there.
+        const isNew = this.before !== null && !order.askCode;
         const mode = this.before ? this.before.mode : this.mode();
         const tellId = (): void => {
           if (told === chatId()) return;
           told = chatId();
-          void this.emit({ ...about, event: 'sent', chatId: told, ...(mode !== undefined && { mode }) }).catch(() => (told = undefined));
+          void this.emit({ ...about, event: 'sent', chatId: told, ...(mode !== undefined && { mode, isNew }) }).catch(() => (told = undefined));
         };
         tellId();
         const timer = setInterval(tellId, POLL_MS);

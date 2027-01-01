@@ -573,7 +573,7 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
 
     const chatId = event.chatId ?? step.chatId;
     if (event.event === 'sent') {
-      await saveRoom(changeStep(room, step.turn, { phase: 'sent', chatId, unanswered: false, mode: step.mode ?? event.mode }));
+      await saveRoom(changeStep(room, step.turn, { phase: 'sent', chatId, unanswered: false, mode: event.isNew || step.mode === undefined ? event.mode : step.mode }));
       return true;
     }
 
