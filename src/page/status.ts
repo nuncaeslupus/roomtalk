@@ -1,4 +1,4 @@
-import { heldBy } from '../core/held.ts';
+import { heldBy, isLimited } from '../core/held.ts';
 import type { PauseReason, Room, Step, ToolId } from '../core/room.ts';
 import { nameOf } from '../core/export.ts';
 import { leadOf, startedTopics, topicOfStep } from '../core/research/research.ts';
@@ -70,11 +70,17 @@ export function freeText(room: Room): string {
   return topics ? [...missedTexts(room, topics), t('freeTopic', String(topics), lead)].join(' ') : t('freePlan', lead);
 }
 
+const whenText = (time: number): string => new Intl.DateTimeFormat(languageTag(), { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(time);
+
+/** Said of a second opinion that waits for its usage limit while the others go on. */
+export const limitText = (step: Step | undefined): string | null =>
+  step && isLimited(step) ? t('pauseLimitUntil', nameOf(step.chatbot), whenText(step.limitedUntil!)) : null;
+
 /** What happened, and what the user can do about it. */
 export function explainPause(room: Room): string {
   const step = problemStep(room);
   if ((room.pauseReason === 'limit' || room.pauseReason === 'day-limit') && room.resumeAt && step) {
-    const when = new Intl.DateTimeFormat(languageTag(), { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(room.resumeAt);
+    const when = whenText(room.resumeAt);
     return t(room.pauseReason === 'limit' ? 'pauseLimitUntil' : 'pauseDayLimit', nameOf(step.chatbot), when);
   }
   return room.pauseReason ? t(PAUSE_TEXT[room.pauseReason], step ? nameOf(step.chatbot) : '') : '';

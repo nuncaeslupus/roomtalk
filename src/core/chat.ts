@@ -114,7 +114,7 @@ export class ChatPage {
         const timer = setInterval(tellId, POLL_MS);
         result = await this.watch(order, active).finally(() => clearInterval(timer));
       }
-      if (['unknown', 'no-answer', 'unsure', 'no-code', 'limit'].includes(result.outcome)) {
+      if (['unknown', 'no-answer', 'unsure', 'no-code', 'too-long'].includes(result.outcome)) {
         const limit = findLimit(this.doc, this.plugin.read(this.doc).map((item) => item.markdown), new Date());
         if (limit) result = { outcome: 'limit', ends: limit.ends };
       }
@@ -234,6 +234,8 @@ export class ChatPage {
     // A report of the site's research mode ends when it ends, and seldom with our code.
     if (!taken && research === 'report') return { outcome: 'answered', code: 'done', text: join(answers).trim(), copies: this.copies(order) };
     if (!taken) {
+      // An empty place for an answer has nothing to ask a code for.
+      if (!join(answers).trim()) return { outcome: 'no-answer' };
       const text = order.acceptAsIs ? this.firstAnswer(`RT-${order.room}-${order.turn}-`) : '';
       return text ? { outcome: 'answered', code: null, text, copies: this.copies(order) } : { outcome: 'no-code', isShort: order.text.length > LONG_QUESTION && join(answers).length < SHORT_ANSWER };
     }
