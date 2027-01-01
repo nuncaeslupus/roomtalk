@@ -47,3 +47,4 @@ playwright-report/
 
 # Pictures of the page for the video, made by demo/shots.ts
 demo/assets/
+demo/board-edge.yaml
