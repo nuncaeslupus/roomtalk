@@ -289,7 +289,8 @@ for (const [name, notice, waits, code] of [
     const limit = `if (location.host === 'chatgpt.com' && !localStorage.limited) { localStorage.limited = '${waits && code === 'blocked' ? '' : 1}'; return null; }`;
     const page = chatPage(research(limit)).replace('You have reached your limit. Try again in 3 hours.', notice);
     const { context, home } = await launch('dist-pretend', page);
-    await start(home, { tool: 'research', rounds: 1, chatbots: ['gemini', 'chatgpt', 'claude'] });
+    // With a late end there is a second topic, which must not ask it again.
+    await start(home, { tool: 'research', rounds: waits ? 1 : 2, chatbots: ['gemini', 'chatgpt', 'claude'] });
     await home.locator('#room-list a').click();
     const opinion = async (chatbot: string): Promise<Step | undefined> => (await readRoom(home)).steps.find((step) => step.part === 'opinion' && step.chatbot === chatbot);
     if (waits) {
@@ -307,7 +308,7 @@ for (const [name, notice, waits, code] of [
     }
     const room = await waitForStatus(home, 'done', { timeout: 150_000 });
     expect(room.pauses).toEqual([]);
-    expect(room.steps.filter((step) => step.part === 'opinion').map((step) => [step.chatbot, step.code])).toEqual([['chatgpt', code], ['claude', 'done']]);
+    expect(room.steps.filter((step) => step.part === 'opinion').map((step) => [step.chatbot, step.code])).toEqual(Array.from({ length: waits ? 1 : 2 }, () => [['chatgpt', code], ['claude', 'done']]).flat());
     if (code === 'blocked') await expect(home.locator('#pause-text')).toContainText('ChatGPT could not answer in topic 1');
     await context.close();
   });
