@@ -1476,6 +1476,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "modèle non indiqué"
+  },
+  "noticesTitle": {
+    "message": "Ce que les sites ont affiché"
+  },
+  "noticesAbout": {
+    "message": "Quand une réponse n'est pas arrivée, le site a affiché ceci. Cela reste dans ce salon et n'est envoyé à personne. Si Roomtalk n'a pas compris un avis, copiez-le et envoyez-le à son auteur."
+  },
+  "proposalMode": {
+    "message": "A répondu avec : $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "Retirer $C$",
     "placeholders": {

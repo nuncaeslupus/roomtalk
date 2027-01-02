@@ -50,7 +50,7 @@ export async function launch(
 /** A pretend chat. `answer` is the body of a function of the question; its result is written little by little.
  * With `null` the site shows that its limit was reached.
  * With `savesLate` the site keeps a chat only once it is answered, as Gemini does. */
-export const chatPage = (answer: string, { savesLate = false } = {}): string => `<!doctype html><title>Pretend chat</title>
+export const chatPage = (answer: string, { savesLate = false } = {}): string => `<!doctype html><meta charset="utf-8"><title>Pretend chat</title>
 <body data-state="ready"><div id="log"></div><textarea></textarea><button>Send</button>
 <script>
 const log = document.getElementById('log'), box = document.querySelector('textarea');

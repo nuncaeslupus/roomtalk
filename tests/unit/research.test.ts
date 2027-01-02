@@ -9,6 +9,7 @@ import { reportOf, reportParts, topicParts } from '../../src/core/research/repor
 import { readItems, readQueue, readSections } from '../../src/core/research/sections.ts';
 import { documentOf, sourceName, sourceOf } from '../../src/core/research/source.ts';
 import { NO_MAXIMUM, type Room } from '../../src/core/room.ts';
+import type { NextMessage } from '../../src/core/tools/types.ts';
 import { TOOLS } from '../../src/core/tools/index.ts';
 import { allProblems, problemsOf, takesWords } from '../../src/core/tools/research.ts';
 import { ROOM_LANGUAGES } from '../../src/core/languages/index.ts';
@@ -150,6 +151,16 @@ describe('what each one reads', () => {
     expect(steps[3]!.sent).toContain('Brief about fruit.');
     expect(steps[3]!.sent).not.toMatch(/SECRET-OWN-FINDING|DOCUMENT|RT-/);
     expect(steps[5]!.sent).toContain('---------- Gemini-1 ----------\nOPINION');
+  });
+
+  test('test_research_lead_and_document_get_the_mode_of_each_opinion', () => {
+    const room = run(1);
+    expect(room.steps[5]!.sent).not.toContain('The model and the mode');
+    const steps = room.steps.map((step) => (step.part !== 'opinion' ? step : { ...step, mode: step.chatbot === 'gemini' ? 'Flash' : null }));
+    const [message] = TOOLS.research.next({ ...room, steps: steps.slice(0, 5) }) as NextMessage[];
+    expect(message!.text).toContain('- Gemini-1: Flash\n');
+    expect(message!.text).toContain('Claude-1: ?');
+    expect(sourceOf(knownOf({ ...room, steps }), 'en')).toMatch(/- Gemini-1: Flash\n[\s\S]*- ChatGPT: \?/);
   });
 
   test('test_research_lead_gets_the_framework_and_the_whole_document_in_each_topic', () => {

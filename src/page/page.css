@@ -498,3 +498,7 @@ dialog::backdrop { background: #0009; }
   #room-about > * + :not(:empty)::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
+
+#notices > summary { cursor: pointer; font-weight: 600; min-height: 2rem; }
+#notices-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+#notices-list p { white-space: pre-line; overflow-wrap: anywhere; margin-block: 0.25rem 0.5rem; }

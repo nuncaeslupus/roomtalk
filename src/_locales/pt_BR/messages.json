@@ -1476,6 +1476,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "modelo não informado"
+  },
+  "noticesTitle": {
+    "message": "O que os sites disseram"
+  },
+  "noticesAbout": {
+    "message": "Quando uma resposta não chegou, o site mostrou isto. Fica nesta sala e não é enviado a ninguém. Se o Roomtalk não entendeu um aviso, copie-o e envie-o ao autor."
+  },
+  "proposalMode": {
+    "message": "Respondeu com: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "Remover o $C$",
     "placeholders": {

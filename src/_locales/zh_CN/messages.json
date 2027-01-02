@@ -1476,6 +1476,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "未显示模型"
+  },
+  "noticesTitle": {
+    "message": "网站显示的内容"
+  },
+  "noticesAbout": {
+    "message": "没有收到回答时，网站显示了以下内容。它只保留在此房间中，不会发送给任何人。如果 Roomtalk 没有看懂某条提示，请复制并发送给作者。"
+  },
+  "proposalMode": {
+    "message": "使用的模型和模式：$M$。",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "移除 $C$",
     "placeholders": {

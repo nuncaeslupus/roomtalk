@@ -1476,6 +1476,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "मॉडल नहीं दिखाया गया"
+  },
+  "noticesTitle": {
+    "message": "साइटों ने क्या कहा"
+  },
+  "noticesAbout": {
+    "message": "जब जवाब नहीं आया, तब साइट ने यह दिखाया। यह इसी रूम में रहता है और किसी को नहीं भेजा जाता। अगर Roomtalk कोई सूचना नहीं समझ पाया, तो उसे कॉपी करके इसके लेखक को भेजें।"
+  },
+  "proposalMode": {
+    "message": "इसने इससे जवाब दिया: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "$C$ को हटाएँ",
     "placeholders": {

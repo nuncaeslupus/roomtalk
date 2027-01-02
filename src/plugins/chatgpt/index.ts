@@ -1,4 +1,5 @@
 /** ChatGPT, as seen on 2026-12-26. Every selector of the site is in this file. */
+import { switchesIn, wordsIn } from '../mode.ts';
 import { plainCode, toMarkdown } from '../markdown.ts';
 import type { ChatbotPlugin, Message, PageState } from '../types.ts';
 import { writeAndSend } from '../write.ts';
@@ -7,6 +8,8 @@ const COMPOSER = '[data-composer-markdown][contenteditable="true"], #prompt-text
 /** One button with three uses: start voice, send, and stop while an answer is being written. */
 const ACTION = 'button[data-composer-primary-action]';
 const SEND = `${ACTION}[type="submit"]`;
+/** As seen on 2027-01-02 in a free account: a switch, "Think". Paid accounts have a menu there, not seen yet. */
+const MODE = '[data-composer-model-picker]';
 const MESSAGE = '[data-content-search-unit-key$=":user"], [data-content-search-unit-key$=":assistant"]';
 const USER_TEXT = '[data-user-message-bubble] .whitespace-pre-wrap';
 const ANSWER_TEXT = '[data-markdown-text-style="assistant-message"]';
@@ -59,6 +62,7 @@ export const chatgpt: ChatbotPlugin = {
   // A new chat has a temporary `local-…` address for a moment: that is not its ID.
   chatIdFrom: (url) => /\/c\/([0-9a-f]{8}-[0-9a-f-]{27})/.exec(url)?.[1] ?? null,
   state,
+  mode: (doc) => switchesIn(doc.querySelectorAll(`${MODE} [aria-pressed]`)) ?? wordsIn(doc.querySelector(MODE)),
   send: (doc, text) => writeAndSend(doc, COMPOSER, SEND, text),
   read,
   stop: (doc) => {

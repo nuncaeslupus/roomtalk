@@ -15,4 +15,13 @@ One or two questions were sent on each site from a new chat, with `execCommand('
 - Grok draws its answer with animation frames, which a hidden tab does not get: with none, its page stayed at 110 of 1,583 characters with no stop button, and showed all with the first frames. Mistral does not need them.
 - Grok swaps its send button for one that stops. Its address can end in `?rid=`.
 
+The model and the mode (2027-01-02, looked at without sending anything):
+
+- Gemini has a button with both, such as "Neon" and "High", in two elements with no space between them.
+- Mistral has a button with "Fast" or "Think", in the language of the page. Its menu, in a free account, also offers models by name.
+- Grok has a button with "Fast". In a free account its menu says that Auto, Expert and Heavy need SuperGrok. Without a session there is no button.
+- DeepSeek has two switches, DeepThink and Search, and names no model.
+- ChatGPT, in a free account, has a "Think" switch and names no model. Its menu in paid accounts was not seen.
+- Claude: not looked at yet.
+
 Not seen: usage limits, warnings, human checks, the login pages of DeepSeek and Grok, and how the sites behave in a hidden tab.

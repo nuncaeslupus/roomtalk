@@ -44,6 +44,8 @@ export type Settled =
       isShort?: boolean;
       /** The page with its text masked. */
       shape?: string;
+      /** What the page began to say after the message, when no answer came. */
+      notice?: string;
     };
 
 /** From a chat page to the background. `alive` also keeps the background from being shut down, and has what the site says about its work. */
@@ -53,7 +55,8 @@ export type ChatEvent = { room: string; turn: number } & (
   | { event: 'growing'; text: string }
   /** Asks for leave right before sending. Until then, everyone knows that nothing was sent. */
   | { event: 'sending' }
-  | { event: 'sent'; chatId: string | null }
+  /** With the model and the mode that the site shows, null when it shows none, and nothing where we don't know how to read it. `isNew`: the message was sent now, and not only found. */
+  | { event: 'sent'; chatId: string | null; mode?: string | null; isNew?: boolean }
   | { event: 'settled'; chatId: string | null; result: Settled }
 );
 

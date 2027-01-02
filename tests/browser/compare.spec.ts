@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { chatPage, GOOD, launch, readRooms, start, waitForStatus } from './extension.ts';
 
 test('test_compare_runs_from_start_to_result_without_clicks', async () => {
-  const { context, home } = await launch('dist-pretend', chatPage("return 'Answer B is best for fruit ' + turn + '.\\nRT-' + room + '-' + turn + '-done';"));
+  const { context, home } = await launch('dist-pretend', chatPage("return 'Answer B is best for fruit ' + turn + '.\\nRT-' + room + '-' + turn + '-done';").replace('<body', '<body data-mode="Fast"'));
   await home.locator('[name=question]').fill('Which fruit is best?');
   await home.locator('[name=evaluator]').selectOption('gemini');
   await home.locator('[name=terms]').check();
@@ -15,12 +15,13 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
   await expect(home.locator('#current article a').first()).toHaveAttribute('href', /^https:\/\/(chatgpt|gemini\.google)\.com\/(c|app)\/\w+$/);
 
   await expect(home.locator('#steps article')).toHaveCount(3);
+  await expect(home.locator('#steps article .mode')).toHaveText(['Fast', 'Fast', 'Fast']);
   // All at once: the page can draw them again between two questions.
   const boxes = await home.locator('#steps article').evaluateAll((all) => all.map((card) => card.getBoundingClientRect().toJSON() as DOMRect));
   expect(boxes[0]!.y).toBe(boxes[1]!.y);
   // The judge comes first.
   expect(boxes[2]!.y).toBeLessThan(boxes[1]!.y);
-  const letters = await home.locator('#steps article:not(.yellow) h2 .hint').allTextContents();
+  const letters = await home.locator('#steps article:not(.yellow) h2 .hint:not(.mode)').allTextContents();
   expect(letters).toEqual([expect.stringMatching(/^Answer\sA \((ChatGPT|Gemini)\)$/), expect.stringMatching(/^Answer\sB \((ChatGPT|Gemini)\)$/)]);
   await expect(home.locator('#steps .yellow .authors li')).toHaveCount(2);
   // The judge wrote only a letter: here its balloon tells whose answer it is.
@@ -43,7 +44,7 @@ test('test_compare_runs_from_start_to_result_without_clicks', async () => {
     await expect(home.locator('#formats')).toBeHidden();
     return download;
   };
-  expect(readFileSync(await (await save('md')).path(), 'utf8')).toContain('# Which fruit is best?');
+  expect(readFileSync(await (await save('md')).path(), 'utf8')).toMatch(/^# Which fruit is best\?[\s\S]*## A\. \w+ · Fast/);
   expect((await save('json')).suggestedFilename()).toMatch(/\.json$/);
   await menu.click();
   expect(await home.locator('#steps').boundingBox()).toEqual(place);

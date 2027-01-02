@@ -87,7 +87,7 @@ ${part('Sources consulted', finding.sources)}
 
 **Rejected claims.** ${links(change.discarded)}
 
-${part('Second-opinion evaluation', finding.opinions)}
+${finding.modes && `${part('Model and mode of each one', finding.modes)}\n\n`}${part('Second-opinion evaluation', finding.opinions)}
 
 ${part('Cross-section impact', finding.impact)}
 

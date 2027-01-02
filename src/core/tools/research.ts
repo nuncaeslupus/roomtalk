@@ -4,7 +4,7 @@ import { checkBrief, checkPlan, checkReview, checkSource, knownOf, opinionNames 
 import {
   briefPrompt, chatPrompt, directPrompt, fixPrompt, intakePrompt, leftOutText, opinionPrompt, planPrompt, reviewPrompt, studyPrompt, synthesisPrompt, withoutBlocks,
 } from '../research/prompts.ts';
-import { fixesOf, guestChat, isWork, leadChat, leadOf, PLAN, readResearch, saidAfter, sectionsOf, startedTopics, textOf, topicOfStep, wordsOf } from '../research/research.ts';
+import { fixesOf, guestChat, isWork, leadChat, leadOf, modesOf, PLAN, readResearch, saidAfter, sectionsOf, startedTopics, textOf, topicOfStep, wordsOf } from '../research/research.ts';
 import { isOut } from '../research/guests.ts';
 import { documentOf, sourceOf } from '../research/source.ts';
 import { NO_MAXIMUM, type ResearchPart, type Room, type Step } from '../room.ts';
@@ -115,7 +115,7 @@ export const research: Tool = {
       return [...(isDone ? [] : message('study', brief.chat, studyPrompt(about, guests.length > 0))), ...waited.flatMap((chatbot) => message('opinion', guestChat(topic, chatbot), sent, chatbot))];
     }
     const words = wordsOf(steps.filter(isWork).flatMap((step) => saidAfter(room, step)));
-    return message('review', brief.chat, reviewPrompt(about, opinions.map((step) => ({ name: `${nameOf(step.chatbot)}-1`, text: withoutPictures(step.answer || 'It could not answer.') })), words) + (room.limits.rounds >= NO_MAXIMUM ? OPEN_END : '') + leftOutText(readResearch(room).leftOut));
+    return message('review', brief.chat, reviewPrompt(about, opinions.map((step) => ({ name: `${nameOf(step.chatbot)}-1`, text: withoutPictures(step.answer || 'It could not answer.') })), words, modesOf(opinions)) + (room.limits.rounds >= NO_MAXIMUM ? OPEN_END : '') + leftOutText(readResearch(room).leftOut));
   },
   record: withoutBlocks,
   title: (room) => (room.steps.some((step) => step.part === 'plan') ? readResearch(room).title : null),

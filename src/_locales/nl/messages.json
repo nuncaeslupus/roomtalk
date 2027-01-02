@@ -1476,6 +1476,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "model niet vermeld"
+  },
+  "noticesTitle": {
+    "message": "Wat de sites meldden"
+  },
+  "noticesAbout": {
+    "message": "Toen er geen antwoord kwam, toonde de site dit. Het blijft in deze kamer en wordt naar niemand gestuurd. Heeft Roomtalk een melding niet begrepen, kopieer die dan en stuur die naar de maker."
+  },
+  "proposalMode": {
+    "message": "Antwoordde met: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "$C$ weghalen",
     "placeholders": {

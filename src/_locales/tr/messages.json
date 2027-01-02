@@ -1476,6 +1476,23 @@
       }
     }
   },
+  "modeUnknown": {
+    "message": "model gösterilmedi"
+  },
+  "noticesTitle": {
+    "message": "Sitelerin söyledikleri"
+  },
+  "noticesAbout": {
+    "message": "Yanıt gelmediğinde site bunu gösterdi. Bu odada kalır ve kimseye gönderilmez. Roomtalk bir bildirimi anlamadıysa kopyalayıp geliştiricisine gönderin."
+  },
+  "proposalMode": {
+    "message": "Kullanılan model ve mod: $M$.",
+    "placeholders": {
+      "m": {
+        "content": "$1"
+      }
+    }
+  },
   "proposalYes": {
     "message": "Çıkar: $C$",
     "placeholders": {

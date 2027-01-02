@@ -19,7 +19,7 @@ export interface ReportPart {
 }
 
 /** The parts of the notes of a topic. Inside of them there can be headings of their own. */
-const FIELDS = new Set(['Objective / key question.', 'Finding.', 'Prior context.', 'Pre-registration.', 'Hypothesis resolution.', 'Results.', 'Sources consulted.', 'Decisions adopted.', 'Rejected claims.', 'Second-opinion evaluation.', 'Cross-section impact.', 'Compliance validation.']);
+const FIELDS = new Set(['Objective / key question.', 'Finding.', 'Prior context.', 'Pre-registration.', 'Hypothesis resolution.', 'Results.', 'Sources consulted.', 'Decisions adopted.', 'Rejected claims.', 'Model and mode of each one.', 'Second-opinion evaluation.', 'Cross-section impact.', 'Compliance validation.']);
 
 /** What the source says to who edits it, and not to who reads it. */
 const NOT_FOR_READERS = /^(\*\*(Block format|Supersession mechanics)|Specific venues per tier|Methodology rules specific|Pending topics in priority|Living status board|Each entry: |Newest first\. |Chronological narrative|One subsection per|All sources cited|Rules adopted during research|Permanent record of|\*\*(Status lifecycle|Force keywords))/;

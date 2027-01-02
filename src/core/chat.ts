@@ -7,6 +7,7 @@ import { sleep } from '../shared/sleep.ts';
 import { STALLED_MS, STUCK_QUIET_MS, WORDLESS_MS } from '#pace';
 import { takeCode, withoutCode } from './code.ts';
 import { findLimit } from './limit.ts';
+import { readNotice, wordsOfPage } from './notice.ts';
 
 const POLL_MS = 500;
 const ALIVE_MS = 20_000;
@@ -21,6 +22,7 @@ const UNKNOWN_MS = 20_000;
 /** Waiting for the user is better than waiting for an answer that does not come. */
 const NO_ANSWER_MS = 60_000;
 const MAX_SHAPE = 40_000;
+const MAX_MODE = 60;
 /** Sites can refuse a message of this size, and take longer to show it. */
 const LONG_TEXT = 30_000;
 const LONG_MS = 60_000;
@@ -30,6 +32,11 @@ const SHORT_ANSWER = 500;
 
 type Emit = (event: ChatEvent) => Promise<unknown>;
 type Delivery = Extract<ChatOrder, { chat: 'deliver' }>;
+
+interface Before {
+  mode: string | null | undefined;
+  words: Set<string>;
+}
 
 /** What to say, and when, about a page that is ready but does not show what we wait for. */
 interface Patience {
@@ -48,6 +55,8 @@ const join = (messages: Message[]): string => messages.map((item) => item.markdo
 
 export class ChatPage {
   private current = '';
+  /** As they were right before our message. Without them, as after the page was loaded again, we don't know what is new. */
+  private before: Before | null = null;
 
   constructor(
     private readonly doc: Document,
@@ -84,6 +93,7 @@ export class ChatPage {
     const key = `RT-${order.room}-${order.turn}-`;
     if (this.current === key) return;
     this.current = key;
+    this.before = null as Before | null;
     const active = (): boolean => this.current === key;
     const about = { room: order.room, turn: order.turn };
     const chatId = (): string | null => this.plugin.chatIdFrom(this.doc.location.href);
@@ -105,10 +115,13 @@ export class ChatPage {
       if (!result) {
         // The address of a new chat can take a moment. Without it the chat is lost if Chrome closes.
         let told: string | null | undefined;
+        // A request for the code is not the message: its answer is already there.
+        const isNew = this.before !== null && !order.askCode;
+        const mode = this.before ? this.before.mode : this.mode();
         const tellId = (): void => {
           if (told === chatId()) return;
           told = chatId();
-          void this.emit({ ...about, event: 'sent', chatId: told }).catch(() => (told = undefined));
+          void this.emit({ ...about, event: 'sent', chatId: told, ...(mode !== undefined && { mode, isNew }) }).catch(() => (told = undefined));
         };
         tellId();
         const timer = setInterval(tellId, POLL_MS);
@@ -118,7 +131,11 @@ export class ChatPage {
         const limit = findLimit(this.doc, this.plugin.read(this.doc).map((item) => item.markdown), new Date());
         if (limit) result = { outcome: 'limit', ends: limit.ends };
       }
-      if (result.outcome !== 'answered' && result.outcome !== 'timeout') result = { ...result, shape: this.shape() };
+      if (result.outcome !== 'answered' && result.outcome !== 'timeout') {
+        // A long answer without its code is there: nothing was said in its place.
+        const notice = result.outcome === 'no-code' && !result.isShort ? null : readNotice(this.doc, this.before?.words ?? null, [order.text, ...this.plugin.read(this.doc).map((item) => item.markdown)]);
+        result = { ...result, shape: this.shape(), ...(notice && { notice }) };
+      }
       // The background may be restarting: insist until it takes the result.
       while (active()) {
         const taken = await this.emit({ ...about, event: 'settled', chatId: chatId(), result }).catch(() => false);
@@ -130,6 +147,12 @@ export class ChatPage {
       clearInterval(activity);
       if (active()) this.current = '';
     }
+  }
+
+  /** Undefined where we don't know yet how the site says it. */
+  private mode(): string | null | undefined {
+    if (!this.plugin.mode) return undefined;
+    return this.plugin.mode(this.doc)?.trim().replace(/\s+/g, ' ').slice(0, MAX_MODE) || null;
   }
 
   /** `draw.ts` gives frames to a hidden page only while we wait for it. */
@@ -167,6 +190,7 @@ export class ChatPage {
     const chatId = (): string | null => this.plugin.chatIdFrom(this.doc.location.href);
     const before = chatId();
     if (order.deep && !order.askCode) await this.plugin.deep?.turnOn(this.doc);
+    this.before = { mode: this.mode(), words: wordsOfPage(this.doc) };
     await this.plugin.send(this.doc, text);
     // A new chat has our message, also when the page shows nothing: Claude can do that in a tab that nobody sees.
     const isTaken = (): boolean => isThere() || this.plugin.state(this.doc) === 'writing' || (before === null && chatId() !== null);
@@ -180,6 +204,7 @@ export class ChatPage {
     const before = messages().length;
     if (!order.askAnswer || this.plugin.state(this.doc) !== 'ready' || messages().at(-1)?.role !== 'user') return null;
     if (!(await this.maySend(order, active))) return null;
+    this.before = { mode: this.mode(), words: wordsOfPage(this.doc) };
     await this.plugin.send(this.doc, order.askAnswer);
     for (let waited = 0; waited < UNKNOWN_MS && active(); waited += POLL_MS) {
       if (messages().length > before) return null;

@@ -203,7 +203,7 @@ function drawAnswers(room: Room, known: Research, { stages, extra, current }: Pr
 
   const steps = room.steps.filter((step) => (chosen === 'plan' ? step.chat === 'plan' : chosen === 'end' ? step.chat.startsWith('end-') && !stages.some(({ id }) => id === step.chat) : chosen.startsWith('end-') ? step.chat === chosen : chosen.startsWith('direct-') ? chosen === `direct-${step.turn}` : topicOfStep(step) === chosen));
   const waits = chosen === usual ? room.asks : '';
-  redraw(byId('steps'), [room.id, chosen, room.status, known.version, waits, stage?.state, steps.map((step) => [step.turn, step.answer, step.chatId, step.problem, step.queued]), room.guests], () => {
+  redraw(byId('steps'), [room.id, chosen, room.status, known.version, waits, stage?.state, steps.map((step) => [step.turn, step.answer, step.chatId, step.problem, step.queued, step.mode]), room.guests], () => {
     const finding = known.findings.find((item) => item.id === chosen);
     const topic = finding ?? known.queue.find((item) => item.id === chosen);
     return [
@@ -253,8 +253,9 @@ function drawProposal(room: Room, known: Research): void {
   if (!proposal) return;
   const { chatbot, marks } = proposal;
   const text = new Intl.ListFormat(languageTag()).format(marks.map((mark) => `${mark.toLocaleString(languageTag())}/5`));
+  const modes = [...new Set(room.steps.filter((step) => step.part === 'opinion' && step.chatbot === chatbot && step.answer && step.mode && known.findings.some(({ id }) => id === topicOfStep(step))).slice(-marks.length).map(({ mode }) => mode!))];
   const isGoingOn = room.status === 'running' || room.status === 'waiting';
-  redraw(byId('proposal'), [room.id, proposal, isGoingOn], () => {
+  redraw(byId('proposal'), [room.id, proposal, modes, isGoingOn], () => {
     const decide = (change: GuestChange['change'], label: string, className: string): HTMLElement => {
       const button = element('button', className, label);
       button.addEventListener('click', () => {
@@ -264,7 +265,7 @@ function drawProposal(room: Room, known: Research): void {
       return button;
     };
     return [
-      element('p', '', element('strong', '', t('proposalTitle', nameOf(leadOf(room)), nameOf(chatbot))), ' ', t('proposalText', text), ...(isGoingOn ? [' ', t('proposalMeanwhile')] : [])),
+      element('p', '', element('strong', '', t('proposalTitle', nameOf(leadOf(room)), nameOf(chatbot))), ' ', t('proposalText', text), ...(modes.length ? [' ', t('proposalMode', new Intl.ListFormat(languageTag()).format(modes))] : []), ...(isGoingOn ? [' ', t('proposalMeanwhile')] : [])),
       element('div', 'buttons', decide('drop', t('proposalYes', nameOf(chatbot)), 'dark'), decide('keep', t('proposalNo'), 'quiet')),
     ];
   });
