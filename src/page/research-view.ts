@@ -73,10 +73,13 @@ function choice(isChosen: boolean, className: string, go: () => void, ...content
   return button;
 }
 
-/** With many lines, the one that is open can be far down in its list. */
+/** With many lines, the one that is open can be far down in its list. A line already in sight, such as one just clicked, stays where it is. */
 function showChosen(before: string | undefined): void {
-  const line = byId('topics').querySelector<HTMLElement>('[aria-current]');
-  if (line && line.textContent !== before) byId('topics').scrollTop = line.offsetTop - byId('topics').offsetTop - 60;
+  const list = byId('topics');
+  const line = list.querySelector<HTMLElement>('[aria-current]');
+  if (!line || line.textContent === before) return;
+  const [box, place] = [list.getBoundingClientRect(), line.getBoundingClientRect()];
+  if (place.bottom <= box.top || place.top >= box.bottom) list.scrollTop += place.top - box.top - 60;
 }
 
 function drawReport(room: Room, { known, parts, key }: Made): void {

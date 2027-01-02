@@ -103,6 +103,25 @@ test('test_research_asks_stops_talks_and_goes_on', async () => {
   await expect.poll(() => context.pages().filter((page) => page.url().startsWith('https:')).length).toBe(0);
   await expect(home.locator('#room-question')).toHaveText('The best fruit');
 
+  // A click in the list at the side opens the part, and the list stays where it was.
+  const size = home.viewportSize()!;
+  await home.setViewportSize({ width: 1280, height: 480 });
+  await home.locator('#contents button', { hasText: 'report' }).click();
+  const list = home.locator('#topics');
+  const end = await list.evaluate((box) => (box.scrollTop = box.scrollHeight, box.scrollTop));
+  expect(end).toBeGreaterThan(100);
+  for (const line of [list.locator('button').last(), list.locator('button').nth(-3)]) {
+    await line.click();
+    await expect(line).toHaveAttribute('aria-current', 'true');
+    expect(await list.evaluate((box) => box.scrollTop)).toBe(end);
+  }
+  // A link in the text opens a part whose line is out of sight: the list shows it.
+  await list.locator('button').first().click();
+  await list.evaluate((box) => { box.scrollTop = box.scrollHeight; });
+  await home.locator('.report a[href="#q-001"]').first().click();
+  await expect(list.locator('[aria-current]')).toBeInViewport();
+  await home.setViewportSize(size);
+
   await home.locator('#file summary').click();
   const download = home.waitForEvent('download');
   await home.locator('[data-format=html]').click();
