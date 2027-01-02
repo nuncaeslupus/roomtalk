@@ -1080,12 +1080,32 @@
     "message": "Non étudié"
   },
   "topicExtraAbout": {
-    "message": "$L$ l'a proposé, mais il dépasse votre maximum de sujets et n'a donc pas été étudié. Pour l'étudier, augmentez le maximum ci-dessus. Si la recherche est terminée, continuez avec un sujet de plus.",
+    "message": "$L$ l'a proposé, mais il dépasse votre maximum de sujets. À la fin de la recherche, vous choisissez s'il est étudié.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Sujet proposé"
+  },
+  "extraAsk": {
+    "message": "$L$ propose de nouveaux sujets. Cochez ceux à étudier : les autres sont retirés de la liste.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Étudier les sujets cochés"
+  },
+  "extraNone": {
+    "message": "Aucun, en rester là"
+  },
+  "doesDirect": {
+    "message": "Ajoute ce que vous avez dit"
   },
   "endPending": {
     "message": "Elles sont rédigées à la fin du dernier sujet."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Pas encore commencé. Sa réponse sera ici."
+  },
+  "seeProgress": {
+    "message": "Voir dans Progression"
   },
   "stageDetail": {
     "message": "Voir le détail"

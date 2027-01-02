@@ -12,6 +12,8 @@ import { promptsIn } from './prompts.ts';
 import { setSkip, takeTurn } from './pace.ts';
 import { changeGuest, droppedSteps, type GuestChange } from './research/guests.ts';
 import { withTime } from './research/progress.ts';
+import { progressOf } from './research/progress.ts';
+import { readGo } from './research/prompts.ts';
 import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
 import { addNotice, changeStep, createRoom, isActive, isAnswered, NO_MAXIMUM, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
@@ -39,6 +41,8 @@ const LIMIT_MS = 60 * 60_000;
 const LIMIT_LEAST_MS = 10 * 60_000;
 /** A second opinion waits for a limit that ends before this. For a longer one, its topic goes on without it. */
 const LIMIT_SHORT_MS = 30 * 60_000;
+/** A time that is further than any weekly limit was not read right. */
+const LIMIT_MOST_MS = 8 * 24 * 60 * 60_000;
 const limitOver = (ends: number | null | undefined, now: number): number => Math.max(ends ?? now + LIMIT_MS, now + LIMIT_LEAST_MS) + 60_000;
 /** How long an answer can take. A research can think and search for long. */
 const answerMinutes = (room: Room, step: Step): number => (isDeep(room, step) ? 90 : room.tool === 'research' ? 40 : 10);
@@ -168,7 +172,7 @@ async function plan(room: Room): Promise<void> {
   if (next.length === 0) return finish(current, 'done');
   if (current.tool === 'research') current = await closeOldChats(current, next.map(({ chat }) => chat));
   const first = Math.max(current.lastTurn ?? 0, ...current.steps.map((step) => step.turn)) + 1;
-  const steps = next.map(({ chat, chatbot, text, round, authors, part }, index): Step => ({
+  const steps = next.map(({ chat, chatbot, text, round, authors, part }, index): Step => withKnownLimit(current, {
     turn: first + index, round, chat, chatbot, ...(part && { part }),
     chatId: current.steps.findLast((step) => step.chat === chat)?.chatId ?? null,
     phase: 'planned', queued: true, problem: null, codeAskedAgain: false, acceptAsIs: false, copies: 0, authors: authors ?? null,
@@ -178,6 +182,14 @@ async function plan(room: Room): Promise<void> {
   // The clock of a research counts each phase, because all of it can take days.
   const clock = current.tool === 'research' ? { usedMs: 0, runningSince: Date.now() } : {};
   await rest(await saveRoom({ ...current, ...clock, steps: [...current.steps, ...steps] }));
+}
+
+/** Before the time that its site gave, a second opinion is not asked again: it waits if that is soon, and otherwise its topic goes on without it. */
+function withKnownLimit(room: Room, step: Step): Step {
+  const now = Date.now();
+  const until = step.part === 'opinion' ? Math.max(0, ...room.steps.filter(({ chatbot }) => chatbot === step.chatbot).map((item) => item.limitedUntil ?? 0)) : 0;
+  if (until <= now) return step;
+  return until <= now + LIMIT_SHORT_MS ? { ...step, limitedUntil: until } : { ...step, ...leftOut(room, step), limitedUntil: until };
 }
 
 /** Gives each message to its chat, if its chatbot is free. With all of them busy, the room waits and its clock stops. */
@@ -208,11 +220,14 @@ async function give(room: Room, turn: number): Promise<Room | null> {
 
 const canGoWithout = (step: Step, problem: PauseReason): boolean => step.part === 'opinion' && HUNG.includes(problem);
 
+const leftOut = (room: Room, step: Step): Partial<Step> =>
+  ({ phase: 'answered', queued: false, problem: null, answer: '', code: 'blocked', endedAt: new Date().toISOString(), sent: TOOLS[room.tool].record?.(step.sent) ?? step.sent });
+
 /** The research goes on without this opinion, as when its chatbot says that it can't answer. The next topic asks that chatbot again. */
 async function goWithout(room: Room, step: Step): Promise<Room> {
   const { [step.chat]: tab, ...tabs } = room.tabs;
   const next = await saveRoom({
-    ...changeStep(room, step.turn, { phase: 'answered', problem: null, answer: '', code: 'blocked', endedAt: new Date().toISOString(), sent: TOOLS[room.tool].record?.(step.sent) ?? step.sent }),
+    ...changeStep(room, step.turn, leftOut(room, step)),
     tabs,
   });
   if (tab !== undefined) await inTime(chrome.tabs.remove(tab)).catch(() => {});
@@ -222,7 +237,8 @@ async function goWithout(room: Room, step: Step): Promise<Room> {
 /** A second opinion met the usage limit of its site, and only that opinion waits: once, and for a short time. */
 async function meetLimit(room: Room, step: Step, ends: number | null | undefined): Promise<Room> {
   const now = Date.now();
-  if (step.limitedUntil || !ends || ends > now + LIMIT_SHORT_MS) return goWithout(room, step);
+  if (!ends || ends > now + LIMIT_MOST_MS) return goWithout(room, step);
+  if (step.limitedUntil || ends > now + LIMIT_SHORT_MS) return goWithout(changeStep(room, step.turn, { limitedUntil: limitOver(ends, now) }), step);
   const { [step.chat]: tab, ...tabs } = room.tabs;
   // It goes again in a new chat, because the one it has stays without an answer.
   const next = await saveRoom({ ...changeStep(room, step.turn, { phase: 'planned', chatId: null, queued: true, refreshed: 0, codeAskedAgain: false, limitedUntil: limitOver(ends, now) }), tabs });
@@ -249,9 +265,15 @@ async function hear(room: Room): Promise<Room> {
   if (!end) return room;
   let says = room.says ?? [];
   let current = room;
-  if (room.asks && !says.some((item) => item.turn === end.turn) && takesWords(room)) {
+  if (room.asks && !end.goes && !says.some((item) => item.turn === end.turn) && takesWords(room)) {
     says = [...says, { turn: end.turn, text: room.asks, extra: null, ...(end.part === 'chat' ? { kind: 'chat' } : { kind: 'go', waited: true }) }];
     current = { ...current, says, asks: '' };
+  }
+  // The user asked in the talk for a topic, and the lead starts it.
+  if (end.goes && !says.some((item) => item.turn === end.turn)) {
+    says = [...says, { turn: end.turn, text: room.asks ?? '', kind: 'go', extra: null }];
+    const rounds = Math.min(NO_MAXIMUM, Math.max(room.limits.rounds, startedTopics(room).length + end.goes));
+    current = { ...current, says, asks: '', limits: { ...room.limits, rounds } };
   }
   const said = says.at(-1);
   if (said?.turn !== end.turn || said.extra !== null) return current;
@@ -433,7 +455,8 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     else if (order.order === 'topic') {
       const { rounds } = room.limits;
       await saveRoom({ ...room, limits: { ...room.limits, rounds: Math.min(NO_MAXIMUM, rounds + 1) }, asks: joined(room.asks, fill(ROOM_TEXTS[room.language].addTopic, { topic: order.text.trim() })) });
-    } else if (order.order === 'guest') await setGuest(room, order);
+    } else if (order.order === 'leave-topics') await leaveTopics(room);
+    else if (order.order === 'guest') await setGuest(room, order);
     else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
     else if (order.order === 'archive' || order.order === 'restore') await saveRoom({ ...room, archived: order.order === 'archive' });
     else {
@@ -479,14 +502,27 @@ async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Pr
   const said: Said[] = end ? [{ turn: end.turn, text: words, kind: order.kind, extra: null }] : [];
   // Before the first answer there is nobody to talk with.
   const asks = !end ? joined(room.asks, text) : order.kind === 'go' ? '' : room.asks;
-  const rounds = order.kind === 'go' && order.more !== undefined ? Math.min(NO_MAXIMUM, startedTopics({ ...room, steps }).length + order.more) : room.limits.rounds;
+  const topics = order.kind === 'go' ? order.topics : undefined;
+  // What the user says can be one more topic.
+  const more = order.kind !== 'go' ? undefined : topics ? topics.length + (words ? 1 : 0) : order.more;
+  const rounds = more !== undefined ? Math.min(NO_MAXIMUM, startedTopics({ ...room, steps }).length + more) : room.limits.rounds;
   await saveRoom({
-    ...room, steps, asks,
+    ...(topics ? withoutExtra({ ...room, steps }, topics) : room), steps, asks,
     // A message that was stopped can be in the chat already: with other words, it needs another number.
     ...(words && { lastTurn: Math.max(room.lastTurn ?? 0, ...room.steps.map((step) => step.turn)) }), says: [...(room.says ?? []).filter((item) => item.turn !== end?.turn), ...said],
     limits: { ...room.limits, rounds }, usedMs: 0, status: 'waiting', pauseReason: null, resumeAt: null,
   });
   await startWaiting();
+}
+
+/** The topics that were proposed over the maximum leave the list. */
+const withoutExtra = (room: Room, wanted: string[] = []): Room => ({
+  ...room, leftOut: [...(room.leftOut ?? []), ...progressOf(room).extra.filter(({ id }) => !wanted.includes(id)).map(({ id }) => ({ id, turn: room.steps.at(-1)!.turn }))],
+});
+
+async function leaveTopics(entry: Room): Promise<void> {
+  const room = entry.tool === 'research' && entry.status === 'done' && (await wholeRoom(entry).catch(() => null));
+  if (room) await saveRoom(withoutExtra(room));
 }
 
 /** The user removes a chatbot or brings it back. If somebody waited only for it, the research goes on. */
@@ -585,8 +621,9 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
     if (canRestart && result.outcome === 'answered' && result.code === 'blocked' && isOpinion) {
       await startAgain(room, step);
     } else if (result.outcome === 'answered') {
+      const { text, topics } = step.part === 'chat' ? readGo(result.text) : { text: result.text, topics: [] };
       const answered = changeStep(room, step.turn, {
-        phase: 'answered', chatId, problem: null, answer: result.text, code: result.code, copies: result.copies,
+        phase: 'answered', chatId, problem: null, answer: text, ...(topics.length && { goes: topics.length }), code: result.code, copies: result.copies,
         endedAt: new Date().toISOString(), sent: TOOLS[room.tool].record?.(step.sent) ?? step.sent,
       });
       if (room.status === 'paused') await saveRoom(answered);

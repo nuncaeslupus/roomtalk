@@ -1080,12 +1080,32 @@
     "message": "未調査"
   },
   "topicExtraAbout": {
-    "message": "$L$ が提案しましたが、最大テーマ数を超えるため調べていません。調べるには、上の最大数を増やしてください。リサーチが完了している場合は、テーマを 1 つ追加して続けてください。",
+    "message": "$L$ が提案しましたが、最大テーマ数を超えています。リサーチの最後に、調べるかどうかを選べます。",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "提案されたテーマ"
+  },
+  "extraAsk": {
+    "message": "$L$ が新しいテーマを提案しています。調べるものにチェックを入れてください。ほかのテーマはリストから外れます。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "チェックしたテーマを調べる"
+  },
+  "extraNone": {
+    "message": "なし、ここで終える"
+  },
+  "doesDirect": {
+    "message": "あなたの発言を加える"
   },
   "endPending": {
     "message": "最後のテーマが終わると書かれます。"
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "まだ始まっていません。回答はここに表示されます。"
+  },
+  "seeProgress": {
+    "message": "進み具合で見る"
   },
   "stageDetail": {
     "message": "詳細を見る"

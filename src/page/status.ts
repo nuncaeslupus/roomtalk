@@ -61,9 +61,10 @@ function missedTexts(room: Room, topic?: number): string[] {
     .map(({ number, names }) => t('missedOpinion', new Intl.ListFormat(languageTag()).format(names), String(number)));
 }
 
-/** Why a research with nothing wrong does not go on by itself. */
-export function freeText(room: Room): string {
+/** Why a research with nothing wrong does not go on by itself. `asksExtra`: the lead proposed topics over the maximum, and the user chooses among them. */
+export function freeText(room: Room, asksExtra = false): string {
   const lead = nameOf(leadOf(room));
+  if (asksExtra) return [...missedTexts(room), t('extraAsk', lead)].join(' ');
   if (room.status !== 'paused') return [...missedTexts(room), t(room.status === 'done' ? 'freeDone' : 'freeStopped')].join(' ');
   if (room.pauseReason === 'questions') return t('freeQuestions', lead);
   const topics = startedTopics(room).length;

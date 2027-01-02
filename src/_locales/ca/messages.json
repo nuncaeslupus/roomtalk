@@ -1080,12 +1080,32 @@
     "message": "No investigat"
   },
   "topicExtraAbout": {
-    "message": "$L$ el va proposar, però supera el teu màxim de temes i no s'ha investigat. Per investigar-lo, apuja el màxim aquí dalt. Si la investigació ha acabat, continua amb un tema més.",
+    "message": "$L$ el va proposar, però supera el teu màxim de temes. En acabar la investigació, tu tries si s'investiga.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Tema proposat"
+  },
+  "extraAsk": {
+    "message": "$L$ proposa temes nous. Marca els que vulguis investigar: els altres es treuen de la llista.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Investiga els marcats"
+  },
+  "extraNone": {
+    "message": "Cap, deixa-ho aquí"
+  },
+  "doesDirect": {
+    "message": "Afegeix el que has dit"
   },
   "endPending": {
     "message": "S'escriuen quan s'acaba l'últim tema."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Encara no ha començat. La resposta serà aquí."
+  },
+  "seeProgress": {
+    "message": "Mostra a Progrés"
   },
   "stageDetail": {
     "message": "Mostra el detall"

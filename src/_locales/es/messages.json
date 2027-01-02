@@ -1080,12 +1080,32 @@
     "message": "Sin investigar"
   },
   "topicExtraAbout": {
-    "message": "$L$ lo propuso, pero supera tu máximo de temas y no se ha investigado. Para investigarlo, sube el máximo de arriba. Si la investigación ya ha terminado, continúa con un tema más.",
+    "message": "$L$ lo propuso, pero supera tu máximo de temas. Al terminar la investigación, tú eliges si se investiga.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Tema propuesto"
+  },
+  "extraAsk": {
+    "message": "$L$ propone temas nuevos. Marca los que quieras investigar: los demás se quitan de la lista.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Investigar los marcados"
+  },
+  "extraNone": {
+    "message": "Ninguno, dejarlo aquí"
+  },
+  "doesDirect": {
+    "message": "Añade lo que has dicho"
   },
   "endPending": {
     "message": "Se escriben al terminar el último tema."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Todavía no ha empezado. Su respuesta estará aquí."
+  },
+  "seeProgress": {
+    "message": "Ver en Progreso"
   },
   "stageDetail": {
     "message": "Ir a detalle"

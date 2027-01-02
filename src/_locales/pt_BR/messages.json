@@ -1080,12 +1080,32 @@
     "message": "Não pesquisado"
   },
   "topicExtraAbout": {
-    "message": "$L$ o propôs, mas ele passa do seu máximo de temas, então não foi pesquisado. Para pesquisá-lo, aumente o máximo acima. Se a pesquisa já terminou, continue com mais um tema.",
+    "message": "$L$ o propôs, mas ele passa do seu máximo de temas. No fim da pesquisa, você escolhe se ele será pesquisado.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Tema proposto"
+  },
+  "extraAsk": {
+    "message": "$L$ propõe novos temas. Marque os que quer pesquisar: os outros saem da lista.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Pesquisar os marcados"
+  },
+  "extraNone": {
+    "message": "Nenhum, parar aqui"
+  },
+  "doesDirect": {
+    "message": "Acrescenta o que você disse"
   },
   "endPending": {
     "message": "São escritas quando o último tema termina."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Ainda não começou. A resposta ficará aqui."
+  },
+  "seeProgress": {
+    "message": "Ver em Andamento"
   },
   "stageDetail": {
     "message": "Ver detalhes"

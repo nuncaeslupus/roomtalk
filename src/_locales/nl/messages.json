@@ -1080,12 +1080,32 @@
     "message": "Niet onderzocht"
   },
   "topicExtraAbout": {
-    "message": "$L$ stelde het voor, maar het gaat over je maximum aan onderwerpen en is daarom niet onderzocht. Verhoog hierboven het maximum om het te onderzoeken. Als het onderzoek klaar is, ga dan verder met nog een onderwerp.",
+    "message": "$L$ stelde het voor, maar het gaat over je maximum aan onderwerpen. Aan het eind van het onderzoek kies je of het wordt onderzocht.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Voorgesteld onderwerp"
+  },
+  "extraAsk": {
+    "message": "$L$ stelt nieuwe onderwerpen voor. Vink aan wat je wilt onderzoeken: de andere gaan van de lijst.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Aangevinkte onderzoeken"
+  },
+  "extraNone": {
+    "message": "Geen, hier stoppen"
+  },
+  "doesDirect": {
+    "message": "Voegt toe wat je zei"
   },
   "endPending": {
     "message": "Ze worden geschreven als het laatste onderwerp klaar is."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Nog niet begonnen. Het antwoord komt hier."
+  },
+  "seeProgress": {
+    "message": "Bekijken in Voortgang"
   },
   "stageDetail": {
     "message": "Details bekijken"

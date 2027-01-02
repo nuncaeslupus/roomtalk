@@ -1080,12 +1080,32 @@
     "message": "Tidak diriset"
   },
   "topicExtraAbout": {
-    "message": "$L$ mengusulkannya, tetapi melebihi jumlah maksimal topik Anda, jadi tidak diriset. Untuk merisetnya, naikkan jumlah maksimal di atas. Jika riset sudah selesai, lanjutkan dengan satu topik lagi.",
+    "message": "$L$ mengusulkannya, tetapi melebihi jumlah maksimal topik Anda. Di akhir riset, Anda memilih apakah topik ini diriset.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Topik yang diusulkan"
+  },
+  "extraAsk": {
+    "message": "$L$ mengusulkan topik baru. Centang yang ingin diriset: yang lain dihapus dari daftar.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Riset topik yang dicentang"
+  },
+  "extraNone": {
+    "message": "Tidak ada, cukup sampai di sini"
+  },
+  "doesDirect": {
+    "message": "Menambahkan apa yang Anda katakan"
   },
   "endPending": {
     "message": "Ditulis saat topik terakhir selesai."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Belum dimulai. Jawabannya akan ada di sini."
+  },
+  "seeProgress": {
+    "message": "Lihat di Kemajuan"
   },
   "stageDetail": {
     "message": "Lihat rincian"

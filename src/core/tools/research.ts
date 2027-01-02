@@ -2,7 +2,7 @@ import { fill, ROOM_TEXTS } from '../languages/index.ts';
 import { nameOf } from '../../shared/chatbots.ts';
 import { checkBrief, checkPlan, checkReview, checkSource, knownOf, opinionNames } from '../research/checks.ts';
 import {
-  briefPrompt, chatPrompt, directPrompt, fixPrompt, intakePrompt, opinionPrompt, planPrompt, reviewPrompt, studyPrompt, synthesisPrompt, withoutBlocks,
+  briefPrompt, chatPrompt, directPrompt, fixPrompt, intakePrompt, leftOutText, opinionPrompt, planPrompt, reviewPrompt, studyPrompt, synthesisPrompt, withoutBlocks,
 } from '../research/prompts.ts';
 import { fixesOf, guestChat, isWork, leadChat, leadOf, modesOf, PLAN, readResearch, saidAfter, sectionsOf, startedTopics, textOf, topicOfStep, wordsOf } from '../research/research.ts';
 import { isOut } from '../research/guests.ts';
@@ -68,7 +68,7 @@ export const research: Tool = {
 
     const talkChat = room.steps.findLast((step) => step.part !== 'opinion')!.chat;
     const now = room.says?.find((item) => item.turn === end.turn);
-    if (now?.kind === 'chat') return message('chat', talkChat, chatPrompt(now.text));
+    if (now?.kind === 'chat') return message('chat', talkChat, chatPrompt(now.text, readResearch(room).queue));
     // The user talks with the lead, and says when to go on.
     if (end.part === 'chat' && !now) return 'review';
 
@@ -84,7 +84,7 @@ export const research: Tool = {
     /** The research can stop here for the user, whose words go first to the document. */
     const stopOr = (stops: boolean): NextMessage[] | 'review' => {
       if (!now) return stops ? 'review' : goOn();
-      return now.text || talked ? message('direct', talkChat, directPrompt(now.text, talked)) : goOn();
+      return now.text || talked ? message('direct', talkChat, directPrompt(now.text, talked) + leftOutText(readResearch(room).leftOut)) : goOn();
     };
 
     if (last.part === 'intake') {
@@ -115,7 +115,7 @@ export const research: Tool = {
       return [...(isDone ? [] : message('study', brief.chat, studyPrompt(about, guests.length > 0))), ...waited.flatMap((chatbot) => message('opinion', guestChat(topic, chatbot), sent, chatbot))];
     }
     const words = wordsOf(steps.filter(isWork).flatMap((step) => saidAfter(room, step)));
-    return message('review', brief.chat, reviewPrompt(about, opinions.map((step) => ({ name: `${nameOf(step.chatbot)}-1`, text: withoutPictures(step.answer || 'It could not answer.') })), words, modesOf(opinions)) + (room.limits.rounds >= NO_MAXIMUM ? OPEN_END : ''));
+    return message('review', brief.chat, reviewPrompt(about, opinions.map((step) => ({ name: `${nameOf(step.chatbot)}-1`, text: withoutPictures(step.answer || 'It could not answer.') })), words, modesOf(opinions)) + (room.limits.rounds >= NO_MAXIMUM ? OPEN_END : '') + leftOutText(readResearch(room).leftOut));
   },
   record: withoutBlocks,
   title: (room) => (room.steps.some((step) => step.part === 'plan') ? readResearch(room).title : null),

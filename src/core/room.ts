@@ -57,7 +57,7 @@ export interface Step {
   codeAskedAgain: boolean;
   /** The message may be in the chat without an answer, because of a limit: ask for it. */
   unanswered?: boolean;
-  /** When the usage limit that a second opinion met ends: it waits in the queue until then, and the others go on. */
+  /** When the usage limit that a second opinion met ends: it waits in the queue until then, or is left out, and its chatbot is not asked again before. */
   limitedUntil?: number;
   /** How many times its page was loaded again, because it showed nothing or stopped changing. */
   refreshed?: number;
@@ -65,6 +65,8 @@ export interface Step {
   isSecondChat?: boolean;
   /** The user saw the answer without its code and chose to go on with it. */
   acceptAsIs: boolean;
+  /** The user asked in the talk for so many topics, and the lead starts them. */
+  goes?: number;
   /** How many times the message is in the chat. More than one is a mistake of ours. */
   copies: number;
   /** For an evaluator: who wrote answer A, answer B and so on. */
@@ -114,6 +116,8 @@ export interface Room {
   says?: Said[];
   /** What the user decided about each second opinion: off in the whole research or in some topics, and since when its marks count. */
   guests?: Partial<Record<ChatbotId, { isOff?: boolean; skips?: string[]; since?: string }>>;
+  /** Topics that the lead proposed over the maximum and the user does not want, and after which message that was. */
+  leftOut?: { id: string; turn: number }[];
   /** Said while it works: it goes to the lead at the end of the topic. */
   asks?: string;
   /** The highest number that a message had, also of those that were taken back. */

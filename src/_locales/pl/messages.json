@@ -1080,12 +1080,32 @@
     "message": "Niezbadany"
   },
   "topicExtraAbout": {
-    "message": "$L$ go zaproponował, ale przekracza Twoje maksimum tematów, więc nie został zbadany. Aby go zbadać, zwiększ maksimum powyżej. Jeśli badanie się skończyło, kontynuuj z jeszcze jednym tematem.",
+    "message": "$L$ go zaproponował, ale przekracza Twoje maksimum tematów. Po zakończeniu badania wybierzesz, czy go zbadać.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Proponowany temat"
+  },
+  "extraAsk": {
+    "message": "$L$ proponuje nowe tematy. Zaznacz te do zbadania: pozostałe znikną z listy.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Zbadaj zaznaczone"
+  },
+  "extraNone": {
+    "message": "Żaden, zakończ tutaj"
+  },
+  "doesDirect": {
+    "message": "Dodaje to, co powiedziano"
   },
   "endPending": {
     "message": "Powstają po zakończeniu ostatniego tematu."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Jeszcze się nie zaczęło. Odpowiedź będzie tutaj."
+  },
+  "seeProgress": {
+    "message": "Zobacz w sekcji Postęp"
   },
   "stageDetail": {
     "message": "Zobacz szczegóły"

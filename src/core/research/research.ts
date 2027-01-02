@@ -6,7 +6,7 @@
 import { nameOf, type ChatbotId } from '../../shared/chatbots.ts';
 import type { ResearchPart, Room, Said, Step } from '../room.ts';
 import { titleOf } from '../title.ts';
-import { readItems, readQueue, readSections, type Row } from './sections.ts';
+import { isEmptyQueue, readItems, readQueue, readSections, type Row } from './sections.ts';
 
 export interface Topic {
   id: string;
@@ -89,6 +89,8 @@ export interface Research {
   sections: { name: string; purpose: string; texts: string[] }[];
   /** Topics still to do, the most important first. */
   queue: Topic[];
+  /** Topics that the user did not want. */
+  leftOut: Topic[];
   findings: Finding[];
   rules: Rule[];
   discarded: Discarded[];
@@ -235,7 +237,7 @@ const dayOf = (step: Step): string => (step.endedAt ?? step.startedAt).slice(0, 
 export function readResearch(room: Room, until?: Step): Research {
   const given = { count: 0 };
   const research: Research = {
-    title: titleOf(room.question), request: room.question.trim(), questions: '', answers: '', project: readProject(''), sections: [], queue: [], findings: [],
+    title: titleOf(room.question), request: room.question.trim(), questions: '', answers: '', project: readProject(''), sections: [], queue: [], leftOut: [], findings: [],
     rules: [], discarded: [], synthesis: '', changes: [], version: '0', date: room.createdAt.slice(0, 10),
   };
   let minor = -1;
@@ -272,7 +274,17 @@ export function readResearch(room: Room, until?: Step): Research {
     }
   };
 
+  /** What the user left out before this message. */
+  const leaveOut = (turn: number): void => {
+    const out = (room.leftOut ?? []).filter((item) => item.turn < turn).map(({ id }) => id);
+    research.leftOut.push(...research.queue.filter(({ id }) => out.includes(id)));
+    research.queue = research.queue.filter(({ id }) => !out.includes(id));
+  };
+  /** The lead can still name them, because its chat had them. */
+  const rowsOf = (sections: Map<string, string>): Row[] => readQueue(sections.get('QUEUE')).filter(({ id }) => !research.leftOut.some((item) => item.id === id));
+
   for (const step of room.steps) {
+    leaveOut(step.turn);
     if (step === until) break;
     if (step.answer === null) continue;
     const sections = sectionsOf(room, step);
@@ -305,7 +317,7 @@ export function readResearch(room: Room, until?: Step): Research {
         ...topic, finding, notes, preflight: textOf(before.get('PREFLIGHT')), registered: textOf(before.get('HYPOTHESES')), resolved: textOf(sections.get('HYPOTHESES')),
         sources: textOf(sections.get('SOURCES')), opinions: textOf(sections.get('OPINIONS')), modes: modesOf(room.steps.filter((item) => item.part === 'opinion' && topicOfStep(item) === id), step), impact: textOf(sections.get('IMPACT')), version: made.version, date: made.date,
       });
-      research.queue = updateQueue(research.queue.filter((item) => item.id !== id), readQueue(sections.get('QUEUE')), given, research.findings);
+      research.queue = updateQueue(research.queue.filter((item) => item.id !== id), rowsOf(sections), given, research.findings);
       add(sections, made);
     } else if (step.part === 'direct') {
       const before = room.steps.slice(0, room.steps.indexOf(step)).findLast(isWork)!;
@@ -313,13 +325,14 @@ export function readResearch(room: Room, until?: Step): Research {
       const made = change(step, 'user', sections, { said: wordsOf(saidAfter(room, before)), reply });
       made.summary ||= firstSentence(reply);
       // Only the user can drop a topic, and an answer without a table changes nothing.
-      const rows = readQueue(sections.get('QUEUE'));
-      if (rows.length) research.queue = updateQueue(research.queue, rows, given, research.findings, false);
+      const rows = rowsOf(sections);
+      if (rows.length || isEmptyQueue(sections.get('QUEUE'))) research.queue = updateQueue(research.queue, rows, given, research.findings, false);
       add(sections, made);
     } else if (step.part === 'synthesis') {
       research.synthesis = sections.get('SYNTHESIS') || step.answer;
       change(step, 'synthesis', sections, { summary: '' });
     }
   }
+  if (!until) leaveOut(Infinity);
   return research;
 }

@@ -1080,12 +1080,32 @@
     "message": "未研究"
   },
   "topicExtraAbout": {
-    "message": "$L$ 提出了它，但它超出了你的最多主题数，因此没有研究。要研究它，请在上方提高最多主题数。如果研究已完成，请再增加一个主题后继续。",
+    "message": "$L$ 提出了它，但它超出了你的最多主题数。研究结束时，由你选择是否研究它。",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "提出的主题"
+  },
+  "extraAsk": {
+    "message": "$L$ 提出了新主题。请勾选要研究的主题：其他主题会从列表中移除。",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "研究勾选的主题"
+  },
+  "extraNone": {
+    "message": "都不要，到此为止"
+  },
+  "doesDirect": {
+    "message": "加入你说的内容"
   },
   "endPending": {
     "message": "最后一个主题完成后撰写。"
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "尚未开始。它的回答会显示在这里。"
+  },
+  "seeProgress": {
+    "message": "在进度中查看"
   },
   "stageDetail": {
     "message": "查看详情"

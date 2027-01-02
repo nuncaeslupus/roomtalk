@@ -28,7 +28,7 @@ const NO_MESSAGES = beside(OVER);
 const NONE = beside('no|no te quedan|no tienes|sin|sense|no et queden|keine|plus de|non hai più|nessun|não tem|não há|sem|geen|brak|немає|kalmadı|không còn|hết|残っていません|ありません|없습니다|没有|沒有');
 /** The chat is full, or the site goes on by other means: waiting changes nothing. */
 const SIZE = '(?:length|character|longitud|caracter|caràcter|llargada|länge|zeichen|longueur|caractère|lunghezza|caratter|comprimento|lengte|tekens|długoś|znaków|довжин|символ|uzunlu|karakter|panjang|độ dài|ký tự|लंबाई|長さ|文字|길이|글자|长度|長度|字符|字元)\\p{L}*';
-const NO_WAIT = new RegExp(`${SIZE}.{0,12}${LIMIT.source}|${LIMIT.source}.{0,12}${SIZE}|(?:conversation|chat) limit|continuing with|now using credits`, 'iu');
+const NO_WAIT = new RegExp(`${SIZE}.{0,12}${LIMIT.source}|${LIMIT.source}.{0,12}${SIZE}|conversation limit|continuing with|now using credits`, 'iu');
 const MAX = 400;
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;

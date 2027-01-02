@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import { roomFiles } from '../../src/core/files.ts';
 import { checkBrief, checkPlan, checkReview, checkSource, knownOf } from '../../src/core/research/checks.ts';
 import { FRAMEWORK } from '../../src/core/research/framework.ts';
-import { withoutBlocks } from '../../src/core/research/prompts.ts';
+import { readGo, withoutBlocks } from '../../src/core/research/prompts.ts';
 import { arsenalName, arsenalOf } from '../../src/core/research/arsenal.ts';
 import { readResearch, readRule } from '../../src/core/research/research.ts';
 import { reportOf, reportParts, topicParts } from '../../src/core/research/report.ts';
@@ -75,6 +75,37 @@ describe('order', () => {
     expect(stops).toEqual(['done']);
     expect(room.steps[0]!.sent).toContain('There is no maximum of topics');
     expect(room.steps.find((step) => step.part === 'review')!.sent).toContain('The user set no maximum');
+  });
+
+  test('test_research_topics_left_out_do_not_come_back', () => {
+    const room = run(1);
+    const turn = room.steps.at(-1)!.turn;
+    const without: Room = { ...room, limits: { ...room.limits, rounds: 3 }, leftOut: [{ id: 'Q-002', turn }] };
+    expect(readResearch(without).queue.map(({ topic }) => topic)).toEqual(['Figs']);
+    // The lead names Pears again with its old ID.
+    const { room: over } = playResearch({ ...without, says: [{ turn, kind: 'go', text: 'Go on', extra: [] }] });
+    expect(over.steps.find((step) => step.part === 'direct')!.sent).toContain('The user left these topics out. Do not propose them again, also not with another name, unless the user asks for them: Pears.');
+    expect(readResearch(over).findings.map(({ topic }) => topic)).toEqual(['Apples', 'Dates', 'Figs']);
+  });
+
+  test('test_research_a_row_of_dashes_is_an_empty_list_and_not_a_topic', () => {
+    const empty = '| ID | Topic | Objective / Key Question |\n|---|---|---|\n| — | — | Nothing is left: all the topics are closed. |';
+    expect(readQueue(empty)).toEqual([]);
+    const room = run(1);
+    const says = [{ turn: room.steps.at(-1)!.turn, kind: 'go' as const, text: 'They are done', extra: [] }];
+    const { room: over } = playResearch({ ...room, limits: { ...room.limits, rounds: 3 }, says }, [], (now, part) => (part === 'direct' ? `## RT-REPLY\nYes.\n## RT-QUEUE\n${empty}` : goodAnswer(now, part)));
+    expect(readResearch(over).queue).toEqual([]);
+    expect(over.steps.at(-1)!.part).toBe('synthesis');
+    expect(over.steps.filter((step) => step.part === 'brief')).toHaveLength(1);
+  });
+
+  test('test_research_talk_starts_a_topic_that_the_user_asked_for', () => {
+    expect(readGo('It starts now.\n\n## RT\\-GO\n- Q-004 Final review')).toEqual({ text: 'It starts now.', topics: ['Q-004 Final review'] });
+    expect(readGo('Figs are sweeter.')).toEqual({ text: 'Figs are sweeter.', topics: [] });
+    expect(readGo('No.\n## RT-GO\nNone').topics).toEqual([]);
+    const room = run(1);
+    const says = [{ turn: room.steps.at(-1)!.turn, kind: 'chat' as const, text: 'Do Pears', extra: [] }];
+    expect((TOOLS.research.next({ ...room, says }) as { text: string }[])[0]!.text).toContain('Topics still to research: Q-003 Figs; Q-002 Pears');
   });
 
   test('test_report_topics_by_themselves_and_sources_in_the_order_of_the_topics', () => {

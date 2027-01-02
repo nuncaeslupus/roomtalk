@@ -203,6 +203,11 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #proposal { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 #proposal > p { flex: 1 1 20rem; }
 #pause-line { flex: 1 1 20rem; font-size: 1.06rem; }
+#proposed { flex: 1 1 100%; }
+#proposed-list { display: grid; gap: 0.6rem; }
+#proposed-list .check { align-items: start; }
+#proposed-list input { margin-top: 0.2rem; }
+#proposed-list small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 #pause-state { margin-right: 0.35rem; font-size: 1.15rem; }
 /* Two answers take half of the width each. */
 #steps { display: flex; flex-wrap: wrap; gap: 1rem; align-items: start; }
@@ -311,6 +316,8 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 #topics button.part { grid-template-columns: minmax(0, 1fr); }
 #topics button:hover { background: #16241f0f; }
 #topics button[aria-current] { background: var(--mint); font-weight: 700; }
+#topics button.link { min-height: 2rem; margin: 0 0 0.35rem 2.4rem; padding: 0; display: block; justify-self: start; font-size: 0.9rem; font-weight: 700; }
+#topics button.link:hover { background: none; }
 #topics button > .mark { grid-row: 1 / 3; }
 #topics button.part > span { overflow-wrap: anywhere; }
 #topics button > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
@@ -349,6 +356,8 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .stage + .stage::before { content: ''; position: absolute; left: calc(50% - 1px); bottom: calc(100% + 0.35rem); width: 2px; height: 1.2rem; background: var(--line-color); }
 .stage + .stage::after { content: ''; position: absolute; left: calc(50% - 0.2rem - 1px); bottom: calc(100% + 0.4rem); width: 0.4rem; height: 0.4rem; border: solid var(--line-color); border-width: 0 2px 2px 0; rotate: 45deg; }
 .stage.is-left { background: transparent; border-style: dashed; color: #56625b; }
+.stage.proposed { border-style: dotted; }
+.stage.proposed::before, .stage.proposed::after { display: none; }
 .stage.is-active { border-color: #c06a1c; }
 .stage.is-held { border-color: #8a6500; }
 .stage.group { box-shadow: 4px 4px 0 -1px var(--paper), 4px 4px 0 1px var(--line); }
