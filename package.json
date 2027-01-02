@@ -1,6 +1,6 @@
 {
   "name": "roomtalk",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "description": "A browser extension where AI chatbots talk to each other in rooms you control",
   "license": "MIT",
