@@ -5,7 +5,7 @@ import type { Room } from '../room.ts';
 import { roomTitle } from '../title.ts';
 import { progressOf, type PhaseName, type State } from './progress.ts';
 
-const PHASES = { intake: 'phaseIntake', plan: 'phasePlan', brief: 'phaseBrief', together: 'phaseTogether', review: 'phaseReview', end: 'phaseEnd' } as const satisfies Record<PhaseName, string>;
+const PHASES = { intake: 'phaseIntake', plan: 'phasePlan', brief: 'phaseBrief', together: 'phaseTogether', review: 'phaseReview', end: 'phaseEnd' } as const satisfies Record<Exclude<PhaseName, 'direct'>, string>;
 const MARK: Record<State, string> = { done: '✅', active: '⏳', held: '⏸️', left: '⬜' };
 const escape = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const spanOf = (minutes: number): string => (minutes < 90 ? `${minutes} min` : `${Math.round(minutes / 60)} h`);
@@ -17,13 +17,16 @@ export interface ProgressFile {
 
 export function progressFile(room: Room, now = new Date()): ProgressFile {
   const say = ROOM_TEXTS[room.language];
-  const { stages, current, extra, total, percent, minutesLeft } = progressOf(room);
-  const placeOf = (id: string, number: number): string => (id === 'plan' ? say.start : id === 'end' ? say.end : fill(say.topic, { n: number, all: total }));
+  const { stages: all, current: active, extra, total, percent, minutesLeft } = progressOf(room);
+  // The lead writes down what the user said: for somebody far away, the next stage starts.
+  const stages = all.filter(({ id }) => !id.startsWith('direct-'));
+  const current = active && (stages.includes(active) ? active : stages.find(({ state }) => state !== 'done'));
+  const placeOf = (id: string, number: number): string => (id === 'plan' ? say.start : id.startsWith('end') ? say.end : fill(say.topic, { n: number, all: total }));
   const place = current ? placeOf(current.id, current.number) : '';
   const isYours = room.pauseReason === 'questions' || room.pauseReason === 'review';
   const status = room.status === 'done' ? say.done : room.status === 'stopped' ? say.stopped : room.status === 'paused' ? (isYours ? say.yours : say.paused) : place;
   const when = new Intl.DateTimeFormat(room.language, { weekday: 'long', hour: 'numeric', minute: '2-digit' }).format(now);
-  const phaseText = (name: PhaseName, who: string[]): string => `${new Intl.ListFormat(room.language).format(who)} ${say[PHASES[name]]}`;
+  const phaseText = (name: PhaseName, who: string[]): string => `${new Intl.ListFormat(room.language).format(who)} ${name === 'direct' ? '' : say[PHASES[name]]}`;
   const lines = stages.map(({ id, number, topic, state, phases }) => {
     const title = `${state === 'left' && id === current?.id ? MARK.active : MARK[state]} <b>${escape(placeOf(id, number))}</b>${topic ? `: ${escape(topic.topic)}` : ''}`;
     const finding = topic && 'finding' in topic ? String(topic.finding) : '';

@@ -57,8 +57,12 @@ export function readQueue(text = ''): Row[] {
   return cells
     .map((row) => (row.length > 2 ? row : ['', ...row]))
     .map(([id = '', topic = '', question = '']) => ({ id: /^Q-\d+$/i.test(id) ? id.toUpperCase() : null, topic, question: question || topic }))
-    .filter((row) => row.topic);
+    // A row of dashes says that nothing is left.
+    .filter((row) => /[\p{L}\p{N}]/u.test(row.topic) && !isNone(row.topic));
 }
+
+/** A table without any topic: the lead says that nothing is left. */
+export const isEmptyQueue = (text = ''): boolean => /^\s*\|/m.test(text) && readQueue(text).length === 0;
 
 /** For people: "RT-BRIEF" is only "Brief". */
 export const readable = (answer: string): string =>

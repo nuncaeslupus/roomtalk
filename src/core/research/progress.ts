@@ -3,11 +3,11 @@ import type { ChatbotId } from '../../shared/chatbots.ts';
 import { isActive, isAnswered, type ResearchPart, type Room, type Step } from '../room.ts';
 import { usedMs } from '../stop.ts';
 import { isOut, marksOf } from './guests.ts';
-import { leadOf, readResearch, startedTopics, topicOfStep, type Research, type Topic } from './research.ts';
+import { leadOf, readResearch, startedTopics, type Research, type Topic } from './research.ts';
 
 export type State = 'done' | 'active' | 'held' | 'left';
 /** The parts of a research that take their own time. In `together` the lead and the guests research at once. */
-export type PhaseName = 'intake' | 'plan' | 'brief' | 'together' | 'review' | 'end';
+export type PhaseName = 'intake' | 'plan' | 'brief' | 'together' | 'review' | 'direct' | 'end';
 
 export interface Task {
   chatbot: ChatbotId;
@@ -26,7 +26,7 @@ export interface Phase {
 }
 
 export interface Stage {
-  /** `plan`, the name of a topic, or `end`. */
+  /** `plan`, the name of a topic, `direct-` and its message, or `end`. Conclusions with more work after them have the name of their chat, which starts with `end-`. */
   id: string;
   /** Its place among the topics, from 1. Zero for the start and the end. */
   number: number;
@@ -48,7 +48,7 @@ export interface Progress {
 }
 
 const PHASE_OF: Partial<Record<ResearchPart, PhaseName>> = {
-  intake: 'intake', plan: 'plan', brief: 'brief', study: 'together', opinion: 'together', review: 'review', fix: 'review', synthesis: 'end',
+  intake: 'intake', plan: 'plan', brief: 'brief', study: 'together', opinion: 'together', review: 'review', fix: 'review', direct: 'direct', synthesis: 'end',
 };
 export const phaseOf = (step: Step): PhaseName | undefined => step.part && PHASE_OF[step.part];
 
@@ -83,6 +83,11 @@ export function progressOf(room: Room, known: Research = readResearch(room), now
 
   const started = startedTopics(room);
   const waiting = known.queue.filter(({ id }) => !started.some((item) => item.id === id));
+  const syntheses = room.steps.filter((step) => step.part === 'synthesis');
+  const work = room.steps.findLast((step) => step.part !== 'chat');
+  // More work after the conclusions needs new ones.
+  const old = syntheses.filter((step) => step !== work);
+  const endStage = (id: string, steps: Step[]): Stage => ({ id, number: 0, topic: null, state: 'left', phases: [phase('end', [taskOf(steps, 'synthesis')])] });
   const places = Math.max(0, room.limits.rounds - started.length);
   const topics: Topic[] = [
     ...started.map(({ id }) => [...known.findings, ...known.queue].find((item) => item.id === id) ?? { id, topic: id, question: '' }),
@@ -90,6 +95,10 @@ export function progressOf(room: Room, known: Research = readResearch(room), now
   ];
   topics.forEach((topic, index) => {
     const steps = started.find(({ id }) => id === topic.id)?.steps ?? [];
+    while (old.length && (!steps.length || old[0]!.turn < steps[0]!.turn)) {
+      const step = old.shift()!;
+      stages.push(endStage(step.chat, [step]));
+    }
     const others = room.chatbots.slice(1);
     const finding = known.findings.find(({ id }) => id === topic.id);
     const marks = finding ? marksOf(finding.opinions, others) : {};
@@ -105,16 +114,19 @@ export function progressOf(room: Room, known: Research = readResearch(room), now
       phases: [phase('brief', [taskOf(steps, 'brief')]), phase('together', [...(isOld ? [] : [taskOf(steps, 'study')]), ...guests]), phase('review', [taskOf(steps, 'review')])],
     });
   });
-  const isOver = !isActive(room) && room.steps.findLast((step) => phaseOf(step))?.part === 'synthesis';
-  const synthesis = room.steps.findLast((step) => step.part === 'synthesis');
-  // More topics after the conclusions need new ones.
-  const isLast = synthesis && room.steps.findLast((step) => topicOfStep(step) && step.part !== 'chat' && step.part !== 'direct' ? true : step === synthesis) === synthesis;
-  stages.push({ id: 'end', number: 0, topic: null, state: 'left', phases: [phase('end', [taskOf(isLast || isOver ? [synthesis!] : [], 'synthesis')])] });
+  for (const step of old) stages.push(endStage(step.chat, [step]));
+  stages.push(endStage('end', syntheses.filter((step) => step === work)));
   for (const stage of stages) stage.state = stateOf(stage.phases.map(({ state }) => state));
+  // The lead writes down what the user said before it goes on, and that is not a part of the way.
+  const phases = stages.flatMap((stage) => stage.phases);
+  if (work?.part === 'direct' && !isAnswered(work)) {
+    const direct = phase('direct', [taskOf([work], 'direct')]);
+    const at = stages.findIndex(({ state }) => state !== 'done');
+    stages.splice(at, 0, { id: `direct-${work.turn}`, number: 0, topic: null, state: direct.state, phases: [direct] });
+  }
 
   // Between two messages nobody is at it, and the stage still goes on.
   const current = stages.find(({ state }) => state === 'active' || state === 'held') ?? (isActive(room) ? stages.find(({ state }) => state !== 'done') : undefined);
-  const phases = stages.flatMap((stage) => stage.phases);
   const isDone = phases.filter(({ state }) => state === 'done').length;
   return {
     stages, current,

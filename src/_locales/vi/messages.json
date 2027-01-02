@@ -1080,12 +1080,32 @@
     "message": "Chưa nghiên cứu"
   },
   "topicExtraAbout": {
-    "message": "$L$ đã đề xuất chủ đề này, nhưng nó vượt quá số chủ đề tối đa của bạn nên chưa được nghiên cứu. Để nghiên cứu, hãy tăng số tối đa ở trên. Nếu nghiên cứu đã xong, hãy tiếp tục với thêm một chủ đề.",
+    "message": "$L$ đã đề xuất chủ đề này, nhưng nó vượt quá số chủ đề tối đa của bạn. Khi nghiên cứu xong, bạn chọn có nghiên cứu nó hay không.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "Chủ đề được đề xuất"
+  },
+  "extraAsk": {
+    "message": "$L$ đề xuất các chủ đề mới. Đánh dấu những chủ đề cần nghiên cứu: các chủ đề khác sẽ bị bỏ khỏi danh sách.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "Nghiên cứu chủ đề đã đánh dấu"
+  },
+  "extraNone": {
+    "message": "Không chủ đề nào, dừng ở đây"
+  },
+  "doesDirect": {
+    "message": "Thêm điều bạn nói"
   },
   "endPending": {
     "message": "Được viết khi chủ đề cuối cùng hoàn tất."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "Chưa bắt đầu. Câu trả lời sẽ ở đây."
+  },
+  "seeProgress": {
+    "message": "Xem trong Tiến độ"
   },
   "stageDetail": {
     "message": "Xem chi tiết"
