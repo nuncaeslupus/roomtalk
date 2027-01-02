@@ -1080,12 +1080,32 @@
     "message": "조사하지 않음"
   },
   "topicExtraAbout": {
-    "message": "$L$에서 제안했지만 최대 주제 수를 넘어 조사하지 않았습니다. 조사하려면 위에서 최대 수를 늘리세요. 조사가 끝났다면 주제를 하나 더 추가해 계속하세요.",
+    "message": "$L$에서 제안했지만 최대 주제 수를 넘었습니다. 조사가 끝나면 이 주제를 조사할지 직접 선택합니다.",
     "placeholders": {
       "l": {
         "content": "$1"
       }
     }
+  },
+  "topicProposed": {
+    "message": "제안된 주제"
+  },
+  "extraAsk": {
+    "message": "$L$에서 새 주제를 제안합니다. 조사할 주제를 선택하세요. 나머지는 목록에서 빠집니다.",
+    "placeholders": {
+      "l": {
+        "content": "$1"
+      }
+    }
+  },
+  "extraGo": {
+    "message": "선택한 주제 조사"
+  },
+  "extraNone": {
+    "message": "없음, 여기서 마치기"
+  },
+  "doesDirect": {
+    "message": "말씀하신 내용 추가"
   },
   "endPending": {
     "message": "마지막 주제가 끝나면 작성됩니다."
@@ -1276,6 +1296,9 @@
   },
   "pendingAbout": {
     "message": "아직 시작하지 않았습니다. 답변이 여기에 표시됩니다."
+  },
+  "seeProgress": {
+    "message": "진행 상황에서 보기"
   },
   "stageDetail": {
     "message": "자세히 보기"

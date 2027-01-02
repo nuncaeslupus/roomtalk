@@ -2,7 +2,10 @@ import { expect, test } from 'vitest';
 import { answersDone } from '../../src/core/research/parts.ts';
 import { progressFile } from '../../src/core/research/progress-file.ts';
 import { progressOf, withTime } from '../../src/core/research/progress.ts';
+import { TOOLS } from '../../src/core/tools/index.ts';
+import type { NextMessage } from '../../src/core/tools/types.ts';
 import { playResearch, researchRoom } from './research-room.ts';
+import { answered } from './rooms.ts';
 
 const MINUTE = 60_000;
 const whole = playResearch(researchRoom({ rounds: 2 })).room;
@@ -48,4 +51,20 @@ test('test_progress_file_says_where_it_is_and_escapes', () => {
   expect(file.html).toContain('Figs &lt;b&gt; &amp; co');
   expect(file.html).toContain('⏳');
   expect(progressFile({ ...upTo(3), status: 'paused', pauseReason: 'review' }).html).toContain('waits for your answer');
+});
+
+test('test_progress_new_topics_come_after_the_conclusions_that_are_done', () => {
+  const finished = playResearch(researchRoom({ rounds: 1 })).room;
+  expect(progressOf({ ...finished, status: 'done' }).extra.map(({ id }) => id)).toEqual(['Q-003', 'Q-002']);
+  const more: typeof finished = { ...finished, status: 'running', limits: { rounds: 2, minutes: 60 }, says: [{ turn: finished.steps.at(-1)!.turn, kind: 'go', text: 'Go on', extra: [] }] };
+  const [direct] = TOOLS.research.next(more) as NextMessage[];
+  const writing = answered(more, direct!, '');
+  const open: typeof finished = { ...writing, steps: writing.steps.map((step) => (step.part === 'direct' ? { ...step, answer: null, phase: 'sent' } : step)) };
+  const old = finished.steps.at(-1)!.chat;
+  const at = progressOf(open);
+  expect(at.stages.map(({ id, state }) => `${id} ${state}`)).toEqual(['plan done', 'Q-001 done', `${old} done`, `direct-${open.steps.at(-1)!.turn} active`, 'Q-003 left', 'end left']);
+  expect(at.current?.id).toMatch(/^direct-/);
+  expect(progressFile(open).name).toContain('Topic 2 of 2');
+  const over = playResearch(more).room;
+  expect(progressOf({ ...over, status: 'done' }).stages.map(({ id, state }) => `${id} ${state}`)).toEqual(['plan done', 'Q-001 done', `${old} done`, expect.stringMatching(/^Q-\d+ done$/), 'end done']);
 });

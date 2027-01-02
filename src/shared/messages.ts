@@ -64,9 +64,11 @@ export type RoomOrder =
   | { order: 'allow'; chatbot: ChatbotId }
   /** Without our own limits, which the user chose at their own risk. Those of the sites stay. */
   | { order: 'skip-limits'; on: boolean }
-  /** The user talks with the lead of a research, or lets it go on, with `more` topics at most. */
+  /** The user talks with the lead of a research, or lets it go on, with `more` topics at most, or with these `topics` and none of the others that were proposed. */
   | { order: 'say'; id: string; text: string; kind: 'chat' }
-  | { order: 'say'; id: string; text: string; kind: 'go'; more?: number }
+  | { order: 'say'; id: string; text: string; kind: 'go'; more?: number; topics?: string[] }
+  /** None of the topics that were proposed over the maximum. The research stays finished. */
+  | { order: 'leave-topics'; id: string }
   /** Writes again, or takes back, what waits to be sent to the lead. */
   | { order: 'asks'; id: string; text: string }
   /** One more topic, over the maximum if needed. */

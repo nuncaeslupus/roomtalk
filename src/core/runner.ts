@@ -12,6 +12,8 @@ import { promptsIn } from './prompts.ts';
 import { setSkip, takeTurn } from './pace.ts';
 import { changeGuest, droppedSteps, type GuestChange } from './research/guests.ts';
 import { withTime } from './research/progress.ts';
+import { progressOf } from './research/progress.ts';
+import { readGo } from './research/prompts.ts';
 import { startedTopics } from './research/research.ts';
 import { putAwayTexts, trashSaved, wholeRoom } from './saver.ts';
 import { changeStep, createRoom, isActive, isAnswered, NO_MAXIMUM, type PauseReason, type Room, type RoomRequest, type Said, type Step } from './room.ts';
@@ -249,9 +251,15 @@ async function hear(room: Room): Promise<Room> {
   if (!end) return room;
   let says = room.says ?? [];
   let current = room;
-  if (room.asks && !says.some((item) => item.turn === end.turn) && takesWords(room)) {
+  if (room.asks && !end.goes && !says.some((item) => item.turn === end.turn) && takesWords(room)) {
     says = [...says, { turn: end.turn, text: room.asks, extra: null, ...(end.part === 'chat' ? { kind: 'chat' } : { kind: 'go', waited: true }) }];
     current = { ...current, says, asks: '' };
+  }
+  // The user asked in the talk for a topic, and the lead starts it.
+  if (end.goes && !says.some((item) => item.turn === end.turn)) {
+    says = [...says, { turn: end.turn, text: room.asks ?? '', kind: 'go', extra: null }];
+    const rounds = Math.min(NO_MAXIMUM, Math.max(room.limits.rounds, startedTopics(room).length + end.goes));
+    current = { ...current, says, asks: '', limits: { ...room.limits, rounds } };
   }
   const said = says.at(-1);
   if (said?.turn !== end.turn || said.extra !== null) return current;
@@ -433,7 +441,8 @@ export function handleOrder(order: RoomOrder): Promise<string | null> {
     else if (order.order === 'topic') {
       const { rounds } = room.limits;
       await saveRoom({ ...room, limits: { ...room.limits, rounds: Math.min(NO_MAXIMUM, rounds + 1) }, asks: joined(room.asks, fill(ROOM_TEXTS[room.language].addTopic, { topic: order.text.trim() })) });
-    } else if (order.order === 'guest') await setGuest(room, order);
+    } else if (order.order === 'leave-topics') await leaveTopics(room);
+    else if (order.order === 'guest') await setGuest(room, order);
     else if (order.order === 'stops-each') await saveRoom({ ...room, stopsEach: order.on });
     else if (order.order === 'archive' || order.order === 'restore') await saveRoom({ ...room, archived: order.order === 'archive' });
     else {
@@ -479,14 +488,27 @@ async function say(entry: Room, order: Extract<RoomOrder, { order: 'say' }>): Pr
   const said: Said[] = end ? [{ turn: end.turn, text: words, kind: order.kind, extra: null }] : [];
   // Before the first answer there is nobody to talk with.
   const asks = !end ? joined(room.asks, text) : order.kind === 'go' ? '' : room.asks;
-  const rounds = order.kind === 'go' && order.more !== undefined ? Math.min(NO_MAXIMUM, startedTopics({ ...room, steps }).length + order.more) : room.limits.rounds;
+  const topics = order.kind === 'go' ? order.topics : undefined;
+  // What the user says can be one more topic.
+  const more = order.kind !== 'go' ? undefined : topics ? topics.length + (words ? 1 : 0) : order.more;
+  const rounds = more !== undefined ? Math.min(NO_MAXIMUM, startedTopics({ ...room, steps }).length + more) : room.limits.rounds;
   await saveRoom({
-    ...room, steps, asks,
+    ...(topics ? withoutExtra({ ...room, steps }, topics) : room), steps, asks,
     // A message that was stopped can be in the chat already: with other words, it needs another number.
     ...(words && { lastTurn: Math.max(room.lastTurn ?? 0, ...room.steps.map((step) => step.turn)) }), says: [...(room.says ?? []).filter((item) => item.turn !== end?.turn), ...said],
     limits: { ...room.limits, rounds }, usedMs: 0, status: 'waiting', pauseReason: null, resumeAt: null,
   });
   await startWaiting();
+}
+
+/** The topics that were proposed over the maximum leave the list. */
+const withoutExtra = (room: Room, wanted: string[] = []): Room => ({
+  ...room, leftOut: [...(room.leftOut ?? []), ...progressOf(room).extra.filter(({ id }) => !wanted.includes(id)).map(({ id }) => ({ id, turn: room.steps.at(-1)!.turn }))],
+});
+
+async function leaveTopics(entry: Room): Promise<void> {
+  const room = entry.tool === 'research' && entry.status === 'done' && (await wholeRoom(entry).catch(() => null));
+  if (room) await saveRoom(withoutExtra(room));
 }
 
 /** The user removes a chatbot or brings it back. If somebody waited only for it, the research goes on. */
@@ -584,8 +606,9 @@ export function handleEvent(event: ChatEvent, tabId: number | undefined): Promis
     if (canRestart && result.outcome === 'answered' && result.code === 'blocked' && isOpinion) {
       await startAgain(room, step);
     } else if (result.outcome === 'answered') {
+      const { text, topics } = step.part === 'chat' ? readGo(result.text) : { text: result.text, topics: [] };
       const answered = changeStep(room, step.turn, {
-        phase: 'answered', chatId, problem: null, answer: result.text, code: result.code, copies: result.copies,
+        phase: 'answered', chatId, problem: null, answer: text, ...(topics.length && { goes: topics.length }), code: result.code, copies: result.copies,
         endedAt: new Date().toISOString(), sent: TOOLS[room.tool].record?.(step.sent) ?? step.sent,
       });
       if (room.status === 'paused') await saveRoom(answered);
