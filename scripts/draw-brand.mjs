@@ -111,6 +111,8 @@ const draw = async (html, width, height, scale, file) => {
 const icon = (drawing, size, file) => draw(`<body style="margin:0"><img src="${picture(drawing)}" width="${size}" height="${size}" style="display:block">`, size, size, 1, file);
 
 writeFileSync('src/icons/logo.svg', wide);
+// The profile page of the owner shows this one, in a square of 40 pixels.
+writeFileSync('docs/logo.svg', square);
 await icon(tiny, 16, 'src/icons/16.png');
 await icon(small, 32, 'src/icons/32.png');
 await icon(square, 48, 'src/icons/48.png');
