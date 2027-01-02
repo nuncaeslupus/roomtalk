@@ -9,6 +9,7 @@ main.stats { max-width: 960px; }
 h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
 h2 { font-size: 21px; margin: 32px 0 8px; }
 a { color: var(--link); }
+.button { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 12px; background: var(--link); color: var(--bg); font-weight: 600; text-decoration: none; }
 img { max-width: 100%; height: auto; border-radius: 12px; }
 .brand { border-radius: 0; vertical-align: middle; margin-right: 8px; }
 .warning { border: 2px solid #ffc94a; border-radius: 12px; padding: 12px 16px; background: var(--card); }
