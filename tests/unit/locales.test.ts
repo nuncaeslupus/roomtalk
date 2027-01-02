@@ -59,7 +59,7 @@ describe('visible texts', () => {
     const loose = [...document.body.querySelectorAll('*')].filter((element) =>
       [...element.childNodes].some((node) => node.nodeType === 3 && node.nodeValue?.trim()),
     );
-    expect(loose.map((element) => element.textContent)).toEqual(['Roomtalk']);
+    expect(loose.map((element) => element.textContent)).toEqual(['Roomtalk', 'GitHub']);
     const known = read('en');
     const unknown = [...document.querySelectorAll('[data-i18n]')].filter((el) => !known[el.getAttribute('data-i18n')!]);
     expect(unknown).toEqual([]);

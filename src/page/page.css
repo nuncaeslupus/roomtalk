@@ -302,7 +302,7 @@ legend { padding: 0; margin-bottom: 0.5rem; font-weight: 700; }
 .stars::before { content: '★★★★★' / ''; letter-spacing: 2px; }
 #rate-link { color: var(--ink); font-size: 1.35rem; text-decoration: none; }
 #rate-close { min-height: 2.25rem; margin-left: auto; padding: 0 0.5rem; background: none; color: var(--ink); }
-#rate-always { color: inherit; text-underline-offset: 4px; }
+#rate-always, #code { color: inherit; text-underline-offset: 4px; }
 #rate-always .stars { color: var(--yellow); }
 #split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
 #split:has(> #topics:not([hidden])) { grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr); }

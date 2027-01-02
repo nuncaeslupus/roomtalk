@@ -328,5 +328,7 @@ test('test_the_third_finished_room_asks_for_a_rating_until_it_is_closed', async 
   await expect(line).toBeHidden();
   await home.locator('#show-settings').click();
   await expect(home.locator('#rate-always')).toBeVisible();
+  await expect(home.locator('#code')).toHaveAttribute('href', 'https://github.com/nuncaeslupus/roomtalk');
+  await expect(home.locator('#code')).toBeVisible();
   await context.close();
 });
